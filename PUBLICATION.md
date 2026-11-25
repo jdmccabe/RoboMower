@@ -26,5 +26,6 @@ sanitized repository. Do not push the private checkout's historical branches.
 The production frontend build passed using the installed local dependencies.
 All staged files passed a byte-level privacy/artifact audit; Python source and
 JSON data parsed successfully (the TypeScript build checked its JSONC configs).
-The backend fixture suite is still running; no new hardware qualification is
-claimed for this redacted source snapshot.
+All 39 selected backend tests passed: cloud commands, credential storage,
+companion service and security reports. They used fake clients and temporary
+data. No new hardware qualification is claimed for this redacted source snapshot.
