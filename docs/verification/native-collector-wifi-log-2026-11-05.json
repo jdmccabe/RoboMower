@@ -1,0 +1,66 @@
+{
+  "status": "ONE_SAVED_FILE_DELIVERED_OVER_NATIVE_SERVICE_AUTHENTICATED_WIFI",
+  "recording_commit": "c0e87a7",
+  "source": {
+    "path": "GenericDataCollector/Channel8/Configs/RoboMowerSplit_1.cbor.gzip",
+    "bytes": 325,
+    "sha256": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+    "samples": 5,
+    "capture_sha256": "2ebe66e87de8046bcdd9f160dba69b1ddd76bb5b916913b7131c91590295bde4",
+    "restore_sha256": "33dd780de14a3c87e7fed7fa46210f9bd98957dddfda3863a1efa94a5a2c33d9"
+  },
+  "transport": {
+    "network": "private LAN",
+    "protocol": "native FOTA TIF over TCP",
+    "tls": false,
+    "connections": 1,
+    "owner_pin_logins_over_bluetooth": 1,
+    "update_connection_requests": 1,
+    "mower_version_serial_and_peer_checked": true,
+    "client_login_levels": [
+      0,
+      2,
+      0
+    ],
+    "authentication": "Mower authenticated PC with one fresh native RSA service challenge",
+    "file_bytes_authenticated_against": "SHA-256 from independent Bluetooth read",
+    "file_read_operations": [
+      "4826/2",
+      "4826/4",
+      "4826/3"
+    ],
+    "file_write_operations": 0
+  },
+  "pc_copy": {
+    "bytes": 325,
+    "sha256": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+    "native_samples": 5,
+    "exact_match": true,
+    "flushed_and_reread": true
+  },
+  "cleanup": {
+    "original_endpoint_verified": true,
+    "ble_login_level": 0,
+    "local_listener_closed": true,
+    "existing_firewall_rule_used": true,
+    "firewall_modified": false,
+    "physical_stop_active": true,
+    "mower_state": 2,
+    "active_mower_error": 0,
+    "fota_idle_after_settling": true,
+    "fota_connection_closed": true,
+    "automatic_apply_off": true
+  },
+  "private_receipt_sha256": {
+    "wifi_log": "26fb9d05cc83fa06bca5a642cfbf576d697b5ec4f4352b9ad82ea9d33096751f",
+    "bluetooth_setup": "63b42b8bddbe3b1377d9cd7aca599463e57fd3617490765afb1a04ac573a62c0",
+    "endpoint_rollback": "9f4480e7839cf5be7f48de45053665359842aacbac445829a6bf8a2931f9112f",
+    "initial_idle_gate_failed": "983a05d5c863c9bcd6299e5462367bb5cd25daa4bf01220c54bc834485b8f357",
+    "read_only_settled_status": "87b4f96c1c9ad59b753bc085a00f7e8e6ad5a829db735fa2fdc3723b061166fa"
+  },
+  "limits": {
+    "requires_bluetooth_setup": true,
+    "unattended_wifi_upload_qualified": false,
+    "mutual_cryptographic_device_authentication_qualified": false
+  }
+}

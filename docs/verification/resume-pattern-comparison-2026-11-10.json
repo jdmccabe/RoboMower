@@ -1,0 +1,100 @@
+{
+  "status": "RESUME_PATTERN_COMPARISON_PC_VERIFIED",
+  "scope": "Compare how much older recorded ground the first fitted contour and stripe runs reach within the same modeled travel limit.",
+  "parent_commit": "3936bb3d03022d705297cf1b7a4f73ebf4bc31f6",
+  "checks": {
+    "prechange_frontend_resume_geometry_cases_failed": 2,
+    "prechange_backend_registration_read_stamp_missing": true,
+    "prechange_browser_resume_pattern_panel_missing": true,
+    "backend_tests_passed": 206,
+    "frontend_tests_passed": 95,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "registered_coverage_returns_current_read_stamp": true,
+    "same_origin_edit_preserves_cut_times": true,
+    "unknown_ground_excluded_when_not_selected": true,
+    "disconnected_later_runs_excluded": true,
+    "fitted_link_and_partial_stripe_turn_consume_travel_without_cutting": true
+  },
+  "geometry_fixture": {
+    "older_ground_before_edit_mm2": 7500,
+    "older_ground_after_edit_mm2": 5000,
+    "first_run_travel_limit_mm": 2000,
+    "older_ground_reached_by_contour_mm2": 2500,
+    "older_ground_reached_by_stripe_mm2": 0,
+    "older_ground_reached_by_contour_at_5000_mm": 5000
+  },
+  "isolated_browser": {
+    "scope": "Saved coverage fixture on an edited EPOS map and original contour workflow regression.",
+    "widths": [
+      390,
+      1440
+    ],
+    "phone_table_visually_checked": true,
+    "resume_comparison": {
+      "staleRegistrationBlocked": true,
+      "editedAreaBound": true,
+      "earlyCutOverlap": true,
+      "swathOverlaySwitches": true,
+      "distanceChangeRebuilds": true,
+      "coverageRefreshInvalidates": true,
+      "phoneOverflow": false,
+      "coverageReads": 4,
+      "apiWrites": 0
+    },
+    "original_contour_workflow": {
+      "staleMapBlocked": true,
+      "workerRendered": true,
+      "areaChangeCleared": true,
+      "roundedRunsRendered": true,
+      "levelWindowApplied": true,
+      "inputChangeCleared": true,
+      "insufficientClearanceHidden": true,
+      "comparisonAndScopeVisible": true,
+      "swathOverlaySwitches": true,
+      "bearingChangeClearsAndRebuilds": true,
+      "mobileOverflow": false,
+      "clearWorks": true,
+      "mowerRequests": 0
+    }
+  },
+  "saved_owner_archive_read_only": {
+    "observation_store_present": true,
+    "onboard_archive_present": false,
+    "mower_scope_present": true,
+    "saved_native_captures": 0,
+    "pending_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "actual_cutting_or_resume_order_verified": false,
+    "travel_to_first_run_included": false
+  },
+  "recorded_utc": "2026-11-10T19:39:54.721942+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "76c5fddb0001d2ca2f07accd67eac858022e3dbe16819af54a7bb18425b63f49",
+    "app/scripts/resume-pattern-browser-smoke.js": "bdc7565022fe5c2f2f3e3d94651ff2d7fbcc205ecc254918ed00c93d61bb23dc",
+    "app/server/cutting_coverage.py": "e28564de1f6f16142abbc65bb1d2ed93d9f712c1ba479338f7b993fad92ba0a7",
+    "app/server/test_cutting_coverage.py": "a21a25a18e2e4defcf78c09f2adbf2a078f930f1d881655c210dacce801674c2",
+    "app/src/ContourPreviewPanel.tsx": "b38e352e6e71c04e75354e471e3a5f92f1d3c04df7f9ddd1b718b133a2b85748",
+    "app/src/CuttingCoverage.tsx": "0a1e0e2e170097b1251dbd5514e6c515d340fb0882b214fce40d4d17be520ef3",
+    "app/src/SiteMapView.tsx": "880f978ef6f6513004552eee690d7fc1492696867d0dcf12345c86ba986b60f6",
+    "app/src/patternComparison.ts": "6d29311bf9f1aa1d1d2bc2015b282ee22d25617f3853b9f58762acbcdab2b106",
+    "app/tests/patternComparison.test.ts": "ec91f4f18ca86887b66e5d740c79b3113b487159003aabda186cb5ee2d2178cc",
+    "docs/440IQ_APP_FEATURES.md": "68fc7fe68893d1652a84493e268668634bd81c26bf8c9464d3bb17020c1de8d5",
+    "docs/440IQ_FEATURE_ROADMAP.md": "3ac42981bae7d5e2f0a461ef6b036226dd27ced3e7fed64d7ad43b665188b149",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "4d766ccf26c7bd0107b07475538cae894a1c1c275c3fc632d2fec6eb3a263db3"
+  },
+  "isolated_build_index_sha256": "3e3c54a3030ec407477a3dc4b3db138ba8c76034c6bfa508aa91f30ba562e855",
+  "isolated_build_asset_sha256": {
+    "index-7mD1OruX.js": "08294c9977848264d5f02a75b58f37dfc896bea1a8d3f78098487d96699ceabd",
+    "index-DXOEOE4F.css": "e4c7aed82fd3c074cc7a1e1fa5cfc2cdd446224eb58b737014ba863e00d49dee",
+    "ContourPreviewPanel-CwqHxjEm.js": "8ecde55b6c1411889df51f4359eb675e9bb93ad2f6e78352bae662c659593607",
+    "contourPreviewWorker-CeKNNDOC.js": "cca0b53f4718696213ef9b495ee99cbdb98a395e52c3aec3e1a8af1fe8f75573",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f"
+  }
+}

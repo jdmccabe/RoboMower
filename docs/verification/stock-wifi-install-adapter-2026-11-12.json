@@ -1,0 +1,66 @@
+{
+  "date_utc": "2026-11-13T04:11:48.818110+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "5011bb5247451782acb836ffc25b50911bb0e2a0",
+  "status": "FIXED_STOCK_WIFI_SERVICE_INSTALL_ADAPTER_OFFLINE_CHECKED_LIVE_UNRUN",
+  "mower_contacted": false,
+  "signing_key_read": false,
+  "packages_signed": false,
+  "firmware_installed": false,
+  "app_service_started": false,
+  "source_sha256": {
+    "firmware-research/stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "firmware-research/test_stock_wifi_service_install.py": "822449a55250260a4380db2132c01d3668df73af2c7cc9ea1d102a65a225dc1d",
+    "firmware-research/continue_collector_capacity_trial.py": "39023560257e15fa901d1c4ae41a261ef38eb378dc727da9bf6e479b489ae374",
+    "firmware-research/finish_collector_read_trial.py": "7f8bb5adb5b0da9fdfd0e5823bb5a626b04c4e12527306aa221552a10e68b559",
+    "firmware-research/collector_settings_snapshot_trial.py": "f942d367d5c720b04d9260a04f5c921e9fb3f8e7ee0d62898c3a4d5e87a7cc24",
+    "firmware-research/collector_read_trial.py": "ee38517d37dc5ab3bdc15348e708c903d10f062ffbe0fa3940e4431d3efdefa6",
+    "firmware-research/no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "firmware-research/verified_wireless_worker.py": "925c489ce5fdced608fe8277adfd5418ead5d572439c54a5a4617e16195c865e",
+    "firmware-research/owner_update_key.py": "1618fadfa409a9dde2c28aeb1c8d40634263321eceed6d942bc18d5bca32226b",
+    "firmware-research/stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "app/server/native_lease.py": "039262c0d9da8e724a2d07dbac27ef735a1c5954776cd2e79730e6efe84399c8",
+    "app/server/store.py": "9aabfd25e84dd61b4c7a9ad0ab52bacab783a1fb7c0e41d6e202518297ff3dc8"
+  },
+  "verification": {
+    "tests": 11,
+    "log": "firmware-research/private/stock-wifi-service-20261113/install-adapter-tests-v2.txt",
+    "log_sha256": "1b81c147b85543382fc9c10265b1753dd272b03b0493b94a41d82ed07ef03d20",
+    "owner_database_sha256_unchanged": true,
+    "scope": "Exact private package files, archived native bootloader in CPU emulator, isolated host modules and mocked gate/runner. Async tests permit loopback sockets only.",
+    "real_source_proof_gates_checked": true,
+    "real_default_cli_checked_no_action": true,
+    "flat_source_hashes_checked": 43,
+    "qualified_source_hashes_checked": 38,
+    "qualification_records_checked": 3
+  },
+  "accepted_behavior": [
+    "Only the new fixed diagnostic/restore payload and complete image hashes; sectors 5/23.",
+    "Historical installer globals and claims remain separate from this new adapter.",
+    "Both actual adapted payloads pass the archived loader and match every payload byte in SRAM; their flash workers are not executed by this loader test.",
+    "Offline default and explicit readiness before any live branch.",
+    "Plan validation precedes signing; the existing signing helper preserves any existing signature evidence.",
+    "Exclusive plan/digest seal and edited-plan rejection.",
+    "Shared native ownership precedes the durable driver claim; an attempt cannot be replayed.",
+    "Both worker and startup sessions reject operator/PIN helpers and framed PIN, motion and connection-probe requests before transport.",
+    "Restore requires the current owned diagnostic image proof, retired installer, final public login and successful terminal result."
+  ],
+  "candidate_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "minimum_battery_percent": 25,
+  "inherited_gates": "Fresh exact mower identity/version, native Stopped, PIN-off, power, FOTA, 128-block before/after image proofs, four complete signed-file readbacks, one stage/restart, owned retirement and logout. No lowered gate or new retry.",
+  "reuse_basis": "The 35-case candidate/flash-worker/loader/recovery qualification and 24-case connection-launcher qualification are revalidated by their source hashes when sealing. These are offline dependencies, not new physical credit.",
+  "fixture_correction": {
+    "failed_log": "firmware-research/private/stock-wifi-service-20261113/install-adapter-tests-v1.txt",
+    "failed_log_sha256": "959c0ad20e27cf3d73f155b6ce9d3575168832e9f82fcc829c438548744ce1c1",
+    "initial_source": "firmware-research/private/stock-wifi-service-20261113/install-test-before-session-fixture.py",
+    "initial_source_sha256": "3712c78547595b4de9dfd13e7c7e0f5c9c45fb7c78525b0f0183b724593ba2a7",
+    "reason": "Two PIN-guard fixtures omitted the required worker package constructor argument; supplied the exact unsigned diagnostic bundle. No production code change or hardware action."
+  },
+  "remaining": [
+    "Sign this exact pair locally only after qualification.",
+    "Restore mower visibility and perform fresh leased identity/state/image checks.",
+    "No installation, actual LAN connection, continuous recording or Wi-Fi log upload is established by these adapter tests."
+  ],
+  "state_scope": "State fields describe the offline qualification. A subsequent local seal or signature is separate from hardware installation."
+}

@@ -1,0 +1,37 @@
+{
+  "status": "SATELLITE_SEARCH_EPISODE_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T13:53:00.563650+00:00",
+  "source_sha256": {
+    "app/server/activity.py": "55183f9abbbecca78bcfab0c66eb9efd99eb8a333052e6db50ff5be33e54d16e",
+    "app/server/test_activity.py": "bf5828757a3025536f8382c4a1a0a8548168f75eed55f81623c074b12e7d2606",
+    "app/src/Activity.tsx": "991a69e0e820c6c03639a1a0a5c9099bc14af3a32588b2bcbfc93ef5c1e4452b"
+  },
+  "minimum_span_seconds_exclusive": 600,
+  "maximum_report_gap_seconds_inclusive": 180,
+  "checks": {
+    "initial_tests_reproduced_missing_last_observation_and_outcome": true,
+    "same_alert_updates_after_database_reopen": true,
+    "original_alert_time_read_state_and_desktop_claim_preserved": true,
+    "cached_reports_do_not_extend_span": true,
+    "fresh_status_change_and_observation_gap_distinguished": true,
+    "deleted_alert_not_recreated": true,
+    "backend_tests_passed": 159,
+    "frontend_tests_passed": 25,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "browser_loopback_fixture": {
+    "real_local_activity_api": true,
+    "three_episode_outcomes_rendered": true,
+    "history_filter_and_query_passed": true,
+    "live_provider_requests": 0,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "trustworthy_position_association_verified": false,
+    "satellite_outage_onset_or_recovery_verified": false,
+    "route_avoidance_verified": false
+  }
+}

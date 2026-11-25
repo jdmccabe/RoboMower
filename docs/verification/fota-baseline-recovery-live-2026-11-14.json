@@ -1,0 +1,57 @@
+{
+  "status": "EXACT_BASELINE_RECOVERED_FULL_IMAGE_STARTUP_AND_OWN_STAGE_RETIREMENT_VERIFIED_OWNER_PIN_PROMPT_REPORTED",
+  "date": "2026-11-14",
+  "mower_contacted": true,
+  "companion_service_started": false,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "original_diagnostic_sha256": "7b8ebf201b09e1e3952cf368f54c08f05e2567cbb2449765db6a68d459bc7f68",
+  "original_diagnostic_accepted": false,
+  "old_installer_invalidated_for_recovery": true,
+  "invalidation_current_blocks_before": 128,
+  "invalidation_current_blocks_after": 128,
+  "restore_blocks_before": 128,
+  "restore_blocks_after": 128,
+  "baseline_restored": true,
+  "restore_installer_retired": true,
+  "final_login_level": "00",
+  "stable_version_checks": 12,
+  "startup_classification": {
+    "kind": "AUTO_CONFIG_REQUEST_AND_SHUTDOWN_PREPARE_TWO_MAIN_STARTS",
+    "main_starts": 2,
+    "countdown_log_observed": false,
+    "reset_source_register_read": false,
+    "limits": "Native config/power-cycle request and shutdown preparation are logged. Countdown ticks/timing and exact reset source are not established."
+  },
+  "stage_commands": 1,
+  "restart_commands": 1,
+  "retirement_commands": 1,
+  "operator_pin_requests_sent": 0,
+  "owner_manual_wake_before_restore": true,
+  "owner_entered_pin_for_that_wake": true,
+  "owner_screen_after_restore": "PIN prompt shown; owner was asked to leave it untouched",
+  "final_reported_battery_percent": 45,
+  "preserved_stops": [
+    {
+      "kind": "source_read_timeout",
+      "staged": false,
+      "read_handle_closed": true,
+      "baseline_recovered": false
+    },
+    {
+      "kind": "standby_preflight",
+      "authentication": false,
+      "files": false,
+      "staged": false,
+      "reported_battery_cache_zero": "inadmissible, not evidence of a discharged battery"
+    }
+  ],
+  "private_witness_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/invalidation-result.json": "80c3170b6bd49b4b02998920ed8c1cd7ec43dd57ccfd7ea864c51d74aaeff159",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/restore-20261115T035810883729Z/result.json": "11dad5c6a86207e531e91b84ee8187237ff41c035bf731e085477721a406c380",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/paced-read-restore/restore-20261115T040532934877Z/result.json": "c9749916043649d093a046a4eb14361e43f2f3e15872c86b16664c847bf1841d",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/awake_restore_driver.py": "014d74a1647b4a93a8d08216ce00b9665a22b3955a289aa204ba716a754a8df8",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/paced-read-after-owner-wake/plan.json": "46194ab44156ace948ef057a1023b9905e3c6b8f64544dc3c7b14f816ebaad5e",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/paced-read-after-owner-wake/restore-20261115T041336511684Z/result.json": "ac74bccab336994eedcd40228eb329212add7590904fceb74022308bd3353839"
+  },
+  "limits": "Original diagnostic remains startup-unaccepted. No physical reset cause or raw SPI header read is established. Owner reports a PIN prompt; no post-restore home-screen check or further PIN entry is claimed. Corrected Wi-Fi guard has not been installed or tested."
+}

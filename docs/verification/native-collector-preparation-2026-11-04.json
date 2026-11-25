@@ -1,0 +1,606 @@
+{
+  "local_date": "2026-11-04",
+  "status": "NATIVE_COLLECTOR_REUSE_CANDIDATE_READ_PREPARED_UNRUN",
+  "generated_at": "2026-11-04T06:50:21.813764+00:00",
+  "priority": "Inspect native collector config/output before implementing a custom logger task.",
+  "image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "historical_inventory": {
+    "source": "firmware-research/private/ble-files-20260912.json",
+    "sha256": "942c729532b8bc1366610d2fd460f88895c007d55a7655e7e5847bdc7f582e55",
+    "configs": {
+      "Configs/LonaCollisionData_emb.sig": 256,
+      "Configs/LonaCollisionData_emb.jbor": 764,
+      "Configs/LonaTimerData_emb.jbor": 1153,
+      "Configs/LonaTimerData_emb.sig": 256,
+      "Configs/LonaLoopData_emb.sig": 256,
+      "Configs/LonaMowerAppData_emb.jbor": 670,
+      "Configs/LonaLoopData_emb.jbor": 764,
+      "Configs/LonaMowerAppData_emb.sig": 256
+    },
+    "unique_log_paths": {
+      "GenericDataCollector/Channel4/multiChannel_19770.cbor.gzip": 1916,
+      "GenericDataCollector/Channel4/multiChannel_19771.cbor.gzip": 2192,
+      "GenericDataCollector/Channel4/multiChannel_19772.cbor.gzip": 2806,
+      "GenericDataCollector/Channel4/multiChannel_19768.cbor.gzip": 1677,
+      "GenericDataCollector/Channel4/multiChannel_19769.cbor.gzip": 2151
+    },
+    "qualification": "Archived filesystem paths/sizes only; no file contents or current availability."
+  },
+  "maximum_channels_native_check": {
+    "entry": "0x080b6142",
+    "bytes": "0a207047",
+    "result": 10,
+    "fixture": "Exact unchanged function in isolated Cortex-M4 emulator; no hardware or collector lifecycle runs."
+  },
+  "metadata_methods": [
+    {
+      "name": "GenericDataCollector.GetDbgInfo",
+      "operation": [
+        5612,
+        0
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.StartAcquisition",
+      "operation": [
+        5612,
+        1
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.StopAcquisition",
+      "operation": [
+        5612,
+        2
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetChannelNodeDbgInfo",
+      "operation": [
+        5612,
+        3
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetDetailedLogEnabled",
+      "operation": [
+        5612,
+        4
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetDetailedLogEnabled",
+      "operation": [
+        5612,
+        5
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetBasepath",
+      "operation": [
+        5612,
+        6
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.ClearChannel",
+      "operation": [
+        5612,
+        7
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.ClearAllChannels",
+      "operation": [
+        5612,
+        8
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.Stop",
+      "operation": [
+        5612,
+        9
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetEnabled",
+      "operation": [
+        7108,
+        0
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetNumberOfChannels",
+      "operation": [
+        7108,
+        1
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetMaxNumberOfLogFilesLimit",
+      "operation": [
+        7108,
+        2
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.SetMaxNumberOfLogFilesLimit",
+      "operation": [
+        7108,
+        3
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetChannelInfo",
+      "operation": [
+        7108,
+        4
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetChannelConfig",
+      "operation": [
+        7108,
+        5
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.SetChannelConfig",
+      "operation": [
+        7108,
+        6
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.GetChannelStartStop",
+      "operation": [
+        7108,
+        7
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollectorUi.SetChannelStartStop",
+      "operation": [
+        7108,
+        8
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetAvailable",
+      "operation": [
+        5412,
+        0
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetAvailable",
+      "operation": [
+        5412,
+        1
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetEnabled",
+      "operation": [
+        5412,
+        2
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetEnabled",
+      "operation": [
+        5412,
+        3
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetNumberOfChannels",
+      "operation": [
+        5412,
+        4
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetMaxNumberOfChannels",
+      "operation": [
+        5412,
+        5
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SubscribeAllEvents",
+      "operation": [
+        5412,
+        6
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetChannelCfg",
+      "operation": [
+        5412,
+        7
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetChannelCfg",
+      "operation": [
+        5412,
+        8
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.TriggerAcquisition",
+      "operation": [
+        5412,
+        9
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.FlushAcquisition",
+      "operation": [
+        5412,
+        10
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetChannelIsInternal",
+      "operation": [
+        5412,
+        11
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetChannelIsUsed",
+      "operation": [
+        5412,
+        12
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetInternalChannelSignatureCheckEnabled",
+      "operation": [
+        5412,
+        13
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetInternalChannelSignatureCheckEnabled",
+      "operation": [
+        5412,
+        14
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetInternalChannelLocked",
+      "operation": [
+        5412,
+        15
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.SetInternalChannelLocked",
+      "operation": [
+        5412,
+        16
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.DeleteChannelLogs",
+      "operation": [
+        5412,
+        17
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.StopChannel",
+      "operation": [
+        5412,
+        18
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "GenericDataCollector.GetState",
+      "operation": [
+        5412,
+        19
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetMaxNumberOfHandles",
+      "operation": [
+        5406,
+        0
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetDbgInfo",
+      "operation": [
+        5406,
+        1
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetBasepath",
+      "operation": [
+        5406,
+        2
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetMaxNumLogs",
+      "operation": [
+        5406,
+        3
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetLogNumbers",
+      "operation": [
+        5406,
+        4
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetDetailedLogEnabled",
+      "operation": [
+        5406,
+        5
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.SetDetailedLogEnabled",
+      "operation": [
+        5406,
+        6
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.SubscribeAllEvents",
+      "operation": [
+        5406,
+        7
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetNumberOfBlacklistEntries",
+      "operation": [
+        5406,
+        8
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetMaxBlacklistEntries",
+      "operation": [
+        5406,
+        9
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.GetBlacklistEntry",
+      "operation": [
+        5406,
+        10
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.AddBlacklistEntry",
+      "operation": [
+        5406,
+        11
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.DeleteBlacklistEntry",
+      "operation": [
+        5406,
+        12
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.ClearBlacklist",
+      "operation": [
+        5406,
+        13
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "name": "MultiFileLogger.RefreshLogNumbers",
+      "operation": [
+        5406,
+        14
+      ],
+      "login_levels": [
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    }
+  ],
+  "reader": {
+    "source_sha256": {
+      "firmware-research/read_collector_files.py": "7f3c9782eaf93414579eaeb8fc9359c6d58a56984719ce26e8a0a7794f2c1a0d",
+      "firmware-research/test_read_collector_files.py": "ae1a148d8df83e699b5739da3b132aa8297b837baef409418ffafe0cfb17d15a"
+    },
+    "contract_tests": 8,
+    "result": "PASSED",
+    "test_log": "firmware-research/private/onboard-logging-20261103/collector-reader-checks-20261104.txt",
+    "test_log_sha256": "1e3fb92712491fbec1fce6fddadca5830dec71ddfe23fb235362c2b8e8a84af1",
+    "metadata_public_access_audit": "PASSED",
+    "config_limit_bytes": 16384,
+    "log_limit_bytes": 32768,
+    "read_chunk_bytes": 128,
+    "listing_limit_entries": 64,
+    "acquisition_timeout_seconds": 75,
+    "execution_status": "UNRUN",
+    "files_copied": 0,
+    "bluetooth_connections": 0,
+    "authentication_attempts": 0,
+    "state_or_firmware_writes": 0
+  },
+  "unproven": [
+    "Current collector availability and unused user channel.",
+    "Configuration grammar, required sensor coverage and native acquisition clock semantics.",
+    "Native retention/durability/CPU budgets during mowing.",
+    "Unattended authenticated Wi-Fi delivery and reconnect behavior."
+  ],
+  "next_owner_step": "After current mowing run, leave mower awake/stopped near PC and phone Bluetooth off for one public file capture. No Pico, case opening, PIN entry or firmware installation requested."
+}

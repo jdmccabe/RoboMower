@@ -1,0 +1,1891 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "scope": "Fixed diagnostic text patch and exact restore on the researched owner-enabled image. Compatibility report only; no install authorization.",
+  "block_bytes": 16384,
+  "image_bytes": 2097152,
+  "owner_public_key_sha256": "5747bb2fcb566f516684877bfc72d8a2a209936cb353862942ea0699739d0290",
+  "package_reader_sha256": "6caf57ce77da46687c496a6bca953a98fd90b124d9d9c7eed9ae7f7a557f4ed2",
+  "fingerprint_reader_sha256": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+  "qualification": {
+    "path": "docs/verification/no-keypad-install-2026-11-01.json",
+    "sha256": "42e9cf1fd30c85c40683da11a88df7d9c00015813c287895c8c46b9a68628a13"
+  },
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-bf74fa531cf04c04.bin",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "5cc60abdd609f8dc076a9eb84d97fa20a8cc007a72c069f148492f4f264ce81c",
+      "changed_sectors": [
+        6,
+        23
+      ],
+      "files": {
+        "cxu-bf74fa531cf04c04.bin": {
+          "bytes": 266240,
+          "sha256": "f24864d5fba18a7a59626483fcef81729b816b7f55b82e56ed7bfc3a30dfbc73"
+        },
+        "cxu-bf74fa531cf04c04.sig": {
+          "bytes": 256,
+          "sha256": "c0b730d5b2aceda2feca7653f0b9db571d4a248d301e0c394f04bfb5ee719ff7"
+        }
+      }
+    },
+    "restore": {
+      "name": "cxu-dd753bdd36455597.bin",
+      "before_sha256": "5cc60abdd609f8dc076a9eb84d97fa20a8cc007a72c069f148492f4f264ce81c",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "changed_sectors": [
+        6,
+        23
+      ],
+      "files": {
+        "cxu-dd753bdd36455597.bin": {
+          "bytes": 266240,
+          "sha256": "c2115bb711ceaa15c0f233671adfff72befa61f4e58f0fbcc4ed43694882fda5"
+        },
+        "cxu-dd753bdd36455597.sig": {
+          "bytes": 256,
+          "sha256": "f7b7c26a66899ae92b634945be911ec2c29134303ffeb8c379d434fe65ae232a"
+        }
+      }
+    }
+  },
+  "images": {
+    "baseline": {
+      "sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "bytes": 2097152,
+      "blocks": [
+        {
+          "offset": 0,
+          "sha256": "5316e6dd8d56fca5ebac82f4819abb56fd141afc0b8020b3db03e40f01ddbf73"
+        },
+        {
+          "offset": 16384,
+          "sha256": "7c6b117e0f9249f50de363423ccf10a0d6ef0c3a3d3daa44869c38e90756b17a"
+        },
+        {
+          "offset": 32768,
+          "sha256": "9767230c2182639b24a3c8e5f185cf3747eb17d2eefa5074211bf0648669a5cd"
+        },
+        {
+          "offset": 49152,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 65536,
+          "sha256": "89e5e6729edaaa5cd98c8d11b5568230b9e38cb8b60b40331c0c4e0441e1caaa"
+        },
+        {
+          "offset": 81920,
+          "sha256": "18859f4b514a89469028ae2d290ccd6754e4e24987ed92c74a6ef464a4f26d8e"
+        },
+        {
+          "offset": 98304,
+          "sha256": "783bdfc7305b7a82acbb1d2244787af140b324a963826f0a2278241838a8c4db"
+        },
+        {
+          "offset": 114688,
+          "sha256": "44b748bf925d81328cb2770ffb0865913c7066fd64e1e3573065b28970176b0a"
+        },
+        {
+          "offset": 131072,
+          "sha256": "cac02fc2cc73565abf164460b6bd0f142a5f3ec3f075e35af2e8ca0c05c5575c"
+        },
+        {
+          "offset": 147456,
+          "sha256": "90f566c753984d30845194931b00d76cf0dee9d031b77281fc0919ed7a41bb57"
+        },
+        {
+          "offset": 163840,
+          "sha256": "15e86148d94bfaa627b5f0c9e7ced457c914a6ca7366a24ae49885844353778a"
+        },
+        {
+          "offset": 180224,
+          "sha256": "dc9e312c91b62e5d04ba6e318a2c85a3b8e25e42e1a123e8ac5fe8b919540079"
+        },
+        {
+          "offset": 196608,
+          "sha256": "21f0e4104b44d35352ece97f8e1acc93bc1e270a1216fbeb5abd50bf1be8b0a8"
+        },
+        {
+          "offset": 212992,
+          "sha256": "59aa8f6095432d23c54576aee33d13f7f2a5f0468e50013eba6114f65d660c31"
+        },
+        {
+          "offset": 229376,
+          "sha256": "97f3e1e3946a3979a7ffac2acfd594f1179ebac00fcb26ad3f34178d0271e3e1"
+        },
+        {
+          "offset": 245760,
+          "sha256": "1d0e4ac23c8077de12a608c40e3e2c5ff4e7ac7f12a78adb128254d88d4ff44c"
+        },
+        {
+          "offset": 262144,
+          "sha256": "70ded64b378f9e858f9d269a34e917b8c1b502b7f7f4f6dad00360f113cdf23a"
+        },
+        {
+          "offset": 278528,
+          "sha256": "a0419d5652a1ffd721f56e45400ecfc75dbb267c601a6ab1a65f4defd49526e8"
+        },
+        {
+          "offset": 294912,
+          "sha256": "2399567cee011d2d13c29dd6fdf613516af3098980d6bd8e49b70ff0d15843ad"
+        },
+        {
+          "offset": 311296,
+          "sha256": "7665fd43cefed36aaadf715281dc21f25db65c22a5d708f5e313fbf268a3b5c4"
+        },
+        {
+          "offset": 327680,
+          "sha256": "c728b832f6c46b498c068bbc1a0d674daa9eca084936c991a02d467decb6e2b0"
+        },
+        {
+          "offset": 344064,
+          "sha256": "fe1e5f6dad14076c38dbea16bf5495a91e6a8ab5308de97c969fa11eb7fc3ea4"
+        },
+        {
+          "offset": 360448,
+          "sha256": "8c7f590a81eff0735402848d77f2d4f5db6e403485536e614f341f4f8c92d023"
+        },
+        {
+          "offset": 376832,
+          "sha256": "812cfff9d4f1555987738056622d2fdd8137633920c55625bb85da70b49af71a"
+        },
+        {
+          "offset": 393216,
+          "sha256": "e72061274d58cfffd8a035d96dca1eb4cf1a4f4074a7bb852ab7f8a93f194ac1"
+        },
+        {
+          "offset": 409600,
+          "sha256": "4eebc6983ecae9ff4a1f51c6563cee9945c57b02e7dc4dc1f50ea489246d8d67"
+        },
+        {
+          "offset": 425984,
+          "sha256": "2532394e38182518df9c39378dbcb027790bb253b4c4e529ff562754cca8e882"
+        },
+        {
+          "offset": 442368,
+          "sha256": "1724703f53d9893bc6d01f0cceba709c2e11e895fe66930f3cee7d3507a8bf0b"
+        },
+        {
+          "offset": 458752,
+          "sha256": "cfae982f8ce6a0daead7fb6949c6ffc63cf793a94de47fe18022e518b357fc73"
+        },
+        {
+          "offset": 475136,
+          "sha256": "c431ac2a8ae03894d20aac7058cdb707b223c585985931e33ae3420bdb080f76"
+        },
+        {
+          "offset": 491520,
+          "sha256": "4caa6ff2b33f8944773028dac0af83bed1bc2fe8c97f6952cfecc658a494858b"
+        },
+        {
+          "offset": 507904,
+          "sha256": "113b017acc0fafa12a33c7cb77296dc47e9b5a6f1e7feae154ba4f101f35bbda"
+        },
+        {
+          "offset": 524288,
+          "sha256": "bd1c316e1111c13d7c806dde2a620bbf05f3186c1d0f2668512cf5448a3ce988"
+        },
+        {
+          "offset": 540672,
+          "sha256": "80bc11f2b36375e92ae9e68ead8af08c0bc13ce491a0f4af32a11bf4ffffa634"
+        },
+        {
+          "offset": 557056,
+          "sha256": "d0f33068343ca2d71581dbc451d1cd0825574a30ea99f7a0998fdc90e820f372"
+        },
+        {
+          "offset": 573440,
+          "sha256": "2a5efbe0664014d6c39b10612d5e65a5932c53aceee579c2700f100e93121e3d"
+        },
+        {
+          "offset": 589824,
+          "sha256": "df36637cb1301e0b7da8941be13e0678a7e1dd3d3ab57cb09543ba685b83bcd2"
+        },
+        {
+          "offset": 606208,
+          "sha256": "58e795a6091082e20db7114f131dcda844d30a9e54170cd933bb5b41b9609937"
+        },
+        {
+          "offset": 622592,
+          "sha256": "6128eb698a89fe8d6f489ecfab49421ac8618674d19e71bff66bd3d0cf3dfc85"
+        },
+        {
+          "offset": 638976,
+          "sha256": "bd2c912a881712214f503b788c26703c4c84019a4dd966456c71359e9434cc9f"
+        },
+        {
+          "offset": 655360,
+          "sha256": "22f9d5bdd3d504f3d8a01622b7e70a8a6e9ec0ad05aa8c2fc6a3feee677ccdd5"
+        },
+        {
+          "offset": 671744,
+          "sha256": "1ac6969bf6b8bef964f2ef5aab8f5d8d3c8ec9c8d44356726a9a2b82b615d20e"
+        },
+        {
+          "offset": 688128,
+          "sha256": "71fd90b44a110f04a0b1246e43d7f10d26eaa6986ed979184dd0573752b4f907"
+        },
+        {
+          "offset": 704512,
+          "sha256": "d3ae15c88b7917aae356cdeb36fc95811335e670837458c0d22a9adfe73f7c1b"
+        },
+        {
+          "offset": 720896,
+          "sha256": "7f857ea81836e9ea41979465188ba368c776f8f904949a245cdb631b9fcd2fd8"
+        },
+        {
+          "offset": 737280,
+          "sha256": "bd4f2f870dea2b9e444550c193d2b0358e838e972fa7c4e729256073a362be19"
+        },
+        {
+          "offset": 753664,
+          "sha256": "ea433b4d1c8c31081370158fb81fd9d632d4204e3ba0f63a8cf250cfbf8a84f9"
+        },
+        {
+          "offset": 770048,
+          "sha256": "d83a6cf3912ef99b0e3f1034699f7231588443eb3e4948b85ea3511998e23b43"
+        },
+        {
+          "offset": 786432,
+          "sha256": "dfdfc517200267c1ca3c3ff56097f767f2ae24bd9cbfffd52c825dbb7345e9f6"
+        },
+        {
+          "offset": 802816,
+          "sha256": "167f681d4af614ba857b7b70490e40246eb16728fc5627271ad5746d56f8f2a0"
+        },
+        {
+          "offset": 819200,
+          "sha256": "f3e907e19441c3fb5093e889a8f3c66afc694e9ef4e3176d5503722cf1ea95fb"
+        },
+        {
+          "offset": 835584,
+          "sha256": "569921646c8ac903c85479377db03ee97ac9f896b13256a342410d5682bfcdae"
+        },
+        {
+          "offset": 851968,
+          "sha256": "ac4f7a02cc8596dd19cf86fadc0bdc7df1556dbc58f8316e2c3a124927a7a71f"
+        },
+        {
+          "offset": 868352,
+          "sha256": "942bdbfec600064fb834ec8d4b6ced41254f8fe8a182d37902d21d0e5f76ce3f"
+        },
+        {
+          "offset": 884736,
+          "sha256": "53a99ffb43cd043585b23eeb4eb28e75fefe08512a36540618d1c75bcf360523"
+        },
+        {
+          "offset": 901120,
+          "sha256": "c6615ba710d0fc674f4d9cb0a4fa6319dcfce25ff0f6bad953474f9ba1555ce4"
+        },
+        {
+          "offset": 917504,
+          "sha256": "3d2ae0f5c5f7d6b419c89aca34e54fe54c6738aab72f53804b43bd27fa73c202"
+        },
+        {
+          "offset": 933888,
+          "sha256": "7130318a00b1047290c01565e1f6650434cee225fed469a8f926ab7d97a0d843"
+        },
+        {
+          "offset": 950272,
+          "sha256": "4fb302dd898135e74c3ce69a5420ab49eb5811cf93e130ac191da233411e32cb"
+        },
+        {
+          "offset": 966656,
+          "sha256": "3a4be552d98cb7ccc510656966d3e665182e14dffb5526153744fca98b08d0dd"
+        },
+        {
+          "offset": 983040,
+          "sha256": "964bbe8cb4b032f795d8d1b7361e9e9324b32a87edc76d774db3840608bd0b1a"
+        },
+        {
+          "offset": 999424,
+          "sha256": "68bf5130890866964a00dc322f9e63f20b61af35e48999ba0611197217c5a21e"
+        },
+        {
+          "offset": 1015808,
+          "sha256": "41a5caac909e95eb1af78baa9b20652b055d7e226cc23f279d29b6ffd4f4aed2"
+        },
+        {
+          "offset": 1032192,
+          "sha256": "6f9d71406173b4f31e3ce4db05a555d61ee2a7b6b92d34a251ca9d90fb9a33d2"
+        },
+        {
+          "offset": 1048576,
+          "sha256": "7fe0fd665a8060c7913c7ef713ac0cf0a010a83e3e2a7ebfc22ffd20bfee5b35"
+        },
+        {
+          "offset": 1064960,
+          "sha256": "3d10e255a660230bd1f9b722810cf946facb858a8ffb629ee2ec2323977fbc58"
+        },
+        {
+          "offset": 1081344,
+          "sha256": "41789babb546b8898bcc596723cf2cd148c563798dff3deaa01073cc2afbcc40"
+        },
+        {
+          "offset": 1097728,
+          "sha256": "3800c85e896b1e1a6b6cdb6fa18ca46ba5418ed0b6afae03fb966a24eb27916a"
+        },
+        {
+          "offset": 1114112,
+          "sha256": "cb67068d6a4d71c32a507649f3663dad05536c7a8f44e83be65d157fd50ed14f"
+        },
+        {
+          "offset": 1130496,
+          "sha256": "1e8e992f90eecd32bb19038c035ea031af02a0f2bfcd96006477b4b76e881c0e"
+        },
+        {
+          "offset": 1146880,
+          "sha256": "b15e021d9c0bc279802d4142b08c44e2b537f335b3593dcd3e1a42a2a49e78ec"
+        },
+        {
+          "offset": 1163264,
+          "sha256": "a474151aa086f219267094a2bd27736fadea489ed6bb07de40ed4bcbb19ed946"
+        },
+        {
+          "offset": 1179648,
+          "sha256": "f8df1b3de5fa6e9653d85adf7f9d95317ca770528bd8170c1e67713b024f59fa"
+        },
+        {
+          "offset": 1196032,
+          "sha256": "511560ca16bbe2a8f9848f9f063e8f434d322a90a687ce5f227626abeea36b67"
+        },
+        {
+          "offset": 1212416,
+          "sha256": "3e39811d40d8087ea74c8d7c4e5553de3f2f00409d40637861098938ac4f03b7"
+        },
+        {
+          "offset": 1228800,
+          "sha256": "aaade057e59776a5b556a06b879e0a9c60baf1f043e2348439d4da3a0a12ba9f"
+        },
+        {
+          "offset": 1245184,
+          "sha256": "d7db0374c44c9aa5b44741595e7e8d9c6ce421d80e6c5de6c45467a21becd885"
+        },
+        {
+          "offset": 1261568,
+          "sha256": "1e0af80c86ed52ce3628a32359151e2308619fb9c988c57751c075404c938415"
+        },
+        {
+          "offset": 1277952,
+          "sha256": "55ea01e9a55023dc589b66a6e986f88f9d94fe28331f7c51e44072d8d361844a"
+        },
+        {
+          "offset": 1294336,
+          "sha256": "8efc9a699729d26f4ad5345fff9501b31b8def62dfcfe5472c94326cff2de789"
+        },
+        {
+          "offset": 1310720,
+          "sha256": "ede2d697ebdfbfe647e8ee4e9b1cf8c24fd22c17ed72652e0532f2fd01828796"
+        },
+        {
+          "offset": 1327104,
+          "sha256": "596dd1495dc71e3443c33dbe37a5902aefab83ee15d777d57d5925c44aee0ede"
+        },
+        {
+          "offset": 1343488,
+          "sha256": "dd8ba8857a045567ac4c8b32942da54b1241740ce4c2d3eb8f69f4db01bf0879"
+        },
+        {
+          "offset": 1359872,
+          "sha256": "b49b53ee3d219990ea6f6d9b550db95101afbd9d21288d7d1762b33a3b83c877"
+        },
+        {
+          "offset": 1376256,
+          "sha256": "954861a6decccc5cb3470e1e98b50380be7f0eaa5719165496eb14d95d14679f"
+        },
+        {
+          "offset": 1392640,
+          "sha256": "c8bcc4ad4e96d07d64ca178fe8f9e65bd5aa4f3fdfbb7ad41777a8fea758906a"
+        },
+        {
+          "offset": 1409024,
+          "sha256": "682d051e1e4f9ce2c12421894ec55ee6210f19fa8535f59d331b1540fa10111a"
+        },
+        {
+          "offset": 1425408,
+          "sha256": "bf8098599c6ff0d181ffc60758469967b2564c56e341166bfc29f3a8ba686adf"
+        },
+        {
+          "offset": 1441792,
+          "sha256": "9d7efc3e3bacda6f7bfc47d3b4caca9f17895ca8911e1ac56edb48086c7e92cf"
+        },
+        {
+          "offset": 1458176,
+          "sha256": "9a0f1372a2c62d20708bb5743fb78f1a742c26e69d008cc8f204615a2162ab18"
+        },
+        {
+          "offset": 1474560,
+          "sha256": "65925d57d3682a33d45a6bb460ed5a20ba0118695f2264f494440edcdb0b7564"
+        },
+        {
+          "offset": 1490944,
+          "sha256": "075db383663ee1b8ed4b2753d09ab0a07572c769bdfaec64365535a97d377f2b"
+        },
+        {
+          "offset": 1507328,
+          "sha256": "42f4238bd988abcd157f7a4fb6f6726d658aef6b3db94b0427e359c0c076e2d5"
+        },
+        {
+          "offset": 1523712,
+          "sha256": "5d9dac4a367293c44c8bf13274f84aebdf55c9cf120ee111e4576ca09bd98fe5"
+        },
+        {
+          "offset": 1540096,
+          "sha256": "0dc904f1e46d164d68355b8a23ab50bce9ee9b85ed582e13f6a7193b77ddcef6"
+        },
+        {
+          "offset": 1556480,
+          "sha256": "8c4cd85d5a26a1f0d51dd7199b0d35e5fa95d14167492bb8e98a9ec4e8b63cad"
+        },
+        {
+          "offset": 1572864,
+          "sha256": "f2639f6e4373f6a1f73d5be3e106d1600b9e7d0919595cba26e4bd19b74e3999"
+        },
+        {
+          "offset": 1589248,
+          "sha256": "5610680f96d47600f937af4710c8bf782a3fd38f010b821ce6ae512daab3fdb5"
+        },
+        {
+          "offset": 1605632,
+          "sha256": "d8ecb9951f2c9c7d3a4a128f8619aa480347556b8e4533b4975d90556dcfea30"
+        },
+        {
+          "offset": 1622016,
+          "sha256": "75eb8d6f596a53a50ced479e0cb43d2a5a5df41a92a5151afb7c6406c8e50898"
+        },
+        {
+          "offset": 1638400,
+          "sha256": "7c46d3df1706fa7dc20713cbb05281af8c205123e16bfdf4d0503b40779b75d8"
+        },
+        {
+          "offset": 1654784,
+          "sha256": "02ccbc2e3e1505b2423c1ec9d21a3ca2a6a5be8e4f2a787764a95851f1753e88"
+        },
+        {
+          "offset": 1671168,
+          "sha256": "291a9d071c2e6c9f5c9c59466f48c98f6a56ca6f29824e762203a145a8ae9823"
+        },
+        {
+          "offset": 1687552,
+          "sha256": "d689d29b33f31feff69f8813201fab7fde515ba329b035be9fd314102c3a9565"
+        },
+        {
+          "offset": 1703936,
+          "sha256": "7c6012d22bf19818073895360280f9e8c834d001c521ffd127be17bbbfc4b650"
+        },
+        {
+          "offset": 1720320,
+          "sha256": "d06c2bd1acb027cacc2d06ab4c249b03cbb58c0c1fd1a19507f5be72a84ef84b"
+        },
+        {
+          "offset": 1736704,
+          "sha256": "03c1c33e4310e44c0ff0a50ea8eca5ea62825fe832473b32c7822dda6c45d4cd"
+        },
+        {
+          "offset": 1753088,
+          "sha256": "4de5a0e7676018ca634c9b1d8ef50bd20894e248a83dae01e2676a4478a1273d"
+        },
+        {
+          "offset": 1769472,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1785856,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1802240,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1818624,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1835008,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1851392,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1867776,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1884160,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1900544,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1916928,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1933312,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1949696,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1966080,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1982464,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1998848,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2015232,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2031616,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2048000,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2064384,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2080768,
+          "sha256": "66eb2cc2c043ca950017ef6c92d0292eefb578f3bc73539021c1c5ba319e516b"
+        }
+      ]
+    },
+    "diagnostic": {
+      "sha256": "5cc60abdd609f8dc076a9eb84d97fa20a8cc007a72c069f148492f4f264ce81c",
+      "bytes": 2097152,
+      "blocks": [
+        {
+          "offset": 0,
+          "sha256": "5316e6dd8d56fca5ebac82f4819abb56fd141afc0b8020b3db03e40f01ddbf73"
+        },
+        {
+          "offset": 16384,
+          "sha256": "7c6b117e0f9249f50de363423ccf10a0d6ef0c3a3d3daa44869c38e90756b17a"
+        },
+        {
+          "offset": 32768,
+          "sha256": "9767230c2182639b24a3c8e5f185cf3747eb17d2eefa5074211bf0648669a5cd"
+        },
+        {
+          "offset": 49152,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 65536,
+          "sha256": "89e5e6729edaaa5cd98c8d11b5568230b9e38cb8b60b40331c0c4e0441e1caaa"
+        },
+        {
+          "offset": 81920,
+          "sha256": "18859f4b514a89469028ae2d290ccd6754e4e24987ed92c74a6ef464a4f26d8e"
+        },
+        {
+          "offset": 98304,
+          "sha256": "783bdfc7305b7a82acbb1d2244787af140b324a963826f0a2278241838a8c4db"
+        },
+        {
+          "offset": 114688,
+          "sha256": "44b748bf925d81328cb2770ffb0865913c7066fd64e1e3573065b28970176b0a"
+        },
+        {
+          "offset": 131072,
+          "sha256": "cac02fc2cc73565abf164460b6bd0f142a5f3ec3f075e35af2e8ca0c05c5575c"
+        },
+        {
+          "offset": 147456,
+          "sha256": "90f566c753984d30845194931b00d76cf0dee9d031b77281fc0919ed7a41bb57"
+        },
+        {
+          "offset": 163840,
+          "sha256": "15e86148d94bfaa627b5f0c9e7ced457c914a6ca7366a24ae49885844353778a"
+        },
+        {
+          "offset": 180224,
+          "sha256": "dc9e312c91b62e5d04ba6e318a2c85a3b8e25e42e1a123e8ac5fe8b919540079"
+        },
+        {
+          "offset": 196608,
+          "sha256": "21f0e4104b44d35352ece97f8e1acc93bc1e270a1216fbeb5abd50bf1be8b0a8"
+        },
+        {
+          "offset": 212992,
+          "sha256": "59aa8f6095432d23c54576aee33d13f7f2a5f0468e50013eba6114f65d660c31"
+        },
+        {
+          "offset": 229376,
+          "sha256": "97f3e1e3946a3979a7ffac2acfd594f1179ebac00fcb26ad3f34178d0271e3e1"
+        },
+        {
+          "offset": 245760,
+          "sha256": "1d0e4ac23c8077de12a608c40e3e2c5ff4e7ac7f12a78adb128254d88d4ff44c"
+        },
+        {
+          "offset": 262144,
+          "sha256": "80d6945443a712530f00e7d0ca6149805ebaa8a1adf1dbba92f99efbc27e49a5"
+        },
+        {
+          "offset": 278528,
+          "sha256": "a0419d5652a1ffd721f56e45400ecfc75dbb267c601a6ab1a65f4defd49526e8"
+        },
+        {
+          "offset": 294912,
+          "sha256": "2399567cee011d2d13c29dd6fdf613516af3098980d6bd8e49b70ff0d15843ad"
+        },
+        {
+          "offset": 311296,
+          "sha256": "7665fd43cefed36aaadf715281dc21f25db65c22a5d708f5e313fbf268a3b5c4"
+        },
+        {
+          "offset": 327680,
+          "sha256": "c728b832f6c46b498c068bbc1a0d674daa9eca084936c991a02d467decb6e2b0"
+        },
+        {
+          "offset": 344064,
+          "sha256": "fe1e5f6dad14076c38dbea16bf5495a91e6a8ab5308de97c969fa11eb7fc3ea4"
+        },
+        {
+          "offset": 360448,
+          "sha256": "8c7f590a81eff0735402848d77f2d4f5db6e403485536e614f341f4f8c92d023"
+        },
+        {
+          "offset": 376832,
+          "sha256": "812cfff9d4f1555987738056622d2fdd8137633920c55625bb85da70b49af71a"
+        },
+        {
+          "offset": 393216,
+          "sha256": "e72061274d58cfffd8a035d96dca1eb4cf1a4f4074a7bb852ab7f8a93f194ac1"
+        },
+        {
+          "offset": 409600,
+          "sha256": "4eebc6983ecae9ff4a1f51c6563cee9945c57b02e7dc4dc1f50ea489246d8d67"
+        },
+        {
+          "offset": 425984,
+          "sha256": "2532394e38182518df9c39378dbcb027790bb253b4c4e529ff562754cca8e882"
+        },
+        {
+          "offset": 442368,
+          "sha256": "1724703f53d9893bc6d01f0cceba709c2e11e895fe66930f3cee7d3507a8bf0b"
+        },
+        {
+          "offset": 458752,
+          "sha256": "cfae982f8ce6a0daead7fb6949c6ffc63cf793a94de47fe18022e518b357fc73"
+        },
+        {
+          "offset": 475136,
+          "sha256": "c431ac2a8ae03894d20aac7058cdb707b223c585985931e33ae3420bdb080f76"
+        },
+        {
+          "offset": 491520,
+          "sha256": "4caa6ff2b33f8944773028dac0af83bed1bc2fe8c97f6952cfecc658a494858b"
+        },
+        {
+          "offset": 507904,
+          "sha256": "113b017acc0fafa12a33c7cb77296dc47e9b5a6f1e7feae154ba4f101f35bbda"
+        },
+        {
+          "offset": 524288,
+          "sha256": "bd1c316e1111c13d7c806dde2a620bbf05f3186c1d0f2668512cf5448a3ce988"
+        },
+        {
+          "offset": 540672,
+          "sha256": "80bc11f2b36375e92ae9e68ead8af08c0bc13ce491a0f4af32a11bf4ffffa634"
+        },
+        {
+          "offset": 557056,
+          "sha256": "d0f33068343ca2d71581dbc451d1cd0825574a30ea99f7a0998fdc90e820f372"
+        },
+        {
+          "offset": 573440,
+          "sha256": "2a5efbe0664014d6c39b10612d5e65a5932c53aceee579c2700f100e93121e3d"
+        },
+        {
+          "offset": 589824,
+          "sha256": "df36637cb1301e0b7da8941be13e0678a7e1dd3d3ab57cb09543ba685b83bcd2"
+        },
+        {
+          "offset": 606208,
+          "sha256": "58e795a6091082e20db7114f131dcda844d30a9e54170cd933bb5b41b9609937"
+        },
+        {
+          "offset": 622592,
+          "sha256": "6128eb698a89fe8d6f489ecfab49421ac8618674d19e71bff66bd3d0cf3dfc85"
+        },
+        {
+          "offset": 638976,
+          "sha256": "bd2c912a881712214f503b788c26703c4c84019a4dd966456c71359e9434cc9f"
+        },
+        {
+          "offset": 655360,
+          "sha256": "22f9d5bdd3d504f3d8a01622b7e70a8a6e9ec0ad05aa8c2fc6a3feee677ccdd5"
+        },
+        {
+          "offset": 671744,
+          "sha256": "1ac6969bf6b8bef964f2ef5aab8f5d8d3c8ec9c8d44356726a9a2b82b615d20e"
+        },
+        {
+          "offset": 688128,
+          "sha256": "71fd90b44a110f04a0b1246e43d7f10d26eaa6986ed979184dd0573752b4f907"
+        },
+        {
+          "offset": 704512,
+          "sha256": "d3ae15c88b7917aae356cdeb36fc95811335e670837458c0d22a9adfe73f7c1b"
+        },
+        {
+          "offset": 720896,
+          "sha256": "7f857ea81836e9ea41979465188ba368c776f8f904949a245cdb631b9fcd2fd8"
+        },
+        {
+          "offset": 737280,
+          "sha256": "bd4f2f870dea2b9e444550c193d2b0358e838e972fa7c4e729256073a362be19"
+        },
+        {
+          "offset": 753664,
+          "sha256": "ea433b4d1c8c31081370158fb81fd9d632d4204e3ba0f63a8cf250cfbf8a84f9"
+        },
+        {
+          "offset": 770048,
+          "sha256": "d83a6cf3912ef99b0e3f1034699f7231588443eb3e4948b85ea3511998e23b43"
+        },
+        {
+          "offset": 786432,
+          "sha256": "dfdfc517200267c1ca3c3ff56097f767f2ae24bd9cbfffd52c825dbb7345e9f6"
+        },
+        {
+          "offset": 802816,
+          "sha256": "167f681d4af614ba857b7b70490e40246eb16728fc5627271ad5746d56f8f2a0"
+        },
+        {
+          "offset": 819200,
+          "sha256": "f3e907e19441c3fb5093e889a8f3c66afc694e9ef4e3176d5503722cf1ea95fb"
+        },
+        {
+          "offset": 835584,
+          "sha256": "569921646c8ac903c85479377db03ee97ac9f896b13256a342410d5682bfcdae"
+        },
+        {
+          "offset": 851968,
+          "sha256": "ac4f7a02cc8596dd19cf86fadc0bdc7df1556dbc58f8316e2c3a124927a7a71f"
+        },
+        {
+          "offset": 868352,
+          "sha256": "942bdbfec600064fb834ec8d4b6ced41254f8fe8a182d37902d21d0e5f76ce3f"
+        },
+        {
+          "offset": 884736,
+          "sha256": "53a99ffb43cd043585b23eeb4eb28e75fefe08512a36540618d1c75bcf360523"
+        },
+        {
+          "offset": 901120,
+          "sha256": "c6615ba710d0fc674f4d9cb0a4fa6319dcfce25ff0f6bad953474f9ba1555ce4"
+        },
+        {
+          "offset": 917504,
+          "sha256": "3d2ae0f5c5f7d6b419c89aca34e54fe54c6738aab72f53804b43bd27fa73c202"
+        },
+        {
+          "offset": 933888,
+          "sha256": "7130318a00b1047290c01565e1f6650434cee225fed469a8f926ab7d97a0d843"
+        },
+        {
+          "offset": 950272,
+          "sha256": "4fb302dd898135e74c3ce69a5420ab49eb5811cf93e130ac191da233411e32cb"
+        },
+        {
+          "offset": 966656,
+          "sha256": "3a4be552d98cb7ccc510656966d3e665182e14dffb5526153744fca98b08d0dd"
+        },
+        {
+          "offset": 983040,
+          "sha256": "964bbe8cb4b032f795d8d1b7361e9e9324b32a87edc76d774db3840608bd0b1a"
+        },
+        {
+          "offset": 999424,
+          "sha256": "68bf5130890866964a00dc322f9e63f20b61af35e48999ba0611197217c5a21e"
+        },
+        {
+          "offset": 1015808,
+          "sha256": "41a5caac909e95eb1af78baa9b20652b055d7e226cc23f279d29b6ffd4f4aed2"
+        },
+        {
+          "offset": 1032192,
+          "sha256": "6f9d71406173b4f31e3ce4db05a555d61ee2a7b6b92d34a251ca9d90fb9a33d2"
+        },
+        {
+          "offset": 1048576,
+          "sha256": "7fe0fd665a8060c7913c7ef713ac0cf0a010a83e3e2a7ebfc22ffd20bfee5b35"
+        },
+        {
+          "offset": 1064960,
+          "sha256": "3d10e255a660230bd1f9b722810cf946facb858a8ffb629ee2ec2323977fbc58"
+        },
+        {
+          "offset": 1081344,
+          "sha256": "41789babb546b8898bcc596723cf2cd148c563798dff3deaa01073cc2afbcc40"
+        },
+        {
+          "offset": 1097728,
+          "sha256": "3800c85e896b1e1a6b6cdb6fa18ca46ba5418ed0b6afae03fb966a24eb27916a"
+        },
+        {
+          "offset": 1114112,
+          "sha256": "cb67068d6a4d71c32a507649f3663dad05536c7a8f44e83be65d157fd50ed14f"
+        },
+        {
+          "offset": 1130496,
+          "sha256": "1e8e992f90eecd32bb19038c035ea031af02a0f2bfcd96006477b4b76e881c0e"
+        },
+        {
+          "offset": 1146880,
+          "sha256": "b15e021d9c0bc279802d4142b08c44e2b537f335b3593dcd3e1a42a2a49e78ec"
+        },
+        {
+          "offset": 1163264,
+          "sha256": "a474151aa086f219267094a2bd27736fadea489ed6bb07de40ed4bcbb19ed946"
+        },
+        {
+          "offset": 1179648,
+          "sha256": "f8df1b3de5fa6e9653d85adf7f9d95317ca770528bd8170c1e67713b024f59fa"
+        },
+        {
+          "offset": 1196032,
+          "sha256": "511560ca16bbe2a8f9848f9f063e8f434d322a90a687ce5f227626abeea36b67"
+        },
+        {
+          "offset": 1212416,
+          "sha256": "3e39811d40d8087ea74c8d7c4e5553de3f2f00409d40637861098938ac4f03b7"
+        },
+        {
+          "offset": 1228800,
+          "sha256": "aaade057e59776a5b556a06b879e0a9c60baf1f043e2348439d4da3a0a12ba9f"
+        },
+        {
+          "offset": 1245184,
+          "sha256": "d7db0374c44c9aa5b44741595e7e8d9c6ce421d80e6c5de6c45467a21becd885"
+        },
+        {
+          "offset": 1261568,
+          "sha256": "1e0af80c86ed52ce3628a32359151e2308619fb9c988c57751c075404c938415"
+        },
+        {
+          "offset": 1277952,
+          "sha256": "55ea01e9a55023dc589b66a6e986f88f9d94fe28331f7c51e44072d8d361844a"
+        },
+        {
+          "offset": 1294336,
+          "sha256": "8efc9a699729d26f4ad5345fff9501b31b8def62dfcfe5472c94326cff2de789"
+        },
+        {
+          "offset": 1310720,
+          "sha256": "ede2d697ebdfbfe647e8ee4e9b1cf8c24fd22c17ed72652e0532f2fd01828796"
+        },
+        {
+          "offset": 1327104,
+          "sha256": "596dd1495dc71e3443c33dbe37a5902aefab83ee15d777d57d5925c44aee0ede"
+        },
+        {
+          "offset": 1343488,
+          "sha256": "dd8ba8857a045567ac4c8b32942da54b1241740ce4c2d3eb8f69f4db01bf0879"
+        },
+        {
+          "offset": 1359872,
+          "sha256": "b49b53ee3d219990ea6f6d9b550db95101afbd9d21288d7d1762b33a3b83c877"
+        },
+        {
+          "offset": 1376256,
+          "sha256": "954861a6decccc5cb3470e1e98b50380be7f0eaa5719165496eb14d95d14679f"
+        },
+        {
+          "offset": 1392640,
+          "sha256": "c8bcc4ad4e96d07d64ca178fe8f9e65bd5aa4f3fdfbb7ad41777a8fea758906a"
+        },
+        {
+          "offset": 1409024,
+          "sha256": "682d051e1e4f9ce2c12421894ec55ee6210f19fa8535f59d331b1540fa10111a"
+        },
+        {
+          "offset": 1425408,
+          "sha256": "bf8098599c6ff0d181ffc60758469967b2564c56e341166bfc29f3a8ba686adf"
+        },
+        {
+          "offset": 1441792,
+          "sha256": "9d7efc3e3bacda6f7bfc47d3b4caca9f17895ca8911e1ac56edb48086c7e92cf"
+        },
+        {
+          "offset": 1458176,
+          "sha256": "9a0f1372a2c62d20708bb5743fb78f1a742c26e69d008cc8f204615a2162ab18"
+        },
+        {
+          "offset": 1474560,
+          "sha256": "65925d57d3682a33d45a6bb460ed5a20ba0118695f2264f494440edcdb0b7564"
+        },
+        {
+          "offset": 1490944,
+          "sha256": "075db383663ee1b8ed4b2753d09ab0a07572c769bdfaec64365535a97d377f2b"
+        },
+        {
+          "offset": 1507328,
+          "sha256": "42f4238bd988abcd157f7a4fb6f6726d658aef6b3db94b0427e359c0c076e2d5"
+        },
+        {
+          "offset": 1523712,
+          "sha256": "5d9dac4a367293c44c8bf13274f84aebdf55c9cf120ee111e4576ca09bd98fe5"
+        },
+        {
+          "offset": 1540096,
+          "sha256": "0dc904f1e46d164d68355b8a23ab50bce9ee9b85ed582e13f6a7193b77ddcef6"
+        },
+        {
+          "offset": 1556480,
+          "sha256": "8c4cd85d5a26a1f0d51dd7199b0d35e5fa95d14167492bb8e98a9ec4e8b63cad"
+        },
+        {
+          "offset": 1572864,
+          "sha256": "f2639f6e4373f6a1f73d5be3e106d1600b9e7d0919595cba26e4bd19b74e3999"
+        },
+        {
+          "offset": 1589248,
+          "sha256": "5610680f96d47600f937af4710c8bf782a3fd38f010b821ce6ae512daab3fdb5"
+        },
+        {
+          "offset": 1605632,
+          "sha256": "d8ecb9951f2c9c7d3a4a128f8619aa480347556b8e4533b4975d90556dcfea30"
+        },
+        {
+          "offset": 1622016,
+          "sha256": "75eb8d6f596a53a50ced479e0cb43d2a5a5df41a92a5151afb7c6406c8e50898"
+        },
+        {
+          "offset": 1638400,
+          "sha256": "7c46d3df1706fa7dc20713cbb05281af8c205123e16bfdf4d0503b40779b75d8"
+        },
+        {
+          "offset": 1654784,
+          "sha256": "02ccbc2e3e1505b2423c1ec9d21a3ca2a6a5be8e4f2a787764a95851f1753e88"
+        },
+        {
+          "offset": 1671168,
+          "sha256": "291a9d071c2e6c9f5c9c59466f48c98f6a56ca6f29824e762203a145a8ae9823"
+        },
+        {
+          "offset": 1687552,
+          "sha256": "d689d29b33f31feff69f8813201fab7fde515ba329b035be9fd314102c3a9565"
+        },
+        {
+          "offset": 1703936,
+          "sha256": "7c6012d22bf19818073895360280f9e8c834d001c521ffd127be17bbbfc4b650"
+        },
+        {
+          "offset": 1720320,
+          "sha256": "d06c2bd1acb027cacc2d06ab4c249b03cbb58c0c1fd1a19507f5be72a84ef84b"
+        },
+        {
+          "offset": 1736704,
+          "sha256": "03c1c33e4310e44c0ff0a50ea8eca5ea62825fe832473b32c7822dda6c45d4cd"
+        },
+        {
+          "offset": 1753088,
+          "sha256": "4de5a0e7676018ca634c9b1d8ef50bd20894e248a83dae01e2676a4478a1273d"
+        },
+        {
+          "offset": 1769472,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1785856,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1802240,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1818624,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1835008,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1851392,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1867776,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1884160,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1900544,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1916928,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1933312,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1949696,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1966080,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1982464,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 1998848,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2015232,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2031616,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2048000,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2064384,
+          "sha256": "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+        },
+        {
+          "offset": 2080768,
+          "sha256": "ed727a3bbcecef6155fa64b3ef3f01a059456e2fccdec5d20e2795acf287729b"
+        }
+      ]
+    }
+  },
+  "methods": [
+    {
+      "name": "Battery.GetBatteryLevel",
+      "key": "Battery.GetBatteryLevel",
+      "operation": [
+        4106,
+        20
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "batteryLevel",
+          "uint8",
+          1,
+          "%",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "battery",
+        "label": "Battery level",
+        "field": "batteryLevel",
+        "minimum": 25,
+        "maximum": 100
+      }
+    },
+    {
+      "name": "MowerApp.GetState",
+      "key": "MowerApp.GetState",
+      "operation": [
+        4586,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "mowerState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IMOWERAPP_STATE_OFF",
+            "1": "IMOWERAPP_STATE_WAIT_FOR_SAFETYPIN",
+            "2": "IMOWERAPP_STATE_STOPPED",
+            "3": "IMOWERAPP_STATE_FATAL_ERROR",
+            "4": "IMOWERAPP_STATE_PENDING_START",
+            "5": "IMOWERAPP_STATE_PAUSED",
+            "6": "IMOWERAPP_STATE_IN_OPERATION",
+            "7": "IMOWERAPP_STATE_RESTRICTED",
+            "8": "IMOWERAPP_STATE_ERROR"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "mowerState": {
+          "0": "Off",
+          "1": "Wait for safety pin",
+          "2": "Stopped",
+          "3": "Fatal error",
+          "4": "Pending start",
+          "5": "Paused",
+          "6": "In operation",
+          "7": "Restricted",
+          "8": "Error"
+        }
+      },
+      "gate": {
+        "id": "state",
+        "label": "Stopped",
+        "field": "mowerState",
+        "equals": 2
+      }
+    },
+    {
+      "name": "MowerApp.GetError",
+      "key": "MowerApp.GetError",
+      "operation": [
+        4586,
+        6
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "errorCode",
+          "uint32",
+          4,
+          "",
+          {
+            "0": "MSG_ID_NO_MESSAGE",
+            "1": "MSG_ID_OUTSIDE",
+            "2": "MSG_ID_NO_LOOP_SIGNAL",
+            "3": "MSG_ID_WRONG_LOOP_SIGNAL",
+            "4": "MSG_ID_F1_LOOP_SENSOR",
+            "5": "MSG_ID_R1_LOOP_SENSOR",
+            "6": "MSG_ID_LEFT_LOOP_SENSOR",
+            "7": "MSG_ID_RIGHT_LOOP_SENSOR",
+            "8": "MSG_ID_WRONG_PIN",
+            "9": "MSG_ID_TRAPPED",
+            "10": "MSG_ID_UPSIDE_DOWN",
+            "11": "MSG_ID_BATTERY_LOW",
+            "12": "MSG_ID_BATTERY_EMPTY",
+            "13": "MSG_ID_NO_DRIVE",
+            "14": "MSG_ID_TEMPORARY_LIFT",
+            "15": "MSG_ID_LIFT",
+            "16": "MSG_ID_STUCK_IN_CS",
+            "17": "MSG_ID_DOCKING_FAILURE",
+            "18": "MSG_ID_R_COLLISION_SENSOR",
+            "19": "MSG_ID_F_COLLISION_SENSOR",
+            "20": "MSG_ID_R_WHEEL_BLOCKED",
+            "21": "MSG_ID_L_WHEEL_BLOCKED",
+            "22": "MSG_ID_R_WHEEL_DRIVE",
+            "23": "MSG_ID_L_WHEEL_DRIVE",
+            "24": "MSG_ID_CUTTING_DRIVE",
+            "25": "MSG_ID_CUTTING_BLOCKED",
+            "26": "MSG_ID_INVALID_MOWER",
+            "27": "MSG_ID_CONFIGURATION_RESTORED",
+            "28": "MSG_ID_NVRAM_DEFECT",
+            "29": "MSG_ID_STEEP_SLOPE",
+            "30": "MSG_ID_BATTERY_FAIL",
+            "31": "MSG_ID_STOP_BUTTON_FAIL",
+            "32": "MSG_ID_TILT_SENSOR",
+            "33": "MSG_ID_MAX_ANGLE",
+            "34": "MSG_ID_ANGLE_CUTTING_MEANS_OFF",
+            "35": "MSG_ID_R_WHEEL_OVERLOAD",
+            "36": "MSG_ID_L_WHEEL_OVERLOAD",
+            "37": "MSG_ID_CHARGER_DEFECT",
+            "38": "MSG_ID_SLAVE_MCU_LOST",
+            "39": "MSG_ID_CUTTING_OVERLOAD",
+            "40": "MSG_ID_CUTTING_HEIGHT_RANGE",
+            "41": "MSG_ID_CUTTING_HEIGHT_DRIFT",
+            "42": "MSG_ID_CUTTING_HEIGHT_LIMITED",
+            "43": "MSG_ID_CUTTING_HEIGHT_DRIVE",
+            "44": "MSG_ID_CUTTING_HEIGHT_CURRENT",
+            "45": "MSG_ID_CUTTING_HEIGHT_DIRECTION",
+            "46": "MSG_ID_CUTTING_HEIGHT_BLOCKED",
+            "47": "MSG_ID_CUTTING_HEIGHT_PROBLEM",
+            "48": "MSG_ID_MOWER_TO_CS_COM",
+            "49": "MSG_ID_ULTRASONIC_ERROR",
+            "50": "MSG_ID_GUIDE1_NOT_PRESENT",
+            "51": "MSG_ID_GUIDE2_NOT_PRESENT",
+            "52": "MSG_ID_GUIDE3_NOT_PRESENT",
+            "53": "MSG_ID_GPS_ERROR",
+            "54": "MSG_ID_WEAK_GPS_SIGNAL",
+            "55": "MSG_ID_FOLLOW_BOUNDARY_AROUND",
+            "56": "MSG_ID_GUIDE_CALIBRATION_OK",
+            "57": "MSG_ID_GUIDE_CALIBRATION_FAILED",
+            "58": "MSG_ID_BAT_TYPE_SENSOR_FAILED_A",
+            "59": "MSG_ID_BAT_TYPE_SENSOR_FAILED_B",
+            "60": "MSG_ID_BAT_TEMP_SENSOR_FAILED_A",
+            "61": "MSG_ID_BAT_TEMP_SENSOR_FAILED_B",
+            "62": "MSG_ID_HIGH_LOW_BAT_TEMP_A",
+            "63": "MSG_ID_HIGH_LOW_BAT_TEMP_B",
+            "64": "MSG_ID_TOO_LOW_VOLTAGE_BAT_A",
+            "65": "MSG_ID_TOO_LOW_VOLTAGE_BAT_B",
+            "66": "MSG_ID_NO_VALID_BATTERY",
+            "67": "MSG_ID_TOO_MANY_BATTERIES",
+            "68": "MSG_ID_FEW_BATTERIES",
+            "69": "MSG_ID_ALARM_MAIN_SWITCH",
+            "70": "MSG_ID_ALARM_STOP_BUTTON",
+            "71": "MSG_ID_ALARM_LIFTED",
+            "72": "MSG_ID_ALARM_UPSIDE_DOWN",
+            "73": "MSG_ID_ALARM_MOTION",
+            "74": "MSG_ID_ALARM_GEOFENCE",
+            "75": "MSG_ID_CS_COM_OK",
+            "76": "MSG_ID_CS_COM_FAILED",
+            "77": "MSG_ID_COM_BOARD_NOT_AVAILABLE",
+            "78": "MSG_ID_SLIPPED",
+            "79": "MSG_ID_INVALID_BATTERY_COMBINATION",
+            "80": "MSG_ID_IMBALANCED_CUTTING_DISK",
+            "81": "MSG_ID_SAFETY_FUNCTION_FAULTY",
+            "82": "MSG_ID_RR_WHEEL_BLOCKED",
+            "83": "MSG_ID_RL_WHEEL_BLOCKED",
+            "84": "MSG_ID_RR_WHEEL_DRIVE",
+            "85": "MSG_ID_RL_WHEEL_DRIVE",
+            "86": "MSG_ID_REAR_RIGHT_WHEEL_OVERLOADED",
+            "87": "MSG_ID_REAR_LEFT_WHEEL_OVERLOADED",
+            "88": "MSG_ID_ANGULAR_SENSOR_DEFECT",
+            "89": "MSG_ID_INVALID_SYSTEM_CONF",
+            "90": "MSG_ID_NO_POWER_IN_CS",
+            "91": "MSG_ID_SWITCH_CORD_SENSOR_DEFECT",
+            "92": "MSG_ID_MAP_NOT_VALID",
+            "93": "MSG_ID_NO_POSITION",
+            "94": "MSG_ID_NO_RS_COMMUNICATION",
+            "95": "MSG_ID_FOLDING_SENSOR_ACTIVATED",
+            "96": "MSG_ID_RIGHT_BRUSH_MOTOR_OVERLOADED",
+            "97": "MSG_ID_LEFT_BRUSH_MOTOR_OVERLOADED",
+            "98": "MSG_ID_ULTRASONIC_SENSOR_1_DEFECT",
+            "99": "MSG_ID_ULTRASONIC_SENSOR_2_DEFECT",
+            "100": "MSG_ID_ULTRASONIC_SENSOR_3_DEFECT",
+            "101": "MSG_ID_ULTRASONIC_SENSOR_4_DEFECT",
+            "102": "MSG_ID_CUTTING_DRIVE_MOTOR_1_DEFECT",
+            "103": "MSG_ID_CUTTING_DRIVE_MOTOR_2_DEFECT",
+            "104": "MSG_ID_CUTTING_DRIVE_MOTOR_3_DEFECT",
+            "105": "MSG_ID_LIFT_SENSOR_DEFECT",
+            "106": "MSG_ID_COLLISION_SENSOR_DEFECT",
+            "107": "MSG_ID_DOCKING_SENSOR_DEFECT",
+            "108": "MSG_ID_FOLDING_CUTTING_DECK_SENSOR_DEFECT",
+            "109": "MSG_ID_LOOP_SENSOR_DEFECT",
+            "110": "MSG_ID_COLLISION_SENSOR_ERROR",
+            "111": "MSG_ID_NO_CONFIRMED_POSITION",
+            "112": "MSG_ID_MAJOR_CUTTING_DISK_IMBALANCE",
+            "113": "MSG_ID_COMPLEX_WORKING_AREA",
+            "114": "MSG_ID_TOO_HIGH_DISCHARGE_CURRENT",
+            "115": "MSG_ID_TOO_HIGH_INTERNAL_CURRENT",
+            "116": "MSG_ID_HIGH_CHARGING_POWER_LOSS",
+            "117": "MSG_ID_HIGH_INTERNAL_POWER_LOSS",
+            "118": "MSG_ID_CHARGING_SYSTEM_DEFECT",
+            "119": "MSG_ID_MOBILE_LOOP_DEFECT",
+            "120": "MSG_ID_INTERNAL_VOLTAGE_ERROR",
+            "121": "MSG_ID_HIGH_INTERNAL_TEMPERATURE",
+            "123": "MSG_ID_DESTINATION_NOT_REACHABLE",
+            "124": "MSG_ID_DESTINATION_NOT_REACHABLE_WARNING",
+            "125": "MSG_ID_BATTERY_NEEDS_REPLACEMENT_WARNING",
+            "126": "MSG_ID_BATTERY_NEAR_END_OF_LIFE",
+            "127": "MSG_ID_BATTERY_FET_ERROR",
+            "128": "MSG_ID_MULTIPLE_REFERENCE_STATIONS",
+            "129": "MSG_ID_EDGEMOTOR_BLOCKED",
+            "130": "MSG_ID_EDGEMOTOR_IMBALANCED",
+            "131": "MSG_ID_LIFTED_IN_LINK_ARM",
+            "132": "MSG_ID_EPOS_ACCESSORY_MISSING",
+            "133": "MSG_ID_BLUETOOTH_COM_WITH_CS_FAILED",
+            "134": "MSG_ID_INVALID_SW_CONFIGURATION",
+            "135": "MSG_ID_RADAR_ERROR",
+            "136": "MSG_ID_WORK_AREA_TAMPERED",
+            "141": "MSG_ID_LOST_WHEEL_BRUSH",
+            "142": "MSG_ID_SELF_DIAGNOSTIC_ERROR",
+            "143": "MSG_ID_ACCESSORY_POWER_ANOMALY",
+            "144": "MSG_ID_LOOP_WIRE_BROKEN",
+            "145": "MSG_ID_NO_CORRECTION_DATA",
+            "148": "MSG_ID_CHASSIS_COLLISION",
+            "149": "MSG_ID_VISION_MALFUNCTION",
+            "151": "MSG_ID_VISION_POOR_PERFORMANCE",
+            "152": "MSG_ID_VISION_SYSTEM_ERROR",
+            "153": "MSG_ID_CHARGING_ABORTED",
+            "154": "MSG_ID_WATER_HOSE_IN_WORKING_AREA",
+            "155": "MSG_ID_UNM_PIN_CODE_CHANGED",
+            "156": "MSG_ID_UNM_WIFI_SETTING_CHANGED",
+            "157": "MSG_ID_UNM_BLE_SETTING_CHANGED",
+            "158": "MSG_ID_UNM_CELLULAR_SETTING_CHANGED",
+            "159": "MSG_ID_UNM_INSTALLATION_POSITION_CHANGED",
+            "160": "MSG_ID_UNM_FIRMWARE_UPDATED",
+            "161": "MSG_ID_NO_CS_SIGNAL",
+            "162": "MSG_ID_VISION_WET_GLASS",
+            "163": "MSG_ID_VISION_BLEMISHED_GLASS",
+            "20001": "MSG_ID_RS_TEMPERATURE_OOR",
+            "20002": "MSG_ID_RS_HARDWARE_ERROR",
+            "20003": "MSG_ID_RS_SKY_PARTIALY_OBSCURED",
+            "20004": "MSG_ID_RS_NO_SATELITES_DETECTED",
+            "40001": "MSG_ID_CS_EXTERNAL_TEMPERATURE_OOR",
+            "40002": "MSG_ID_CS_HARDWARE_ERROR",
+            "40003": "MSG_ID_CS_OUTPUT_CURRENT_OOR",
+            "40004": "MSG_ID_CS_A_CURRENT_OOR",
+            "40005": "MSG_ID_CS_G1_CURRENT_OOR",
+            "40006": "MSG_ID_CS_G2_CURRENT_OOR",
+            "40007": "MSG_ID_CS_G3_CURRENT_OOR",
+            "40008": "MSG_ID_CS_N_CURRENT_OOR",
+            "40009": "MSG_ID_CS_F_CURRENT_OOR",
+            "40010": "MSG_ID_CS_INPUT_VOLTAGE_OOR"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "errorCode": {
+          "0": "No message",
+          "1": "Outside working area",
+          "2": "No loop signal",
+          "3": "Wrong loop signal",
+          "4": "Front loop sensor defect",
+          "5": "Rear loop sensor defect",
+          "6": "Left loop sensor defect",
+          "7": "Right loop sensor defect",
+          "8": "Wrong PIN",
+          "9": "Trapped",
+          "10": "Upside down",
+          "11": "Low battery voltage",
+          "12": "Empty battery",
+          "13": "No drive",
+          "14": "Temporary lifted",
+          "15": "Lifted",
+          "16": "Stuck in charging station",
+          "17": "Charging station blocked",
+          "18": "Rear collision sensor",
+          "19": "Front collision sensor",
+          "20": "Right wheel motor blocked",
+          "21": "Left wheel motor blocked",
+          "22": "Right wheel drive system",
+          "23": "Left wheel drive system",
+          "24": "Cutting motor drive defect",
+          "25": "Cutting means blocked",
+          "26": "Invalid sub-device/mower ID",
+          "27": "NVRAM data set to default",
+          "28": "Unsolved NVRAM fail",
+          "29": "Too steep slope",
+          "30": "Charging System Problem",
+          "31": "Failed Start/Stop button",
+          "32": "Failed Tilt sensor",
+          "33": "Max tilt angle reached",
+          "34": "Cut means turn off in slope",
+          "35": "Right wheel overloaded",
+          "36": "Left wheel overloaded",
+          "37": "Too high charging current",
+          "38": "No connection with slave mcu",
+          "39": "Cutting means overloaded",
+          "40": "Limited cutting height range",
+          "41": "Cutting height drift",
+          "42": "Cutting height limited",
+          "43": "Cutting height drive system",
+          "44": "High cutting height current",
+          "45": "Running in opposite direction",
+          "46": "Cutting height blocked",
+          "47": "Undefined cut height problem",
+          "48": "Problems when com with cs",
+          "49": "Error reported from US",
+          "50": "Guide 1 not present in system",
+          "51": "Guide 2 not present in system",
+          "52": "Guide 3 not present in system",
+          "53": "Problem with GPS map signal",
+          "54": "Weak GPS map signal",
+          "55": "Follow boundary around detect",
+          "56": "Guide calibration success",
+          "57": "Guide calibration failed",
+          "58": "Bat type sensor NOK for bat A",
+          "59": "Bat type sensor NOK for bat B",
+          "60": "Bat temp sensor NOK for bat A",
+          "61": "Bat temp sensor NOK for bat B",
+          "62": "Too high/low temp for bat A",
+          "63": "Too high/low temp for bat B",
+          "64": "Too low voltage for bat A",
+          "65": "Too low voltage for bat B",
+          "66": "No valid battery found",
+          "67": "Too many batteries",
+          "68": "Few batteries for this device",
+          "69": "Alarm Main switch to off",
+          "70": "Alarm Stop button pressed",
+          "71": "Alarm Lifted",
+          "72": "Alarm Upside down",
+          "73": "Alarm Motion of mower",
+          "74": "Alarm Outside geofence",
+          "75": "CS communication OK",
+          "76": "CS communication failed",
+          "77": "Com board not available",
+          "78": "Slipped",
+          "79": "Invalid battery combination for this device",
+          "80": "Imbalanced Cutting Disk Detected",
+          "81": "Safety Function Faulty",
+          "82": "Rear right wheel motor blocked",
+          "83": "Rear left wheel motor blocked",
+          "84": "Rear right wheel drive system",
+          "85": "Rear left wheel drive system",
+          "86": "Rear right wheel overloaded",
+          "87": "Rear left wheel overloaded",
+          "88": "Invalid values from the angular sensor",
+          "89": "Invalid setup of nodes in the system",
+          "90": "No power in Charging Station",
+          "91": "Invalid values from the switch cord sensor",
+          "92": "Programmed working area (site map) does not exit or is not valid",
+          "93": "Hi-resolution positioning system has no valid position",
+          "94": "Reference station communication disturbed",
+          "95": "Cutting deck folding mechanism is not locked",
+          "96": "Too high current on right wheel brush motor",
+          "97": "Too high current on left wheel brush motor",
+          "98": "No communication, error or test fail on ultrasonic sensor 1",
+          "99": "No communication, error or test fail on ultrasonic sensor 2",
+          "100": "No communication, error or test fail on ultrasonic sensor 3",
+          "101": "No communication, error or test fail on ultrasonic sensor 4",
+          "102": "Cutting motor 1 has fault in drive electronics or motor",
+          "103": "Cutting motor 2 has fault in drive electronics or motor",
+          "104": "Cutting motor 3 has fault in drive electronics or motor",
+          "105": "One of the lift sensors are defect",
+          "106": "One of the collision sensors are defect",
+          "107": "Docking sensor is defect",
+          "108": "The sensor checking locked position of cutting deck release lever is defect",
+          "109": "One or more loop sensors are defect",
+          "110": "Mower is jammed or collision sensor is defect",
+          "111": "Hi-resolution positioning system has no confirmed position",
+          "112": "Major imbalance in cutting disk",
+          "113": "Working area contains too many waypoints",
+          "114": "The discharge current from the battery is too high",
+          "115": "The current between parts in the mower is too high",
+          "116": "The power loss from the PSU to the battery is too high. Checked during charging",
+          "117": "The power loss P = I*( U1 - U2 ) between two boards in the mower is too high",
+          "118": "Charging System Problem",
+          "119": "Mobile Loop fault detected",
+          "120": "Voltage tolerance error detected",
+          "121": "Temperature out of range detected",
+          "123": "Error, mower failed to reach destination",
+          "124": "Warning, Mower failed to reach destination",
+          "125": "Warning, Battery needs replacement",
+          "126": "Battery is near end of life",
+          "127": "BMS FET error",
+          "128": "Multiple Reference stations seen",
+          "129": "Edge motor blocked",
+          "130": "Edge motor imbalanced",
+          "131": "Lifted in link arm",
+          "132": "EPOS accessory is missing",
+          "133": "Bluetooth communication with CS failed",
+          "134": "Invalid SW configuration",
+          "135": "Error reported from Radar",
+          "136": "The reference station and/or charging station has been moved",
+          "141": "One of the Wheel brushes lost connection",
+          "142": "Self-diagnostic error detected, e.g. some sensor malfunctioned",
+          "143": "One of e-fuses triggered fault flag, e.g. overcurrent, under- or overvoltage",
+          "144": "Loop wire broken",
+          "145": "No correction data available",
+          "148": "Chassis collision",
+          "149": "Camera view is limited (dirt on lens, wet, vision malfunction)",
+          "151": "Poor vision performance",
+          "152": "Vision system error",
+          "153": "Charging aborted",
+          "154": "Water hose found in working area",
+          "155": "PIN code changed",
+          "156": "WiFi Setting e.g SSID added/changed/deleted",
+          "157": "Bluetooth paired device/ device name added/changed/deleted",
+          "158": "Cellular setting e.g modem on/off added/deleted/changed",
+          "159": "Mower installation position changed",
+          "160": "Firmware has been updated",
+          "161": "No charging station signal",
+          "162": "Wet camera glass",
+          "163": "Blemished camera glass",
+          "20001": "Temperature outside operating range",
+          "20002": "Hardware error",
+          "20003": "Sky view partially obscured",
+          "20004": "No satellites detected",
+          "40001": "Temperature outside operating range",
+          "40002": "Hardware error",
+          "40003": "Charging current outside operating range",
+          "40004": "Current in boundary loop outside operating range",
+          "40005": "Current in guide 1 loop outside operating range",
+          "40006": "Current in guide 2 loop outside operating range",
+          "40007": "Current in guide 3 loop outside operating range",
+          "40008": "Current in near field loop outside operating range",
+          "40009": "Current in far field loop outside operating range",
+          "40010": "Input voltage outside operating range"
+        }
+      },
+      "gate": {
+        "id": "error",
+        "label": "No active error",
+        "field": "errorCode",
+        "equals": 0
+      }
+    },
+    {
+      "name": "Driver.GetDriverOwner",
+      "key": "Driver.GetDriverOwner",
+      "operation": [
+        5000,
+        25
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "owner",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IDRIVER_TIF_OWNER_NONE",
+            "1": "IDRIVER_TIF_OWNER_MOWERAPP",
+            "2": "IDRIVER_TIF_OWNER_REMOTE_DRIVER",
+            "3": "IDRIVER_TIF_OWNER_UNKNOWN",
+            "4": "IDRIVER_TIF_OWNER_EXTERNAL"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "owner": {
+          "0": "No Owner",
+          "1": "MowerApp",
+          "2": "RemoteDriver",
+          "3": "Unknown Owner",
+          "4": "External"
+        }
+      },
+      "gate": {
+        "id": "driver",
+        "label": "No driver owner",
+        "field": "owner",
+        "equals": 0
+      }
+    },
+    {
+      "name": "SystemPower.GetPowerMode",
+      "key": "SystemPower.GetPowerMode",
+      "operation": [
+        4674,
+        1
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "mode",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ISYSTEMPOWER_MODE_POWER_UP_AND_INIT",
+            "1": "ISYSTEMPOWER_MODE_ACTIVE",
+            "2": "ISYSTEMPOWER_MODE_STANDBY",
+            "3": "ISYSTEMPOWER_MODE_SHUTDOWN",
+            "4": "ISYSTEMPOWER_MODE_SWITCH_TO_STANDBY",
+            "5": "ISYSTEMPOWER_MODE_SWITCH_TO_SHUTDOWN"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "mode": {
+          "0": "Power-up and initialize",
+          "1": "Active",
+          "2": "Standby",
+          "3": "Shutdown",
+          "4": "A switch to Standby is initiated",
+          "5": "A switch to Shutdown is initiated"
+        }
+      },
+      "gate": {
+        "id": "power",
+        "label": "Main power active",
+        "field": "mode",
+        "equals": 1
+      }
+    },
+    {
+      "name": "Fota.GetState",
+      "key": "Fota.GetState",
+      "operation": [
+        5296,
+        6
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "state",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IFOTA_STATE_DISABLED",
+            "1": "IFOTA_STATE_IDLE",
+            "2": "IFOTA_STATE_TRANSFERRING_SW",
+            "3": "IFOTA_STATE_TRANSFER_PAUSED",
+            "4": "IFOTA_STATE_SW_READY_FOR_INSTALLATION",
+            "5": "IFOTA_STATE_INSTALLING_SW",
+            "6": "IFOTA_STATE_AUTOMATIC_INSTALLATION_PENDING"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "state": {
+          "0": "Disabled",
+          "1": "Idle",
+          "2": "Transferring SW",
+          "3": "Transfer paused",
+          "4": "SW ready for installation",
+          "5": "Installing SW on the system",
+          "6": "Installation is pending, will be installed when suitable"
+        }
+      },
+      "gate": {
+        "id": "fota",
+        "label": "FOTA idle",
+        "field": "state",
+        "equals": 1
+      }
+    },
+    {
+      "name": "Fota.GetConnectionStatus",
+      "key": "Fota.GetConnectionStatus",
+      "operation": [
+        5296,
+        7
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "status",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IFOTA_CONNECTION_STATUS_NOT_CONNECTED",
+            "1": "IFOTA_CONNECTION_STATUS_CONNECTING",
+            "2": "IFOTA_CONNECTION_STATUS_CONNECTED"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "status": {
+          "0": "Not connected",
+          "1": "Connecting",
+          "2": "Connected"
+        }
+      },
+      "gate": {
+        "id": "connection",
+        "label": "No FOTA connection",
+        "field": "status",
+        "equals": 0
+      }
+    },
+    {
+      "name": "Fota.GetAutoFotaEnabled",
+      "key": "Fota.GetAutoFotaEnabled",
+      "operation": [
+        5296,
+        31
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "automatic",
+        "label": "Automatic FOTA off",
+        "field": "enabled",
+        "equals": false
+      }
+    },
+    {
+      "name": "Fota.GetApplyUpdateWhenSuitable",
+      "key": "Fota.GetApplyUpdateWhenSuitable",
+      "operation": [
+        5296,
+        38
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "applyUpdateWhenSuitable",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "apply",
+        "label": "Deferred update off",
+        "field": "applyUpdateWhenSuitable",
+        "equals": false
+      }
+    },
+    {
+      "name": "TheftProtection.GetStopProtectionEnabled",
+      "key": "TheftProtection.GetStopProtectionEnabled",
+      "operation": [
+        4736,
+        1
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "StopProtectionEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "pin",
+        "label": "PIN after STOP off",
+        "field": "StopProtectionEnabled",
+        "equals": false
+      }
+    },
+    {
+      "name": "Authentication.IsLocalOperatorLoggedIn",
+      "key": "Authentication.IsLocalOperatorLoggedIn",
+      "operation": [
+        4664,
+        12
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "localOperatorLoggedIn",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "operator",
+        "label": "No local operator session",
+        "field": "localOperatorLoggedIn",
+        "equals": false
+      }
+    },
+    {
+      "name": "Authentication.IsTrustedToEnterSafetyPin",
+      "key": "Authentication.IsTrustedToEnterSafetyPin",
+      "operation": [
+        4664,
+        8
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "trusted",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "gate": {
+        "id": "trust",
+        "label": "No safety PIN trust",
+        "field": "trusted",
+        "equals": false
+      }
+    },
+    {
+      "name": "Authentication.GetLoginLevel",
+      "key": "Authentication.GetLoginLevel",
+      "operation": [
+        4664,
+        0
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "loginLevel",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IAUTHENTICAITON_LEVEL_NONE",
+            "1": "IAUTHENTICATION_LEVEL_OPERATOR",
+            "2": "IAUTHENTICATION_LEVEL_SERVICE",
+            "3": "IAUTHENTICATION_LEVEL_ADVANCED",
+            "4": "IAUTHENTICATION_LEVEL_SUPER",
+            "5": "IAUTHENTICATION_LEVEL_INTERNAL_LINK"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "loginLevel": {
+          "0": "None",
+          "1": "Operator",
+          "2": "Service",
+          "3": "Advanced",
+          "4": "Super user",
+          "5": "Internal link"
+        }
+      },
+      "gate": {
+        "id": "login",
+        "label": "Fresh public link",
+        "field": "loginLevel",
+        "equals": 0
+      }
+    }
+  ],
+  "keep_alive": {
+    "name": "SystemPower.KeepAlive",
+    "operation": [
+      4674,
+      2
+    ],
+    "arguments_hex": "",
+    "before_blocks": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      80,
+      96,
+      112
+    ]
+  }
+}

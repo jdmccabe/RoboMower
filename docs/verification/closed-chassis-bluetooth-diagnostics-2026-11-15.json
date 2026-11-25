@@ -1,0 +1,137 @@
+{
+  "status": "SEALED_CHASSIS_BLUETOOTH_DIAGNOSTICS_VERIFIED_RESTART_UNRUN",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "chassis_opened": false,
+  "pico_contacted": false,
+  "pin_requests": 0,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "motion_requests": 0,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before_challenge_timeout": 128,
+  "ordinary_restart_capture": {
+    "status": "STOPPED_BEFORE_RESTART",
+    "initial_read_only_link_failure_preserved": true,
+    "service_challenge_reply_known": false,
+    "signature_requests": 0,
+    "logout_reply_known": false,
+    "link_close_errors_recorded": [],
+    "failed_driver_replay_blocked": true
+  },
+  "public_saved_logs": {
+    "status": "READ_ONLY_START_SNAPSHOT_COMPLETE",
+    "closed_files": 4,
+    "sha256_verified": true,
+    "maximum_saved_log_sequence": 97109,
+    "pre_restart_watermark": 97109,
+    "raw_data_private": true
+  },
+  "fresh_public_auth_state": {
+    "role": 0,
+    "remaining_attempts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "link_close_error": null,
+    "limits": "These reads do not acknowledge the old logout or prove whether its challenge executed."
+  },
+  "power_getters": [
+    {
+      "name": "blocked",
+      "operation": [
+        4664,
+        1
+      ],
+      "value": 0,
+      "bytes": 1
+    },
+    {
+      "name": "blocked_seconds",
+      "operation": [
+        4664,
+        2
+      ],
+      "value": 0,
+      "bytes": 4
+    },
+    {
+      "name": "keep_alive_seconds_remaining",
+      "operation": [
+        4674,
+        4
+      ],
+      "value": 178,
+      "bytes": 4
+    },
+    {
+      "name": "keep_alive_minutes",
+      "operation": [
+        4674,
+        6
+      ],
+      "value": 3,
+      "bytes": 1
+    },
+    {
+      "name": "standby_preventers",
+      "operation": [
+        5130,
+        6
+      ],
+      "value": 0,
+      "bytes": 4
+    },
+    {
+      "name": "keep_alive_seconds_after_keep_alive",
+      "operation": [
+        4674,
+        4
+      ],
+      "value": 179,
+      "bytes": 4
+    }
+  ],
+  "challenge_only_comparison": {
+    "status": "PREFLIGHT_STOPPED_BEFORE_CHALLENGE",
+    "battery_percent": 24,
+    "minimum_battery_percent": 25,
+    "baseline_blocks": 0,
+    "challenge_requests": 0,
+    "signature_requests": 0,
+    "one_shot_claim_used": false,
+    "logical_link_close_verified": true,
+    "offline_checks": 6,
+    "planned_reply_window_seconds": 30,
+    "metadata_only": true
+  },
+  "restart_host_checks": 13,
+  "source_sha256": {
+    "early_restart_logging.py": "7214f13d4ee46793a09730d0ea645ebfbd426cad40d7026c7744b04a88b343b2",
+    "test_early_restart_logging.py": "33ad84c988e1b1c97bbe116a6b502560667f824659841c8a81c4d67c99df3e07",
+    "trace_auth_challenge.py": "91468f29a32d43d6d54a8a3e42de337773788117d8751e8e1233d76cf768896e",
+    "test_trace_auth_challenge.py": "49ca7d26ade782039629c30fe7366ef93f5f626f0a0f11736654d5564389dfbb"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/early-restart-logging-20261115/restart-20261115T195634451616Z/result.json": "6e59af1e2eebe32726f549064041bdba6ca261fa3fb1e027c57d07fda8aca79f",
+    "firmware-research/private/early-restart-logging-20261115/challenge-timeout-public-logs-20261115T195832233483Z/result.json": "23891be9ed8e973d118fa717f6a3b9cac77470e62ac72d773adaa78d6524881e",
+    "firmware-research/private/early-restart-logging-20261115/public-power-state-20261115T200701228082Z/result.json": "569493de0ebc3d34d5f53e25d882ff42e4135c50e48f72134e0d9cff450dd74e",
+    "firmware-research/private/early-restart-logging-20261115/public-auth-counters-20261115T200313469586Z/result.json": "b3bc6f65569b48a299f80822fca87e506654aa70b7b5055f917897359c412e84",
+    "firmware-research/private/auth-challenge-trace-20261115/trace-20261115T201440116059Z/result.json": "93fc4cafddbc3d2c060af44f60ce4b41d35991cb7927023f5e8e40825d14df5e",
+    "firmware-research/private/early-restart-logging-20261115/plan.json": "9bb9ca52c093e538139d98466c1f339f7b0182aef206df7bad9b922668d24ddb",
+    "firmware-research/private/early-restart-logging-20261115/plan-v2.json": "56d879b5b2286e451deac3f52a4b2641e75e5ca3e7a37141903d7355749a7d89",
+    "firmware-research/private/early-restart-logging-20261115/plan-v3.json": "bf44ed4a8f3ec461e96413831b388a3017dfe9d1e63df7e9208006fe88a24653",
+    "firmware-research/private/early-restart-logging-20261115/service-auth-attempt.json": "6912fdd92031bb9a749bc1fc6d67c5c8fdec620afc2baa65e0813b28f9b3010f",
+    "firmware-research/private/early-restart-logging-20261115/checks-v3.txt": "a04a89ae66f86a72682630aed042fb6f4d97bc9b67dd18628ef13cd16a878e75",
+    "firmware-research/private/auth-challenge-trace-20261115/plan.json": "43caf0286ade4dece77828b7de2855b8fcacc62cfc27b9c64a1c48d1f70fd4e8",
+    "firmware-research/private/auth-challenge-trace-20261115/checks-v1.txt": "701c76913efdb11d1492457d737742f2d49400f25b2ac742d7fda9b8a365ba9d",
+    "firmware-research/private/early-restart-logging-20261115/challenge-timeout-public-logs-20261115T195832233483Z/LogMultiFile__debug_97106.log.gzip": "03a0cdc0ff5b866399d45e9f5b8a514b46afc9997d65b7db760753481420f4b8",
+    "firmware-research/private/early-restart-logging-20261115/challenge-timeout-public-logs-20261115T195832233483Z/LogMultiFile__debug_97107.log.gzip": "6779b6ebb8a0ea7c1a885cd6f8cc5277a6f64db677942b0351bdde47c9b2ef5e",
+    "firmware-research/private/early-restart-logging-20261115/challenge-timeout-public-logs-20261115T195832233483Z/LogMultiFile__debug_97108.log.gzip": "fb51fee82a4c1623d7e9dbe891b50dec10c8da619eb7fa15b02ea3aacfd1a4d8",
+    "firmware-research/private/early-restart-logging-20261115/challenge-timeout-public-logs-20261115T195832233483Z/LogMultiFile__debug_97109.log.gzip": "9081b3f2766bc7b45d34dc02d8570f94d6ebafda82416c69e6a6b2db8016e77a"
+  },
+  "limits": "No ordinary restart or early-boot capture occurred. The extra Main startup and challenge timeout remain unexplained. Continuous onboard logging and Wi-Fi upload are unqualified. All new reads used Bluetooth; direct MCU retained registers remain unread.",
+  "next_action": "Owner recharge above25%, preferably around30% for margin, then source-sealed challenge-only direct-parser diagnostic with fresh identity/image/state/power gates. Leave chassis sealed, Pico disconnected and PIN prompt untouched."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ARM_UART4_HANDOFF_NATIVE_REOPEN_MODELED",
+  "scope": "ARM handoff and archived Main UART reopen under modeled peripherals. No firmware was installed or run on the mower.",
+  "main_version": "40.16_Main-App-P21NA_112.3",
+  "main_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "arm_blob_sha256": "86b4128278a43f7e40ae0553f07bd90a013bc8e0a634ea4309a0d6a103a81601",
+  "build_manifest_sha256": "197f2b8326959a630d2b98102d33e1e648c539ad0b3fea810a191e3e0957ff04",
+  "handoff_checker_sha256": "837f13afb53d6c98aba27c1b981d6c422f6dea20ad17ddb1f2d0b3b8bf2f5bc6",
+  "handoff_report_sha256": "9c127e427e4e44ba93ddb130cd5c8aa228d6ea67ce12eb9757702403a073e23e",
+  "verified_in_fixture": [
+    "Ineligible ownership causes no writes",
+    "Archived IPort read and write skip the closed port",
+    "Fragmented ROM exchange and verified stock reopen",
+    "Silent radio deadline across timer wrap",
+    "STOP loss before transmitting",
+    "Delayed DMA disable before taking over",
+    "DMA error and preservation of unrelated flags",
+    "Stuck DMA and incorrect restore baud leave the link closed",
+    "Ownership change prevents further hardware writes"
+  ],
+  "same_build_regressions": {
+    "rom_probe_report_sha256": "97ad81f1f3258d9fa50eebc1b726a1786a5630409430d51f38ec51e1bc6fe09f",
+    "ring_and_journal_report_sha256": "cc056fba84bfffbc734a1df0dd432b84b69585da142665bc9ea098d13ca9eeee",
+    "upload_report_sha256": "092222ccee1dbaa6c090f2ac48bd687e1030f49c4a79b6d6606af0fc67a65682"
+  },
+  "next_check": "Qualify native task ownership and local completion in the matched signed diagnostic and restore pair before requesting physical STOP."
+}

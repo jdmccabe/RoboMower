@@ -1,0 +1,46 @@
+{
+  "local_date": "2026-11-02",
+  "scope": "Fix display of cloud Calendar envelope and expose existing area summaries on Lawn & paths.",
+  "before": {
+    "evidence": "Owner-connected cached cloud resource",
+    "calendar_shape": "object_with_tasks",
+    "tasks": 3,
+    "rendered_windows": 0,
+    "incorrect_no_schedule_message": true
+  },
+  "after": {
+    "tasks": 3,
+    "expected_weekly_windows": 16,
+    "rendered_weekly_windows": 16,
+    "reported_areas": 3,
+    "login_preserved": true,
+    "backend_restarted": false,
+    "uncaught_browser_errors": []
+  },
+  "checks": {
+    "calendar_contract_tests": 4,
+    "production_build": "passed",
+    "lint": "passed_without_warnings",
+    "focused_owner_data_browser_check": "passed"
+  },
+  "limits": [
+    "Read-only cached cloud display, not a fresh radio or mowing test.",
+    "Site-map geometry/path download and rendering remain unimplemented.",
+    "Controls, settings editing and firmware installation remain unimplemented in the app.",
+    "Existing authenticated backend stayed running; no credential re-entry, mower motion, settings change or firmware operation."
+  ],
+  "files": [
+    "app/src/calendar.ts",
+    "app/src/CalendarView.tsx",
+    "app/src/RoboApp.tsx",
+    "app/src/types.ts",
+    "app/tests/calendar.test.ts"
+  ],
+  "source_sha256": {
+    "app/src/calendar.ts": "1cb9a885aaf16d64b8cf5c386fab95ce3abd8db4146a2ad3530dd0b63fabf440",
+    "app/src/CalendarView.tsx": "0236240d8c34fdedee5130390455d7117926cf5aff39524e95195ef491d5b3ed",
+    "app/src/RoboApp.tsx": "b0d167af85ad6c5eb6d79890f660b952cfe555cfb6352cf2c5ebf63889998911",
+    "app/src/types.ts": "caa836767b202189e7b6a8cbd0a73f5d2bf50abf3bbc9de617361189ab9ad9aa",
+    "app/tests/calendar.test.ts": "5cc83d10a729c0617a0175c7a7ddcfec1aa953d9c2ba3d622d10e23d7485a4f0"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "robomower-live-evidence-v1",
+  "date": "2026-11-21",
+  "status": "TLS_BYTE_FIX_NATIVE_AND_RESPONSIVE_PIN_SCREEN_VERIFIED",
+  "hardware_contacted": true,
+  "current_image_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+  "exact_rollback_image_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "delta": {
+    "helper_instruction_bytes": 2,
+    "footer_recomputed": true,
+    "native_tls_offset": "0xD9",
+    "wrong_external_availability_offset": "0xDB"
+  },
+  "delivery": {
+    "initial_upload": "BLE disconnected during rollback readback; failed receipt retained",
+    "retained_source_files_verified_by_native_sha256": 3,
+    "only_missing_256_byte_rollback_signature_written": true,
+    "signature_full_readback_verified": true,
+    "all_four_native_hashes_verified": true,
+    "public_cleanup_verified": true
+  },
+  "installation": {
+    "activation_commands": 1,
+    "initial_driver": "BLE lost after4 version checks; original terminal failure unchanged",
+    "independent_complete_image_reads": 2,
+    "blocks_per_read": 128,
+    "stable_version_checks": 12,
+    "startup_kind": "CONFIGURATION_CYCLE_THEN_LOGGED_STANDBY_AND_MAIN_START",
+    "startup_policy_changed": false,
+    "native_configuration_cycle_observed": true,
+    "later_logged_standby_and_main_start_observed": true,
+    "reset_source_register_qualified": false,
+    "installer_retired": true,
+    "public_logout_and_close_verified": true,
+    "physical_screen_acceptance": true
+  },
+  "baseline_reconciliation": {
+    "raw_listing_preserved": true,
+    "raw_rows": 102,
+    "unique_rows": 101,
+    "only_identical_repeat_strictly_before_native_startup_sequence_removed": true,
+    "baseline_sequence": 98129,
+    "atomic_listing_claimed": false
+  },
+  "connection": {
+    "temporary_tls_trial": "Stopped before authentication or mutation when Fota connection changed0->1 during public fingerprint read",
+    "auth_signatures_sent": 0,
+    "profile_writes": 0,
+    "tls_writes": 0,
+    "passive_listener": "Corrected helper reached PC; historical authenticated copies timed out before any signature or file copy.",
+    "production_authenticated_delivery": false,
+    "public_only_trace": {
+      "status": "PUBLIC_LAN_COUNTERS_VERIFIED",
+      "bluetooth_readiness_used": true,
+      "connections_accepted": 1,
+      "identity_and_public_role_verified": true,
+      "public_attempt_counters": [
+        5,
+        4,
+        5,
+        5
+      ],
+      "public_link_close_verified": true,
+      "rx_bytes": 182,
+      "tx_bytes": 137,
+      "frames": 7
+    },
+    "historical_counter_stall_claim_superseded": true,
+    "shared_vendor_credential_route_discontinued": true,
+    "authenticated_owner_key_only_delivery_qualified": false
+  },
+  "acceptance": {
+    "1": "UNPASSED",
+    "2": "UNPASSED",
+    "3": "UNPASSED",
+    "4": "UNPASSED",
+    "5": "UNPASSED"
+  },
+  "private_evidence_sha256": {
+    "private/logging-owner-tls-20261120/offline-qualification.json": "ecafb844d640ad548a392ea1f0e7eb856cc711ac14f5dfb9b6ed2ff575ce8adf",
+    "private/logging-owner-tls-20261120/packages/manifest.json": "1080a569c22551f1344c9a02bc6ef2e5e6ba3487d7ce727e3b02aa00d017eec0",
+    "private/logging-owner-tls-20261120/upload-result.json": "d371548525dccba2f817c0233cb51230acd6c4537b4eeb4e4a0c91782f20575b",
+    "private/logging-owner-tls-20261120/delivery-finish/result.json": "71bbe1b0379e8325f3542bf45def745d6e61c0ae962019e9ecbf35b717c03578",
+    "private/logging-owner-tls-20261120/execution/diagnostic-20261121T054328336670Z/result.json": "ddade2a158c2fe42070627850660604f0081a5397336ce78013e15ecf8185490",
+    "private/logging-owner-tls-20261120/execution/diagnostic-20261121T054328336670Z/causal-review-plan.json": "48c93e14b18504ff0ec28156b16f104aa320bf06d33a95fa82aac5ffe88c95bf",
+    "private/logging-owner-tls-20261120/execution/diagnostic-20261121T054328336670Z/causal-review-result.json": "1178896988886448f7f622e54a9711a967e17f8de8ff7c699774b035026570ab",
+    "private/logging-owner-tls-20261120/execution/diagnostic-20261121T054328336670Z/causal-acceptance.json": "29934dd29d257bc39c52b8483e2d8b32242f66b720bc01f1318e0f584f572c40",
+    "private/logging-owner-tls-20261120/execution/followup/result.json": "40d44fd9f54848b09b0fbc71c271eee7c91c733852ece94fc84f46caae3440e4",
+    "private/logging-owner-tls-20261120/execution/followup-logs-v2/result.json": "676dc9f75839d70ad3579b2b202be1d2e4b15224227d9a24b08ad39e1e1fc74b",
+    "private/logging-owner-tls-20261120/connection-tls-off/result.json": "4e53090c5d33040c3d903de9a7d26d15006428524d75039f455e2660dba61a0a",
+    "private/logging-owner-tls-20261120/packet-trace-v3/result.json": "23651a3b52be32fa54b7aa80fb05d66c78aa1b126bed1c46d87d587748446309",
+    "private/logging-owner-tls-20261120/packet-trace-v3/readiness/result.json": "624e2dd50e300e56b3ba05834bdffa004ece25b1e1c6c1db5c113e6a920f61ab",
+    "private/logging-owner-tls-20261120/packet-trace-v3/tcp-events.json": "296f751b4f045fde57165fb725cf5f2d082b4de0e5485041ed080c09c0e5b20b",
+    "private/logging-owner-tls-20261120/owner-key-route/offline-check.json": "29d205108b1582d17784d503e876b87444e92c1ba8af533d7406e876f4b7f514",
+    "private/logging-owner-tls-20261120/retired-vendor-route/manifest.json": "5fc1e10150d6bb3d51ddd4e3e2622674cbd8643a6b5ebf45b0479950fd68762d",
+    "private/logging-owner-tls-20261120/public-header-checks.txt": "2aceadbd582f19013f690f0a32ff1b4127ca65016eb852a9780e5e9e95206b44"
+  },
+  "limits": [
+    "Native image/startup/retirement evidence is not full feature acceptance.",
+    "No30-minute field run, PC/Wi-Fi outage qualification or PC-app import in this step.",
+    "Earlier wrong-flag diagnosis and failed receipts remain separate historical evidence."
+  ],
+  "owner_signed_route": {
+    "status": "OWNER_SIGNED_STAGING_OFFLINE_VERIFIED_ON_CURRENT_IMAGE",
+    "hardware_contacted": false,
+    "image_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+    "owner_public_der_sha256": "5747bb2fcb566f516684877bfc72d8a2a209936cb353862942ea0699739d0290",
+    "native_cases": 3,
+    "limits": [
+      "Native body verification/staging with modeled I/O is not a live RPC test.",
+      "An ordinary authorized restart or Operator activation is still required.",
+      "No PIN-free owner-key-only deployment or authenticated upload is qualified.",
+      "The owner key was installed previously through physical SWD; no stock bootstrap claim."
+    ]
+  },
+  "security_boundary": {
+    "shared_or_extracted_vendor_credentials_used_after_owner_restriction": false,
+    "owner_unique_keys_and_normal_owner_authorization_only": true,
+    "confirmed_vendor_security_vulnerability": null,
+    "confirmed_our_defect": "Native helper read external availability at0xDB as TLS; corrected to0xD9.",
+    "disclosure_rule": "Notify owner, then Husqvarna only for a confirmed bug in vendor code. Fix our defects ourselves.",
+    "retired_experimental_wrappers": 4
+  },
+  "offline_source_sha256": {
+    "check_owner_signed_route.py": "2ee8a68dfb8a945792854c2942e13f29b1abab0cfcacdb89e2406afc38dcb9bd",
+    "public_packet_headers.py": "3136fd64190a1b6b4a532cc04ded653d4c44273eba033b3d215a37e96a28c336",
+    "test_public_packet_headers.py": "78f9c7a6cf40a1271cd80b9c056abb2b01eed0322aa063ef8522827afe8b3d75"
+  },
+  "owner_screen_report": {
+    "reported_on": "2026-11-21",
+    "source": "owner reply to pending screen check",
+    "response": "PIN prompt responds",
+    "local_pin_entered_for_this_check": false
+  }
+}

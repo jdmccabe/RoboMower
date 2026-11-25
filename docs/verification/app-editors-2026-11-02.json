@@ -1,0 +1,43 @@
+{
+  "local_date": "2026-11-02",
+  "status": "EDITORS_VERIFIED_WITH_REAL_READS_AND_SYNTHETIC_WRITES",
+  "live_owner_changes": "unrun; no real settings, calendar or action request submitted",
+  "implemented": [
+    "scoped recurring schedule replacement",
+    "add/copy/disable/remove windows",
+    "overnight windows in mower-local time",
+    "per-area name/enable/height/direction/rotation",
+    "supported headlight modes",
+    "legacy global height levels"
+  ],
+  "checks": {
+    "backend_editor_contracts": 5,
+    "full_backend_suite": 42,
+    "build": "passed",
+    "lint": "passed",
+    "browser_synthetic": [
+      "calendar add/copy/remove",
+      "overnight duration and scope",
+      "partial setting body with expected values",
+      "headlight baseline",
+      "phone overflow absent"
+    ],
+    "actual_owner_browser": {
+      "schedule_scopes": 3,
+      "times_match_cloud": true,
+      "unchanged_save_buttons_disabled": true,
+      "area_settings_loaded": true,
+      "headlight_loaded": true,
+      "unexpected_write_attempts": 0,
+      "page_errors": [],
+      "mobile_overflow": false
+    }
+  },
+  "limits": [
+    "Physical application of setting changes remains unrun.",
+    "Random/systematic switching, overlap and gradual height changes need nearby integration.",
+    "Editor bounds64 windows per scope are an app bound, not a documented vendor maximum.",
+    "All schedule windows in the selected scope are replaced; a fresh fingerprint prevents silently overwriting a newer schedule.",
+    "No Bluetooth map registration or firmware operation performed."
+  ]
+}

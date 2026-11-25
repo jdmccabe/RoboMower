@@ -1,0 +1,218 @@
+{
+  "status": "FAILED_START_REACHES_WAIT_FOR_STOP_RELEASE_THEN_TIMES_OUT_CAUSE_UNPROVEN",
+  "date": "2026-11-24",
+  "owner_clarification": {
+    "stop_pressed_after_failure": true,
+    "carried_after_failure": true,
+    "current_display": "Awake at PIN entry",
+    "start_button_pressed_during_failed_attempts": true
+  },
+  "hardware_contacted": true,
+  "scope": "Public identity/status and read-only closed debug files; no authentication, controls, power/keepawake or writes.",
+  "preserved_state": "Still native Stopped2, error0, HMI5 / PIN view551, local operator0; battery30%.",
+  "logs_read": 16,
+  "attempts": [
+    {
+      "start": {
+        "native_time": "2026-11-24T12:18:42.034",
+        "sequence": 1434,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^2^5",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "returned_stopped": {
+        "native_time": "2026-11-24T12:18:52.011",
+        "sequence": 1448,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^5^2",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "elapsed_ms": 9977,
+      "press_start_view": true
+    },
+    {
+      "start": {
+        "native_time": "2026-11-24T12:18:55.001",
+        "sequence": 1474,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^2^5",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "returned_stopped": {
+        "native_time": "2026-11-24T12:19:05.000",
+        "sequence": 1491,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^5^2",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "elapsed_ms": 9999,
+      "press_start_view": true
+    },
+    {
+      "start": {
+        "native_time": "2026-11-24T12:19:39.470",
+        "sequence": 1540,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^2^5",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "returned_stopped": {
+        "native_time": "2026-11-24T12:19:49.453",
+        "sequence": 1663,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^5^2",
+        "file": "LogMultiFile__debug_99979.log.txt"
+      },
+      "elapsed_ms": 9983,
+      "press_start_view": true
+    },
+    {
+      "start": {
+        "native_time": "2026-11-24T12:19:50.913",
+        "sequence": 1695,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^2^5",
+        "file": "LogMultiFile__debug_99980.log.txt"
+      },
+      "returned_stopped": {
+        "native_time": "2026-11-24T12:20:00.874",
+        "sequence": 1793,
+        "source": "MowerApp.c",
+        "line": 1495,
+        "args": "^5^2",
+        "file": "LogMultiFile__debug_99980.log.txt"
+      },
+      "elapsed_ms": 9961,
+      "press_start_view": true
+    }
+  ],
+  "native_code": {
+    "installed_image_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+    "mower_app_span": [
+      "0x8081f9c",
+      "0x80831b0"
+    ],
+    "span_sha256": "7326af2cb34af6dad21c993bceabdb255bface9b5fc6b7a5ebf07c7a58a51217",
+    "matches_prior_inspected_baseline": true,
+    "internal_states": {
+      "2": "Stopped",
+      "5": "Waiting for STOP release",
+      "9": "Startup checks"
+    },
+    "waiting_state_dispatch": "0x08082e64",
+    "view_548": "IViewPressStart_ID"
+  },
+  "conclusion": "Start requests are processed; four internal2->5->2 sequences wait about10seconds and show Press Start. The owner reports pressing START. Exact rejected acknowledgement/input remains unknown.",
+  "limits": [
+    "Raw StartButton getters require Advanced access and were not read.",
+    "No explicit StartButton edge record was found in these logs; absence does not prove the button was not pressed or a hardware fault.",
+    "STOP and carrying happened after the owner-observed failure, so current latches cannot establish the initiating cause.",
+    "Native times are retained as raw labels; no conversion to PC time or cross-boot clock-continuity claim.",
+    "No fix, bypass, vendor vulnerability or Wi-Fi delivery capability established."
+  ],
+  "next": "Read public gates after one local PIN entry only; do not send Start/reset/acknowledgement yet.",
+  "after_local_pin": {
+    "status": "LOCAL_OPERATOR_AUTHENTICATED_STOP_AND_TWO_ACTION_GATES_UNCHANGED",
+    "captured_at": "2026-11-24T17:48:01.420597+00:00",
+    "changes": {
+      "Hmi.GetInternalState": {
+        "before": {
+          "internalState": {
+            "value": 5,
+            "units": "",
+            "enum": "StateEnteringPin"
+          }
+        },
+        "after": {
+          "internalState": {
+            "value": 7,
+            "units": "",
+            "enum": "StateInMenu"
+          }
+        }
+      },
+      "Hmi.GetActiveView": {
+        "before": {
+          "activeView": {
+            "value": 551,
+            "units": "",
+            "enum": "IViewPinEntry_ID"
+          }
+        },
+        "after": {
+          "activeView": {
+            "value": 518,
+            "units": "",
+            "enum": "IViewMainMenu_ID"
+          }
+        }
+      },
+      "Authentication.IsLocalOperatorLoggedIn": {
+        "before": {
+          "localOperatorLoggedIn": {
+            "value": false,
+            "units": ""
+          }
+        },
+        "after": {
+          "localOperatorLoggedIn": {
+            "value": true,
+            "units": ""
+          }
+        }
+      },
+      "Battery.GetBatteryLevel": {
+        "before": {
+          "batteryLevel": {
+            "value": 31,
+            "units": "%"
+          }
+        },
+        "after": {
+          "batteryLevel": {
+            "value": 29,
+            "units": "%"
+          }
+        }
+      }
+    },
+    "limits": "No Start sent yet. Active STOP/two-action gates can be normal while Stopped; this comparison alone does not prove stale latches."
+  },
+  "tests": {
+    "offline_queue_only_cases": 6,
+    "failures": 0,
+    "errors": 0,
+    "live_read_completed": true
+  },
+  "proof_sha256": {
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/result.json": "4c573b77e5a85bb5c0add5eb84e4bc7b4b24d6e693ed85569096eb9204f6e4b2",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/files.json": "85992036ca8de0e78bea6e09bbff2c9d30e8d7b0542ed82d286f273c25b7e8ce",
+    "firmware-research/private/manual-lockup-20261124-01/older-log-checks/stderr.txt": "f2d417e6940d3aa24aab5951727e388d064c2070a1b13839fd73878604beab53",
+    "firmware-research/capture_mow_start.py": "011fc7d50e3b6abe1c2c6eb3eea6c78724e7c18deaa2b97862ffbc35909fbd1f",
+    "firmware-research/test_mow_log_capture.py": "9426efb60d38d7f8acbf8a5ef54b2d41a41eb9f79abbd1cf90c78881c83a92f2",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99973.log.gzip": "e55aa00e4ce2d9fb697bac9fd2952f3fe6b0ac4db6080d9cd5e90e63d65e2d8e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99974.log.gzip": "a808087ca51ef17cb8a7f754b2cca050b69100ee4830e247621f2360889eb3a9",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99975.log.gzip": "5d20adbe56ea298848121ac4cca814ced4dc6f0fbeaeece1982cd019e8085372",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99976.log.gzip": "cda50060ae7b63212a76637b98a9fcb787a3ea21e713ec38c91d85fe5be8e457",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99977.log.gzip": "2569ee9cff7de38dae32a8a0aa5b341d6906e3a68f59e024eab0fc19ea72911a",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99978.log.gzip": "653ce9d707f59ca5e2d5081f2a749caa71d785bcbd6005fb7fccbf43478b7b9b",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99979.log.gzip": "d409709592eb32b06153ce7a65642b69b2a8f551099c4abcc622233e450e8eab",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99980.log.gzip": "3556425963b1492db8627676916e615d9b4101ea302e1f14bbd9f41e3d0da362",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99981.log.gzip": "3e670067edcb78d8a388cd52f4018808b80eee457a1f9e231f60d633fbbe6176",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99982.log.gzip": "fa31a31976dfaf26deb4c04f5e5589d75d718fbb6302cdccc4edf78c3f325af9",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99983.log.gzip": "36e5f88f10988dd655d12c9ea431d5ef2db6cd8310dbe79c1551f0d19e904304",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99984.log.gzip": "9efaec5f67417ce6acd2d8d1e5b3a7625f8cf103c48f0d91466b159177dde393",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99985.log.gzip": "112179d6275e5e827948cb93899e6f0565555a8ff553cc7a5b0fd47c5739021f",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99986.log.gzip": "479fe680f39843ad615d9d1203e062b7589a3731a52265084abf792fb07b6895",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99987.log.gzip": "f2df1a80ce01cca972cf6a4e4588db653f367b80c27dd05642a73255ccd8c926",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T174329714660Z/LogMultiFile__debug_99988.log.gzip": "bb750b55c8bcf461d492880698d25b6d305e9aa629081083239b19ff86c546d3",
+    "app/private/start-requirements/captures/start-20261124T174801420507Z.json": "e30420b237b7160ea69ecb33de36d2c0db437e5087df909426cceecd9bef0d8c"
+  }
+}

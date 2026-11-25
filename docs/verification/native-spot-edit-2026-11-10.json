@@ -1,0 +1,258 @@
+{
+  "status": "NATIVE_SPOT_SENSITIVITY_APP_AND_OWNER_BRIDGE_VERIFIED",
+  "scope": "Fixed public PC sensitivity editor. Owner hardware qualification covers dormant Medium -> High -> Medium through the production bridge; mowing effects remain unrun.",
+  "baseline": {
+    "wire_module_absent_regression_recorded": true,
+    "installed_browser_lacks_sensitivity_editor": true,
+    "malformed_timestamp_initially_misclassified_not_sent": true,
+    "root_cause": "LocationError extends RuntimeError; a malformed timestamp escaped the uncertain-result path.",
+    "repair": "Normalize timestamp validation failures and wrap post-launch result errors as uncertain. Never resubmit."
+  },
+  "checks": {
+    "backend_tests_passed": 297,
+    "frontend_tests_passed": 129,
+    "wire_and_workflow_tests_passed": 8,
+    "production_build_passed": true,
+    "frontend_lint_passed": true,
+    "feature_document_matches_catalogue": true,
+    "complete_mowing_behavior_feature_marked_ready": false,
+    "exact_identity_version_and_reviewed_configuration_checked": true,
+    "one_declared_public_setter_only": true,
+    "public_signature_retains_audited_metadata_contract": true,
+    "no_arbitrary_rpc_or_pin_payload": true,
+    "strict_enum_integer_and_boolean_validation": true,
+    "zero_enum_preserved": true,
+    "request_uuid_persisted_before_bridge_launch": true,
+    "duplicate_uuid_never_resubmits": true,
+    "different_params_same_uuid_rejected": true,
+    "one_shot_transaction_guard": true,
+    "already_set_no_write": true,
+    "changed_preflight_no_write": true,
+    "lost_acknowledgement_readback_without_retry": true,
+    "failed_readback_preserves_submission_evidence": true,
+    "post_launch_malformed_result_uncertain": true,
+    "delivery_separate_from_readback": true,
+    "verification_route_reads_only": true,
+    "phone_edit_and_verify_routes_denied": true,
+    "owner_service_started": false,
+    "unit_test_reuse_basis": "After the full unit suites, only docs and catalogue description changed. Behavioral source stayed unchanged; the final bundle was rebuilt and all listed browser smokes passed. One trailing blank line in the wire test was removed after the checks; executable statements are unchanged.",
+    "feature_counts": {
+      "ready": 65,
+      "research": 33,
+      "planned": 10,
+      "total": 108
+    }
+  },
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "all_network_intercepted": true,
+    "smokes_passed": [
+      "native-spot-edit",
+      "native-settings",
+      "health",
+      "firmware-inventory",
+      "commands",
+      "connection",
+      "editors"
+    ],
+    "initial_zero_selection_retained": true,
+    "duplicate_form_submission_one_request": true,
+    "late_workspace_and_cache_responses_ignored": true,
+    "unknown_outcome_blocks_edits_until_read": true,
+    "verification_no_extra_setter": true,
+    "changed_preflight_replaces_draft": true,
+    "phone_cached_only": true,
+    "mobile_overflow": false,
+    "fixture_correction": "Install Playwright clock before app timers to exercise the held background-response race."
+  },
+  "owner_saved_report_browser": {
+    "groups": 5,
+    "fields": 8,
+    "all_values_match": true,
+    "availability_visible": true,
+    "zero_enum_visible": true,
+    "phone_cached_only": true,
+    "api_writes": 0,
+    "page_errors": 0,
+    "mobile_overflow": false
+  },
+  "limits": [
+    "Owner hardware test used an extra require_dormant guard: Stopped state and spot disabled.",
+    "Normal editing accepts declared enum values and the reviewed enabled flag. Other values and active/enabled modes have wire/fixture coverage only.",
+    "Hardware test used the production bridge and worker. API ledger and browser submission used isolated fixtures, not an owner browser-click execution.",
+    "Changing sensitivity does not enable spot cutting. Other native setters and owner-operator login remain pending.",
+    "Mowing effects, reboot persistence, actual Android execution and stock firmware on other mowers remain unrun.",
+    "No firmware was changed; the current complete image hash was not measured.",
+    "Original start lockup and continuous onboard logging remain unresolved."
+  ],
+  "parent_commit": "c889564c7a9f1afc075fa047f0c08f5c207e10eb",
+  "owner_live_bridge": {
+    "started_at": "2026-11-11T04:43:07.659980+00:00",
+    "scope": "Production native sensitivity bridge, extra dormant qualification guard; no service, cloud account or motion command.",
+    "phases": [
+      {
+        "phase": "apply",
+        "command_status": "accepted",
+        "setter_result": 0,
+        "matches": true,
+        "mower_states": [
+          2,
+          2
+        ],
+        "spots": [
+          {
+            "enabled": false,
+            "sensitivity": 2,
+            "available": true
+          },
+          {
+            "enabled": false,
+            "sensitivity": 3,
+            "available": true
+          }
+        ],
+        "request_id": "e841d680-586b-4607-8d71-afb07d4cbcc8",
+        "setters": [
+          {
+            "operation": [
+              4710,
+              4
+            ],
+            "transaction_id": 9,
+            "arguments_hex": "03"
+          }
+        ],
+        "rpc_count": 15,
+        "unique_transaction_ids": 15,
+        "captured_at": "2026-11-11T04:43:07.913362+00:00",
+        "finished_at": "2026-11-11T04:43:17.554676+00:00",
+        "raw_capture_sha256": "347aa83f85fac98fcb8c4f80ec5c96efe34fd2e30f1a2c77f786341bd701c5a6",
+        "worker_sha256": "abd5cd59b5388e9eb1054f46070dbb4e0c54cb41ebc69152dd4b188d5c33a62b",
+        "record_error": null
+      },
+      {
+        "phase": "restore",
+        "command_status": "accepted",
+        "setter_result": 0,
+        "matches": true,
+        "mower_states": [
+          2,
+          2
+        ],
+        "spots": [
+          {
+            "enabled": false,
+            "sensitivity": 3,
+            "available": true
+          },
+          {
+            "enabled": false,
+            "sensitivity": 2,
+            "available": true
+          }
+        ],
+        "request_id": "f4b35689-0546-4607-8676-c78c60668598",
+        "setters": [
+          {
+            "operation": [
+              4710,
+              4
+            ],
+            "transaction_id": 9,
+            "arguments_hex": "02"
+          }
+        ],
+        "rpc_count": 15,
+        "unique_transaction_ids": 15,
+        "captured_at": "2026-11-11T04:43:17.836881+00:00",
+        "finished_at": "2026-11-11T04:43:24.632291+00:00",
+        "raw_capture_sha256": "d975b4f6515739db2c3960a6391b224f4f560210fe64deccf5e0c0e67c341865",
+        "worker_sha256": "abd5cd59b5388e9eb1054f46070dbb4e0c54cb41ebc69152dd4b188d5c33a62b",
+        "record_error": null
+      }
+    ],
+    "status": "NATIVE_SPOT_APP_WRITE_RESTORE_VERIFIED",
+    "full_reported_configuration_restored": true,
+    "cache_saved": true,
+    "operator_pin_used": false,
+    "pico_used": false,
+    "authentication_requests": 0,
+    "motion_requests": 0,
+    "firmware_requests": 0,
+    "observation_database_unchanged": true,
+    "finished_at": "2026-11-11T04:43:24.675273+00:00"
+  },
+  "source_sha256": {
+    "app/README.md": "749ecab3357c96a1774ce2b598d88c3815f45c8131a8cbe259a8e9638fb68844",
+    "app/feature-catalogue.json": "da3b5ebe4c7b2c58f9eb922db45cbdf68a9147d9778c95a13b28203a375bde2a",
+    "app/scripts/feature-docs.py": "0c74ea647f6282a99ea5527c697b0e428996a7298645d2e673f43f30858f9518",
+    "app/scripts/native-spot-edit-browser-smoke.js": "9608879b4ff75152e2e1fb3e9b1f299a74155d2fff26db6a586b8cfdc23c4522",
+    "app/server/main.py": "35ec5517b3e448c9c0217f6b56b407dc845ca31aa91f5ba82ec89442ad52068e",
+    "app/server/native_settings.py": "e012aaf8adb066165a1bd5a017238e1af2f3a0affb0f210754f4d0bd12569d11",
+    "app/server/native_setting_commands.py": "8a17a37902da2df084879991c007ecae31781260a62ac3b6ea16f2d37faacf87",
+    "app/server/service.py": "f128034beecc1a7d062d405ae125bdeadd2ebda045ff3f9e542bcded22d0465c",
+    "app/server/test_native_setting_commands.py": "f4bcdb289f856a037e0e7b0bca46bfab6dd8176237072a04612d0c7d17c8afac",
+    "app/server/test_phone_access.py": "cf1261638156ee127a782394792ebb07392edf930f303b26ed089431b9cd227a",
+    "app/src/CommandPanel.tsx": "fbe9a02a1dd03f621ef0f0e56b5ae4af833184bc06855da33a7acec3a9877da3",
+    "app/src/NativeSettingsPanel.tsx": "5419ed3c0f0ea13fff8fb709a0512cda86caebc9500c2dff71a449481608fd21",
+    "app/src/nativeSettingsTypes.ts": "e47a4d24ae628c714705340e44e3bfc912ddf31f6001ce7eda2889b21106f8d0",
+    "app/src/RoboApp.tsx": "c3d50d8847438a6206cebb86a926ed48ae03bee496c342c62d808365efaa634a",
+    "app/src/api.ts": "46cd0ebd8a2db8b9433f674dcc36f9bcb16d202fc999782f7362692d93198c62",
+    "app/src/editors.css": "8d5afa6717524fd70f167d9c3f203e2b014f60ee171c5e72925fc5741314c7a7",
+    "app/src/types.ts": "35a2cd0da0accc013f15ff9905be5360cb91c5566d1500ac3b59abfacb5432e8",
+    "app/src/useNearbyReport.ts": "728bf356f8540944cf26c1b4d9589c9e792661504b54e444613b4532d9ee3391",
+    "firmware-research/change_spot_sensitivity.py": "abd5cd59b5388e9eb1054f46070dbb4e0c54cb41ebc69152dd4b188d5c33a62b",
+    "firmware-research/native_spot_sensitivity_schema.json": "d3e401cb8350b9ef982bb6cf6002e5fffccef689bbbdc16d4753b73602ed85c0",
+    "firmware-research/test_change_spot_sensitivity.py": "b00c812a9902470967665e37e235bb08f30030136104bd1ca5941db24d7a5c48",
+    "docs/440IQ_APP_FEATURES.md": "40b061e27e6049d8b1ce9611e0e8e093eb6eb00368896e6e777620629dad5bc6",
+    "docs/440IQ_NATIVE_SETTINGS.md": "959bdfec921287bea9e1e4da563fef98b746dafc448208af215905716d9ff3cb"
+  },
+  "unchanged_wire_and_shared_source_sha256": {
+    "firmware-research/capture_native_settings.py": "c5b7c473780294317215a599833891d79efb43e9c206ad1c3f534ea38c905114",
+    "firmware-research/native_settings_schema.json": "b405bceaa00fef64bff26ff2db6d40fc9d5228eb4be62ca4c35de8c51424504b",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "app/server/public_reports.py": "dc5a99238c0df8279ae990dfac5066134d51b545031a7ba1872f92a11563da32",
+    "app/server/store.py": "a5c8bfa814f2c7d7314c48de75aa04d506d5c62a6c7dad0b7183454812944f95",
+    "app/server/phone_access.py": "07269de7404e977f1d90a2776a4367f409e9535a7b1b23ede3066300b462adaa"
+  },
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-C6b1ZnBa.js": "1401a6234066e1b1e2fb130e95b51dcc2cd9fe05a3160a46932dc3c1a2a303dc",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-BZJQY8CM.js": "ad413dc1f27af79c67176b962aa9360c73b99b67d9e1788045325732bb00ebb4",
+    "DeadReckoningPanel-DWZxCYQ3.js": "ac8fc7e7a757361e0d81e6ee6fb9ee365cfa30d14737ddc63a3fd02f87e63e79",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-BEWoL4rI.js": "01c054c7ee104e9784ff1ecb30f9a30da5e3304da2cd7025564213a9ca1df1c2",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-Cl1yoZ0R.js": "83571c0f1627b49e9cfea5f5835e2f3271a4af81ccf2a48a2595d768cf100b82",
+    "HealthPanel-BzT1Q9HF.js": "60b6f8342d508658f7ce8e84608a3b3d04aba8778a97f5293aa58d64752671f5",
+    "index-BOBHfRvY.js": "43ae183ef453889dc74fd1f980a7e6164212b2930d0418751e81857c38f481cb",
+    "index-c8GBYXjc.css": "2e01e9499aa4ddeb30724b2b868ad704aeb8885b2dc14facb6be612a732e632e",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-BcglRi9Q.js": "6d4eb66bf1b2c95bb0840b63d5d80d9db81cf073c4a21d85bb987f1e660d2b4d",
+    "MowingTimeSuggestion-BIcVq3Wt.js": "b8a89ff06ccdc592e5b5e2170bbdde448d53f5e85db6a367b623ce5aaa0914cd",
+    "NativeSettingsPanel-CUcF4Fou.js": "061d3006756bfd1f6cfd20f5ecbafb498241ee50a80ecb4aa96440eb16a826c3",
+    "PhoneAccessPanel-DXmg3vcv.js": "3e10783b8c2e38ae5f00a82fad688695d7a236856bc9167a636fce1b4793abfe",
+    "RecoveryDryRun-sUb9lbjw.js": "a598b4dc0e1a184625eb65fd3e137798fbee16d12256c7696698fcda97bba0bb",
+    "RecoveryReference-_Zb5YCaV.js": "089718a53832659fc1eb9ac92f36b072c897c497fc918c5ed476b606f675af0a",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "StartRequirementsPanel-CGKXEsFU.js": "81dfb0960cab26fe9ddbbe2698ce081355fb55e34bdf2512e5d90d6e0352fd59",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "TelemetryHistory-SGRCFBPO.js": "12b4a3eba191afd830e0d486fb224f80d840044d2f70e3580527d1cd95c787f9",
+    "useNearbyReport-Cg75WW9w.js": "0d9d1c45a0fed2519f000166eaa47d9bdda3702bfc97f1272bbeeb473e73c708",
+    "WeatherRulesPanel-CCTzrXsN.js": "8d7ac10668b1810651f7c561b92b3cd93fb89c45f9dc08d7f4d57a224a9b55ef"
+  },
+  "isolated_build_index_sha256": "a8622cbef155c4724ed12f3605a1bb3c3749767bbe5326ba7c4cfe8cb009a149",
+  "isolated_build_file_count": 38
+}

@@ -1,0 +1,135 @@
+{
+  "status": "MOWING_TIME_SUGGESTION_PC_VERIFIED",
+  "scope": "Preview estimated mowing allowance and add proposed windows to a local, selected-scope schedule draft.",
+  "parent_commit": "ae5b3f84953c3b706d530a25e7803d12dc8c6401",
+  "checks": {
+    "prechange_unit_module_missing": true,
+    "prechange_measured_fallback_rejected_without_area": true,
+    "prechange_browser_preview_missing": true,
+    "frontend_tests_passed": 126,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "backend_diff_empty": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "stale_and_repeated_progress_excluded": true,
+    "recurring_target_uses_full_passes": true,
+    "week_boundary_and_other_area_overlap_checked": true,
+    "schedule_shortfall_reported": true
+  },
+  "isolated_browser": {
+    "scope": "Synthetic browser responses with external network blocked.",
+    "widths": [
+      390,
+      1440
+    ],
+    "page_errors": [],
+    "mowing-time": {
+      "scope": "isolated browser fixtures",
+      "registeredAreaM2": 900,
+      "recordedWeeklyMinutes": 140,
+      "estimatedRemainingMinutes": 98,
+      "avoidedOtherArea": true,
+      "stagedBeforeExplicitSave": true,
+      "scopedSave": true,
+      "mismatchedRegistrationRejected": true,
+      "measurementFallback": true,
+      "invalidAvailabilityBlocked": true,
+      "mobileOverflow": false
+    },
+    "editors": {
+      "scope": "synthetic browser; no actual mower changes",
+      "calendarCopyAddRemove": true,
+      "overnightDurationPreserved": true,
+      "areaScopePreserved": true,
+      "partialAreaSettings": true,
+      "headlightSettings": true,
+      "expectedValuesIncluded": true,
+      "mobileOverflow": false
+    },
+    "activity": {
+      "scope": "synthetic browser; no real mower or OS notifications",
+      "preferencesPersist": true,
+      "staleDraftRejected": true,
+      "draftReload": true,
+      "saveFeedback": true,
+      "enlargedPhoneOverflow": false,
+      "quietHours": "pure timezone contract tested",
+      "shownAlertsOnly": true,
+      "observedJobs": true,
+      "historicalNotificationsSuppressed": true,
+      "newDesktopNoticeOnce": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    }
+  },
+  "saved_owner_archive_read_only": {
+    "saved_cloud_scope": true,
+    "is_440_iq": true,
+    "area_types": {
+      "SYSTEMATIC": 3
+    },
+    "with_reported_progress": 3,
+    "observations_checked": 1,
+    "reported_mowing_observations": 0,
+    "calendar_tasks": 3,
+    "calendar_shape": {
+      "task_count": 3,
+      "calendar_has_supported_envelope": true,
+      "all_times_and_weekdays_valid": true,
+      "all_tasks_identify_an_existing_area": true
+    },
+    "method": "SQLite immutable read-only, aggregate shape and counts only."
+  },
+  "reference_sources": {
+    "model": "https://www.husqvarna.com/us/robotic-lawn-mowers/automower-440-iq/?article=970727601",
+    "capacity": "https://www.husqvarna.com/us/support/articles/understanding-the-work-area-capacity-and-maximum-cutting-time-of-your-automower-robotic-lawn-mower-ka-01508/",
+    "irregular_daily_minutes": "Estimate derived from the rated irregular area and model maximum active time."
+  },
+  "limits": {
+    "mower_contacted": false,
+    "owner_cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "owner_calendar_changed": false,
+    "field_mowing_duration_verified": false
+  },
+  "recorded_utc": "2026-11-10T21:49:57.4725697+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "530098c7d1fd0b56ebcddfb13bd463de930fbcb16576ad62a7fd479a8fba6c33",
+    "app/package.json": "c81c6cea512b0ca681bd6dfdab5002c495040418d56a743a0efc6b691b8af0ed",
+    "app/scripts/mowing-time-browser-smoke.js": "3d5f1f5210c43de8b2a6365bebeff3dd9019342814692184014b7ad2b67ab9ec",
+    "app/src/CalendarView.tsx": "d2785800fc8e001c91e6550bdbc7299c5755c0afaba20667e7163d5d08f71c70",
+    "app/src/MowingTimeSuggestion.tsx": "6dab59d05e47357045e854bae1254abd440677e9cb03119981aca8aa6c1fecef",
+    "app/src/SchedulePage.tsx": "b1d142f236e0106b5034ff8778a920606ec051b988b27c0dbdf83285431eca46",
+    "app/src/calendar.ts": "293dd2b606ed9bcad744886bebc20b7a7bdb0b5bc2c235e098a027e433e2b43c",
+    "app/src/editors.css": "c78c10bdf84faf6cfbc1e2399d3f50c9a434cb0e374d15026cb853f0c6bd1aee",
+    "app/src/mowingTime.ts": "f8b18cc0383fed1327c2f755090e4666d648e33029474d17757a66c9d7575ae2",
+    "app/src/types.ts": "bfb2542d04d08baafa17f5cf65edbc4419dc55456dcdc213f8e1a37954451028",
+    "app/tests/mowingTime.test.ts": "7436c30f588d8e93e7a5b7fee5d89cf660f36ef5b6b306e6a3d120545147a523",
+    "docs/440IQ_APP_ACTIVITY.md": "faade123a29ca4b96fbf76c59afcc27c5a54d2a521b445515bc9dc6fe9f2dfdb",
+    "docs/440IQ_APP_FEATURES.md": "108760604d7778ceb2c363d1775dd667e8eaa7ab622554d3d692829cae9ece00"
+  },
+  "isolated_build_index_sha256": "db3dbb7786b4c49263ebe2a6056c72e27da265b5ce72b90d55bf466d57e97456",
+  "isolated_build_asset_sha256": {
+    "ContourPreviewPanel-h50VJWWE.js": "8a483f80dd44bcf77e16e85d6466518beb1d1472925679fa28b6cad48e4be9c5",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-BTbU82KN.js": "c9be58549ff9617c24360fe406fd884ec555b1569e683564a963569fa0aa23b1",
+    "DeadReckoningPanel-BN8otaAV.js": "8ee07a8961448b80e64c733c74a6781757bd81c50848d90886d5fa7583c5e64e",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-BkSMDf8y.js": "aed083644d44bdb76c71f38355c086225c6f0c57d3180ecb5c5aaab9a2ea4f32",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-DEbyTNyp.js": "851d2dd295894ee2773a182764eb5c92f2fdf6bf8aec4e1ceb509a3c17366440",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "index-B4j0fFE7.js": "987f1adc42921e620a95f891b435120d01a219244c053b1ca83eb7aff3cd0144",
+    "index-BBqGt2As.css": "5ea75c7db8f08e468034c56f2c79fc8be700f9b95cc83376aa92fe0037d71422",
+    "MowingTimeSuggestion-BclIypt4.js": "c8e6cefd7ab971cb7e4868f31d383277762beb5c1e6634ced1849d953c2f4291",
+    "RecoveryDryRun-DbjDPOoL.js": "a538ebb34c0ad5009f179962fed4d9045ebc9c72a8678a69e6658765950bac1c",
+    "RecoveryReference-COvwLLQP.js": "b4bbd52dfb69b2877db11f9a5b4a033d9847ede3422692b57ef0488801d40423",
+    "ResumeApproachPanel-BadhhfPC.js": "03039dde0b905ec0fcf5e814fc13b9f31c143c2739809c159f4ad21c5b04ebf2",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "TelemetryHistory-B7PCsknt.js": "fe561bf5e34d96e4fa832bfa9b8a1028db60f3b667d13ec78d141409ac072ea8",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb"
+  }
+}

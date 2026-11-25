@@ -1,0 +1,68 @@
+{
+  "local_date": "2026-11-19",
+  "status": "PIN_FREE_AUTHENTICATED_SAVED_LOG_COPY_AND_SEPARATE_OWNED_CLEANUP_VERIFIED",
+  "hardware_contacted": true,
+  "main_version": "40.16_Main-App-P21NA_112.3",
+  "current_image_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "source": {
+    "bytes": 325,
+    "sha256": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+    "samples": 5,
+    "meaning": "Historical stationary November 5 file; not a new mowing recording."
+  },
+  "transport": {
+    "native_tcp_service_authenticated": true,
+    "tcp_login_levels": [
+      0,
+      2,
+      0
+    ],
+    "operator_pin_requests": 0,
+    "pico_connected": false,
+    "bluetooth_setup_required": true,
+    "tls": false,
+    "mutual_device_authentication_qualified": false,
+    "durable_bytes_match": true
+  },
+  "cleanup": {
+    "original_transfer_result_preserved": "SERVICE_VERSION_PROBE_UNCERTAIN",
+    "failure_reason": "Connection remained Connecting during immediate cleanup; no StopTransfer had been issued. The original uncertain result is unchanged.",
+    "endpoint_restored": true,
+    "separate_abort_phase": "OWNED_IDLE_WIFI_TRANSFER_STOP_ACK_AND_DISCONNECT_VERIFIED",
+    "stop_acknowledged": true,
+    "connection_samples": [
+      2,
+      0
+    ],
+    "fresh_complete_image_blocks": 128,
+    "authentication_counters_unchanged": true,
+    "public_logout_verified": true,
+    "link_close_verified": true
+  },
+  "changes": {
+    "new_firmware_installs": 0,
+    "restarts": 0,
+    "motion_commands": 0,
+    "mower_file_writes": 0,
+    "collector_configuration_changes": 0
+  },
+  "checks": {
+    "offline_saved_log_scope_and_owned_cleanup": 5,
+    "connecting_cleanup_gate_tested_offline": true,
+    "connecting_abort_exercised_live": false
+  },
+  "witness_sha256": {
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/network-plan.json": "ae42bd08878834a1945aac6a669b2b685ce4458831eb7f70bcfef1fea960a8b2",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/attempt.json": "b642066f6e130fed0f9e415dd1261665f57a9aee213db62fd124dd7da110685e",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/service-version-20261119T153055578969Z/result.json": "fbff019a6dff26310837d4cf8d7099058c07e94ae94fc5994231114601fc01fa",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/service-version-20261119T153055578969Z/observer/wifi-log-result.json": "e1ce34cc5747789efeba01461b2c658cf311482618da60e35025e008089d9beb",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/service-version-20261119T153055578969Z/observer/wifi-saved-log.cbor.gzip": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/service-version-20261119T153055578969Z/owned-cleanup/plan.json": "f53442bb94188d3d0603848a36c0328f8a1d7d6d4e79ba4a4493b409d7e1f16a",
+    "firmware-research/private/c1-saved-log-transfer-20261119/live/service-version-20261119T153055578969Z/owned-cleanup/result.json": "4f2cd30dafc54314951859f65af1647aa82f7c034526e9f73cc5afa635e4b6c7"
+  },
+  "acceptance_limits": [
+    "Only a missing transport primitive passed. None of the five full feature acceptance criteria has passed.",
+    "A fresh PC listener and Bluetooth-authorized connection setup were still required.",
+    "No continuous recording, autonomous Wi-Fi delivery, field sensor accuracy or live Connecting-state abort is established."
+  ]
+}

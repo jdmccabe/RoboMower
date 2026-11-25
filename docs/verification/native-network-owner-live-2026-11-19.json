@@ -1,0 +1,43 @@
+{
+  "status": "NATIVE_OWNER_IMAGE_AND_OWNED_RETIREMENT_VERIFIED_AUTONOMOUS_DELIVERY_UNPASSED",
+  "current_main_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "main_version": "40.16_Main-App-P21NA_112.3",
+  "hardware_contacted": true,
+  "diagnostic_stages": 1,
+  "restarts_sent": 1,
+  "owned_marker_clears": 1,
+  "motion_commands": 0,
+  "operator_pin_requests": 0,
+  "verification": {
+    "independent_after_blocks": 128,
+    "retirement_after_blocks": 128,
+    "stable_version_checks": 12,
+    "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+    "stage_retirement_acknowledged": true,
+    "public_logout_and_close_verified": true,
+    "original_failed_driver_preserved": true,
+    "original_failed_driver_sha256": "e84720de8d260ed5c3aa4c2e964bb5f088b768f55d3357404f9dca63f2ee24ab",
+    "accepted_review_result_sha256": "e761b449cea4167f6a57a15aad87842be1a28ee7cdea9f9ad89875705daed473"
+  },
+  "autonomous_connection": {
+    "listener_seconds": 150,
+    "accepted_mower_connections": 0,
+    "status": "SAVED_LOG_LAN_READ_STOPPED_NO_REPLAY",
+    "result_sha256": "3d3448db9ad8a1fc5361e91234f3496b5b4cda3b5a913a07cd4b30fd1683dd2d",
+    "bluetooth_setup_commands": 0,
+    "pin_requests": 0,
+    "file_writes": 0,
+    "firewall_policy_changed": false,
+    "cause": "Unknown; fresh collector/backend/socket/TLS diagnostics are next."
+  },
+  "latest_public_state": {
+    "battery_percent": 24,
+    "mower_state": 2,
+    "active_error": 0,
+    "driver_owner": 0,
+    "require_pin": false,
+    "service_authentication_sent": false
+  },
+  "remaining_limits": "The installed counter-load correction has not yet been checked in newly saved telemetry. Sustained acquisition, autonomous authenticated delivery, app import, outages, retention and field operation remain unqualified. All five full acceptance criteria are unpassed.",
+  "next": "Owner recharge, then the fixed read-only collector/backend/TLS inspection and double-read of newly saved logs. No further firmware change is chosen before those observations."
+}

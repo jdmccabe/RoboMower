@@ -1,0 +1,168 @@
+{
+  "status": "GROWTH_SCHEDULE_ADJUSTMENT_PC_VERIFIED",
+  "scope": "Save a peak-growth schedule per mower and work area, preview a forecast-scaled schedule, and apply it through the ordinary recurring calendar editor.",
+  "parent_commit": "912e3d95a050e07837dc8a115c249d57b96151b5",
+  "checks": {
+    "baseline_backend_module_absent": true,
+    "baseline_browser_editor_absent": true,
+    "focused_backend_tests_passed": 7,
+    "backend_tests_passed": 245,
+    "frontend_tests_passed": 129,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "reference_persists_without_compounding": true,
+    "peak_and_zero_forecast_cases": true,
+    "missing_or_wrong_unit_forecast_rejected": true,
+    "profile_scope_and_revision_checked": true,
+    "revision_change_during_forecast_rejected": true,
+    "save_uses_fixed_work_area_calendar_route": true,
+    "default_store_redirected_to_fixture": true,
+    "external_backend_socket_connections_blocked": true,
+    "owner_archive_sha256_unchanged": true
+  },
+  "sources": {
+    "growth_index": "https://paceturf.org/guidelines/growth-potential/",
+    "forecast_api": "https://open-meteo.com/en/docs",
+    "calendar_api": "https://docs.developer.husqvarnagroup.cloud/automower-connect-api/swagger.yml",
+    "calendar_api_sha256": "401ad1a3cefadadf934403d349388e3e0b5c7283e132eb5bbb9594ff0cf28043"
+  },
+  "provider_sample": {
+    "scope": "One public example point. No owner data was used.",
+    "status": 200,
+    "offset": 0,
+    "units": {
+      "time": "unixtime",
+      "temperature_2m_mean": "\u00c2\u00b0C"
+    },
+    "days": 7,
+    "spacing": [
+      86400
+    ],
+    "values": 7,
+    "starts_at_current_utc_day": true
+  },
+  "isolated_browser": {
+    "scope": "Synthetic mower account and forecast responses. External browser requests blocked.",
+    "widths": [
+      390,
+      1440
+    ],
+    "results": {
+      "growth-rules": {
+        "scope": "isolated browser fixtures",
+        "forecastPointPrefilled": true,
+        "profileSaveLocal": true,
+        "previewReadOnly": true,
+        "rejectsChangedDraft": true,
+        "stagesBeforeExplicitSave": true,
+        "scopeAndFingerprintVerified": true,
+        "peakRestoredLocally": true,
+        "otherAreaIsolated": true,
+        "mobileOverflow": false,
+        "simulatedCalendarWrites": 1
+      },
+      "mowing-time": {
+        "scope": "isolated browser fixtures",
+        "registeredAreaM2": 900,
+        "recordedWeeklyMinutes": 140,
+        "estimatedRemainingMinutes": 98,
+        "avoidedOtherArea": true,
+        "stagedBeforeExplicitSave": true,
+        "scopedSave": true,
+        "mismatchedRegistrationRejected": true,
+        "measurementFallback": true,
+        "invalidAvailabilityBlocked": true,
+        "mobileOverflow": false
+      },
+      "editors": {
+        "scope": "synthetic browser; no actual mower changes",
+        "calendarCopyAddRemove": true,
+        "overnightDurationPreserved": true,
+        "areaScopePreserved": true,
+        "partialAreaSettings": true,
+        "headlightSettings": true,
+        "expectedValuesIncluded": true,
+        "mobileOverflow": false
+      },
+      "weather-rules": {
+        "scope": "isolated browser fixtures",
+        "disabledByDefault": true,
+        "approximatePointValidated": true,
+        "previewDoesNotSave": true,
+        "optInAndDisable": true,
+        "savedRuleReloaded": true,
+        "forecastReasonInActivity": true,
+        "blockedReasonVisible": true,
+        "mobileOverflow": false,
+        "mowerWrites": 0
+      },
+      "schedule-events": {
+        "scope": "isolated browser fixtures",
+        "invalidWindowBlocked": true,
+        "reviewReadOnly": true,
+        "scheduledWhileMowerOffline": true,
+        "timedAndManualPolicies": true,
+        "latePolicyReviewed": true,
+        "cancelSurvivedReload": true,
+        "uncertainOutcomeVisible": true,
+        "statusCheckDidNotSend": true,
+        "mobileOverflow": false,
+        "localChanges": 3
+      }
+    }
+  },
+  "limits": {
+    "owner_mower_contacted": false,
+    "owner_cloud_requests": 0,
+    "owner_service_started": false,
+    "owner_profile_changed": false,
+    "owner_calendar_write_verified": false,
+    "growth_model_inputs": "Seven daily forecast mean temperatures and the selected grass type.",
+    "apply_mode": "Owner-reviewed recurring calendar save. Future forecasts require another review."
+  },
+  "isolated_build_index_sha256": "9969e0216b55dd2a006015dd098cb7625cb5f8ad95edbaa77e1e471db90caac3",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-JKEApvWn.js": "07107b94039a25234f111f7ca32c4693b28428fc64323b4531c8f1dd14a08c97",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-B1vaYoC0.js": "3db99f0c9942c60a3e7f174d646d2364a314f45ca03d8c2d9607fe250f965791",
+    "DeadReckoningPanel-CcPG6PfY.js": "21cac6dcf663c19437accaa6f100b3e4faa82ae43950e10e7e5bedd98c4f4ffa",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-DNou2bUp.js": "3221e35f3f224791e11af5c7fd581faf0f66a9e2e59be18ae78e23e1bd264a07",
+    "index-C57I1mgw.css": "4a5f33e46f0e21114f72fafd1542251fe807b0edfbcf6db5c198b372991dfe36",
+    "index-D0QtPG3o.js": "5c10972be400daf404b1cc3dfe6908039110c3f37123dbcad21cc7eaa5386381",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingTimeSuggestion-GWoqmGFU.js": "848626f2b6b364035e9381d5fef7feedd554bbee350f647a41e65dcd826a8cfc",
+    "RecoveryDryRun-CRVl4A9N.js": "76c6626da94ca68eb8b2d9f8420f0dde980e2a99fd0a01a580ce56289ca1ea36",
+    "RecoveryReference-BIPiVCNw.js": "651739b146453fdf1be0775896c70aca12f6fef8a2102eb9e03c0ed2aac58ba5",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "TelemetryHistory-BmQFSHzN.js": "b93d86f8971884b792a95e55f70659e8f9edf23a11e478312abcb0b6795bab79",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "WeatherRulesPanel-BUci3vFI.js": "1bdc3017c334348fc54e0b90fd84ba5fb19ad9cfffacbded5e8510ed7821ebfa"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "a00d195a8ab0ae9f1ff8b0197256c0e0226e009fdc9925d880dacf8e5bf96fbc",
+    "app/scripts/growth-rules-browser-smoke.js": "c5728bf39a53855485c04257c19ce6c0af527f40fa1bc1ab74f621aa5641c077",
+    "app/server/growth_rules.py": "2bf34a01f2a26754979369d833cf890404052a49b15d7512642295aa5831e527",
+    "app/server/main.py": "db4d90c154d4c119eae87bb00dc58ebbba95413301272604c55f0cb572d7c732",
+    "app/server/service.py": "ea0c4412813358a4385abe2c0ba663a274d1bae5bacf21598d3e7975839e58d5",
+    "app/server/store.py": "4f11d77c90d6ed8fcc0bfaaf40a33a92b5b490e75a9cf6614052ba3e13746697",
+    "app/server/test_growth_rules.py": "73ec7873d72642d315f0b7b128d0583115772db0fd0d82f9416c30814d8cd4dc",
+    "app/server/weather_rules.py": "84c0578f2df25f67dbe730005b65b9664f1defe9fefd77afbe647e5c7d3a50c4",
+    "app/src/GrowthSchedule.tsx": "6d895d70ff4e96a34eb0e306a77b2de1e876805c19311863ba84a2000d9993b3",
+    "app/src/SchedulePage.tsx": "238d61a5502ac94dd03fc64a1735fefc213b363eb205c9b53a4da0b489656218",
+    "app/src/WeatherRulesPanel.tsx": "b831a489f362153b73206eb2712568e55f4a66cb03e564f92d2d9482ec06b93d",
+    "app/src/editors.css": "5e362564a979ce309ad3352471f27e6b30bdb9020a269050604dfb5d1edb086f",
+    "docs/440IQ_APP_CONTROLS.md": "b637826af65f9f7c7ad338ef3df626ca94c321a34c37aedbc4a43358b76655e8",
+    "docs/440IQ_APP_FEATURES.md": "2cba6e691ca8a72ac9d8b2454aa51d89f054e980dbd785c5f050bc85e417aa9c"
+  }
+}

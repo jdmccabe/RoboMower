@@ -1,0 +1,180 @@
+{
+  "status": "PHYSICAL_COLLECTOR_STATUS_READ_VERIFIED_EXACT_BASELINE_RESTORED",
+  "client_local_date": "2026-11-05",
+  "firmware_version": "40.16_Main-App-P21NA_112.3",
+  "setup": {
+    "assembled": true,
+    "pico_detached": true,
+    "motion_requests": 0
+  },
+  "delivery": {
+    "result_sha256": "18a970afebb705254a27f2f229f2bf32877f9a15ac74aadca6acc2f346e8b7a4",
+    "transport": "Bluetooth",
+    "battery_percent": 83,
+    "native_state": 2,
+    "baseline_fingerprints": 128,
+    "closed_and_verified_files": 4,
+    "verified_bytes": 532992,
+    "final_service_login_level": 0
+  },
+  "diagnostic": {
+    "result_sha256": "ba902dd142ceb1275ca3158bfafec1b89ca50a1d8bdf3af67c9db3c1194053be",
+    "activation_claim_sha256": "f55fd07df84cbba3e18dd74f4fadb1d2e9385bb096f84d1a07ce4acf01b28e19",
+    "before_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "after_image_sha256": "4b0a7be3b990f2a3fe9df521227c14e17976706793e2bda6deb337df3adf1d05",
+    "before_fingerprints": 128,
+    "after_fingerprints": 128,
+    "stage_requests": 1,
+    "restart_requests": 1,
+    "retirement_requests": 1,
+    "retirement_acknowledged": true,
+    "final_service_login_level": 0,
+    "stable_version_checks": 12,
+    "main_start_markers": 2,
+    "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+    "native_post_state": 2,
+    "native_post_error": 0,
+    "operator_pin_requests": 0,
+    "local_operator_flags": [
+      0,
+      0,
+      1
+    ],
+    "safety_pin_trust_flags": [
+      0,
+      0,
+      0
+    ]
+  },
+  "postcheck_review": {
+    "initial_stop_sha256": "4a673e7ead9f393878d8d54b86de0c366a9b75aa3a9e1f8dc2a67d2ab0ab91bf",
+    "independent_public_read_sha256": "abec40904663355e3c1c4c831de1c8b0a420fc230ee65c6047dfdbd69d3debb6",
+    "continuation_plan_sha256": "e75cfccaf8b5178ff2fbb6395350118e23097a29a0a058558c18a2cd9e9bfd97",
+    "adapter_seal": {
+      "source_sha256": "7f8bb5adb5b0da9fdfd0e5823bb5a626b04c4e12527306aa221552a10e68b559",
+      "test_source_sha256": "8efd08f3152c8e6f4d97879ed9c26a029f445fbc5b1265b78ef2c7f4aa338ee2",
+      "checks_sha256": "7babe00de75a943fbe5464249732f4f10819f2fce80c1087eeb5f1fb33b9bea9",
+      "initial_stop_sha256": "4a673e7ead9f393878d8d54b86de0c366a9b75aa3a9e1f8dc2a67d2ab0ab91bf",
+      "independent_read_sha256": "abec40904663355e3c1c4c831de1c8b0a420fc230ee65c6047dfdbd69d3debb6"
+    },
+    "checks_passed": 3,
+    "initial_failure": "Post-boot zero-local-operator assertion after a manual keypad entry.",
+    "owner_observation": "Paused after diagnostic boot. Owner pressed STOP and entered PIN, then saw home screen.",
+    "diagnostic_activation_preceded_local_pin_entry": true,
+    "independent_public_read": {
+      "fingerprints": 128,
+      "local_operator": 1,
+      "require_pin": 0,
+      "safety_pin_trust": 0,
+      "session_login": 0
+    },
+    "additional_stage_or_restart_requests": 0
+  },
+  "management": {
+    "result_sha256": "056cf1e3c51abe80f9de958a83182d6eafdf3dcea855c2288ef49c3ae051c0b3",
+    "verified_diagnostic_fingerprints": 128,
+    "successful_getters": 12,
+    "available": true,
+    "enabled": true,
+    "reported_channel_count": 2,
+    "maximum_channel_count": 10,
+    "internal_signature_check_enabled": true,
+    "internal_channel_locked": true,
+    "generic_channels": {
+      "8": {
+        "internal": false,
+        "used": false,
+        "state": "idle"
+      },
+      "9": {
+        "internal": false,
+        "used": false,
+        "state": "idle"
+      }
+    },
+    "volume": {
+      "total": 14246193,
+      "used": 3442023,
+      "blocks": 448,
+      "free_blocks": 277,
+      "allocated_pages": 6789,
+      "deleted_pages": 4261,
+      "retval": 0
+    },
+    "final_service_login_level": 0
+  },
+  "restore": {
+    "result_sha256": "0cf0cb66b630f2bbd59ae0af2966384ac91b94e152d0e146eedc487ab281ab9f",
+    "activation_claim_sha256": "1a8ebc48cccb99b0da921a8cb9ca26a526cd72c8dad2b0a7ad08d2e374c21bd8",
+    "before_image_sha256": "4b0a7be3b990f2a3fe9df521227c14e17976706793e2bda6deb337df3adf1d05",
+    "after_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "before_fingerprints": 128,
+    "after_fingerprints": 128,
+    "stage_requests": 1,
+    "restart_requests": 1,
+    "retirement_requests": 1,
+    "retirement_acknowledged": true,
+    "final_service_login_level": 0,
+    "stable_version_checks": 12,
+    "main_start_markers": 2,
+    "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+    "native_post_state": 2,
+    "native_post_error": 0,
+    "operator_pin_requests": 0,
+    "local_operator_flags": [
+      0,
+      0,
+      0
+    ],
+    "safety_pin_trust_flags": [
+      0,
+      0,
+      0
+    ]
+  },
+  "physical_scope": {
+    "collector_setting_changes": 0,
+    "acquisitions_started": 0,
+    "four_signed_source_files_retained": true,
+    "current_main_image": "exact owner-enabled baseline",
+    "post_restore_screen": "not separately observed",
+    "unattended_wifi_upload_qualified": false,
+    "continuous_sampling_qualified": false
+  },
+  "next_gate": "Trace the native config-file binding and qualify one finite sensor-only profile for unused channel 8, with runtime heap, file timing, and exact cleanup checked before a mowing run.",
+  "next_binding_static_trace": {
+    "image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+    "windows": {
+      "set_channel_cfg_handler": {
+        "address": "0x8198b08",
+        "bytes": 136,
+        "sha256": "7e4eee2a856831ccf306e82fd62d4f47fb663eafffbef19a8af15a125e8bcaa2"
+      },
+      "basepath_to_first_chain": {
+        "address": "0x80b6dc6",
+        "bytes": 20,
+        "sha256": "fa5672652b840493ca8c3ff502f30ba985a99bf48a395644051fb573bef90b58"
+      },
+      "settings_save_loop": {
+        "address": "0x80b6eec",
+        "bytes": 136,
+        "sha256": "b4da2e4c576adf1d9aa64322f4e3a1e5e79c055654c6147c4e805a4e1f221047"
+      },
+      "path_and_signature_formatter": {
+        "address": "0x80e6d1c",
+        "bytes": 104,
+        "sha256": "01b6fd7cdaf2012c743d2ea3f43b4525a6fc78f77e46ebaf349e87dd541d6894"
+      },
+      "command_file_check": {
+        "address": "0x80b70fc",
+        "bytes": 196,
+        "sha256": "97e29a99afc1d4f91b0e6da07b419d1027fe943b1d41f1be45c38a9027c8a7ea"
+      }
+    },
+    "candidate_slot": 8,
+    "setter_scope": "One chain parameter change followed by a save loop over 12 settings records in group 0x292.",
+    "file_binding": "Base path in first chain becomes .jbor. Internal channels with signature checking enabled enter the .sig branch.",
+    "qualification": "Static only. Isolated formatter did not pass the emulator scratch-write guard. Loader timing, persistence, effects on other slots, and cleanup remain unqualified."
+  }
+}

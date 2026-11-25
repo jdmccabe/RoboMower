@@ -1,0 +1,91 @@
+{
+  "status": "PUBLIC_SPOT_SENSITIVITY_WRITE_RESTORE_VERIFIED",
+  "scope": "Exact dormant configuration test on the owner Main 112.3 mower; general app editing and mowing effects remain pending.",
+  "parent_commit": "df5d2fbce6ffa4eb6b3336f7aafe27ea3b1be60b",
+  "checks": {
+    "offline_tests_passed": 4,
+    "initial_missing_module_regression_recorded": true,
+    "public_permissions_inputs_outputs_widths_units_and_enum_values_checked_against_original_metadata": true,
+    "identity_stopped_disabled_availability_expected_value_and_age_guards_tested": true,
+    "one_shot_apply_and_restore_tested": true,
+    "current_transaction_ids_distinct": true,
+    "other_setters_login_and_update_requests_rejected": true,
+    "default_mode_offline": true,
+    "capture_deadline_seconds": 60,
+    "preflight_max_age_seconds": 5,
+    "automatic_setter_retries": 0
+  },
+  "owner_live_test": {
+    "started_at": "2026-11-11T03:55:13.712766+00:00",
+    "scope": "One exact public dormant sensitivity 2 -> 3 -> 2 test, with fresh Stopped/disabled gates.",
+    "status": "PUBLIC_SPOT_SENSITIVITY_WRITE_RESTORE_VERIFIED",
+    "identity_verified": true,
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "setters": [
+      {
+        "transaction_id": 5,
+        "argument": "03"
+      },
+      {
+        "transaction_id": 8,
+        "argument": "02"
+      }
+    ],
+    "observations": [
+      {
+        "phase": "before",
+        "mower_state": 2,
+        "spot": {
+          "enabled": false,
+          "sensitivity": 2,
+          "available": true
+        }
+      },
+      {
+        "phase": "after_apply",
+        "mower_state": 2,
+        "spot": {
+          "enabled": false,
+          "sensitivity": 3,
+          "available": true
+        }
+      },
+      {
+        "phase": "after_restore",
+        "mower_state": 2,
+        "spot": {
+          "enabled": false,
+          "sensitivity": 2,
+          "available": true
+        }
+      }
+    ],
+    "apply_result": 0,
+    "restore_result": 0,
+    "operator_pin_used": false,
+    "authentication_requests": 0,
+    "motion_requests": 0,
+    "raw_capture_sha256": "a1db5d6ea89c5be57ba63a3f8ada95979a49c67e418996a69a92bbbdaf980598",
+    "reader_sha256": "576135fab4153f6410b1be072cdcd88726566d0a5b949462ef86cb34d12eb486",
+    "captured_at": "2026-11-11T03:55:13.966617+00:00",
+    "finished_at": "2026-11-11T03:55:21.323275+00:00",
+    "last_phase": "restore_sent",
+    "error": null,
+    "new_raw_captures": 1,
+    "observation_database_unchanged": true
+  },
+  "limits": [
+    "General app write endpoint is not implemented yet.",
+    "Only Medium -> High -> Medium was executed.",
+    "Automatic spot cutting stayed disabled; actual mowing effects and reboot persistence remain unrun.",
+    "Other methods, owner-operator login and stock firmware on other mowers remain unrun.",
+    "The current whole firmware image was not read back in this test.",
+    "The original start lockup remains unresolved."
+  ],
+  "source_sha256": {
+    "firmware-research/spot_sensitivity_probe.py": "576135fab4153f6410b1be072cdcd88726566d0a5b949462ef86cb34d12eb486",
+    "firmware-research/spot_sensitivity_test_schema.json": "6e813a6cd3f0e82c715c8447b445af5320a7839a06c7abe8d66ff2837c767916",
+    "firmware-research/test_spot_sensitivity_probe.py": "965c5ebc16b6407cc9bb5315006fe2621e4dd7093bd05aba0b17bedfb351c217",
+    "docs/440IQ_NATIVE_SETTINGS.md": "4031103f2fb4aa212a86afd4b8f3fea54fbe618a2e977392803e102809c5fd59"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-11-10T17:05:44.265133+00:00",
+  "scope": "PC rule draft persistence and simulation, with read-only replay of saved owner reports.",
+  "parent_commit": "a9e3b76",
+  "source_sha256": {
+    "app/feature-catalogue.json": "32923e0e139826c1bbee2eca919c99e0c22e146c5e75235689566de111f30c98",
+    "app/scripts/recovery-dry-run-browser-smoke.js": "fe23e70cd04a5eafe5c606bf3dac11eed643fdc47be249dfe8c7f94fc4b0de0f",
+    "app/server/main.py": "5091cfe824f435d55b4231c06f8549abb35c2399c22d2f6f278febd1555e1661",
+    "app/server/recovery_drafts.py": "66256493551e70e041bd35faa79305b3dee891a94834d04c3aeab36315e332e1",
+    "app/server/service.py": "1f6069a33ddfccddfcac7fddd9aa2d58611a7353aadf45a1d0e1c28488738db8",
+    "app/server/store.py": "d951e67f856fe4d7fb5965285e569daca5c2f16e7e1c92fcbf87a1fc0da93c88",
+    "app/server/test_recovery_drafts.py": "1f690f515df6faa1eaef667bf58b1112f835398b185f95ea96c5355a9a87f392",
+    "app/src/RecoveryDryRun.tsx": "5acee69b702bad90429e0dddc9b3763f7b14a5fc91f3128ada0b5913c52159fe",
+    "app/src/RecoveryRuleDrafts.tsx": "ddc9c33a8dac9b356ff3aa934ec5c3ecac9f5ec5820ad30b510cf24b162db79f",
+    "app/src/recoveryPreview.ts": "653534af19c00bd1f310ab3d297b48d334eb9495dd7ef3deb4b0bf8aab39fbde",
+    "app/tests/recoveryPreview.test.ts": "315969688e286de05bfaa8272e183ba17f8079c4c9acea123819760a745001fe",
+    "docs/440IQ_APP_FEATURES.md": "74433e822aea8d4fe86acdde78410c6cbf6c5e4a7f6e55d5a10188e47aef18ff",
+    "docs/440IQ_FEATURE_ROADMAP.md": "32da27353164e844fbc4e827f34f1d0eaa0a4ebe40c88c1b629e797fe27d396f",
+    "docs/440IQ_MANUAL_ACTION_AND_RECOVERY.md": "065590056b79feaa9961572dd466036008f107da8cc4cb9c173acad9933ed8eb"
+  },
+  "isolated_browser_panel_sha256": "585694ad445eb69536c02cf8d177f16666969ac626e0867a5f8a660791b55c9d",
+  "checks": {
+    "prechange_editor_and_rule_model_absent": true,
+    "zero_code_regressions_failed_before_stop_state_gate": true,
+    "backend_tests_passed": 181,
+    "frontend_tests_passed": 80,
+    "frontend_lint_passed": true,
+    "isolated_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "draft_survives_service_reopen": true,
+    "draft_selection_bound_to_current_mower_and_source": true,
+    "stale_update_and_delete_rejected": true,
+    "motion_and_enable_fields_rejected": true,
+    "zero_code_acknowledgement_rejected": true,
+    "saved_report_prior_attempts_remain_unknown": true,
+    "exact_battery_freshness_and_expiry_boundaries": true
+  },
+  "browser": {
+    "viewport_widths": [
+      1440,
+      390
+    ],
+    "general_dry_run_preserved": true,
+    "unsaved_draft_preview": true,
+    "threshold_checked": true,
+    "save_reload_delete_and_expiry": true,
+    "current_and_saved_report_previews": true,
+    "stopped_notice_on_saved_fixture": true,
+    "earlier_acknowledgement_blocks_current_rule": true,
+    "local_draft_writes": 2,
+    "mower_command_writes": 0,
+    "mobile_overflow": false
+  },
+  "owner_archive_read_only": {
+    "saved_observation": {
+      "state": "PAUSED",
+      "error_code": 0,
+      "source": "pass",
+      "trigger": "blocked",
+      "decision": "skipped"
+    },
+    "park_activity": [
+      {
+        "state": "IN_OPERATION",
+        "error_code": 0,
+        "source": "pending",
+        "trigger": "blocked",
+        "decision": "skipped"
+      },
+      {
+        "state": "STOPPED",
+        "error_code": 0,
+        "source": "pending",
+        "trigger": "pass",
+        "decision": "needs_evidence"
+      }
+    ],
+    "limitation": "The activity transition records omit the per-report connection state. The preview kept it unknown."
+  },
+  "live": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "rule_execution_qualified": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false
+  }
+}

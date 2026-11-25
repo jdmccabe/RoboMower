@@ -1,0 +1,181 @@
+{
+  "date_utc": "2026-11-11T07:05:20.471571+00:00",
+  "scope": "Software qualification of the fixed public security/name/clock reader, cache, API and responsive panel. Actual mower execution is unrun.",
+  "parent_commit": "5aca2befbd65137ef65806d1d8b511a9069baf7e",
+  "acceptance": {
+    "settings_route": "Settings & security / Mower security and clock",
+    "public_getters": 9,
+    "reported_fields": 21,
+    "mower_version": "40.16_Main-App-P21NA_112.3",
+    "schema_sha256": "040f3d0949cfcb3dc5c6eda880a4955ebe8bca73393849d9db2190dd514dc0db",
+    "read_only": true,
+    "cached_get_is_passive": true,
+    "pc_read_is_explicit": true,
+    "phone_cached_get_only": true,
+    "identity_and_schema_bound": true,
+    "shared_nearby_lock": true,
+    "failed_read_preserves_cache": true,
+    "older_capture_cannot_replace_newer": true,
+    "utf16_code_units": 21,
+    "utf16_width_bytes": 42,
+    "unicode_and_surrogate_pairs_preserved": true,
+    "empty_name_distinct_from_failed_getter": true,
+    "geo_coordinate_divisor": 10000000,
+    "state_zero": "inside",
+    "status_zero": "outside",
+    "radius_units_from_typed_getter_only": true,
+    "clock_zero_retained": true,
+    "clock_timezone": "unverified",
+    "invalid_ranges_and_unknown_enums_visible": true,
+    "pc_capture_clock_separate_from_device_clock": true,
+    "no_security_setters_or_security_code_query": true
+  },
+  "verification": {
+    "initial_firmware_red": "test_capture_security could not import the absent capture_security module",
+    "initial_backend_red": "test_security_settings could not import the absent security_settings module",
+    "firmware_unittests": {
+      "command": "python -B -m unittest discover -s firmware-research -p test_capture_security.py -v",
+      "passed": 7,
+      "scope": "Offline metadata/codec/allowlist plus fake wire and wrong-identity closure"
+    },
+    "metadata_audit": {
+      "command": "python -B firmware-research/capture_security.py --check-model",
+      "passed": true,
+      "private_inputs_match": true
+    },
+    "backend_full": {
+      "command": "guarded unittest discover under app/server, isolated import Store, loopback-only socket connect",
+      "passed": 318,
+      "owner_observation_archive_sha256_unchanged": true
+    },
+    "frontend": {
+      "command": "npm test",
+      "passed": 129
+    },
+    "build": {
+      "command": "npm run build -- --outDir private/test-workspaces/security-20261111-final-dist",
+      "passed": true,
+      "existing_chunk_size_warning": true
+    },
+    "lint": {
+      "command": "npm run lint",
+      "passed": true
+    },
+    "feature_document": {
+      "command": "python app/scripts/feature-docs.py --check",
+      "passed": true,
+      "screens": 12,
+      "features": 108
+    },
+    "browser_smokes": {
+      "passed": [
+        "security",
+        "operator-settings",
+        "native-spot-edit",
+        "native-settings",
+        "health",
+        "firmware-inventory",
+        "commands",
+        "connection",
+        "editors"
+      ],
+      "all_page_requests_intercepted": true,
+      "security_simulated_reads": 3,
+      "security_fields": 21,
+      "phone_width": 390,
+      "mobile_overflow": false,
+      "browser_page_errors": 0,
+      "security_edit_controls": 0,
+      "unexpected_requests": 0,
+      "screenshots_visually_inspected": [
+        "app/private/test-workspaces/security-20261111-desktop.png",
+        "app/private/test-workspaces/security-20261111-phone.png"
+      ]
+    }
+  },
+  "physical": {
+    "mower_contacted": false,
+    "owner_pin_submitted": false,
+    "actual_owner_report": "unrun",
+    "security_changes": "unrun",
+    "device_clock_timezone": "unknown",
+    "android_device_test": "unrun"
+  },
+  "catalogue": {
+    "ready": 65,
+    "planned": 10,
+    "research": 33,
+    "total": 108,
+    "security_general_settings_stay_research_with_partial_implementation_details": true
+  },
+  "launcher": {
+    "candidate": "app/private/test-workspaces/security-20261111-final-dist",
+    "service_start_authorized_for_this_qualification": false,
+    "service_started": false,
+    "promotion": "Verified bundle may be copied only while service is stopped; preserve rollback."
+  },
+  "source_sha256": {
+    "app/README.md": "ee19d291996e6c7431b17cd8c3d0a54a6873450c157bbdb406ce6ee5fbb6b86a",
+    "app/feature-catalogue.json": "693e0b66205eac9f8713126f0d02c11c793b73a402967654a017611956b78667",
+    "app/scripts/security-browser-smoke.js": "87d660fc421e598e96dda4278964d8388ec096130d959ec6896b79d53c0568a1",
+    "app/server/main.py": "71d1d8dc4e16d34167263f2ca625c1d42d12a97c539868be92c310616425c20a",
+    "app/server/map_locations.py": "ecd4b8b95f56325abbcb1cb12f75dfc32088f0bd4bf232bca859f814876746aa",
+    "app/server/phone_access.py": "c5f9debbd1b57d86cc580220cc90444f47b9a803f54744da9e91f0d1e1b235ea",
+    "app/server/security_settings.py": "2deb089dd90b54a0248cedac9e73bebabee02b7513395159ee3fc54bafea6d50",
+    "app/server/service.py": "95e0941bfdc09b3c2efdb9b785e5efee9199345c3c3d3b5bdef3d5694f6a35e5",
+    "app/server/test_phone_access.py": "82881ed0ff98bc99b13b5fa97fc6b5e25e88c10b1c40cc3881f7c6a1f0052235",
+    "app/server/test_security_settings.py": "140784e70f9beb5fd095fa6368501d2c1c892bcb356d1afa301d52ac03003798",
+    "app/src/RoboApp.tsx": "9051a5a75416eb57e80394181957ac16e698159460f9430aceca938ddb4a1204",
+    "app/src/SecurityPanel.tsx": "a0b8a3573866f09734a0b09c6dc45e0d861efdbe17ef9149ffa7e09eb10161b0",
+    "app/src/api.ts": "87a4c88e5f2fe7435e3089b42abc14ce86d31ac95a0336a885b08cefce2a2f08",
+    "app/src/types.ts": "129c4f44918de8cd1ebd425a67eb77b6ea7b71419db6449084a7af1e914e85a5",
+    "docs/440IQ_APP_FEATURES.md": "f4712fc8811b692e3ca0333caaaabc61baa7e58cada0071fe19c1cbc8ef9743e",
+    "docs/440IQ_APP_SECURITY.md": "1e2290e7995a7b16f973abb3f4bd9b833c6ddd49f8e1a9c0a95d70ca148c49da",
+    "firmware-research/capture_security.py": "c41ce9f3e5bf1809083156bd6e3c167957071bf67e596a69e9c085744e91e069",
+    "firmware-research/security_schema.json": "040f3d0949cfcb3dc5c6eda880a4955ebe8bca73393849d9db2190dd514dc0db",
+    "firmware-research/test_capture_security.py": "c98201451170bf74464cfd0a29592c35579a9a219583a7cc4ff5494dbdff8da9"
+  },
+  "isolated_build_index_sha256": "40048dfc4b6d4c1738896acb18c4aaede44a7b2a248dd5d0569e262428d070d1",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-Dxen5JnJ.js": "573bc47c0e4896f3f05f0b414869e224f1133dad62221c38a2f7520fddd413f0",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-DEB_td3I.js": "375cd4f41a735ca5316c6b4805bc4b59b1f7f290cf870e84dab9f57fefa043a0",
+    "DeadReckoningPanel-DdC2L_Ft.js": "4b3ae248c51caa37da72b91f3eb850d2e2b72521b86864200870e8473824467f",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-5NzKOILE.js": "9a495a7261d811b1ee078d5c714e28eb494921409db1c145a60532bc04b9dbc4",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-CFPEWTKb.js": "9de3155cfcb7f73cd4198116e9b6238c07f689ce6730bcad969e52d0cff59179",
+    "HealthPanel-Bt85BPi_.js": "ef5803771abe3d8cfd385cec7573fd61d57c30432de25d98acbb36200181664e",
+    "index-B6Z9x8Q-.css": "9ec0b204e39e5932cab4649cda4023b4ba07ffa663d398b94d36f972896f4855",
+    "index-qirXcHkX.js": "0d0c9999357776754276113d897f6df2f0c3fd24b87452a40375bd84c547ffcf",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-Byb4VyGS.js": "cce7d5c3afb11c45246040f02bd16006e94075ad0948c8a6b71e273f7f6e92f2",
+    "MowingTimeSuggestion-BmpEz1pG.js": "de09ddc76cc34501838f0d844cb997634457d01102753bba1eeda87d1f00782d",
+    "NativeSettingsPanel-TsNuak_r.js": "08505d0b2c2188b553f445a27f65baab2fa4fe58ea2a60c3784f1d8f26a35f47",
+    "PhoneAccessPanel-D4BrJkrn.js": "c290a3ded5f2e43be3e0e51a543567cb900a3b720988a9517125e55af0fb049a",
+    "RecoveryDryRun-DPrJqEF1.js": "f65943ef8ce543a3bf5240e8f9285e4fe7e3b04466d4a25dc1111daadba1d473",
+    "RecoveryReference-TCZTv_2O.js": "6f6ee3e3a2572d0a2695a1771915648fa4076984c8e68f7a4659ebe888425d17",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "SecurityPanel-AiTQUjy8.js": "d53e75a9ee983bb599fb41b969bd66d997ab5bccdf4cf7e24e86700d5203139c",
+    "StartRequirementsPanel-C6gRYJyu.js": "cfaa71b9206aa40fc25bf6570ea1f428da9f25b9a07fc8431e3fd30347f5391f",
+    "TelemetryHistory-CGCDvlmA.js": "27df13e744b84fec88d029407e078c0d481e021b6772ff33f3ee6d1db636a80e",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "useNearbyReport-DflyXPGD.js": "c5959fbbd6c1d392ef22bddcc3dc78043226ff19aa9104edf3da6ece0b02a6ab",
+    "WeatherRulesPanel-C7sB5Kf2.js": "acfff20a811fd91b294fcd59683df2603cacfe694e46083c551535aaa736d88f"
+  },
+  "isolated_build_other_sha256": {
+    "icon-192.png": "5bc42cab3efae0c0b80f9c81d449b068581505bf5b06df968ebedd5c0c56786f",
+    "icon-512.png": "5c3d35a6fa855983dd19a3bf8c8b90bb4c59dcbd65940145cdb16a6da9915bf4",
+    "icon.svg": "fc4a4d6d00f10c48b7654d57b767f05d8dfa2b4b669e7fbc880313c8af9c6d9f",
+    "manifest.webmanifest": "46271f6a9dc9fce72cea9bb4c652713a7dce371f881d3887d098436259cddfc0",
+    "offline.html": "406ffab30fab8c07b44d9887ef657f6e47f6a7984930ccb2aef1fa056706442c",
+    "sw.js": "3b72c49a4526ccbe13b8932e5b76914225aba2d868a7a544707955f1e9f85d86"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "STATIONARY_TERRAIN_MAP_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T13:15:27.902680+00:00",
+  "source_sha256": {
+    "app/server/terrain.py": "55b05d51823da7b880851e5bf6980d1f775d10db4065f79bb6207712560cb5c2",
+    "app/server/test_terrain.py": "fab2d1d945e00aeb40aa7789d9a4777585d3e0d81e5d57b491af2527e31db8d6",
+    "app/src/TerrainSurvey.tsx": "d559d286fc8c5f1a1a9c1257721d6e65147d77fa8e9224d0ee86a29cd1f3365e",
+    "app/src/useTerrainSurvey.ts": "cb452533c0d39c7ff5f76aebf0fdbaf764d2c7ccbe4cd431dd279511fa1aac13"
+  },
+  "cell_size_mm": 1000,
+  "checks": {
+    "stopped_reference_fit_and_repeat": true,
+    "moving_missing_and_unreliable_samples_excluded": true,
+    "both_position_accuracy_estimates_inside_one_cell": true,
+    "conflicting_readings_remain_unknown": true,
+    "same_origin_map_edit_retains_cells_after_registration": true,
+    "changed_origin_hides_old_cells": true,
+    "calibration_survives_pc_database_reopen": true,
+    "backend_tests_passed": 151,
+    "frontend_tests_passed": 21,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "unready_imu_excluded": true
+  },
+  "browser_loopback_fixture": {
+    "real_api": true,
+    "known_reference_deg": 10,
+    "verified_fixture_cell_slope_deg": 6,
+    "repeat_heading_cell_and_conflict_rendered": true,
+    "toggle_and_phone_reload_passed": true,
+    "local_calibration_writes": 1,
+    "mower_commands": 0,
+    "hardware_contacted": false
+  },
+  "owner_pc_archive_at_check": {
+    "native_sensor_captures": 0,
+    "terrain_calibrations": 0
+  },
+  "limits": {
+    "owner_service_restarted": false,
+    "physical_calibration_verified": false,
+    "moving_surveys_qualified": false,
+    "downhill_direction_qualified": false,
+    "routing_integration_verified": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "local_date": "2026-11-19",
+  "status": "PIN_FREE_WIFI_IDENTITY_VERIFIED_OWNED_TRANSFER_CLOSED",
+  "scope": "Historical live identity callback plus independent exact-image postcheck and owned transfer cleanup. Review itself contacted no hardware.",
+  "current_image_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "wifi_identity": {
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "serial_and_peer_verified": true,
+    "operator_pin_requests": 0,
+    "bluetooth_service_authorization_required": true,
+    "tcp_authentication": false,
+    "file_transfer": false,
+    "received_bytes": 119,
+    "sent_bytes": 72,
+    "original_endpoint_restored": true,
+    "public_logout_verified": true
+  },
+  "independent_postcheck": {
+    "image_blocks": 128,
+    "connection_state": [
+      2
+    ],
+    "scope": "Read-only admission allows a connected idle transfer; this is not programming admission."
+  },
+  "owned_cleanup": {
+    "operation": [
+      5296,
+      19
+    ],
+    "name": "Fota.StopTransfer",
+    "acknowledged": true,
+    "connection_samples": [
+      2,
+      0
+    ],
+    "image_blocks_before_authentication": 128,
+    "authentication_attempt_counters_unchanged": true,
+    "public_logout_verified": true,
+    "link_close_verified": true,
+    "firmware_actions": 0,
+    "restart_commands": 0,
+    "pin_requests": 0,
+    "motion_requests": 0,
+    "new_connection_requests": 0
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/post-cleanup-radio-install-20261119/connection/service-version-20261119T143619241900Z/result.json": "26a78a2b6bc250ac4d60b76dc881c77dab644f2db47628a109bf92f29fc70567",
+    "firmware-research/private/post-cleanup-radio-install-20261119/connection/postcheck/qualified-read-only-state/result.json": "2e7f6a73787425c0022d4929be2f6723c41f500c33d332030c1a51594fe1da39",
+    "firmware-research/private/post-cleanup-radio-install-20261119/connection/close-owned-probe/result.json": "6fe517146305d6dbd93fb503645028caf55c025ceb89a2f8914d22c1f5cd9037"
+  },
+  "limits": [
+    "The original probe retains its uncertain result because its immediate final-state check failed; it was not rewritten as passed.",
+    "The independent postcheck verified a connected idle transfer; one separately owned StopTransfer then verified disconnection.",
+    "This does not qualify a new authenticated log transfer, automatic reconnect, continuous mowing logging, unattended upload or Wi-Fi-only firmware management.",
+    "No hardware action is queued at the owner-requested stopping point."
+  ]
+}

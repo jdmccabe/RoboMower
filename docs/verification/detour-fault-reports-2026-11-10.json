@@ -1,0 +1,113 @@
+{
+  "status": "FAULT_REPORT_DETOUR_PC_PREVIEW_VERIFIED",
+  "recorded_utc": "2026-11-10T16:06:40.958681+00:00",
+  "scope": "Opt-in PC detour comparison using the existing saved report filters and registered EPOS frame.",
+  "source_sha256": {
+    "app/feature-catalogue.json": "7bd6c592d9def3e8c55e1e5b336c8347175c7259de6942f1ced322351e3944bf",
+    "app/scripts/fault-map-browser-smoke.js": "9632f79b1b3e72a1b03211943d266ed3300bbfe319ddac3137c64b0ef2e69e84",
+    "app/scripts/feature-docs.py": "938a5ae4c0e456966eb43d45f0daac1b6d11f66a2da9bee4c167820b6759d051",
+    "app/server/fault_map.py": "370bcd7dfde744a82359e9d3b394b7ccd4382d28a5e7c22c6acc6700bf8bd168",
+    "app/server/test_fault_map.py": "65c8e678b6653fefe31a210256774b10b4ac0ec23057cc9220334f876906e5cf",
+    "app/src/DetourPreviewPanel.tsx": "e619223d7babfb17e71a1449fd60adf4c61fb23fe250e59439a24ab9bc408d69",
+    "app/src/FaultReportView.tsx": "cc1499ecf8ecfc41dee778f4a32937265fa42efc49dfb7578076dfeecd822979",
+    "app/src/RoboApp.tsx": "f3576efd8a36ab80b19346238fd1dabdc1cd3de0416646c236e615fa44fe36ea",
+    "app/src/SiteMapView.tsx": "7cc92f77eb9eb224cf50c15cb0046f5c0d99ecfcde1413a937bf4e7a1944ca18",
+    "app/src/detourPreview.ts": "3260d8e4acd88f9e2d4d4109d8994e3c9edb72d9532a4562da179689463da21d",
+    "app/src/detourPreviewWorker.ts": "7be6f74a0baa85d9f3ae6bdb22cd27c1202830eebb61c59ebfc6bee2a74f0f15",
+    "app/src/faultReports.ts": "9d804f031e7589952104cbbf9b322995103627eac40459851f938e2a69bba64d",
+    "app/src/site-map.css": "8b785145120fe07b5817f68ac14b48e298fb0c84a33c2e60d398d4b73c986356",
+    "app/src/types.ts": "d85e1a121179e729030eccaa9e924d8ec1a96413a936f00eef200e90a7ee7833",
+    "app/src/useFaultReports.ts": "65c6baa1d97863b371bcff332812bd64bc9f987820998938a2bb633f2823ee6c",
+    "app/tests/detourPreview.test.ts": "c1594421db9c1ee27009e4a19723f5faf84ce02f24bed08c5d3cb770cdaf0df1",
+    "app/tests/faultReports.test.ts": "211f142dc7a74f4916ec7c136d64de5daef71325c192c6cb791fd9e6e893f392"
+  },
+  "production_worker_sha256": "146bd9f47cc2e0fa2b3d4876b67ca0743761a0ff074216add50598dff5b56091",
+  "checks": {
+    "initial_focused_failures_confirmed_missing_report_routing_and_registration_provenance": true,
+    "backend_tests_passed_desktop_context": 169,
+    "frontend_tests_passed": 68,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 106,
+    "selected_report_geometry_checked_against_whole_segments": true,
+    "conflicting_unlocated_off_map_and_other_categories_excluded": true,
+    "baseline_retained_when_reports_block_detour": true
+  },
+  "combined_synthetic_route": {
+    "status": "detour_found",
+    "clearance_mm": 400,
+    "baseline": {
+      "length_mm": 18000,
+      "nearby_search_cells": 1,
+      "nearby_report_cells": 1,
+      "nearby_steep_cells": 1
+    },
+    "alternative": {
+      "length_mm": 19421,
+      "nearby_search_cells": 0,
+      "nearby_report_cells": 0,
+      "nearby_steep_cells": 0
+    }
+  },
+  "isolated_edge_browser": {
+    "faults": {
+      "scope": "synthetic archived fault reports",
+      "densityCells": true,
+      "mowerClockDateFilter": true,
+      "categoryFilter": true,
+      "unlocatedNotPlotted": true,
+      "individualGPS": true,
+      "registrationGate": true,
+      "oneExplicitMessageRefresh": true,
+      "baseMapUnchanged": true,
+      "mixedSearchAndReportDetour": true,
+      "reportFiltersInvalidateRoute": true,
+      "staleRegistrationBlocksReports": true,
+      "searchOnlyStillWorks": true,
+      "automaticCacheReadAfterRegistration": true,
+      "featureCatalogueEntry": true,
+      "mowerCommands": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "contour_regression": {
+      "staleMapBlocked": true,
+      "workerRendered": true,
+      "areaChangeCleared": true,
+      "roundedRunsRendered": true,
+      "levelWindowApplied": true,
+      "inputChangeCleared": true,
+      "insufficientClearanceHidden": true,
+      "comparisonAndScopeVisible": true,
+      "swathOverlaySwitches": true,
+      "bearingChangeClearsAndRebuilds": true,
+      "mobileOverflow": false,
+      "clearWorks": true,
+      "mowerRequests": 0
+    }
+  },
+  "saved_owner_archive_read_only": {
+    "archived_reports": 50,
+    "frame_status": "ready",
+    "registration_time_matches": true,
+    "classified_counts": {
+      "trapped": 0,
+      "collision": 0,
+      "position": 10,
+      "dock": 0
+    },
+    "route_eligible_by_category": {},
+    "eligible_cells": 0,
+    "off_map_reports": 0,
+    "cell_size_mm": 5000
+  },
+  "limits": {
+    "reported_fix_age_and_accuracy": "unknown",
+    "report_geometry": "Advisory 5 m cells built from archived manufacturer messages.",
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "physical_detour_or_return_to_charge_verified": false
+  }
+}

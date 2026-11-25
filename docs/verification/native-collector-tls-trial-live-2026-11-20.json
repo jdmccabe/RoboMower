@@ -1,0 +1,111 @@
+{
+  "schema": "robomower-live-evidence-v1",
+  "date": "2026-11-20",
+  "status": "TLS_DIAGNOSTIC_NO_COPY_EXACT_CLEANUP_VERIFIED",
+  "hardware_contacted": true,
+  "current_image_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "private_evidence_sha256": {
+    "plan.json": "cdcdb82a29e7c9ed0f7f1520cd864d400e3dbcd41a07652c571b70830338db15",
+    "checks.txt": "b80460fc8ee7d02896c83adeb612196d60428f765b710c6ae0adae200c7d4695",
+    "result.json": "692f270248c428b44c9e06f773723099b0b4fb0816c5b0ad289bf53e12ed4bc8",
+    "wifi-log-result.json": "3d3448db9ad8a1fc5361e91234f3496b5b4cda3b5a913a07cd4b30fd1683dd2d",
+    "public-wifi-read.json": "7879d844bf8fbc05d2aeaea13ccfadc98fdfe52b2eeebb9f6901b88269d3a83e"
+  },
+  "experiment": {
+    "hypothesis": "TLS flag is the remaining autonomous-connect blocker",
+    "socket": 1,
+    "tls_off_observed": true,
+    "listener_seconds": 150,
+    "accepted_connections": 0,
+    "completed_file_transfers": 0,
+    "collector_cycles": 28,
+    "conclusion": "TLS off is insufficient; reassess other native preconditions before another connection attempt"
+  },
+  "cleanup": {
+    "tls_on_verified": true,
+    "socket_disconnected_verified": true,
+    "exact_profile_and_12_record_fields_verified": true,
+    "vendor_host_unchanged": true,
+    "logging_resumed": {
+      "successes": 15,
+      "cycles": 2,
+      "links": 1,
+      "commands": 15,
+      "sequence": 0,
+      "state": 7,
+      "error": 0,
+      "log_handle": 4,
+      "path": "Configs/RoboMowerTelemetry1.jbor"
+    },
+    "public_logout_verified": true,
+    "link_close_verified": true
+  },
+  "wifi_public_getters": [
+    {
+      "name": "Wifi.GetAvailable",
+      "result": 0,
+      "raw": "01",
+      "values": {
+        "available": {
+          "raw": true,
+          "unit": ""
+        }
+      }
+    },
+    {
+      "name": "Wifi.GetEnabled",
+      "result": 0,
+      "raw": "01",
+      "values": {
+        "enabled": {
+          "raw": true,
+          "unit": ""
+        }
+      }
+    },
+    {
+      "name": "Wifi.IsConnected",
+      "result": 0,
+      "raw": "01",
+      "values": {
+        "connected": {
+          "raw": true,
+          "unit": ""
+        }
+      }
+    },
+    {
+      "name": "Wifi.GetRssi",
+      "result": 0,
+      "raw": "cf",
+      "values": {
+        "rssi": {
+          "raw": -49,
+          "unit": "dBm"
+        }
+      }
+    },
+    {
+      "name": "Wifi.GetOwner",
+      "result": 0,
+      "raw": "00",
+      "values": {
+        "owner": {
+          "raw": 0,
+          "unit": "",
+          "symbol": "IWIFI_OWNER_OPERATOR"
+        }
+      }
+    }
+  ],
+  "firmware_actions": 0,
+  "motion_requests": 0,
+  "restarts": 0,
+  "pin_requests": 0,
+  "limits": [
+    "Trace metadata overflowed; not a complete packet trace.",
+    "Fixed listener peer IP was not freshly read from the mower in this trial.",
+    "No file transfer or app import, no TLS/HMAC transport acceptance.",
+    "All five full field acceptance criteria remain unpassed."
+  ]
+}

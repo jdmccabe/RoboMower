@@ -1,0 +1,246 @@
+{
+  "status": "TARGET_VERIFIED_ONE_AUTOMATIC_FILE_PERSISTED_REPEAT_CONNECTIONS_UNRESOLVED",
+  "at": "2026-11-22T16:55:32.911276+00:00",
+  "hardware_contacted": true,
+  "current_image_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "encryption_added": false,
+  "vendor_credentials_used": false,
+  "vendor_vulnerability_confirmed": false,
+  "original_install": {
+    "status": "RETAINED_OWNER_LOGGING_STOPPED_REVIEW_NO_REPLAY",
+    "stage_acknowledged": true,
+    "cycle_acknowledged": true,
+    "observer_error": "TimeoutError",
+    "not_replayed": true
+  },
+  "independent_followup": {
+    "status": "OWNER_LOGGING_IMAGE_VERIFIED_SCREEN_AND_FIELD_CHECKS_PENDING",
+    "full_image_blocks": 128,
+    "stable_observations": 12,
+    "retirement_acknowledged": true,
+    "after": {
+      "battery": 28,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "owner_screen": "Responsive PIN screen; owner left PIN untouched"
+  },
+  "public_wifi_image": {
+    "status": "SHORT_PUBLIC_WIFI_TARGET_IMAGE_VERIFIED_NO_CUSTOM_DATA",
+    "elapsed_ms": 5837.238,
+    "rpc_requests": 132,
+    "login_level": 0,
+    "backend_registration_reply_sent": false,
+    "full_target_verified": true,
+    "link_close_verified": true
+  },
+  "automatic_saved_file": {
+    "sha256": "d4920ac600b2a3b61007157b352c002e06a2ef38149f7be8c5360421501cbd38",
+    "samples": 12,
+    "gzip_bytes": 533,
+    "span_ms": 55345,
+    "maximum_step_ms": 5034,
+    "clock_breaks": [],
+    "all_fields_present": true,
+    "state": "Stopped",
+    "motion": "Zero",
+    "measured_blade": "Zero",
+    "absolute_time_qualified": false,
+    "source": "authenticated_native_wifi",
+    "native_ack_confirmed": true,
+    "new_field_run_credit": false
+  },
+  "pc_service_restart": {
+    "passed": true,
+    "same_file_sha256": "d4920ac600b2a3b61007157b352c002e06a2ef38149f7be8c5360421501cbd38",
+    "same_samples": 12,
+    "source_retained": true
+  },
+  "field_attempt": {
+    "owner_report": "Mowing outdoors; case closed and Pico disconnected",
+    "result": "Fresh report24%/Going home, then34%/Charging before30-minute mowing was qualified",
+    "bluetooth_during_mowing": false,
+    "new_upload_connections": 0,
+    "mower_wifi_ping_and_mac_matched": true,
+    "pc_listener_and_firewall_verified": true,
+    "pc_outage_test": "Unrun; fresh repeat delivery not established",
+    "wifi_outage_test": "Deferred; owner did not change Wi-Fi and a suitable control has not been verified."
+  },
+  "pc_runtime": {
+    "module": "app/server/collector_runtime.py",
+    "sealed_image_plan_module_sha256": "88fc9d1d949cddd4e4de36582d254ad05abb1e135995c546bfb1684376f46fc2",
+    "current_checks": 19,
+    "passed": true,
+    "signed_release_and_restore_valid": true
+  },
+  "acceptance_criteria": {
+    "1": "UNPASSED",
+    "2": "UNPASSED",
+    "3": "UNPASSED",
+    "4": "UNPASSED",
+    "5": "UNPASSED"
+  },
+  "pending": "Owner saves Require PIN off. Then fresh public readiness and the existing normal-owner diagnostic installation form. Cleanup passed; diagnostic not installed and all five full field criteria remain unpassed.",
+  "proof_sha256": {
+    "retained-execution/install-01/result.json": "609c9d68cce15c0c62bb50fa95014a49af4969df0958cd885afcc654569b2b1a",
+    "postcheck/ble-awake-01/result.json": "7b755e647c226b56ce568cb07a4db80fe05ad338e425ffa66d29890d89d4f323",
+    "postcheck/wifi-image-01/result.json": "18c19142cd905b85ac72263022edba686753221b6997d8b77b05b4361c41017c",
+    "postcheck/wifi-short-image-01/result.json": "5aefe43847bd5c4e6c5f389c3e2eefe4c5f7f15456e5e35f5b8b515bede3bd96",
+    "receiver-live/first-native-file-api.json": "5a7ba69d01af1224b7ce7ee4027d9e7963b6b9cb5626d7f85fde4f31c80331da",
+    "receiver-live/after-service-restart-api.json": "72d5f6171c8d160e253ea92c75bba8e5052b3567231fd192350321c2b8f57b57",
+    "receiver-live/after-runtime-refactor-api.json": "72d5f6171c8d160e253ea92c75bba8e5052b3567231fd192350321c2b8f57b57",
+    "pc-runtime-refactor/checks-01/result.json": "2fdb25f458eea0cc3946a8c9ffb44ea4f2cd763bd8641a2a3d4671876117e132",
+    "pc-runtime-refactor/checks-01/checks.txt": "f1b1279406520484d10586fb2c12b61f010e79270a4f7f492ab6b61d04f25c3c",
+    "data-read/live-01/result.json": "d2cea38eea7b34ea0043c63d9ed16d6ace9b02262be593e42c26a41d27ffe759",
+    "data-read/live-01/decoded.json": "3d7574019c601e453e91a760751548d74973f6c858240a4bbd4f67ecd11f731b",
+    "connectivity-read/live-01/result.json": "97de1dd93f387ae01d42c8b2ec09a99d7bd4deda14dbf73c4545348bce5ac399",
+    "connectivity-read/live-01/receiver.json": "1479c6ba04221e344ad81e37e116b1db631ec12781db9cc1bf0d27da8ab7ea0e"
+  },
+  "source_sha256": {
+    "app/server/collector_link.py": "d24a65e29b30d25f0c7c0dd5ddf07c13b48846ea2b3c4c1b036d5d401e2fd325",
+    "app/server/collector_listener.py": "88fc9d1d949cddd4e4de36582d254ad05abb1e135995c546bfb1684376f46fc2",
+    "app/server/collector_runtime.py": "c62cfaa914f6373b7faf8ac9bc523bd5bd8b6fff3c60ee7a39e3c29cc43c3fbf",
+    "app/server/service.py": "9ccc996b89d9453c01e3b85ab451e7dd70dec63af2d1582634bb6523de418072",
+    "app/server/test_collector_link.py": "5e6cdb07fc2de24ccba5da9efcfc6b1bfa448dc70dfb319701967d2eb5f3a60f",
+    "app/server/test_collector_listener.py": "db4360f408f2a544a4cccabd1173a9e73ccbfde26b3db03cb718f80b8cc74d35",
+    "firmware-research/test_native_delivery_link.py": "2867c75df31c324db7c6733dbe278a10acd053702f4cd624f8729d2fbd31a6a2"
+  },
+  "latest_owner_followup": {
+    "at": "2026-11-22T17:26:12.060164+00:00",
+    "owner_report": "Believes the mower charged and resumed mowing; no Wi-Fi setting was changed. Requests concrete menu instructions next time.",
+    "fresh_cloud": {
+      "observed_at": "2026-11-22T17:26:12.036430+00:00",
+      "source_timestamp": 1795368370520,
+      "status": {
+        "state": "IN_OPERATION",
+        "activity": "MOWING",
+        "mode": "MAIN_AREA",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": 29460
+      },
+      "battery_percent": 95
+    },
+    "wifi_outage_started": false,
+    "current_phone_wifi_only_toggle_verified": false,
+    "official_menu": "More > Settings > Automower Connect > Wi-Fi",
+    "archived_android_wifi_ui": "Network-selection row; no separate off switch confirmed.",
+    "receiver_rule": {
+      "previous_expired_at_utc": "2026-11-22T17:20:19Z",
+      "replacement_ready_at_utc": "2026-11-22T17:27:54.2408429Z",
+      "minutes": 180
+    },
+    "repeat_delivery": "No new connection yet; the expired-rule interval cannot diagnose mower behavior.",
+    "ble_readiness": "One new public attempt timed out before identity queries; no PIN or control sent.",
+    "manual_action_instruction": "Give concrete verified menu steps next time. Wi-Fi-only off switch remains unconfirmed on current phone.",
+    "firewall": {
+      "previous_rule_removed": true,
+      "new_rule_ready_at": "2026-11-22T17:27:54.2408429Z",
+      "new_rule_minutes": 180
+    }
+  },
+  "prepared_saved_log_read": {
+    "status": "PUBLIC_SAVED_PACKET_DIAGNOSTIC_WITH_ARM_OFFLINE_VERIFIED",
+    "physical_execution": "PASSED_ONE_SAVED_MOWING_PACKET_NO_ACK_OR_IMPORT",
+    "tests": 4,
+    "compiled_arm_included": true,
+    "default_example_exit_code": 0,
+    "scope": "One own saved packet; exact identity/image; existing tag verification; no ACK, app import, PIN, settings, firmware, restart or motion.",
+    "source_sha256": "e601bd3a06a2f969f41014d914cc328caf7ff8fadbe31834278da0af3801695e",
+    "proof_sha256": "2f16079c0584d2847a60d6a8efe1764aff2567124824e2466eb4f48ef118725f"
+  },
+  "saved_mowing_packet_read": {
+    "status": "OWNER_SAVED_PACKET_BLE_VERIFIED_NOT_IMPORTED_OR_ACKNOWLEDGED",
+    "hardware_contacted": true,
+    "full_target_blocks": 128,
+    "source": "authenticated_native_ble_diagnostic",
+    "sample_count": 12,
+    "span_ms": 55396,
+    "maximum_step_ms": 5042,
+    "boot_identities": [
+      [
+        13375,
+        0
+      ]
+    ],
+    "source_status": [
+      3,
+      0,
+      533,
+      800,
+      800,
+      4294967295,
+      948,
+      0
+    ],
+    "packet_sha256": "e2060baa9b98d7680145a0e4c4e26313f7db2e68c6588f64add6648ed9e0a103",
+    "gzip_sha256": "df49db194a29ee467afe6af59ac255cf4638090aaa184082e836b2bb60dd9948",
+    "recorded_states": [
+      6
+    ],
+    "speed_range_mm_s": [
+      200,
+      550
+    ],
+    "blade_rpm_range": [
+      2487,
+      2517
+    ],
+    "app_import": false,
+    "acknowledgement_sent": false,
+    "pin_requests": 0,
+    "settings_requests": 0,
+    "motion_requests": 0,
+    "firmware_requests": 0,
+    "link_close_verified": true,
+    "field_delivery_acceptance": false
+  },
+  "connectivity_read": {
+    "status": "PUBLIC_CONNECTIVITY_CAPTURED",
+    "at": "2026-11-22T20:15:50.545448+00:00",
+    "wifi_enabled": true,
+    "wifi_connected": true,
+    "wifi_rssi_dbm": -66,
+    "wifi_owner": "Operator",
+    "hardware_contacted": true,
+    "login_requests": 0,
+    "settings_requests": 0
+  },
+  "receiver_check_2019utc": {
+    "mower_ip_mac_matched": true,
+    "ping_ms": 27,
+    "listener_active": true,
+    "firewall_rule_enabled": true,
+    "new_connections_since_runtime_restart": 0
+  },
+  "next_diagnostic": {
+    "prepared_target_sha256": "1b130be7feb9e3dab13b30ea179c58c604810400ababbf67c947477317daeea2",
+    "installed": false,
+    "normal_owner_login": "PASSED_ONCE_OPERATOR1_AND_PUBLIC_LOGOUT0",
+    "blocked_by": [
+      "Require PIN re-enabled; normal owner setting must be saved off before qualified installation"
+    ],
+    "files_created": 0,
+    "file_bytes_written": 0,
+    "stages": 0,
+    "restarts": 0,
+    "cleanup_status": "EIGHT_SIGNED_OBSOLETE_PAIRS_ARCHIVED_OFFLINE_ONLY",
+    "proof": "logging-network-status-preparation-2026-11-22.json",
+    "status": "AWAITING_OWNER_PIN_OFF_AFTER_VERIFIED_STORAGE_CLEANUP",
+    "battery_percent": 93,
+    "storage_free_blocks": 4,
+    "pin_required": 1,
+    "full_current_image_blocks": 128,
+    "storage_cleanup_report": "logging-storage-cleanup-live-2026-11-23.json"
+  }
+}

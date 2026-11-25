@@ -1,0 +1,99 @@
+{
+  "local_date": "2026-11-02",
+  "status": "OWNER_EPOS_MAP_DOWNLOADED_AND_RENDERED",
+  "scope": "Read-only download and display of the owner-account EPOS site-map export; no map editing or mower actuation.",
+  "source": {
+    "endpoint": "GET /v1/mowers/{selected-account-mower}/maps/site",
+    "downloaded_at": "2026-11-03T04:52:14.215442+00:00",
+    "sha256": "266ba0cda5c8202cbbd63e3dc76303b4fe3f40e0d0d6e571bb47e6cf7c5b1fb3",
+    "bytes": 24544,
+    "retained_under": "app/private/maps/ (ignored)",
+    "historical_backup_substituted": false
+  },
+  "native_export": {
+    "polygons": 114,
+    "polylines": 3,
+    "points": 990,
+    "objects": 117,
+    "counts": {
+      "work_area": 3,
+      "stay_out": 111,
+      "transport_path": 2,
+      "connection": 1
+    }
+  },
+  "checks": {
+    "owner_cloud_download": "passed; first-use auto-download after owner reconnect",
+    "independent_raw_svg_comparison": "all original point pairs, labels and shape types match saved JSON",
+    "browser": {
+      "source": "fresh owner-account EPOS export",
+      "renderedObjects": 117,
+      "counts": {
+        "work_area": 3,
+        "stay_out": 111,
+        "transport_path": 2,
+        "connection": 1
+      },
+      "pointCount": 990,
+      "coordinateMismatches": 0,
+      "missingWorkAreas": 0,
+      "fitIncludesAllObjects": true,
+      "noSyntheticLawn": true,
+      "mobileOverflow": false,
+      "pageErrors": [],
+      "sourceSha256": "266ba0cda5c8202cbbd63e3dc76303b4fe3f40e0d0d6e571bb47e6cf7c5b1fb3",
+      "downloadedAt": "2026-11-03T04:52:14.215442+00:00"
+    },
+    "backend_tests": {
+      "passed": 19,
+      "scope": "synthetic cloud/parser/cache/HTTP tests"
+    },
+    "frontend_contract_tests": {
+      "passed": 7
+    },
+    "synthetic_browser": {
+      "objects": 8,
+      "zoom": true,
+      "fit": true,
+      "pan": true,
+      "filters": true,
+      "keyboard_selection": true,
+      "failed_refresh_retains_map": true,
+      "mobile_overflow": false
+    },
+    "production_build": "passed",
+    "lint": "passed_no_warnings",
+    "feature_document": "matches catalogue",
+    "document_links": "all resolve"
+  },
+  "limits": [
+    "Read-only installation snapshot, refreshed explicitly; not a live position or coverage stream.",
+    "Orientation and units are preserved as exported; GNSS and station-marker transforms are unqualified.",
+    "Transport paths are identified by blue lines in the vendor export; an additional differently colored connection is preserved without assuming its function.",
+    "Android hardware/network installation remains untested; phone viewport was browser emulation.",
+    "No mower settings, map geometry, firmware, fault state or motion command changed."
+  ],
+  "evidence": {
+    "raw_and_parsed_map": "private map cache; never committed",
+    "desktop_screenshot": "app/test-results/epos-map-desktop.png",
+    "phone_screenshot": "app/test-results/epos-map-phone.png",
+    "parser_tests": "app/server/test_site_map.py",
+    "service_tests": "app/server/test_service.py",
+    "viewer_fixture": "app/scripts/map-browser-smoke.js"
+  },
+  "source_sha256": {
+    "app/server/site_map.py": "e07de6c873ab8fb5890b26a54d419f928163102addbd2db8423e1f664e838e9f",
+    "app/server/service_imports.py": "b0eabacaa6b405e100726e53004444a0d9a610a4faf4f9a06a4933768ba5dd0f",
+    "app/server/service.py": "f4ca4bff0b381ccd11bf7c110dc23f207756287e06c7e73e480879b4bf197d20",
+    "app/server/main.py": "eea6bd4186bbc6060e1e2ab21d059208bafa11bee9207d299ae3cd055a67e2ff",
+    "app/server/test_site_map.py": "985eb56e4163d11f635d5fd371defa7b4aabee7fe6b461c581f48198409fec65",
+    "app/server/test_service.py": "9bd38979419123137b22b474d3d9eba9bb8b97f1f161b89d1d7124d5d762fdc0",
+    "app/src/SiteMapView.tsx": "66abead190bfe10183ac7f23ce154c90ce80786ef715f30227b6205a55539c49",
+    "app/src/mapGeometry.ts": "1cd2b1dbd9655e561125544b4ecee427bd35cf76aab2a6733fd2385edb3c59b2",
+    "app/src/site-map.css": "58ad36b777de1a2d9a466ea8a6ec06da1c5f2289cf90e47af8aa7dca02b1fbda",
+    "app/src/RoboApp.tsx": "1d8440eb3b83b2611aa361b3839bcb39c6c7eae811b466a6ffa4b742ee89f4f7",
+    "app/tests/mapGeometry.test.ts": "3383d93c15979c1498b5951288e0062a9e2703257a1d04a545f5204132fbea2c",
+    "app/scripts/map-browser-smoke.js": "7c502f14fdb03f4dd9419eff5f914b69e490d2eda03c8ea4a360ffb754ebabaa",
+    "app/feature-catalogue.json": "3e2cd555fc8fbc6077d6aefbc38e1a38bcd2e9e3fa8655185f55dff9a87dffc5"
+  }
+}

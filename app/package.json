@@ -1,0 +1,30 @@
+{
+  "name": "robomower-companion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "node --test tests/calendar.test.ts tests/mowingTime.test.ts tests/scheduleException.test.ts tests/mapGeometry.test.ts tests/mapObjects.test.ts tests/time.test.ts tests/display.test.ts tests/diagnosticReplay.test.ts tests/faultReports.test.ts tests/contourPreview.test.ts tests/patternComparison.test.ts tests/resumePriority.test.ts tests/coverageComparison.test.ts tests/detourPreview.test.ts tests/grassCorridor.test.ts tests/deadReckoningReplay.test.ts tests/wheelDirectionCheck.test.ts tests/recoveryPreview.test.ts tests/telemetryChart.test.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "clipper2-ts": "2.0.1-18",
+    "lucide-react": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.89.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5"
+  }
+}

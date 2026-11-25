@@ -1,0 +1,82 @@
+{
+  "status": "LIVE_ROM_DOWNLOAD_AND_MAIN_TX_CONFIRMED_SYNC_TIMEOUT_EXACT_RESTORE_VERIFIED",
+  "local_date": "2026-11-09",
+  "timezone": "America/Chicago",
+  "recorded_utc": "2026-11-10T04:15:25.863857+00:00",
+  "preparation_commit": "ff5bd12",
+  "plan_sha256": "0008b8d298d355d0b28a8e0b79bfd491c1e1f8077a90eda1b040b0cd30136eb0",
+  "prior_trial_receipts": {
+    "probe": "5e5ddaf62ba9da7c46b954ce6947c659b6b9bedbc4304d41922725d16d58115d",
+    "restore": "13063dcde70fabb945e805c0a44f5d2a757262a40ed9fdeadefc895cd13ffe63"
+  },
+  "readiness": {
+    "case_closed": true,
+    "pico_detached": true,
+    "new_manual_stop_or_wake_requested": false,
+    "initial_native_state": 2,
+    "initial_battery_percent": 63,
+    "battery_percent_at_upload_check": 62,
+    "operator_pin_requests": 0
+  },
+  "delivery": {
+    "receipt_sha256": "ff8645718fec0857e0c0bdcb5c1856d0c4656e2970ba771b2b4a95d92bf47e4f",
+    "files_read_back_and_closed": 4
+  },
+  "installations": {
+    "diagnostic": {
+      "receipt_sha256": "52c113681f2ac4299837520b332e0ef8992d17cff1a91e2ecd4aae632782fb8d",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "9506ae3c4e67c9fb9dd9cb31d4f44b94039b68763baa77a186577da9b5550444",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 61,
+      "native_stopped_state_at_postboot_check": 2
+    },
+    "restore": {
+      "receipt_sha256": "e9c347df9f1ff931bb74a12781433648411f8f875888ee1068c7354d87f9e37c",
+      "before_sha256": "9506ae3c4e67c9fb9dd9cb31d4f44b94039b68763baa77a186577da9b5550444",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 60,
+      "native_stopped_state_at_postboot_check": 2
+    }
+  },
+  "probe": {
+    "receipt_sha256": "1e1dbc8c7e155f16d6726fc74592a4391988d8aecb143e34435bd2caa529f776",
+    "arm_commands": 1,
+    "outcome": "SYNC_DEADLINE",
+    "elapsed_ms_from_arm": 911,
+    "boot_mode": "DOWNLOAD(USB/UART0)",
+    "waiting_for_download_observed": true,
+    "rx_prefix_bytes": 117,
+    "rx_prefix_sha256": "c079bb3cb588fa476328d0c2ca9b041ace610d3cfc06d2da0661039d7b49e01d",
+    "rx_bytes_before_first_tx": 117,
+    "rx_bytes_after_first_tx_started": 0,
+    "tx_started": 1,
+    "uart_status": "0xd0",
+    "tx_dma_flags": "0x30",
+    "tx_dma_remaining": 0,
+    "tx_dma_enabled": false,
+    "main_uart_tx_completed": true,
+    "stock_uart_reopened": true,
+    "bluetooth_returned": true,
+    "security_info_verified": false,
+    "before_probe_blocks_matched": 128,
+    "after_probe_blocks_matched": 128
+  },
+  "offline_sync_frame": {
+    "bytes": 46,
+    "sha256": "4b96d4421c692e777d8f013c2c5a8782b3608871790a20a71f34e1fa955a27d2",
+    "exact_arm_output_matches_documented_frame": true,
+    "reference": "https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/serial-protocol.html"
+  },
+  "limits": "The Main UART completed transmission. The signal at the radio RX input and ROM security settings remain unknown.",
+  "next_check": "Compare the Main-to-radio transmit path with the native updater and establish what reaches the radio RX input before changing the probe again."
+}

@@ -1,0 +1,726 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "geofence_coordinate_scale": 10000000,
+  "clock_interpretation": "reported_epoch_seconds_timezone_unverified",
+  "builtin_codecs": {
+    "tUnixTime": {
+      "kind": "uint32",
+      "width": 4,
+      "byte_order": "little",
+      "epoch": "1970-01-01",
+      "timezone": "unverified"
+    },
+    "tUCS2": {
+      "kind": "utf16le",
+      "bytes_per_unit": 2,
+      "terminator": "aligned_null",
+      "name_length_units": 21
+    }
+  },
+  "codec_source_sha256": {
+    "TifBase.Protocols.Automower/AutoMower.cs": "13713d7fae100bda8bc5f4c666ec528aca208d2a7b28e708b4860ad58d307fb6",
+    "TifBase.Protocols.Automower/LinkManagerEncoder.cs": "365f643701618e08238026099988d86e62f307e81479d1007b56f51db8fdd418",
+    "TifBase.TifParser/TifArgument.cs": "7ef8a53f44b934bec590a55d3d99f31a0e82286f67512d49a2fc3d9af66ac451",
+    "TifBase.TifParser/Ucs2Converter.cs": "2305319a6b6375509dae125a717b956b53041d71d601c02da993f625e87a41ea"
+  },
+  "methods": [
+    {
+      "name": "TheftProtection.GetAllSettings",
+      "key": "TheftProtection.GetAllSettings",
+      "operation": [
+        4736,
+        22
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "StopProtectionEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "MotionAlarmEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "StopAlarmEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "AlarmDuration",
+          "uint32",
+          4,
+          "s",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {
+        "AlarmDuration": {
+          "start": 60,
+          "stop": 600
+        }
+      }
+    },
+    {
+      "name": "TheftProtection.GetAllStatus",
+      "key": "TheftProtection.GetAllStatus",
+      "operation": [
+        4736,
+        21
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "motionAlarmState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ITHEFTPROTECTION_ALARM_IDLE",
+            "1": "ITHEFTPROTECTION_ALARM_PENDING",
+            "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+            "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+            "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+          }
+        ],
+        [
+          "geofenceAlarmState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ITHEFTPROTECTION_ALARM_IDLE",
+            "1": "ITHEFTPROTECTION_ALARM_PENDING",
+            "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+            "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+            "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+          }
+        ],
+        [
+          "stopButtonAlarmState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ITHEFTPROTECTION_ALARM_IDLE",
+            "1": "ITHEFTPROTECTION_ALARM_PENDING",
+            "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+            "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+            "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+          }
+        ],
+        [
+          "errorCode",
+          "uint32",
+          4,
+          "",
+          {
+            "0": "MSG_ID_NO_MESSAGE",
+            "1": "MSG_ID_OUTSIDE",
+            "2": "MSG_ID_NO_LOOP_SIGNAL",
+            "3": "MSG_ID_WRONG_LOOP_SIGNAL",
+            "4": "MSG_ID_F1_LOOP_SENSOR",
+            "5": "MSG_ID_R1_LOOP_SENSOR",
+            "6": "MSG_ID_LEFT_LOOP_SENSOR",
+            "7": "MSG_ID_RIGHT_LOOP_SENSOR",
+            "8": "MSG_ID_WRONG_PIN",
+            "9": "MSG_ID_TRAPPED",
+            "10": "MSG_ID_UPSIDE_DOWN",
+            "11": "MSG_ID_BATTERY_LOW",
+            "12": "MSG_ID_BATTERY_EMPTY",
+            "13": "MSG_ID_NO_DRIVE",
+            "14": "MSG_ID_TEMPORARY_LIFT",
+            "15": "MSG_ID_LIFT",
+            "16": "MSG_ID_STUCK_IN_CS",
+            "17": "MSG_ID_DOCKING_FAILURE",
+            "18": "MSG_ID_R_COLLISION_SENSOR",
+            "19": "MSG_ID_F_COLLISION_SENSOR",
+            "20": "MSG_ID_R_WHEEL_BLOCKED",
+            "21": "MSG_ID_L_WHEEL_BLOCKED",
+            "22": "MSG_ID_R_WHEEL_DRIVE",
+            "23": "MSG_ID_L_WHEEL_DRIVE",
+            "24": "MSG_ID_CUTTING_DRIVE",
+            "25": "MSG_ID_CUTTING_BLOCKED",
+            "26": "MSG_ID_INVALID_MOWER",
+            "27": "MSG_ID_CONFIGURATION_RESTORED",
+            "28": "MSG_ID_NVRAM_DEFECT",
+            "29": "MSG_ID_STEEP_SLOPE",
+            "30": "MSG_ID_BATTERY_FAIL",
+            "31": "MSG_ID_STOP_BUTTON_FAIL",
+            "32": "MSG_ID_TILT_SENSOR",
+            "33": "MSG_ID_MAX_ANGLE",
+            "34": "MSG_ID_ANGLE_CUTTING_MEANS_OFF",
+            "35": "MSG_ID_R_WHEEL_OVERLOAD",
+            "36": "MSG_ID_L_WHEEL_OVERLOAD",
+            "37": "MSG_ID_CHARGER_DEFECT",
+            "38": "MSG_ID_SLAVE_MCU_LOST",
+            "39": "MSG_ID_CUTTING_OVERLOAD",
+            "40": "MSG_ID_CUTTING_HEIGHT_RANGE",
+            "41": "MSG_ID_CUTTING_HEIGHT_DRIFT",
+            "42": "MSG_ID_CUTTING_HEIGHT_LIMITED",
+            "43": "MSG_ID_CUTTING_HEIGHT_DRIVE",
+            "44": "MSG_ID_CUTTING_HEIGHT_CURRENT",
+            "45": "MSG_ID_CUTTING_HEIGHT_DIRECTION",
+            "46": "MSG_ID_CUTTING_HEIGHT_BLOCKED",
+            "47": "MSG_ID_CUTTING_HEIGHT_PROBLEM",
+            "48": "MSG_ID_MOWER_TO_CS_COM",
+            "49": "MSG_ID_ULTRASONIC_ERROR",
+            "50": "MSG_ID_GUIDE1_NOT_PRESENT",
+            "51": "MSG_ID_GUIDE2_NOT_PRESENT",
+            "52": "MSG_ID_GUIDE3_NOT_PRESENT",
+            "53": "MSG_ID_GPS_ERROR",
+            "54": "MSG_ID_WEAK_GPS_SIGNAL",
+            "55": "MSG_ID_FOLLOW_BOUNDARY_AROUND",
+            "56": "MSG_ID_GUIDE_CALIBRATION_OK",
+            "57": "MSG_ID_GUIDE_CALIBRATION_FAILED",
+            "58": "MSG_ID_BAT_TYPE_SENSOR_FAILED_A",
+            "59": "MSG_ID_BAT_TYPE_SENSOR_FAILED_B",
+            "60": "MSG_ID_BAT_TEMP_SENSOR_FAILED_A",
+            "61": "MSG_ID_BAT_TEMP_SENSOR_FAILED_B",
+            "62": "MSG_ID_HIGH_LOW_BAT_TEMP_A",
+            "63": "MSG_ID_HIGH_LOW_BAT_TEMP_B",
+            "64": "MSG_ID_TOO_LOW_VOLTAGE_BAT_A",
+            "65": "MSG_ID_TOO_LOW_VOLTAGE_BAT_B",
+            "66": "MSG_ID_NO_VALID_BATTERY",
+            "67": "MSG_ID_TOO_MANY_BATTERIES",
+            "68": "MSG_ID_FEW_BATTERIES",
+            "69": "MSG_ID_ALARM_MAIN_SWITCH",
+            "70": "MSG_ID_ALARM_STOP_BUTTON",
+            "71": "MSG_ID_ALARM_LIFTED",
+            "72": "MSG_ID_ALARM_UPSIDE_DOWN",
+            "73": "MSG_ID_ALARM_MOTION",
+            "74": "MSG_ID_ALARM_GEOFENCE",
+            "75": "MSG_ID_CS_COM_OK",
+            "76": "MSG_ID_CS_COM_FAILED",
+            "77": "MSG_ID_COM_BOARD_NOT_AVAILABLE",
+            "78": "MSG_ID_SLIPPED",
+            "79": "MSG_ID_INVALID_BATTERY_COMBINATION",
+            "80": "MSG_ID_IMBALANCED_CUTTING_DISK",
+            "81": "MSG_ID_SAFETY_FUNCTION_FAULTY",
+            "82": "MSG_ID_RR_WHEEL_BLOCKED",
+            "83": "MSG_ID_RL_WHEEL_BLOCKED",
+            "84": "MSG_ID_RR_WHEEL_DRIVE",
+            "85": "MSG_ID_RL_WHEEL_DRIVE",
+            "86": "MSG_ID_REAR_RIGHT_WHEEL_OVERLOADED",
+            "87": "MSG_ID_REAR_LEFT_WHEEL_OVERLOADED",
+            "88": "MSG_ID_ANGULAR_SENSOR_DEFECT",
+            "89": "MSG_ID_INVALID_SYSTEM_CONF",
+            "90": "MSG_ID_NO_POWER_IN_CS",
+            "91": "MSG_ID_SWITCH_CORD_SENSOR_DEFECT",
+            "92": "MSG_ID_MAP_NOT_VALID",
+            "93": "MSG_ID_NO_POSITION",
+            "94": "MSG_ID_NO_RS_COMMUNICATION",
+            "95": "MSG_ID_FOLDING_SENSOR_ACTIVATED",
+            "96": "MSG_ID_RIGHT_BRUSH_MOTOR_OVERLOADED",
+            "97": "MSG_ID_LEFT_BRUSH_MOTOR_OVERLOADED",
+            "98": "MSG_ID_ULTRASONIC_SENSOR_1_DEFECT",
+            "99": "MSG_ID_ULTRASONIC_SENSOR_2_DEFECT",
+            "100": "MSG_ID_ULTRASONIC_SENSOR_3_DEFECT",
+            "101": "MSG_ID_ULTRASONIC_SENSOR_4_DEFECT",
+            "102": "MSG_ID_CUTTING_DRIVE_MOTOR_1_DEFECT",
+            "103": "MSG_ID_CUTTING_DRIVE_MOTOR_2_DEFECT",
+            "104": "MSG_ID_CUTTING_DRIVE_MOTOR_3_DEFECT",
+            "105": "MSG_ID_LIFT_SENSOR_DEFECT",
+            "106": "MSG_ID_COLLISION_SENSOR_DEFECT",
+            "107": "MSG_ID_DOCKING_SENSOR_DEFECT",
+            "108": "MSG_ID_FOLDING_CUTTING_DECK_SENSOR_DEFECT",
+            "109": "MSG_ID_LOOP_SENSOR_DEFECT",
+            "110": "MSG_ID_COLLISION_SENSOR_ERROR",
+            "111": "MSG_ID_NO_CONFIRMED_POSITION",
+            "112": "MSG_ID_MAJOR_CUTTING_DISK_IMBALANCE",
+            "113": "MSG_ID_COMPLEX_WORKING_AREA",
+            "114": "MSG_ID_TOO_HIGH_DISCHARGE_CURRENT",
+            "115": "MSG_ID_TOO_HIGH_INTERNAL_CURRENT",
+            "116": "MSG_ID_HIGH_CHARGING_POWER_LOSS",
+            "117": "MSG_ID_HIGH_INTERNAL_POWER_LOSS",
+            "118": "MSG_ID_CHARGING_SYSTEM_DEFECT",
+            "119": "MSG_ID_MOBILE_LOOP_DEFECT",
+            "120": "MSG_ID_INTERNAL_VOLTAGE_ERROR",
+            "121": "MSG_ID_HIGH_INTERNAL_TEMPERATURE",
+            "123": "MSG_ID_DESTINATION_NOT_REACHABLE",
+            "124": "MSG_ID_DESTINATION_NOT_REACHABLE_WARNING",
+            "125": "MSG_ID_BATTERY_NEEDS_REPLACEMENT_WARNING",
+            "126": "MSG_ID_BATTERY_NEAR_END_OF_LIFE",
+            "127": "MSG_ID_BATTERY_FET_ERROR",
+            "128": "MSG_ID_MULTIPLE_REFERENCE_STATIONS",
+            "129": "MSG_ID_EDGEMOTOR_BLOCKED",
+            "130": "MSG_ID_EDGEMOTOR_IMBALANCED",
+            "131": "MSG_ID_LIFTED_IN_LINK_ARM",
+            "132": "MSG_ID_EPOS_ACCESSORY_MISSING",
+            "133": "MSG_ID_BLUETOOTH_COM_WITH_CS_FAILED",
+            "134": "MSG_ID_INVALID_SW_CONFIGURATION",
+            "135": "MSG_ID_RADAR_ERROR",
+            "136": "MSG_ID_WORK_AREA_TAMPERED",
+            "141": "MSG_ID_LOST_WHEEL_BRUSH",
+            "142": "MSG_ID_SELF_DIAGNOSTIC_ERROR",
+            "143": "MSG_ID_ACCESSORY_POWER_ANOMALY",
+            "144": "MSG_ID_LOOP_WIRE_BROKEN",
+            "145": "MSG_ID_NO_CORRECTION_DATA",
+            "148": "MSG_ID_CHASSIS_COLLISION",
+            "149": "MSG_ID_VISION_MALFUNCTION",
+            "151": "MSG_ID_VISION_POOR_PERFORMANCE",
+            "152": "MSG_ID_VISION_SYSTEM_ERROR",
+            "153": "MSG_ID_CHARGING_ABORTED",
+            "154": "MSG_ID_WATER_HOSE_IN_WORKING_AREA",
+            "155": "MSG_ID_UNM_PIN_CODE_CHANGED",
+            "156": "MSG_ID_UNM_WIFI_SETTING_CHANGED",
+            "157": "MSG_ID_UNM_BLE_SETTING_CHANGED",
+            "158": "MSG_ID_UNM_CELLULAR_SETTING_CHANGED",
+            "159": "MSG_ID_UNM_INSTALLATION_POSITION_CHANGED",
+            "160": "MSG_ID_UNM_FIRMWARE_UPDATED",
+            "161": "MSG_ID_NO_CS_SIGNAL",
+            "162": "MSG_ID_VISION_WET_GLASS",
+            "163": "MSG_ID_VISION_BLEMISHED_GLASS",
+            "20001": "MSG_ID_RS_TEMPERATURE_OOR",
+            "20002": "MSG_ID_RS_HARDWARE_ERROR",
+            "20003": "MSG_ID_RS_SKY_PARTIALY_OBSCURED",
+            "20004": "MSG_ID_RS_NO_SATELITES_DETECTED",
+            "40001": "MSG_ID_CS_EXTERNAL_TEMPERATURE_OOR",
+            "40002": "MSG_ID_CS_HARDWARE_ERROR",
+            "40003": "MSG_ID_CS_OUTPUT_CURRENT_OOR",
+            "40004": "MSG_ID_CS_A_CURRENT_OOR",
+            "40005": "MSG_ID_CS_G1_CURRENT_OOR",
+            "40006": "MSG_ID_CS_G2_CURRENT_OOR",
+            "40007": "MSG_ID_CS_G3_CURRENT_OOR",
+            "40008": "MSG_ID_CS_N_CURRENT_OOR",
+            "40009": "MSG_ID_CS_F_CURRENT_OOR",
+            "40010": "MSG_ID_CS_INPUT_VOLTAGE_OOR"
+          }
+        ],
+        [
+          "alarmStatus",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ITHEFTPROTECTION_ALARM_IDLE",
+            "1": "ITHEFTPROTECTION_ALARM_PENDING",
+            "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+            "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+            "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "motionAlarmState": {
+          "0": "ITHEFTPROTECTION_ALARM_IDLE",
+          "1": "ITHEFTPROTECTION_ALARM_PENDING",
+          "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+          "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+          "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+        },
+        "geofenceAlarmState": {
+          "0": "ITHEFTPROTECTION_ALARM_IDLE",
+          "1": "ITHEFTPROTECTION_ALARM_PENDING",
+          "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+          "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+          "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+        },
+        "stopButtonAlarmState": {
+          "0": "ITHEFTPROTECTION_ALARM_IDLE",
+          "1": "ITHEFTPROTECTION_ALARM_PENDING",
+          "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+          "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+          "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+        },
+        "errorCode": {
+          "0": "No message",
+          "1": "Outside working area",
+          "2": "No loop signal",
+          "3": "Wrong loop signal",
+          "4": "Front loop sensor defect",
+          "5": "Rear loop sensor defect",
+          "6": "Left loop sensor defect",
+          "7": "Right loop sensor defect",
+          "8": "Wrong PIN",
+          "9": "Trapped",
+          "10": "Upside down",
+          "11": "Low battery voltage",
+          "12": "Empty battery",
+          "13": "No drive",
+          "14": "Temporary lifted",
+          "15": "Lifted",
+          "16": "Stuck in charging station",
+          "17": "Charging station blocked",
+          "18": "Rear collision sensor",
+          "19": "Front collision sensor",
+          "20": "Right wheel motor blocked",
+          "21": "Left wheel motor blocked",
+          "22": "Right wheel drive system",
+          "23": "Left wheel drive system",
+          "24": "Cutting motor drive defect",
+          "25": "Cutting means blocked",
+          "26": "Invalid sub-device/mower ID",
+          "27": "NVRAM data set to default",
+          "28": "Unsolved NVRAM fail",
+          "29": "Too steep slope",
+          "30": "Charging System Problem",
+          "31": "Failed Start/Stop button",
+          "32": "Failed Tilt sensor",
+          "33": "Max tilt angle reached",
+          "34": "Cut means turn off in slope",
+          "35": "Right wheel overloaded",
+          "36": "Left wheel overloaded",
+          "37": "Too high charging current",
+          "38": "No connection with slave mcu",
+          "39": "Cutting means overloaded",
+          "40": "Limited cutting height range",
+          "41": "Cutting height drift",
+          "42": "Cutting height limited",
+          "43": "Cutting height drive system",
+          "44": "High cutting height current",
+          "45": "Running in opposite direction",
+          "46": "Cutting height blocked",
+          "47": "Undefined cut height problem",
+          "48": "Problems when com with cs",
+          "49": "Error reported from US",
+          "50": "Guide 1 not present in system",
+          "51": "Guide 2 not present in system",
+          "52": "Guide 3 not present in system",
+          "53": "Problem with GPS map signal",
+          "54": "Weak GPS map signal",
+          "55": "Follow boundary around detect",
+          "56": "Guide calibration success",
+          "57": "Guide calibration failed",
+          "58": "Bat type sensor NOK for bat A",
+          "59": "Bat type sensor NOK for bat B",
+          "60": "Bat temp sensor NOK for bat A",
+          "61": "Bat temp sensor NOK for bat B",
+          "62": "Too high/low temp for bat A",
+          "63": "Too high/low temp for bat B",
+          "64": "Too low voltage for bat A",
+          "65": "Too low voltage for bat B",
+          "66": "No valid battery found",
+          "67": "Too many batteries",
+          "68": "Few batteries for this device",
+          "69": "Alarm Main switch to off",
+          "70": "Alarm Stop button pressed",
+          "71": "Alarm Lifted",
+          "72": "Alarm Upside down",
+          "73": "Alarm Motion of mower",
+          "74": "Alarm Outside geofence",
+          "75": "CS communication OK",
+          "76": "CS communication failed",
+          "77": "Com board not available",
+          "78": "Slipped",
+          "79": "Invalid battery combination for this device",
+          "80": "Imbalanced Cutting Disk Detected",
+          "81": "Safety Function Faulty",
+          "82": "Rear right wheel motor blocked",
+          "83": "Rear left wheel motor blocked",
+          "84": "Rear right wheel drive system",
+          "85": "Rear left wheel drive system",
+          "86": "Rear right wheel overloaded",
+          "87": "Rear left wheel overloaded",
+          "88": "Invalid values from the angular sensor",
+          "89": "Invalid setup of nodes in the system",
+          "90": "No power in Charging Station",
+          "91": "Invalid values from the switch cord sensor",
+          "92": "Programmed working area (site map) does not exit or is not valid",
+          "93": "Hi-resolution positioning system has no valid position",
+          "94": "Reference station communication disturbed",
+          "95": "Cutting deck folding mechanism is not locked",
+          "96": "Too high current on right wheel brush motor",
+          "97": "Too high current on left wheel brush motor",
+          "98": "No communication, error or test fail on ultrasonic sensor 1",
+          "99": "No communication, error or test fail on ultrasonic sensor 2",
+          "100": "No communication, error or test fail on ultrasonic sensor 3",
+          "101": "No communication, error or test fail on ultrasonic sensor 4",
+          "102": "Cutting motor 1 has fault in drive electronics or motor",
+          "103": "Cutting motor 2 has fault in drive electronics or motor",
+          "104": "Cutting motor 3 has fault in drive electronics or motor",
+          "105": "One of the lift sensors are defect",
+          "106": "One of the collision sensors are defect",
+          "107": "Docking sensor is defect",
+          "108": "The sensor checking locked position of cutting deck release lever is defect",
+          "109": "One or more loop sensors are defect",
+          "110": "Mower is jammed or collision sensor is defect",
+          "111": "Hi-resolution positioning system has no confirmed position",
+          "112": "Major imbalance in cutting disk",
+          "113": "Working area contains too many waypoints",
+          "114": "The discharge current from the battery is too high",
+          "115": "The current between parts in the mower is too high",
+          "116": "The power loss from the PSU to the battery is too high. Checked during charging",
+          "117": "The power loss P = I*( U1 - U2 ) between two boards in the mower is too high",
+          "118": "Charging System Problem",
+          "119": "Mobile Loop fault detected",
+          "120": "Voltage tolerance error detected",
+          "121": "Temperature out of range detected",
+          "123": "Error, mower failed to reach destination",
+          "124": "Warning, Mower failed to reach destination",
+          "125": "Warning, Battery needs replacement",
+          "126": "Battery is near end of life",
+          "127": "BMS FET error",
+          "128": "Multiple Reference stations seen",
+          "129": "Edge motor blocked",
+          "130": "Edge motor imbalanced",
+          "131": "Lifted in link arm",
+          "132": "EPOS accessory is missing",
+          "133": "Bluetooth communication with CS failed",
+          "134": "Invalid SW configuration",
+          "135": "Error reported from Radar",
+          "136": "The reference station and/or charging station has been moved",
+          "141": "One of the Wheel brushes lost connection",
+          "142": "Self-diagnostic error detected, e.g. some sensor malfunctioned",
+          "143": "One of e-fuses triggered fault flag, e.g. overcurrent, under- or overvoltage",
+          "144": "Loop wire broken",
+          "145": "No correction data available",
+          "148": "Chassis collision",
+          "149": "Camera view is limited (dirt on lens, wet, vision malfunction)",
+          "151": "Poor vision performance",
+          "152": "Vision system error",
+          "153": "Charging aborted",
+          "154": "Water hose found in working area",
+          "155": "PIN code changed",
+          "156": "WiFi Setting e.g SSID added/changed/deleted",
+          "157": "Bluetooth paired device/ device name added/changed/deleted",
+          "158": "Cellular setting e.g modem on/off added/deleted/changed",
+          "159": "Mower installation position changed",
+          "160": "Firmware has been updated",
+          "161": "No charging station signal",
+          "162": "Wet camera glass",
+          "163": "Blemished camera glass",
+          "20001": "Temperature outside operating range",
+          "20002": "Hardware error",
+          "20003": "Sky view partially obscured",
+          "20004": "No satellites detected",
+          "40001": "Temperature outside operating range",
+          "40002": "Hardware error",
+          "40003": "Charging current outside operating range",
+          "40004": "Current in boundary loop outside operating range",
+          "40005": "Current in guide 1 loop outside operating range",
+          "40006": "Current in guide 2 loop outside operating range",
+          "40007": "Current in guide 3 loop outside operating range",
+          "40008": "Current in near field loop outside operating range",
+          "40009": "Current in far field loop outside operating range",
+          "40010": "Input voltage outside operating range"
+        },
+        "alarmStatus": {
+          "0": "ITHEFTPROTECTION_ALARM_IDLE",
+          "1": "ITHEFTPROTECTION_ALARM_PENDING",
+          "2": "ITHEFTPROTECTION_ALARM_ACTIVE",
+          "3": "ITHEFTPROTECTION_ALARM_DISABLED",
+          "4": "ITHEFTPROTECTION_ALARM_ENABLED"
+        }
+      },
+      "valid_ranges": {}
+    },
+    {
+      "name": "GeoFence.GetAllSettings",
+      "key": "GeoFence.GetAllSettings",
+      "operation": [
+        4734,
+        13
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "centerPositionSettable",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "radius",
+          "uint16",
+          2,
+          "",
+          {}
+        ],
+        [
+          "longitude",
+          "sint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {}
+    },
+    {
+      "name": "GeoFence.GetRadius",
+      "key": "GeoFence.GetRadius",
+      "operation": [
+        4734,
+        10
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "radius",
+          "uint16",
+          2,
+          "m",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {
+        "radius": {
+          "start": 100,
+          "stop": 5000
+        }
+      }
+    },
+    {
+      "name": "GeoFence.GetState",
+      "key": "GeoFence.GetState",
+      "operation": [
+        4734,
+        100
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "state",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "GEOFENCE_STATE_INSIDE",
+            "1": "GEOFENCE_STATE_PENDING_OUTSIDE",
+            "2": "GEOFENCE_STATE_OUTSIDE"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "state": {
+          "0": "GEOFENCE_STATE_INSIDE",
+          "1": "GEOFENCE_STATE_PENDING_OUTSIDE",
+          "2": "GEOFENCE_STATE_OUTSIDE"
+        }
+      },
+      "valid_ranges": {}
+    },
+    {
+      "name": "GeoFence.GetStatus",
+      "key": "GeoFence.GetStatus",
+      "operation": [
+        4734,
+        9
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "status",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IGEOFENCE_OUTSIDE",
+            "1": "IGEOFENCE_INSIDE"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "status": {
+          "0": "IGEOFENCE_OUTSIDE",
+          "1": "IGEOFENCE_INSIDE"
+        }
+      },
+      "valid_ranges": {}
+    },
+    {
+      "name": "Calendar.GetTime",
+      "key": "Calendar.GetTime",
+      "operation": [
+        4690,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "time",
+          "uint32",
+          4,
+          "s",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {}
+    },
+    {
+      "name": "System.GetUserMowerName",
+      "key": "System.GetUserMowerName",
+      "operation": [
+        4698,
+        3
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "name",
+          "utf16le",
+          42,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {}
+    },
+    {
+      "name": "Authentication.GetBlockedTime",
+      "key": "Authentication.GetBlockedTime",
+      "operation": [
+        4664,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "blockedTime",
+          "uint32",
+          4,
+          "s",
+          {}
+        ]
+      ],
+      "enum_labels": {},
+      "valid_ranges": {}
+    }
+  ]
+}

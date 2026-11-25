@@ -1,0 +1,70 @@
+{
+  "status": "OFFLINE_CHALLENGE_TRANSPORT_PROGRESS_VERIFIED_LIVE_UNRUN",
+  "local_date": "2026-11-15",
+  "mower_contacted": false,
+  "bluetooth_connections": 0,
+  "cloud_requests": 0,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "signature_requests": 0,
+  "pin_requests": 0,
+  "motion_requests": 0,
+  "checks": 12,
+  "source_unchanged_during_checks": true,
+  "source_sha256": {
+    "trace_auth_challenge.py": "fbfdba0cab03c46b8f1325b43152f5c62318e0c8ceb1f8ab5a93f9dcb95f36cb",
+    "test_trace_auth_challenge.py": "63e1605450011c28ca006816ddeec9ade60b0c9f7ac24f16cf80c17d3de656de"
+  },
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "host_write_timeout_seconds": 10,
+  "ordinary_reply_timeout_seconds": 10,
+  "challenge_reply_timeout_seconds": 30,
+  "checked_cases": [
+    "separate host-write and reply windows",
+    "partial write preserves known completed prefix without retransmission",
+    "stalled host write times out",
+    "reply silence and buffered partial input stay distinguishable",
+    "fragmented valid replies preserve framing",
+    "wrong transaction reply recorded as headers and ignored",
+    "cancellation preserves uncertain phase without replay",
+    "payload redaction and forbidden operations",
+    "immutable claim and source seals"
+  ],
+  "evidence_limits": [
+    "A completed Windows write does not prove delivery to Main.",
+    "Notification bytes without a valid frame do not identify a checksum fault.",
+    "Timeout-stage and framing behavior were checked with fake clients, not a mower.",
+    "The cause of the old challenge timeout and extra Main startup remain unknown.",
+    "Continuous onboard logging and Wi-Fi upload are not qualified."
+  ],
+  "scope_unchanged": {
+    "service_challenges_maximum": 1,
+    "signing": false,
+    "privileged_login": false,
+    "pin_entry": false,
+    "firmware": false,
+    "movement": false,
+    "minimum_native_battery_percent": 25
+  },
+  "shared_sources_unchanged": {
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/auth-challenge-trace-20261115/checks-v2-source-bound.txt": "2410eb6bd3a9e7c7f497303a5eae0e5f3baae6e0d6ddaa8a268b7a69d04ee9a4",
+    "firmware-research/private/auth-challenge-trace-20261115/checks-v2-source-bound.json": "0eb832b8f930988591ad3ecd49cd56963fe88c4c1aad39c0f69646207804bb08",
+    "firmware-research/private/auth-challenge-trace-20261115/plan-v2.json": "d59e8b78ca0ab3484545eb2ef3608a3c96c85ef35b5ab930fdaa749cd554a7cd",
+    "firmware-research/private/auth-challenge-trace-20261115/plan.json": "43caf0286ade4dece77828b7de2855b8fcacc62cfc27b9c64a1c48d1f70fd4e8",
+    "firmware-research/private/auth-challenge-trace-20261115/preflight-v1-sources/trace_auth_challenge.py": "91468f29a32d43d6d54a8a3e42de337773788117d8751e8e1233d76cf768896e",
+    "firmware-research/private/auth-challenge-trace-20261115/preflight-v1-sources/test_trace_auth_challenge.py": "49ca7d26ade782039629c30fe7366ef93f5f626f0a0f11736654d5564389dfbb"
+  },
+  "live_admission": {
+    "claim_used": false,
+    "owner_return_required": true,
+    "native_readiness_and_full_baseline_required": true
+  },
+  "next_step": "Wait for owner return after charging. Then attempt fresh Bluetooth readiness before asking for any manual action, and run at most the one sealed challenge-only test if all native gates pass."
+}

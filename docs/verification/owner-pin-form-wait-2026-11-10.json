@@ -1,0 +1,32 @@
+{
+  "status": "ONE_USE_OWNER_PIN_FORM_LONGER_WAIT_VERIFIED",
+  "scope": "Increase local owner PIN form availability from 20 minutes to 12 hours. Login method and one-shot behavior are unchanged; owner login remains pending.",
+  "checks": {
+    "operator_and_form_tests_passed": 25,
+    "previous_form_phase": "expired_without_submission",
+    "previous_form_process_and_child_verified_missing": true,
+    "new_lifetime_seconds": 43200,
+    "one_use_host_csrf_and_body_checks_retained": true,
+    "pin_saved": false,
+    "identity_main_level_and_counter_rechecked_at_submission": true,
+    "authentication_driver_and_session_unchanged": true,
+    "new_physical_requests": 0,
+    "owner_service_started": false
+  },
+  "reuse_basis": "The driver and owner session match the qualified public-read and offline-auth preparation exactly. Only the loopback form wait duration and its explanatory text changed.",
+  "limits": [
+    "Actual owner login/logout and operator setting writes remain unrun.",
+    "Twelve-hour expiry is configured in code; real passage of that duration is unrun.",
+    "No new form is started until the previous form is confirmed terminal."
+  ],
+  "parent_commit": "642ca86f07f4866d989da5ab348f9cd3a11c0a83",
+  "source_sha256": {
+    "firmware-research/owner_operator_pin_form.py": "4f5391c48f952e1818bd5b69bf8a73f76a2fea6359759225ae487fd3747ff0b6",
+    "docs/440IQ_NATIVE_SETTINGS.md": "49aac908dbfa76833aace019e62da29d5d840beb0aff0f790d3d778e0a9f5e18"
+  },
+  "unchanged_owner_auth_source_sha256": {
+    "firmware-research/check_owner_operator.py": "dc75c2b9e82533912993cd3c96a4b96f82834434e2109dee5539af1fc720897c",
+    "firmware-research/owner_operator_session.py": "ba64c9897c0d01889f54ec59f20306467f3ffa7bd9a955bd4bf10606e723f84e",
+    "firmware-research/owner_operator_schema.json": "f2ab6be22b5bf5006f59c46c656e244cc839ee0f3e6031f5dc646f17c94bbcd5"
+  }
+}

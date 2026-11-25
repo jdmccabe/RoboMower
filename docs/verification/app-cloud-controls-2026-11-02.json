@@ -1,0 +1,41 @@
+{
+  "local_date": "2026-11-02",
+  "status": "CLOUD_CONTROL_IMPLEMENTATION_VERIFIED_WITH_SYNTHETIC_RESPONSES",
+  "live_owner_execution": "unrun; no actual mower command sent",
+  "operations": [
+    "Start",
+    "StartInWorkArea",
+    "ResumeSchedule",
+    "Pause",
+    "Park",
+    "ParkUntilNextSchedule",
+    "ParkUntilFurtherNotice",
+    "ConfirmError"
+  ],
+  "checks": {
+    "backend_contracts": "passed",
+    "existing_cloud_client": 9,
+    "build": "passed",
+    "lint": "passed",
+    "browser": {
+      "timed_area_start": true,
+      "acceptance_separate_from_execution": true,
+      "status_verification_does_not_resubmit": true,
+      "phone_pause": true,
+      "acknowledgement_bound_to_displayed_error": true,
+      "mobile_overflow": false
+    }
+  },
+  "guardrails": [
+    "Fixed operations only; selected account mower; fresh identity and capability checks",
+    "Persistent request ID prevents repeat submission across restart",
+    "Unknown outcome is retained, never automatically retried",
+    "No automatic action, state clear, firmware update or PIN entry",
+    "Cloud-reported status is distinct from verified physical execution"
+  ],
+  "service_deployment": {
+    "saved_login_reconnected": true,
+    "actual_command_history_count": 0
+  },
+  "checked_at": "2026-11-03T05:34:20.827264+00:00"
+}

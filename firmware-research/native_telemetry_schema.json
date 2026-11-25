@@ -1,0 +1,976 @@
+{
+  "format": "robomower-native-telemetry-v1",
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "context": [
+    {
+      "key": "origin",
+      "name": "LocalPosition.GetOrigin",
+      "operation": [
+        5242,
+        11
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "tower",
+      "name": "ChargingStation.GetTowerPosition",
+      "operation": [
+        4692,
+        19
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "entry",
+      "name": "ChargingStation.GetDockingEntryPosition",
+      "operation": [
+        4692,
+        20
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "cutter_offset",
+      "name": "Dimensions.GetCoordinate",
+      "operation": [
+        4796,
+        0
+      ],
+      "arguments_hex": "01",
+      "inputs": [
+        [
+          "coordinate",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IDIMENSIONS_REAR_TRACK_CENTER",
+            "1": "IDIMENSIONS_CUTTING_DISC",
+            "2": "IDIMENSIONS_FRONT_LEFT",
+            "3": "IDIMENSIONS_FRONT_RIGHT",
+            "4": "IDIMENSIONS_REAR_LEFT",
+            "5": "IDIMENSIONS_REAR_CENTER",
+            "6": "IDIMENSIONS_REAR_RIGHT",
+            "7": "IDIMENSIONS_CHARGING_PLATES",
+            "8": "IDIMENSIONSCFG_RTK_ANTENNA",
+            "9": "IDIMENSIONSCFG_INSTALLATION_FRONT_LEFT",
+            "10": "IDIMENSIONSCFG_INSTALLATION_CENTER",
+            "11": "IDIMENSIONS_FRONT_CENTER_LOOP_SENSOR",
+            "12": "IDIMENSIONS_ROTATION_CENTER",
+            "13": "IDIMENSIONS_FRONT_CENTER",
+            "14": "IDIMENSIONS_CAMERA_SENSOR"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "key": "ready_before",
+      "name": "LocalPosition.IsReady",
+      "operation": [
+        5242,
+        8
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "reliable_before",
+      "name": "LocalPosition.IsReliable",
+      "operation": [
+        5242,
+        9
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReliable",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "pose_before",
+      "name": "LocalPosition.GetCoordinate",
+      "operation": [
+        5242,
+        5
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "z",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "heading",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ],
+        [
+          "accuracyXY",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracyZ",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracyHeading",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "orientation",
+      "name": "Orientation.GetOrientation",
+      "operation": [
+        4958,
+        5
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "roll",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ],
+        [
+          "pitch",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ],
+        [
+          "yaw",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "sensor_ok",
+      "name": "Orientation.IsSensorOk",
+      "operation": [
+        4958,
+        4
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isOk",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "slope",
+      "name": "Orientation.GetSlope",
+      "operation": [
+        4958,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "slope",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "driver_speed",
+      "name": "Driver.GetSpeed",
+      "operation": [
+        5000,
+        26
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "speed",
+          "sint16",
+          2,
+          "mm/s",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "wheel_right_speed",
+      "name": "WheelController.GetSpeed",
+      "operation": [
+        4338,
+        3
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "speed",
+          "sint16",
+          2,
+          "mm/s",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "wheel_left_speed",
+      "name": "WheelController.GetSpeed",
+      "operation": [
+        4338,
+        3
+      ],
+      "arguments_hex": "01",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "speed",
+          "sint16",
+          2,
+          "mm/s",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "wheel_right_rotation",
+      "name": "WheelController.GetRotationCounter",
+      "operation": [
+        4338,
+        14
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ],
+        [
+          "counter",
+          "sint32",
+          4,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "wheel_left_rotation",
+      "name": "WheelController.GetRotationCounter",
+      "operation": [
+        4338,
+        14
+      ],
+      "arguments_hex": "01",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWHEELCONTROLLERCFG_INDEX_RIGHT",
+            "1": "IWHEELCONTROLLERCFG_INDEX_LEFT"
+          }
+        ],
+        [
+          "counter",
+          "sint32",
+          4,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "blade_rpm",
+      "name": "BladeMotorV2.GetMeasuredSpeed",
+      "operation": [
+        5318,
+        7
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ],
+        [
+          "speed",
+          "uint16",
+          2,
+          "RPM",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "blade_state",
+      "name": "BladeMotorV2.GetRunningState",
+      "operation": [
+        5318,
+        12
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ],
+        [
+          "runningState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTOR_RUNNING_STATUS_IDLE",
+            "1": "IBLADEMOTOR_RUNNING_STATUS_STARTING",
+            "2": "IBLADEMOTOR_RUNNING_STATUS_RUNNING",
+            "3": "IBLADEMOTOR_RUNNING_STATUS_BRAKING",
+            "4": "IBLADEMOTOR_RUNNING_STATUS_FAILED",
+            "5": "IBLADEMOTOR_RUNNING_STATUS_LAST"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "blade_errors",
+      "name": "BladeMotorV2.GetErrorStatus",
+      "operation": [
+        5318,
+        11
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "motor",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IBLADEMOTORCFG_MAIN"
+          }
+        ],
+        [
+          "defect",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "blocked",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "cutter_position",
+      "name": "LocalPosition.GetCoordinate2DAt",
+      "operation": [
+        5242,
+        4
+      ],
+      "arguments_hex": "01",
+      "inputs": [
+        [
+          "mowerPosition",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IDIMENSIONS_REAR_TRACK_CENTER",
+            "1": "IDIMENSIONS_CUTTING_DISC",
+            "2": "IDIMENSIONS_FRONT_LEFT",
+            "3": "IDIMENSIONS_FRONT_RIGHT",
+            "4": "IDIMENSIONS_REAR_LEFT",
+            "5": "IDIMENSIONS_REAR_CENTER",
+            "6": "IDIMENSIONS_REAR_RIGHT",
+            "7": "IDIMENSIONS_CHARGING_PLATES",
+            "8": "IDIMENSIONSCFG_RTK_ANTENNA",
+            "9": "IDIMENSIONSCFG_INSTALLATION_FRONT_LEFT",
+            "10": "IDIMENSIONSCFG_INSTALLATION_CENTER",
+            "11": "IDIMENSIONS_FRONT_CENTER_LOOP_SENSOR",
+            "12": "IDIMENSIONS_ROTATION_CENTER",
+            "13": "IDIMENSIONS_FRONT_CENTER",
+            "14": "IDIMENSIONS_CAMERA_SENSOR"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracy",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "mower_state",
+      "name": "MowerApp.GetState",
+      "operation": [
+        4586,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "mowerState",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IMOWERAPP_STATE_OFF",
+            "1": "IMOWERAPP_STATE_WAIT_FOR_SAFETYPIN",
+            "2": "IMOWERAPP_STATE_STOPPED",
+            "3": "IMOWERAPP_STATE_FATAL_ERROR",
+            "4": "IMOWERAPP_STATE_PENDING_START",
+            "5": "IMOWERAPP_STATE_PAUSED",
+            "6": "IMOWERAPP_STATE_IN_OPERATION",
+            "7": "IMOWERAPP_STATE_RESTRICTED",
+            "8": "IMOWERAPP_STATE_ERROR"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "mower_activity",
+      "name": "MowerApp.GetActivity",
+      "operation": [
+        4586,
+        3
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "mowerActivity",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IMOWERAPP_ACTIVITY_NONE",
+            "1": "IMOWERAPP_ACTIVITY_CHARGING",
+            "2": "IMOWERAPP_ACTIVITY_GOING_OUT",
+            "3": "IMOWERAPP_ACTIVITY_MOWING",
+            "4": "IMOWERAPP_ACTIVITY_GOING_HOME",
+            "5": "IMOWERAPP_ACTIVITY_PARKED",
+            "6": "IMOWERAPP_ACTIVITY_STOPPED_IN_GARDEN"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "imu_ready",
+      "name": "Imu.IsReady",
+      "operation": [
+        4786,
+        8
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IIMUCFG_IMU_AB",
+            "1": "IIMUCFG_IMU_MCB"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "imu_reliable",
+      "name": "Imu.IsReliable",
+      "operation": [
+        4786,
+        11
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IIMUCFG_IMU_AB",
+            "1": "IIMUCFG_IMU_MCB"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "isReliable",
+          "uint8",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "imu_orientation",
+      "name": "Imu.GetOrientation",
+      "operation": [
+        4786,
+        4
+      ],
+      "arguments_hex": "00",
+      "inputs": [
+        [
+          "index",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IIMUCFG_IMU_AB",
+            "1": "IIMUCFG_IMU_MCB"
+          }
+        ]
+      ],
+      "outputs": [
+        [
+          "roll",
+          "sint16",
+          2,
+          "0.1degree",
+          {}
+        ],
+        [
+          "pitch",
+          "sint16",
+          2,
+          "0.1degree",
+          {}
+        ],
+        [
+          "yaw",
+          "sint16",
+          2,
+          "0.1degree",
+          {}
+        ],
+        [
+          "time",
+          "uint16",
+          2,
+          "ms",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "odometry_ready",
+      "name": "WheelImuFuse.GetIsReady",
+      "operation": [
+        4300,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "odometry_pose",
+      "name": "WheelImuFuse.GetPose",
+      "operation": [
+        4300,
+        1
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "posX",
+          "sint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "posY",
+          "sint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "heading",
+          "sint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "time",
+          "uint32",
+          4,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "pose_after",
+      "name": "LocalPosition.GetCoordinate",
+      "operation": [
+        5242,
+        5
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "z",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "heading",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ],
+        [
+          "accuracyXY",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracyZ",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracyHeading",
+          "sint16",
+          2,
+          "0.1 deg",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "reliable_after",
+      "name": "LocalPosition.IsReliable",
+      "operation": [
+        5242,
+        9
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReliable",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "key": "ready_after",
+      "name": "LocalPosition.IsReady",
+      "operation": [
+        5242,
+        8
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    }
+  ]
+}

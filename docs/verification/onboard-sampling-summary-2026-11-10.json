@@ -1,0 +1,86 @@
+{
+  "status": "ONBOARD_SAMPLING_SUMMARY_PC_VERIFIED",
+  "scope": "Summarize acquisition cadence and continuity for the selected saved onboard boot window.",
+  "parent_commit": "e27aa67c26a411f0c8c37b4807aba665b49a8e2e",
+  "checks": {
+    "prechange_backend_expected_missing_sampling_key": 4,
+    "prechange_browser_expected_missing_sampling_summary": true,
+    "focused_backend_tests_passed": 10,
+    "backend_tests_passed": 206,
+    "frontend_tests_passed": 93,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "authenticated_fixture_archive": {
+      "same_receipt_keeps_distinct_boot_tick_interval": true,
+      "only_adjacent_displayed_pairs_counted": true,
+      "different_boot_and_repeated_ticks_do_not_inflate_cadence": true,
+      "missing_sequences_and_long_pauses_separate": true,
+      "late_arrivals_recalculate_summary_without_changing_reported_source_loss": true,
+      "exact_chart_threshold_and_fractional_median_verified": true,
+      "longest_run_excludes_pauses_and_breaks": true,
+      "longest_pause_preserves_exact_uint64_delta": true,
+      "single_record_and_empty_archive_cadence_unavailable": true,
+      "empty_archive_read_creates_no_database": true
+    }
+  },
+  "isolated_browser": {
+    "scope": "Local production bundle with saved telemetry API fixtures.",
+    "widths": [
+      390,
+      1440
+    ],
+    "phone_summary_visually_checked": true,
+    "batteryGaps": true,
+    "keyboardReading": true,
+    "nativeCaptureSeparation": true,
+    "collectorFileSelection": true,
+    "nativeClockResetSeparate": true,
+    "onboardBootSelection": true,
+    "onboardSequenceGapVisible": true,
+    "exactBootTicksAndReceiptsSeparate": true,
+    "onboardClockFallback": true,
+    "onboardSamplingByBoot": true,
+    "exactLongPause": true,
+    "samplingAtPhoneAndDesktopWidths": true,
+    "demoSourceSeparated": true,
+    "savedReads": 7,
+    "apiWrites": 0,
+    "mobileControlsStacked": true,
+    "mobileOverflow": false
+  },
+  "saved_owner_archive_read_only": {
+    "receiver_database_present": false,
+    "owner_observation_store_present": true,
+    "owner_mower_scope_present": true,
+    "command_submissions_in_progress": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "owner_onboard_upload_verified": false,
+    "live_recording_or_transport_verified": false,
+    "terrain_or_cutting_data_qualified": false
+  },
+  "recorded_utc": "2026-11-10T19:26:09.579302+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "9173ac0de22feb40b607277c4d143b61fd555e881fb9e800a6bc5be99919382c",
+    "app/scripts/telemetry-history-browser-smoke.js": "512b98084d04090d0ef092d4265143a6d2f92542e8c43fb6f5bc9e2c2960f2eb",
+    "app/server/telemetry_history.py": "c19414b765a1d9ecd39f40c81bf13231ab1a66958208b79c564855d1f722654a",
+    "app/server/test_telemetry_history.py": "3709d027c3080e53fc8f96d8876afb3f87dd008e7bb28a000dbacf47ac69267d",
+    "app/src/TelemetryHistory.tsx": "d24c412a6aa45aaada75799dd7903fa93c20bc506ef109b6e65ee398ef78226b",
+    "app/src/telemetry.css": "3d79ceff37d033703d43092fb15baeb8bb6dc1596f2726a85287882c93a50c7a",
+    "app/src/telemetryChart.ts": "0e2cb3c7142ed7b12fc3ecb425ea4fd2328f270de894a041ead8036df3482e7a",
+    "docs/440IQ_APP_FEATURES.md": "d898cfade71c530e72f2c014063802a6ebee98e97101b19f18ff20d9c9aa4c0c",
+    "docs/440IQ_ONBOARD_LOGGING.md": "4095a24d53e7b58de1c879f3aa1ad52115fe71aa424c0e94eeab55ee0cfa3146"
+  },
+  "isolated_build_index_sha256": "0039318b096ddbd127e2dfc5e341cbde31fafe096d3b9751e863a1e6c24326f4",
+  "isolated_build_asset_sha256": {
+    "index-DztCsURp.js": "d21ae9697aa9f9cb65f86a8783c7dd6fbee47259be665fecc1d477beefa15d45",
+    "index-DXOEOE4F.css": "e4c7aed82fd3c074cc7a1e1fa5cfc2cdd446224eb58b737014ba863e00d49dee",
+    "TelemetryHistory-CeKqJnBk.js": "d189e7a751a2689238c99481c3716409f1572071947a1f89967b64b4ca222380",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb"
+  }
+}

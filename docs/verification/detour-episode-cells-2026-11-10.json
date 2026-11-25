@@ -1,0 +1,87 @@
+{
+  "status": "OBSERVED_EPISODE_DETOUR_PC_PREVIEW_VERIFIED",
+  "scope": "Opt-in route comparison using selected stationary cells from observed fault episodes in a registered EPOS frame.",
+  "parent_commit": "e9f801f",
+  "checks": {
+    "focused_regressions_failed_before_change": 3,
+    "focused_detour_tests_passed": 16,
+    "frontend_tests_passed": 85,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "baseline_retained_when_episode_cells_block_detour": true,
+    "backend_tree_matches_parent": true,
+    "backend_tests_passed_at_parent": 192,
+    "backend_tests_rerun": false
+  },
+  "isolated_edge_browser": {
+    "synthetic_widths": [
+      1440,
+      390
+    ],
+    "scope": "synthetic archived fault reports and observed episodes",
+    "densityCells": true,
+    "mowerClockDateFilter": true,
+    "categoryFilter": true,
+    "unlocatedNotPlotted": true,
+    "individualGPS": true,
+    "registrationGate": true,
+    "oneExplicitMessageRefresh": true,
+    "baseMapUnchanged": true,
+    "mixedSearchAndReportDetour": true,
+    "reportFiltersInvalidateRoute": true,
+    "staleRegistrationBlocksReports": true,
+    "searchOnlyStillWorks": true,
+    "automaticCacheReadAfterRegistration": true,
+    "featureCatalogueEntry": true,
+    "episodeCounts": true,
+    "episodeCategoryAndDateFilters": true,
+    "unlocatedEpisodeRetained": true,
+    "episodeRegistrationGate": true,
+    "episodeTimeline": true,
+    "episodeAvoidanceOptIn": true,
+    "episodeDetourUsesOwnGridAndCount": true,
+    "episodeSelectionAndReadInvalidateDetour": true,
+    "staleEpisodeRegistrationBlocksComparison": true,
+    "phoneEpisodeCountsFit": true,
+    "mowerCommands": 0,
+    "phoneOverflow": false,
+    "pageErrors": [],
+    "phone_layout_visually_checked": true
+  },
+  "saved_owner_archive_read_only": {
+    "registration": "ready",
+    "observed_fault_episodes": 0,
+    "eligible_episode_positions": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "field_route_or_return_to_charge_verified": false
+  },
+  "recorded_utc": "2026-11-10T18:06:17.467145+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "06cbff26c9f6694ff947746e4f725099572f5dc81561e82fc12a36f954df2338",
+    "app/scripts/fault-map-browser-smoke.js": "d446fc7f1ac3bd3f468febce69721e4a88ed1affc6dcc75b00cf620567989234",
+    "app/src/DetourPreviewPanel.tsx": "3c81a3dd799f79001e807fc8e00552546f01a947489fb8d2912328787762ab59",
+    "app/src/SiteMapView.tsx": "7281616ed18987d9bf0de3c7056bf2a4d424ed0d591341f49000c82d7a4d7d11",
+    "app/src/detourPreview.ts": "9a5d857001f282e6b3773b6ebf3729ea2e9731d0dd4679c0bed1f0480e92e2ae",
+    "app/src/faultReports.ts": "9547e3eac5faa5b20c4d74ac1dff982aab811c7b5f5b5c580b2103c65be2814e",
+    "app/src/site-map.css": "ba18545387466cbae80a2820a6b1859a8457eece934572801aa0c2f36392bcff",
+    "app/src/useFaultEpisodeMap.ts": "7ed0dce914178cb66e766413f9fd8458ee14eb24ad3b60c51aeb973b41b4522a",
+    "app/src/useFaultReports.ts": "b60fee4d3c70d925059439fd9886023a96212bd61203251a45a40b5cb8b861e0",
+    "app/tests/detourPreview.test.ts": "96de8e83a0f8e9c5d639297684bfeb3d1a89844355874f8fe19f918644e989fd",
+    "docs/440IQ_APP_FEATURES.md": "368a3bcdf85e10963b8ececac473f11bc4abb5611921b1e40529cfb38c646e28",
+    "docs/440IQ_FEATURE_ROADMAP.md": "01848601e7f5821cd1db5b97666d8341e815a6417ec9fb4408b5bf5ea9de9cbb",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "12a68960b7c90f4a1f929ebb8cd4cb6d86384385e05ea60e27890c374354193e"
+  },
+  "isolated_build_asset_sha256": {
+    "DetourPreviewPanel-w9k76Vj8.js": "933d3a1d74581ba6e8220dc74e69b8f2f09cfc0e01c08a363ac00b335b572ce6",
+    "detourPreviewWorker-BmW9Gqax.js": "aed7ca6dd4872e0c6b5f33bbf0702c1aaeddc794a3c4c00cb298ca4e3b71d85e",
+    "index-m808sVCY.js": "952ea48b27c63f9d0de4db7e38f65bdaa8f00361715e11a57d40891abe248b13",
+    "index-CbC8Sb-Q.css": "ae857e634b5f74a9dce5a4a55cb23e596f41716a8957522ab9b7e4708529dd82"
+  }
+}

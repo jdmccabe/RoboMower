@@ -1,0 +1,66 @@
+{
+  "status": "NATIVE_AUTOSTART_AND_FOUR_COMPLETE_STATIONARY_SAMPLES_VERIFIED_CYCLE_REFERENCE_DEFECT_OPEN",
+  "current_image_sha256": "27ceaadbddd4bb09774a02aef7b22db0366beeba68bbef0712eb9db634eafea2",
+  "firmware_marker_clear_acknowledged": true,
+  "final_public_close_verified": true,
+  "installation_record_preservation": "FAILED_LOCAL_CLOSE_WRAPPER_OVERWROTE_FILE",
+  "original_failure_digest_retained": "5571a6401a9729674dd35c89f2109c1571061331abcca1e9d3878cf663b5a39c",
+  "original_failure_bytes_recovered": false,
+  "native_startup": "SINGLE_MAIN_START",
+  "stable_version_checks": 12,
+  "post_restart_fingerprints": 128,
+  "profile": {
+    "bytes": 1483,
+    "path": "Configs/RoboMowerTelemetry1.jbor",
+    "record_apply_acknowledged": true,
+    "durable_record_fields_verified": 12,
+    "unrelated_record_fields_changed": 0
+  },
+  "saved_log": {
+    "bytes": 385,
+    "sha256": "0adb37b50003416a6b3bd614220107e4daf955b67775aa9cdfaf3ec95931e949",
+    "samples": 4,
+    "complete_samples": 4,
+    "min_raw_ms_step": 5030,
+    "max_raw_ms_step": 5031,
+    "native_request_login_levels": [
+      3
+    ],
+    "native_cycle_values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "continuity_verified": false
+  },
+  "defect": {
+    "field": "collector_cycle",
+    "current_context_offset": "0xBF0",
+    "native_total_cycle_offset": "0xE30",
+    "periodic_flushing_qualified": false,
+    "impact": "Receipt repeats identity and its periodic flush never fires for these samples; native shutdown/automatic logger persistence produced the captured file."
+  },
+  "hardware_setup": {
+    "assembled": true,
+    "pico_disconnected": true,
+    "pin_requests": 0,
+    "manual_wake_or_stop_requested": false
+  },
+  "all_five_full_feature_criteria": "UNPASSED",
+  "next_step": "Fix counter reference with an independent native debug-producer check, and probe a fixed native TCP connection using the observed collector authority.",
+  "limits": [
+    "Four stopped-state samples, not a30-minute mowing run.",
+    "No live64-file retention bound, five-minute field outage, autonomous Wi-Fi delivery or PC History persistence result.",
+    "Original activation failure result was overwritten by a close-wrapper save; the record loss is explicit and no original bytes were reconstructed.",
+    "No cutting or terrain credit."
+  ],
+  "proof_sha256": {
+    "firmware-research/private/logging-collector-20261119/execution/finalization/acceptance-v2.json": "813de73a749131b97d408226480b16a8906fb702d677e435dd334861357478cd",
+    "firmware-research/private/logging-collector-20261119/record-transaction-v2/result.json": "4b5dee32f0fc00c241f7f682f3401b3914695b7a5abed130e839e585cf827c70",
+    "firmware-research/private/logging-collector-20261119/recording-restart/restart-20261119T175009694642Z/result.json": "8d7a62f6ffece32aee8815dde653e6f14d1f760352a116ed87435b1685e5e00a",
+    "firmware-research/private/logging-collector-20261119/first-saved-data/result.json": "f725fbb4fc9f18b2d5a1909ced9b4ec97455cfc261eadd6f2f63bf18e327fed4",
+    "firmware-research/private/logging-collector-20261119/first-saved-data/native-telemetry.cbor.gzip": "0adb37b50003416a6b3bd614220107e4daf955b67775aa9cdfaf3ec95931e949",
+    "firmware-research/private/logging-collector-20261119/first-saved-data/decoded.json": "96f831f9233a5af4751c5b1f5b9005237fade4061721ae76a34f1e404e9c691d"
+  }
+}

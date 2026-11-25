@@ -1,0 +1,48 @@
+{
+  "recorded_utc": "2026-10-30T20:33:41.736536+00:00",
+  "status": "DETACHED_SIGNED_WRITE_RESTORE_ACCEPTED",
+  "scope": "Fixed two-sector owner-signed diagnostic and exact restore on one 440 iQ / Main112.3",
+  "hardware": "Pico USB and all SWD/ground leads detached for both activation trials",
+  "transport": "Prior Wi-Fi delivery; fresh Bluetooth file readbacks, activation/control and image verification",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "owner_restored_home_screen_responsive": true,
+  "transfer_witnesses_hash_verified": 7,
+  "detached_witnesses_hash_verified": 11,
+  "qualifications_sha256": {
+    "upload-qualification.json": "b1578f29e5c149031c332486b639320ba3eaa6ae1ae4fa59fec3c64c5332d850",
+    "detached-write-restore-qualification.json": "93539b5742419b52fcea4f8542564615bddebf9bb1fc92e804fe297e64a2099a"
+  },
+  "trials": {
+    "diagnostic": {
+      "target_sha256": "5cc60abdd609f8dc076a9eb84d97fa20a8cc007a72c069f148492f4f264ce81c",
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "stable_checks": 12,
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "result_sha256": "bd08e133cd6db237c5e9722efe920836e2ec8f7790d9460719d1fad42352b673",
+      "own_stage_retired": true
+    },
+    "restore": {
+      "target_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "stable_checks": 12,
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "result_sha256": "a16e59bd98e6f0d216e974f471c31470db06ce7d1c3d73499eabd4d84e858be7",
+      "own_stage_retired": true
+    }
+  },
+  "limits": [
+    "Private source evidence and OEM bytes excluded; this summary alone is not independently reproducible.",
+    "Detached trials reused previously Wi-Fi-delivered byte-identical source files.",
+    "General arbitrary-image/full-image updating and interrupted-write/cold-power-loss recovery are unqualified.",
+    "Known native configuration-triggered restart remains; original mowing lockup unresolved."
+  ],
+  "environment": {
+    "bleak": "3.0.2",
+    "cryptography": "50.0.1",
+    "capstone": "Not in venv metadata; analysis dependencies are also loaded from tools/firmware-analysis-deps",
+    "keystone-engine": "Not in venv metadata; analysis dependencies are also loaded from tools/firmware-analysis-deps",
+    "unicorn": "Not in venv metadata; analysis dependencies are also loaded from tools/firmware-analysis-deps"
+  }
+}

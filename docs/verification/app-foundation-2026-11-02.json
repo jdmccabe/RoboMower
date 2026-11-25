@@ -1,0 +1,92 @@
+{
+  "local_date": "2026-11-02",
+  "status": "STARTER_ACCEPTED_OFFLINE_AND_LOCAL_BROWSER_LIVE_MOWER_UNRUN",
+  "platform": {
+    "frontend": "React 19 / TypeScript / Vite PWA",
+    "backend": "Python 3.14 / FastAPI",
+    "storage": "SQLite",
+    "binding": "127.0.0.1:8321"
+  },
+  "checks": {
+    "production_build": "passed",
+    "frontend_lint": "passed_no_warnings",
+    "backend_tests": {
+      "passed": 10,
+      "transport": "fake_cloud",
+      "context": "normal_Windows_desktop",
+      "notice": "Starlette HTTPX compatibility deprecation is non-failing"
+    },
+    "browser": {
+      "screens": [
+        "Overview",
+        "Lawn & paths",
+        "Schedule & jobs",
+        "Recovery",
+        "History & diagnostics",
+        "Terrain & incidents",
+        "Cutting coverage",
+        "Automations",
+        "Mower & maintenance",
+        "Firmware",
+        "Connections",
+        "Settings & security"
+      ],
+      "motionControlsDisabled": true,
+      "desktopOverflow": false,
+      "catalogueFeatures": 93,
+      "pinSearchMatches": 4,
+      "exampleLayerSwitch": true,
+      "recordedSource": "demo",
+      "savedCount": 4,
+      "historySurvivesReload": true,
+      "exportSourceIsolation": true,
+      "mobileOverflow": false,
+      "mobileNavigation": true,
+      "manifestAndIcons": true,
+      "pageErrors": []
+    },
+    "offline": {
+      "isolated_context": true,
+      "offline_notice": true,
+      "offline_icon": true,
+      "api_response_cache": false
+    },
+    "feature_document": "93 features / 12 screens; matches shared catalogue",
+    "local_document_links": "all_resolve",
+    "runner": "hidden local service start, verified process ownership stop, restart passed"
+  },
+  "limitations": [
+    "No real cloud/mower connection made in this app session; owner credentials not configured.",
+    "Phone viewport checks are desktop browser emulation, not Android installation or phone network acceptance.",
+    "Synthetic lawn, map overlays and progress are not sensor or cutting evidence.",
+    "Nearby BLE, Wi-Fi telemetry, mower controls, settings and firmware writes are not integrated.",
+    "Continuous whole-lawn telemetry and new firmware behavior remain unqualified."
+  ],
+  "evidence": {
+    "browser_script": "app/scripts/browser-smoke.js",
+    "backend_tests": "app/server/test_service.py",
+    "desktop_screenshot": "app/test-results/desktop.png",
+    "phone_screenshot": "app/test-results/phone.png"
+  },
+  "source_sha256": {
+    "app/src/RoboApp.tsx": "e25158dc68cf13f0162e8fbf74274193efdd60ec0fc238a11b0a956fa7b0c525",
+    "app/src/LawnMap.tsx": "75a2c8f4e40cd3caf2c6d056d7ab0970a3fffd429be7658bf3d36caeee1dbb9a",
+    "app/src/layout.css": "59e7a3bb275f25c407c5d9b07fc2e8c2cca1757b1384758af9ff5e4931a1fefc",
+    "app/src/base.css": "bb8cd03bc58c4f0b020d4008a5d2eddf93fc0ba0b120e34d465c017bb273d992",
+    "app/src/api.ts": "f1d8e5bb9b216276412368e93eb4dc1fc3051f924f74c33cc7f26ad12963e254",
+    "app/src/types.ts": "0dffa7a7bf2cf00c925c58591e59731fcd82ee65ec7a3bebd5fcf758957c907b",
+    "app/src/main.tsx": "c41aaec6c5ee99218d089b2436314a041af4bebf4cd09ca6134e3fd417518adf",
+    "app/feature-catalogue.json": "09d88f36ac96a38b69f71954476582047b81ce876c581aa34167954394e9a62d",
+    "app/server/main.py": "832b2a05aec6a6f7d368d1b4058e1c95efbd68ec3a7a2023df6e26ef1f154032",
+    "app/server/service.py": "af49c3b6c5c44ab9b18b5ee6648c4922cd54f2eb4b99ffd6e262deb44baa17f0",
+    "app/server/store.py": "1fdc6b1962bc554b641fceeb2060774747ef6da0785d2d576d9843788ecce09a",
+    "app/server/test_service.py": "9ed3675ade205dfdee9e729b8363e5cc4d05003a93628a1d3c4dc17889e15813",
+    "app/public/sw.js": "3b72c49a4526ccbe13b8932e5b76914225aba2d868a7a544707955f1e9f85d86",
+    "app/public/manifest.webmanifest": "46271f6a9dc9fce72cea9bb4c652713a7dce371f881d3887d098436259cddfc0",
+    "app/package-lock.json": "12998727d25930acc451ae2eb0e670ed9e30aa8a957a0eaa854fa5b70c283439",
+    "app/server/requirements.txt": "9c23155a56119e3541129c4b08de1be21ca14ded06a3d8e72f011a25f7a4b24a",
+    "app/scripts/browser-smoke.js": "cd885050f3ae22ea5056f1fc5ca4f53bccc77985f91932442ffc6826248a77ab",
+    "app/start.ps1": "7ee507a139a3011ebabedc0b79f24e04c234c2b170120a642154234e4b1e0ae4",
+    "app/stop.ps1": "105608216c90b195269bd329704ee938384464ffcca483f7edd4777d039a5545"
+  }
+}

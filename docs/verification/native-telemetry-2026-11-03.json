@@ -1,0 +1,116 @@
+{
+  "local_date": "2026-11-03",
+  "status": "FIXED_NATIVE_CAPTURE_IMPLEMENTED_LIVE_READ_BLOCKED",
+  "scope": "Public native sensor capture, typed validation, PC persistence, app readouts and private export; terrain/cutting/navigation qualification is separate.",
+  "checks": {
+    "backend_suite": 118,
+    "reader_contract_tests": 7,
+    "frontend_contracts": 17,
+    "synthetic_browser_suites": 15,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "feature_document": "102 entries; generated document matches catalogue",
+    "exact_private_model_audit": "passed for all 4 context and 25 per-sample public getters",
+    "owner_cache_and_backup": {
+      "scope": "actual cache, selected-mower reader configuration and reference backup; physical sensor samples unacquired",
+      "configured": true,
+      "nativeSamples": 0,
+      "mapObjects": 117,
+      "mapPoints": 990,
+      "mapHistoryNotesUnchanged": true,
+      "existingCommandLedgerUnchanged": true,
+      "recorderOff": true,
+      "allBackupManifestHashesVerified": true,
+      "nativeHistoryIncluded": true
+    },
+    "owner_browser": {
+      "real_map_objects": 117,
+      "reader_configured": true,
+      "native_samples": 0,
+      "non_GET_requests": 0,
+      "command_ledger_unchanged": true,
+      "phone_overflow": false,
+      "page_errors": []
+    }
+  },
+  "physical_attempt": {
+    "attempts": 1,
+    "utc": "2026-11-04T04:55:09Z",
+    "status": "NATIVE_TELEMETRY_STOPPED_NO_RETRY",
+    "identity_verified": false,
+    "samples": 0,
+    "error": "TimeoutError before identity; no sensor data acquired",
+    "firmware_or_state_changing_requests": 0,
+    "report": "app/private/telemetry/native-20261104T045509096180Z.json (ignored)",
+    "next_dependency": "Owner resumed mowing. A brief nearby session is still needed for sensor qualification when convenient; no immediate stop requested. Dedicated Wi-Fi/onboard logging is the longer-range work."
+  },
+  "qualification": {
+    "terrain": false,
+    "cutting_coverage": false,
+    "dead_reckoning": false,
+    "concentric_contour_pattern": false
+  },
+  "bounds": {
+    "samples_per_app_capture": 3,
+    "context_getters": 4,
+    "getters_per_sample": 25,
+    "capture_timeout_seconds": 55,
+    "PC_subprocess_limit_seconds": 70,
+    "capture_size_limit_bytes": 2097152,
+    "visible_captures_per_map": 50,
+    "visible_samples": 150,
+    "point_pairing_ceiling_ms": "2000, provisional for observation dots only; no cut/terrain credit"
+  },
+  "regressions": {
+    "signed_decoder": "Shared integer decoder now handles signed16 fields required by new angle/speed getters; signed32 location regressions passed.",
+    "test_first": "Reader tests initially could not import the unimplemented capture module. Store tests then failed on the not-yet-created native table; final contracts passed.",
+    "interrupted_browser_run": "A service restart occurred during the long browser run. Connection page navigation timed out; the remaining eight suites were rerun after service startup and passed. The seven already-passed suites used the same candidate and synthetic routes.",
+    "visual_harness": "Phone full-page screenshot initially captured the responsive navigation mid-animation. Repeated after the animation settled and navigation was verified hidden; no product change was needed."
+  },
+  "limits": [
+    "One physical attempt acquired no identity or samples; no native telemetry capability is physically qualified yet.",
+    "Sequential RPC receipt times do not establish sensor acquisition timestamps or simultaneous measurement.",
+    "Mounting/sign calibration, heading reference, sensor lag and dynamic effects remain unqualified.",
+    "Reported wheel speeds need independent motion checks; rotation counter units and native odometry pose scales remain raw.",
+    "Measured positive RPM never grants cutting credit without qualified geometry, timing and position evidence.",
+    "No continuous native recorder, onboard buffer, dead-reckoning continuation or planner pattern is active.",
+    "Existing cloud command ledger was preserved; no mower control was sent by this work."
+  ],
+  "source_sha256": {
+    "app/README.md": "23d2d08fe6fb80bf684edc50f06cae3571a87affcddb045baaa2cabbf15ae244",
+    "app/feature-catalogue.json": "13357f5a7bb2175614dc36c4cdd893a0989e885a6d1ee01933207b8782bf7453",
+    "app/scripts/native-sensors-browser-smoke.js": "b492b4a8f982e8c5d0fa420536ad290eb1d599cfa1fd05fa5e1b337b5568a398",
+    "app/server/history_privacy.py": "9aae1eea37f4374095b05dc8c2cbee5fec5525e2f7cf009c6a358ff4f308faf1",
+    "app/server/main.py": "698f86f91b2ee327ddcd7a19f2e3a41d4c94aed3df67d059a15ea949b4507803",
+    "app/server/native_telemetry.py": "cb22b6c2899ddbbf6f6c1586c9c1aefac82970129ede9080bc73f1896145b5f9",
+    "app/server/service.py": "078c145e2d5b09b1362fdcc013302b9e431efc8bc37ee08ba50f5573ecf47a8a",
+    "app/server/store.py": "bc33bd2f87032d6e328e0476dc3d952a1bbcc2c872c681a0efd7da4e39151cd7",
+    "app/server/test_local_data.py": "3916d204e7e28aec7bd51aa4e2c8c1fd64d4f6f75a1bc4ae85d582f317d20150",
+    "app/server/test_native_telemetry.py": "943c88bf4cddaf4e25550558b467f8d252d77e11e29249f69f039b027d72cbf1",
+    "app/server/test_native_telemetry_service.py": "f867dceed6e60f50a1908a741e60858f9eb32e038fa71f24afdffa0129237fb8",
+    "app/src/NativeSensorPanel.tsx": "8d9b1668279e266da9b3cb75902f103a3dc180d5674ff23634db309818fbf1d7",
+    "app/src/RoboApp.tsx": "1c2e3b7e465edb590bb22d1696ae7c05d5ee57cc2a570bb5ad30db16d18bd6fb",
+    "app/src/SiteMapView.tsx": "27b3cd39be5ae71b90fce036a1118192dcfbfc806ca9e8e27b62eee9945c09f3",
+    "app/src/native-sensors.css": "7234b2465a2cc63a3a54ea9604300a9d97c366528591b381c7aa8144d4363453",
+    "app/src/nativeTelemetry.ts": "ef79691521b1d2d3d29670d2e0a010d557b986e31ff60592197e5712b636059b",
+    "app/src/useNativeTelemetry.ts": "5bb6b3781e64d9c1805496301050ba11671853ec309e7c0bd7e1e3d441de4c87",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "firmware-research/native_telemetry_schema.json": "ec94f821f22655486646fea398dafb1627bc122f1624316e3c1be5479fc6d175",
+    "firmware-research/test_capture_native_telemetry.py": "82a2ba10c090f088a7f76c2ccd9f93af630e82aa0273df10d795fe0a436b7bb8"
+  },
+  "mowing_discovery": {
+    "attempts": 1,
+    "duration_seconds": 20,
+    "owner_mower_observed": false,
+    "gatt_connections": 0,
+    "mower_controls": 0
+  },
+  "transport_findings": {
+    "existing_wifi_RPC": "Main version/file operations physically qualified in earlier work, sensor reads not yet qualified",
+    "setup": "Accepted tunnel still requires Bluetooth authentication and an update-check command; no endpoint change or update check performed now",
+    "onboard_logs": "Three retained 20KiB debug logs inspected; not a qualified continuous sensor recording",
+    "existing_odometry": "WheelDeadReckoning and WheelImuFuse have public raw pose getters; scales/reference axes remain unqualified",
+    "next_architecture": "Bounded onboard observations plus a dedicated read-only Wi-Fi export path, separately qualified"
+  }
+}

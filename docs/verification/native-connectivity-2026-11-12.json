@@ -1,0 +1,247 @@
+{
+  "date_utc": "2026-11-13T01:19:41.221275+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "80e44953146fdd3ebc5dcead22d8033ac2290c5d",
+  "status": "PUBLIC_CONNECTIVITY_APP_SOFTWARE_QUALIFIED_OWNER_UNRUN",
+  "scope": "Ten fixed public native getters displayed as17 Wi-Fi/Automower Connect/counter fields. No mower, authentication, scan, setting or firmware request occurred.",
+  "acceptance": {
+    "public_metadata_access_verified": true,
+    "getters": 10,
+    "rows": 17,
+    "exact_main_and_serial_first": true,
+    "no_input_getters_only": true,
+    "signed_eight_bit_rssi": true,
+    "enum_keys_normalized_for_sealed_wire_decoder": true,
+    "known_enum_wire_regression_red_then_green": true,
+    "unknown_enum_kept_visible": true,
+    "disconnected_rssi_not_shown_as_usable": true,
+    "failed_getters_unavailable": true,
+    "failed_capture_preserves_last_saved": true,
+    "numeric_and_saved_count_capacity_conflicts_visible": true,
+    "stale_future_clock_and_replacement_mower_handled": true,
+    "cached_get_passive": true,
+    "explicit_pc_read_only": true,
+    "duplicate_read_blocked": true,
+    "firmware_native_lease_gate_reused": true,
+    "phone_cached_get_allowed_read_post_denied": true,
+    "advanced_ip_ssid_password_scan_and_mutations_excluded": true
+  },
+  "verification": {
+    "backend": {
+      "passed": 394,
+      "temporary_import_store": true,
+      "loopback_only": true,
+      "owner_database_sha256_unchanged": true
+    },
+    "fixed_reader": {
+      "passed": 6,
+      "simulated_sessions": true,
+      "exact_private_metadata_checked": true,
+      "actual_mower_contact": false
+    },
+    "focused_backend_phone": {
+      "passed": 11
+    },
+    "browser": [
+      {
+        "name": "connectivity",
+        "result": {
+          "scope": "Backend-validated synthetic reports; all network intercepted",
+          "passiveOpen": true,
+          "explicitTenGetterRead": true,
+          "duplicateReadBlocked": true,
+          "failedReadRetainsSample": true,
+          "disconnectedSignalSuppressed": true,
+          "unknownCodeVisible": true,
+          "outOfRangeVisible": true,
+          "staleAndFutureClockVisible": true,
+          "wrongMowerCleared": true,
+          "nativeBusyBlocked": true,
+          "phoneCachedOnly": true,
+          "mobileOverflow": false
+        }
+      },
+      {
+        "name": "connection",
+        "result": {
+          "scope": "synthetic browser",
+          "failedAttemptVisible": true,
+          "successVisible": true,
+          "currentConnectionChanged": true,
+          "savedLoginVisible": true,
+          "secretClearedAfterSuccess": true,
+          "noAutomaticRetry": true,
+          "mobileOverflow": false
+        }
+      },
+      {
+        "name": "epos-status",
+        "result": {
+          "scope": "Isolated browser with simulated status reads",
+          "staleLabel": true,
+          "cloudServiceFaultVisible": true,
+          "referenceSignalVisible": true,
+          "activeSourceNotInferred": true,
+          "explicitReads": 2,
+          "failedReadRetainedStatus": true,
+          "cachedReadExpiresWithoutPolling": true,
+          "phoneCachedOnly": true,
+          "mobileOverflow": false
+        }
+      },
+      {
+        "name": "firmware-delivery",
+        "result": {
+          "scope": "Static app and simulated API only; no mower",
+          "explicitReview": true,
+          "privateLanScope": true,
+          "maskedPin": true,
+          "partialPinBlocked": true,
+          "threeConfirmations": true,
+          "duplicateStartBlocked": true,
+          "requestNotInstallation": true,
+          "cachedVsUploaded": true,
+          "phoneCachedOnly": true,
+          "mobileOverflow": false
+        }
+      }
+    ],
+    "screenshots_visually_inspected": true,
+    "build_passed": true,
+    "lint_passed": true,
+    "feature_document": {
+      "screens": 12,
+      "features": 108,
+      "passed": true
+    },
+    "initial_route_regression": "404 before implementation; expected saved GET now passes",
+    "initial_wire_enum_regression": "Known role0 decoded UNKNOWN_NATIVE_VALUE before local normalization; expected IWIFI_OWNER_OPERATOR now passes",
+    "log_sha256": {
+      "app/private/test-workspaces/native-connectivity-red-20261112.txt": "f96dc4866c94a4c1234df9a6a525ab02104f92bdba99aa9786332d7813884e74",
+      "app/private/test-workspaces/native-connectivity-enum-red-20261112.txt": "30ed6924b5c1a88e6144f3e9b89e8ac2499a28ec9a05341c1f1b7a0418a54499",
+      "app/private/test-workspaces/native-connectivity-focused-20261112.txt": "ee913a0e530006dae137fd537901baf3e3834227bc4a231792983438abe839b4",
+      "app/private/test-workspaces/native-connectivity-backend-20261112.txt": "1caeb7f9217464f84bc73eeeed3d7d54efeb23303b4528854856398b402986b0",
+      "app/private/test-workspaces/native-connectivity-wire-final-20261112.txt": "5bcf4a5e433663abcedaa8e162e4bf3f55cf140f89717159f4259b41056f5374",
+      "app/private/test-workspaces/native-connectivity-browser-final-20261112.txt": "66449bfec50c2513d044bebd0588cce0553c8c0807965ce1ec9d5e83bdaa4593",
+      "app/private/test-workspaces/native-connectivity-offline-entry-20261112.txt": "691d42c90008fe85b3d3fddd8362ad9f2977bdff658d53c22060ba5befb8badd"
+    },
+    "phone_https_pairing_browser": "Not rerun: that script requires its separate live loopback HTTPS fixture. New phone cached-view and route restrictions tested; existing backend HTTPS tests passed."
+  },
+  "physical": {
+    "mower_contact_attempted": false,
+    "owner_ready_reply": "Still pending",
+    "service_started": false,
+    "owner_database_sha256": "d9bd6d815264d96c8e402f56e17e56be8f7e874b1d96692e09ec0c0763edbd86"
+  },
+  "limits": [
+    "Owner native read and Android field test remain unrun.",
+    "Public status does not expose IP addresses or prove Internet reachability.",
+    "Wi-Fi editing, general transport, continuous onboard upload and the radio RX waveform remain unqualified."
+  ],
+  "catalogue": {
+    "ready": 65,
+    "planned": 10,
+    "research": 33,
+    "total": 108
+  },
+  "sealed_sources_unchanged_from_parent_sha256": {
+    "firmware-research/no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "firmware-research/verified_wireless_worker.py": "925c489ce5fdced608fe8277adfd5418ead5d572439c54a5a4617e16195c865e",
+    "firmware-research/prepare_verified_workers.py": "6caf57ce77da46687c496a6bca953a98fd90b124d9d9c7eed9ae7f7a557f4ed2",
+    "firmware-research/wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+    "firmware-research/startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "firmware-research/startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "firmware-research/passive_wireless_worker.py": "dfba1e197afd38813e21c4ae380576eda5f08293205b42ccb61766a7ee321b82",
+    "firmware-research/owner_inert_stage.py": "07c523df5376052f20ddd3b0bd2a1be07afb8a9952e35a759f4397d7826ba9ee",
+    "firmware-research/ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "firmware-research/app_firmware_worker.py": "ed2c0d8a098acc98d317683133589a1007416dfe20db9a312aa89cab2a156fdc",
+    "app/server/native_lease.py": "039262c0d9da8e724a2d07dbac27ef735a1c5954776cd2e79730e6efe84399c8",
+    "app/server/firmware_inspection.py": "eca199f8a44fce6df73d57b936a2cf1ba74fe357d63e6e2c3b38a803979faa60",
+    "firmware-research/verified_worker_upload.py": "e9b8050a3ddfcb0f5df3e088e8c4f7c002fe2ea1f608d3567d2649432159bdb7",
+    "firmware-research/ram_worker_upload.py": "2c6aa968fa1768203cab95eacf6edf6651d30248ea37f93d4439674495fefbe4",
+    "firmware-research/wifi_file_probe.py": "bb426707815205cfbc7cdaa08ef15a6e1f9b1a48ae4a3b819696c08eb97edeac",
+    "firmware-research/wifi_saved_collector_log.py": "f009e67072f2ffd47256d94536f7639a026c95b571e8de64ad4da8b45acae890",
+    "firmware-research/ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "firmware-research/ble_operator_check.py": "dfae6d2b312316af018d85b7abeb613ab72d0150a1d04cac7e249510993d4997",
+    "firmware-research/ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "firmware-research/allow_wifi_transport.ps1": "0a4cb4e05e13a5cbc5c3ad896ecb3b9a9536c1fc6e7e143d8c12eb5faee3e808",
+    "firmware-research/capture_health.py": "928132ee9ed103a68e91de832927fd091c1c4cc9e173a36f348781a2753f9990",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "app/server/public_reports.py": "a5f75bf8f51b78a21949d8025c24c386d930487fc485b34fc54b8153965317e0",
+    "app/server/map_locations.py": "ecd4b8b95f56325abbcb1cb12f75dfc32088f0bd4bf232bca859f814876746aa",
+    "firmware-research/app_wifi_delivery_worker.py": "ab10f1d20b79c2635ae03adc603c41702dd2b8895b7981f33efff1f136ff2dfa",
+    "firmware-research/app_wifi_packages.py": "596f27e7208bc9c37d52a64938795805f6cf692174c6537bd0f63d3c4ddad164"
+  },
+  "source_sha256": {
+    "app/README.md": "fcf62e851cf1f1b0ff673020ae96622167767709f4506cfaaeff4cdaa0a60d00",
+    "app/feature-catalogue.json": "424b3ce905aafa8dfca6e3870b7352e3fd0142d81591493e6eaf2dfdc80d2065",
+    "app/scripts/connectivity-browser-smoke.js": "919decbf8b9ad0de97f6f30109adc98cdf67543925b8adfca6e16df756ed222b",
+    "app/server/main.py": "52859bf025baed6e09cea0c532574e47c59c921b7f00bc714ba52a087154b586",
+    "app/server/phone_access.py": "2f900e6aa1e2e94e513cf07614c82a4af2bcfddce1d5376b94d7e5d4fdff5ec9",
+    "app/server/service.py": "c0c3fbfdb14f06ec87b09255ebdffccc7569a56ff0104fece3aa825fa230f2b1",
+    "app/server/native_connectivity.py": "1a5d34fd5863b11cf1812dc9255d36044c613a7f865f378fa2b4421bc46949ce",
+    "app/server/test_native_connectivity.py": "8037e606f9cc220cacaed61b5e98ee8465a68cb526409617d2569f46017c5107",
+    "app/server/test_phone_access.py": "37266fd6501f45d78fd8aba7538561677bfada08a18183e287018e2e551c8c8b",
+    "app/src/ConnectionsView.tsx": "8d27eed0a80cf3d3386640d28750c9b20ac626e89820af5110c3f90e6672d022",
+    "app/src/ConnectivityPanel.tsx": "4d8c04cdf1a3f6ba2452031dbc68aaa55e26a95117e3823e47fe12da91c3438a",
+    "app/src/types.ts": "3cef5c0dc7351d9e88fa181b772a58abe9418f7683fa94d76dbd9fdedf5cda1b",
+    "docs/440IQ_APP_FEATURES.md": "6ede56fad81e17db854a6aec76d9711e27e706599b33a463adba8c982431ec61",
+    "docs/440IQ_APP_CONNECTIVITY.md": "1a1899907c9e111f5c1961471342facd457f63c338ac98d487f74faaf51b906e",
+    "firmware-research/connectivity_schema.json": "5d166f1f9484184a79e05fefe9eb0f054a9ac8a9e6db103a31d14d44e7a4daf7",
+    "firmware-research/capture_connectivity.py": "f1de88468d46eefda28ad290bd5817058affaec0286f9aab046637db231b9ce8",
+    "firmware-research/test_capture_connectivity.py": "3fab0e98255bff5b6d5043b777ff6d8fd95f4da34bb626fa83f07683154cb3e4"
+  },
+  "isolated_build_index_sha256": "5c60c37087358efdc68aba032832ab587a6b69e5614aab9cd78f859a038e863f",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-C4IKJBq0.js": "184ccd87c1d8c71b02ce5f52cf2f38c11765dd4b2b8a0871e4adef3d64951e47",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-BJ1c8lah.js": "35c9dc21fdfc8dc775490bf10523df944c9dfca097035aaa3674d3c6d3aaf5d3",
+    "DeadReckoningPanel-2j8vO_ro.js": "a6872db72d183e3135257f8b9622b9fe4de46758b267a19acd168fd0a55ac00d",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-Cl5dnEHi.js": "c3beb5a7feda7f99b02250560d2e3cd0e379f5275bff24bea1d4453194276b5b",
+    "FirmwareJobsPanel-D4grPWq7.js": "026492b9f0c936394199007fa784ce9f60cf71f5c77441903b41494bb3a587fd",
+    "FirmwarePreflightPanel-B5BYnr-K.js": "1a70ff5ba4b134d02b49d93310fba93e9a0b0e23b10bcc43f1ecf49467a4566f",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-C7_nDX5B.js": "20bffbada980e0c34d235add1d3ffb5c1fba311d530a9ea4da2c95404ce274cb",
+    "HealthPanel-C-u1OVDt.js": "ac417fe06c8cd950c14f45532f32235a9be1a3ec83e535c643831a4382bfee8f",
+    "index-B6Z9x8Q-.css": "9ec0b204e39e5932cab4649cda4023b4ba07ffa663d398b94d36f972896f4855",
+    "index-CnPkeno-.js": "65ea48af1df0819522ce7f979384e16a15fab3f54481530c33e4462a43ae48b6",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-BZKX_t1w.js": "4f681711f0ac71cccc70f319d9934b57f71425026035b95cc625cfaeb388eb08",
+    "MowingTimeSuggestion-aUgcRsuX.js": "e859a6ba4bc4cab1b2d5935b23545a55e76765e6b0cf8ddaa0457d6fed80e93c",
+    "NativeSettingsPanel-Bochp17y.js": "7a5674c0268a2041083815777305299de9650d8e7b236065ce342a48ccf37346",
+    "PhoneAccessPanel-4_dWmkeY.js": "f40e05c77927fd25850e351e8837919836f5ce85ecbd161f8acaf19b55f4292f",
+    "RecoveryDryRun-CrNDUyn2.js": "40bd73a13b3ce1b0a7025eb121f22312727d6b182f4fb08caf4cae4fd2a3cf79",
+    "RecoveryReference-Darrx3By.js": "689979c24975bd9ec9425b064ef9f86086e0e3c9c1ad5fd1a218d2eb15a56d7d",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "SecurityPanel-C6SG6m_z.js": "f9af07e58311254120856274866e0c994e80368d835765733fcdccc9844b783d",
+    "StartRequirementsPanel-CuKcrHLG.js": "782ecf0ae4c408a8f6c75f92105956c81861317da759a65e3f20d31646b9b776",
+    "TelemetryHistory-3TSJwmU7.js": "3e8536c6eb7d0b91fd7801cf50540413ed4262dec04a4bdf25216080afa1d896",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "WeatherRulesPanel-B79ewJd8.js": "1ada6440a30092403da3c1e8d269ba011db796e73715cd0dc150b6d3478eac4e"
+  },
+  "isolated_build_other_sha256": {
+    "icon-192.png": "5bc42cab3efae0c0b80f9c81d449b068581505bf5b06df968ebedd5c0c56786f",
+    "icon-512.png": "5c3d35a6fa855983dd19a3bf8c8b90bb4c59dcbd65940145cdb16a6da9915bf4",
+    "icon.svg": "fc4a4d6d00f10c48b7654d57b767f05d8dfa2b4b669e7fbc880313c8af9c6d9f",
+    "manifest.webmanifest": "46271f6a9dc9fce72cea9bb4c652713a7dce371f881d3887d098436259cddfc0",
+    "offline.html": "406ffab30fab8c07b44d9887ef657f6e47f6a7984930ccb2aef1fa056706442c",
+    "sw.js": "3b72c49a4526ccbe13b8932e5b76914225aba2d868a7a544707955f1e9f85d86"
+  },
+  "launcher": {
+    "candidate": "app/private/test-workspaces/native-connectivity-20261112-dist",
+    "files": 40,
+    "service_started": false,
+    "promotion": "Only while stopped; preserve rollback."
+  }
+}

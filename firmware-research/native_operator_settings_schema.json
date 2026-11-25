@@ -1,0 +1,205 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "owner_schema_sha256": "f2ab6be22b5bf5006f59c46c656e244cc839ee0f3e6031f5dc646f17c94bbcd5",
+  "read_schema_sha256": "b405bceaa00fef64bff26ff2db6d40fc9d5228eb4be62ca4c35de8c51424504b",
+  "settings": {
+    "lighting_scheme": {
+      "method": {
+        "name": "Headlights.SetScheme",
+        "operation": [
+          4722,
+          1
+        ],
+        "inputs": [
+          [
+            "scheme",
+            "uint8",
+            1,
+            "",
+            {
+              "0": "IHEADLIGHTS_SCHEME_ALWAYS_ON",
+              "1": "IHEADLIGHTS_SCHEME_ALWAYS_OFF",
+              "2": "IHEADLIGHTS_SCHEME_EVENING_ONLY",
+              "3": "IHEADLIGHTS_SCHEME_EVENING_AND_NIGHT"
+            }
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "Headlights.GetAllSettings",
+      "field": "scheme",
+      "availability_field": "available"
+    },
+    "error_flashing": {
+      "method": {
+        "name": "Headlights.SetErrorIndicationEnabled",
+        "operation": [
+          4722,
+          3
+        ],
+        "inputs": [
+          [
+            "errorIndicationEnabled",
+            "bool",
+            1,
+            "",
+            {}
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "Headlights.GetAllSettings",
+      "field": "errorIndicationEnabled",
+      "availability_field": "available"
+    },
+    "automatic_timer_enabled": {
+      "method": {
+        "name": "Autotimer.SetEnabled",
+        "operation": [
+          4460,
+          5
+        ],
+        "inputs": [
+          [
+            "enabled",
+            "bool",
+            1,
+            "",
+            {}
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "Autotimer.GetAllSettings",
+      "field": "enabled",
+      "availability_field": "available"
+    },
+    "automatic_timer_sensitivity": {
+      "method": {
+        "name": "Autotimer.SetSensitivity",
+        "operation": [
+          4460,
+          7
+        ],
+        "inputs": [
+          [
+            "sensitivity",
+            "uint8",
+            1,
+            "",
+            {
+              "0": "IAUTOTIMER_SENSITIVITY_VERY_LOW",
+              "1": "IAUTOTIMER_SENSITIVITY_LOW",
+              "2": "IAUTOTIMER_SENSITIVITY_MEDIUM",
+              "3": "IAUTOTIMER_SENSITIVITY_HIGH",
+              "4": "IAUTOTIMER_SENSITIVITY_VERY_HIGH"
+            }
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "Autotimer.GetAllSettings",
+      "field": "sensitivity",
+      "availability_field": "available"
+    },
+    "eco_mode": {
+      "method": {
+        "name": "ChargingStation.SetEcoModeEnabled",
+        "operation": [
+          4692,
+          5
+        ],
+        "inputs": [
+          [
+            "ecoModeEnabled",
+            "bool",
+            1,
+            "",
+            {}
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "ChargingStation.GetEcoModeEnabled",
+      "field": "ecoModeEnabled",
+      "availability_field": null
+    },
+    "mower_house": {
+      "method": {
+        "name": "ChargingStation.SetMowerHouseInstalled",
+        "operation": [
+          4692,
+          3
+        ],
+        "inputs": [
+          [
+            "mowerHouseInstalled",
+            "bool",
+            1,
+            "",
+            {}
+          ]
+        ],
+        "outputs": [],
+        "login_levels": [
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ]
+      },
+      "getter": "ChargingStation.GetMowerHouseInstalled",
+      "field": "mowerHouseInstalled",
+      "availability_field": null
+    }
+  },
+  "context_method": {
+    "key": "state",
+    "name": "MowerApp.GetState",
+    "operation": [
+      4586,
+      2
+    ],
+    "arguments_hex": "",
+    "inputs": [],
+    "outputs": [
+      [
+        "mowerState",
+        "uint8",
+        1,
+        "",
+        {
+          "0": "IMOWERAPP_STATE_OFF",
+          "1": "IMOWERAPP_STATE_WAIT_FOR_SAFETYPIN",
+          "2": "IMOWERAPP_STATE_STOPPED",
+          "3": "IMOWERAPP_STATE_FATAL_ERROR",
+          "4": "IMOWERAPP_STATE_PENDING_START",
+          "5": "IMOWERAPP_STATE_PAUSED",
+          "6": "IMOWERAPP_STATE_IN_OPERATION",
+          "7": "IMOWERAPP_STATE_RESTRICTED",
+          "8": "IMOWERAPP_STATE_ERROR"
+        }
+      ]
+    ]
+  }
+}

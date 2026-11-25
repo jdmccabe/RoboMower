@@ -1,0 +1,130 @@
+{
+  "status": "HISTORICAL_PROTOTYPE_OFFLINE_PROOFS_SUPERSEDED_NOT_INSTALLABLE",
+  "date": "2026-11-21",
+  "hardware_contacted": false,
+  "encryption_added": false,
+  "new_code_installed": false,
+  "pc_checks": {
+    "tests": 42,
+    "result": "PASS",
+    "command": "app/server/.venv/Scripts/python.exe -B -m unittest app.server.test_collector_delivery app.server.test_collector_history_delivery app.server.test_onboard_host app.server.test_onboard_upload app.server.test_telemetry_history app.server.test_collector_link app.server.test_collector_listener -q"
+  },
+  "arm_checks": {
+    "core_tests": 5,
+    "native_bridge_tests": 7,
+    "pc_through_arm_tests": 1,
+    "result": "PASS",
+    "bytes": 4322,
+    "build_sha256": "170ac4b3223bccedf45afba20d863b0f9150b2c6588aa08c9785259c4587fab1",
+    "build_manifest_sha256": "6a6bcf17148386b5988ac6565eb45f7a84d84e48596234696d49187599238208",
+    "fixtures": "Compiled Cortex-M4 adapter and unchanged native profile/timer code; OS, filesystem and socket modeled. Core interoperates with a real loopback HTTP inbox.",
+    "evidence_reuse": "Core5 passed on exact bridge-build-04 bytes. Only bridge VM gained optional full-candidate dispatch; its7 defaults and1 PC-through-ARM checks were rerun. No C bytes changed."
+  },
+  "saved_native_logs": {
+    "files": 2,
+    "samples": 22,
+    "result": "New fixed decoder matched the previous exact-schema decoder for saved boot/cycle/tick/completeness; no new acquisition"
+  },
+  "legacy_sha_default": {
+    "status": "DEFAULT_LEGACY_SHA_CODE_AND_CONSTANTS_IDENTICAL",
+    "sections_equal": {
+      ".text": true,
+      ".rodata": true
+    },
+    "new_native_file_build_bound": 32916,
+    "legacy_default_bound": 12432,
+    "hardware_contacted": false
+  },
+  "limits": [
+    "No new firmware has been installed or PC runtime plan commissioned.",
+    "Native storage, radio, scheduler interference, mowing, charging and power-loss behavior remain unqualified.",
+    "The ordinary owner-authorized deployment driver still needs integration before the full field test.",
+    "All five complete acceptance criteria remain UNPASSED.",
+    "Superseded extra TLS/PSK experiment is private and uninstalled."
+  ],
+  "source_sha256": {
+    "app/server/collector_protocol.py": "bf83c9c75c9e0a1d01dc2c799c2e9349439545c875d680e30c771da930501a01",
+    "app/server/collector_decode.py": "f2b186d146d4a3b9250970bc7c9e12d229392eb965afdf2f8c52e6f1b8a6667a",
+    "app/server/collector_store.py": "fcf71a110894b9ce339e57a1397b24f2c75503483ae3fa4d17b25d85deae66af",
+    "app/server/collector_runs.py": "85363bb52b1677a8b4e86d6a84d729f60d819281866d85aaad47eb42de0355ae",
+    "app/server/collector_history.py": "3b98ee1666cd09848d2603901f09903aed6a49bc162aee20440f7df7d4f13fde",
+    "app/server/onboard_receiver.py": "5af875a6dbda5f8dd842f451f29ff5c4fb3b3e68ebd937cb9128b8303402b424",
+    "app/server/onboard_host.py": "ccebfb2d2db51233d44960294544789ab994c66b574864911c7dad4f40fa2c3a",
+    "app/server/service.py": "3392b6b94edb362954a6fa308b726e53e7e5643a5a8a43c2db6f13ed5a434768",
+    "app/server/main.py": "8770c19d0af7d6601ed2c169ce1f5e19530d5865efe7f099bc319664c12343c2",
+    "app/server/telemetry_history.py": "d24087e9a5d1f564e12012062925295e524c1b92380121ad9e2adacc701e7d62",
+    "app/server/test_collector_delivery.py": "67a3e86cb0927d70893a8a71b203f20ef2b641c2dea70e3dd9c10a8230ba5c29",
+    "app/server/test_collector_history_delivery.py": "3bbac24612e5c11a86575f68b78476f77930604d0bfebf48e6133163782aa5a6",
+    "app/server/test_onboard_host.py": "6e4ec81e1e0a7fd8d384880e25dd5ae501a1173e94d75d69773f76c0fb723646",
+    "firmware-research/onboard_logger/native_file.c": "34a0ffa086045c5d35a2540f226c1e41f3f6bd90a2cee0cbbfd9d0b739477599",
+    "firmware-research/onboard_logger/native_file.h": "afd5c860fd556fb5e9e3b39fa3f58f408b64a0f8db03761314199a1590208eea",
+    "firmware-research/onboard_logger/native_delivery.c": "8b3c9d63738ba14168c53ea3d462d394c5693f9010aba99ef2e82187dac1b157",
+    "firmware-research/onboard_logger/native_delivery.h": "d2123a5704bf3c3f112cfe57885cdbed39862d91eaac53f43940b0e1f5638883",
+    "firmware-research/onboard_logger/native_delivery_vm.py": "6efbe26355dc1d6f6e812114945d0b91181a183a89395d53cc099e34ba510959",
+    "firmware-research/onboard_logger/native_memory.c": "0e4d703e1ff603b3968c6c52729f797dfb8a933bf4b2ac551a5b00ee61d4fbbf",
+    "firmware-research/onboard_logger/build_native_delivery.py": "a5de4394829f9a016adec554f44afb66eb67f464f8cd0538f07485f3f4790077",
+    "firmware-research/onboard_logger/sha256.c": "6e3b54f3afe544d7627fb1d2f00d8768b2385b647f1cc450e01315b8f5d5a03f",
+    "firmware-research/test_native_delivery.py": "b27b3a91918c1e600255c00a0839f480bb7e76e43abbe3d36959c41a02887487",
+    "app/server/collector_link.py": "61b959148acc7bdd980eb5c81693d655cbc35b9ad5d8e5bdc21d5a74b5dad116",
+    "app/server/collector_listener.py": "f8b1ea3f6dd1202fbe5d95028e81714a077990c950bfebc5e1ece82eb9e833c4",
+    "app/server/test_collector_link.py": "f5f391e7d29091276c5bd7bd192c4192204196e882c1f102bcea015ca7d6fb37",
+    "app/server/test_collector_listener.py": "645e88280835337cb449b06419ce9cbcee1d49574d72f21ddc0432fbf7e12afd",
+    "app/scripts/telemetry-history-browser-smoke.js": "449b2fb721a01ae582d9d24624b848910fd4b6e9e5ccdb2ea1562d456da66c64",
+    "app/src/SavedCollectorPanel.tsx": "55e4fc8e944f25a82110342ac0f2899765e41b2cac613a43a299614cbf4bf3c0",
+    "firmware-research/onboard_logger/native_delivery_bridge.c": "2c10bbcea384b8b84a7de0af20999bdad8517df15b5f52d3c403ffa68ba7fd17",
+    "firmware-research/onboard_logger/native_delivery_bridge_vm.py": "8d66e12519b753a1c8ada27b317e190417c5090af9f6050ebf8857033b15239c",
+    "firmware-research/test_native_delivery_bridge.py": "542bab0733084eb0b65282e97b1aa954ffeaf678f0f0500dc9c5c906571dffb4",
+    "firmware-research/test_native_delivery_link.py": "baf7086ab8d499d5186671487d13010f2f2812d761965cc7daae1c89a623ad08",
+    "firmware-research/prepare_native_delivery.py": "5806d38841df6b2a6dab279f2743bf623bee8c09f4212aded93f767eb5d5fba4",
+    "firmware-research/native_delivery_recovery.py": "c11bde8eb225c874685b10e11df6301dd0c43505d962917d6362b3132e1ae615",
+    "firmware-research/test_native_delivery_workers.py": "4cbc9c2eab7cf8f4207ca202e684c4eae4e1c8dca572bca8c50fa03c9e948f53"
+  },
+  "automatic_listener": {
+    "result": "PASS",
+    "transport": "Unencrypted native MainRPC TCP; fixed public identity/hash and owned data selectors only",
+    "fixture": "Real loopback TCP connections, synthetic peer and inbox, receiver stop/reopen",
+    "hardware_qualification": "UNRUN",
+    "commissioned": false
+  },
+  "unsigned_pair": {
+    "target_sha256": "ab12f10997064d58f98ab0b8a9621d5d49d1851907e40065fa509a98684b7faa",
+    "baseline_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+    "sectors": [
+      5,
+      23
+    ],
+    "worker_loader_and_full_image_tests": 15,
+    "result": "PASS",
+    "signed": false,
+    "installed": false,
+    "pair_manifest_sha256": "6955f18e64762a002c94ba1397313de04d5c99091b83036df121402eb3f7416c",
+    "worker_checks_sha256": "c5b5cca85a6357c4e36e854a4665ea7d466fb170ecfb5fd61fa7f00006c2cc66",
+    "recovery_cases": 15,
+    "recovery_result_sha256": "cf6eeaf4f1c061976e9910bd239531586f161c5f2106f77671c4cb4a2782f8e8",
+    "limits": "MMIO/SPI/OS/filesystem/radio modeled; no cold power loss or physical recovery proof."
+  },
+  "browser": {
+    "result": "PASS",
+    "fixture": "Isolated localhost static preview; API mocked",
+    "native_wifi_run_and_sequence_gap": true,
+    "desktop_and_phone_widths": true,
+    "api_writes": 0,
+    "production_service_restarted": false
+  },
+  "retained_failures_and_corrections": [
+    {
+      "kind": "fixture",
+      "detail": "The first bridge fixture treated an unavailable native log-number range as validated empty; actual-code inspection corrected the fixture. No product bytes changed."
+    },
+    {
+      "kind": "image_preparation",
+      "detail": "First build refused SDK record addresses used as pointer addresses before any package write. Corrected both pointer fields by4 bytes and checked actual full-candidate dispatch."
+    },
+    {
+      "kind": "worker_test_harness",
+      "detail": "First15-case run passed14 but reported KeyError for an intentionally unsupported mode. The sealed pair adapter now rejects invalid mode with ValueError; unchanged pair passed a fresh15-case run."
+    }
+  ],
+  "superseded_by": "docs/verification/native-file-delivery-owner-release-2026-11-22.json",
+  "newly_identified_limit": "Its Settings portal was not qualified at the outer request-size/access boundary. Keep component evidence, but do not install that candidate."
+}

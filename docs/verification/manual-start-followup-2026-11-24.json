@@ -1,0 +1,50 @@
+{
+  "status": "READ_ONLY_FOLLOWUP_COMPLETE_START_ATTEMPT_OUTCOME_AWAITS_OWNER",
+  "date": "2026-11-24",
+  "capture_window": {
+    "start": "2026-11-24T17:58:03.877934+00:00",
+    "finish": "2026-11-24T17:58:22.388298+00:00"
+  },
+  "hardware_contacted": true,
+  "scope": "Public identity/status and16 newest closed debug logs; no PIN, authentication, power/keepawake, settings, Start or reset.",
+  "observed": {
+    "node_version": "40.16_Main-App-P21NA_112.3",
+    "battery_percent": 29,
+    "mower_state": 2,
+    "mower_activity": 0,
+    "mower_error": 0,
+    "driver_owner": 0,
+    "local_operator": 1,
+    "power_mode": 1,
+    "hmi_state": 7,
+    "hmi_view": 518
+  },
+  "logs_read": 16,
+  "new_start_records_in_retrieved_closed_logs": [],
+  "limits": [
+    "No new Start request appears in these16 closed logs. The active/unclosed file is not included; this is not proof no attempt happened.",
+    "Owner has not yet reported whether the single requested Mow/START attempt was performed. Do not replay it or infer its outcome.",
+    "No new firmware or logging/Wi-Fi acceptance criterion qualified."
+  ],
+  "next": "Await owner report of single local Mow/START outcome; read resulting state/logs without resetting or repeating Start.",
+  "proof_sha256": {
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/result.json": "9bcbdeef79d3cacc016a9097c06d69cdeac5cb5c221691ed1b89645d2d9fed52",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/files.json": "981d03b53ba6cbeddf36b19251b58ca40b091aee23206ca2de53f01efaeb9c1e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100000.log.gzip": "5406b567fa73adabfb2e718cce314eeff537ff3a604b870a245a4b9ad2c9a436",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100001.log.gzip": "4d2e8d9bd9a9ede8b3349f2ebbea607febdeb24cd0fb7c47112b617747cb7727",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100002.log.gzip": "e3c3f3419ca69131148bee3cabac77859493bbcf07c784f8e9b129a6dea024a9",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100003.log.gzip": "92da0cd080b0ecfa2908e3c3c9136fd95a54f5fe12323a875e3ce0f0a6931e2d",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100004.log.gzip": "3801312f1b930ddbc9ff6be3456d9c39a1236738068d331251ef7a4b0c371f98",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100005.log.gzip": "8810211030206fa4aaeb578841e7d8c216bbc934db8c83c063701a8a95373c59",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100006.log.gzip": "951c09648d0fd33e9a802d5d41d3e5572eb08c3a637b546728c3e71db8944ed8",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100007.log.gzip": "f152a471779b5454bf90de3fdaed6fb813a3dd2444b77672a3751c9fb32f8595",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100008.log.gzip": "1cd4d4a1434964f76c3ab49f19861b906ca97de2222e220376ed960f27bc260e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_100009.log.gzip": "9416232ba384ad85c47c48c71b72369830c2b2f20c06f7e8422b7cc627a746fa",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99994.log.gzip": "e72d432264343de526ad88e1edd51734498117bb24721de608c9e8ac76b2d95e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99995.log.gzip": "a24b17846630714f65214cde6468259ad94218f93aa8c8876c2919622e16ec87",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99996.log.gzip": "3ba23096f9eae969e00946ea0b021d4a225e8ab5bc11e0bb20f642262c762cd4",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99997.log.gzip": "acb54af7cba56f991ab4e9c85bbadc52d5b1790e49a1725a63c0f8ad7db97a72",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99998.log.gzip": "e46f987e0413aa3b0550e57335ef6e49e5fd7e23cd38cf3a808aac0f9ecf5b47",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T175803877695Z/LogMultiFile__debug_99999.log.gzip": "734818b62d37453f5d27514fb7e927be8cf1fba187c5005fbb6bf623046861e1"
+  }
+}

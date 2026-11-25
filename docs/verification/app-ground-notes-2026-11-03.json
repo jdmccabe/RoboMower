@@ -1,0 +1,86 @@
+{
+  "local_date": "2026-11-03",
+  "status": "GROUND_NOTES_VERIFIED",
+  "scope": "Local map-bound notes only; no mower settings, radio or motion commands.",
+  "checks": {
+    "backend_suite": 83,
+    "frontend_contracts": 11,
+    "synthetic_browser_suites": 10,
+    "production_build": "passed",
+    "owner_backup": {
+      "ownerBackupAllHashesMatch": true,
+      "groundNotesIncluded": true,
+      "remainingNoteCount": 0
+    },
+    "reuse_basis": "After accepted owner/browser checks, only the feature-catalogue row moved to the Lawn screen where its editor resides. Functional source unchanged; final production build passed.",
+    "lint": "passed without warnings",
+    "owner_ui": {
+      "scope": "actual local app; temporary note created and removed; no mower/radio calls",
+      "actualSave": true,
+      "survivesReload": true,
+      "actualConfirmedRemove": true,
+      "preexistingRecordsUnchanged": true,
+      "remainingTemporaryNotes": 0,
+      "forbiddenMowerOrRadioAttempts": 0,
+      "commandCountUnchanged": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "notes_browser": {
+      "scope": "synthetic browser; no mower commands",
+      "mapPointCapture": true,
+      "persistedMarker": true,
+      "expiryVisibility": true,
+      "explicitReposition": true,
+      "overlappingMarkerPlacement": true,
+      "revisionConflict": true,
+      "failedSaveFeedbackRetained": true,
+      "confirmedSingleRemoval": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "existing_screens": "All ten synthetic browser suites passed."
+  },
+  "regression": {
+    "overlap": "Initial trace proved marker click switched the edited note. Fixed placement mode to pick the point before marker selection; the overlapping-marker case now passes.",
+    "offscreen_map": "Add/reposition controls bring the map into sight; original disabled-save failure preserved in tool evidence.",
+    "failed_save_feedback": "Local cache polling uses a separate read error and cannot erase a revision-conflict error."
+  },
+  "limits": [
+    "Notes are PC-local annotations, not mower no-go zones or route costs.",
+    "A different exact map export requires explicit repositioning; no origin migration is guessed.",
+    "Expiry input uses browser local time; stored UTC time is displayed using app timezone preferences.",
+    "At most1000 notes per source/mower; text1000 characters; radius0.1\u201350m; point centre within exported bounds.",
+    "Expired and old-map notes remain stored and included in reference backups.",
+    "Temporary owner verification note was removed; pre-existing records and command count unchanged."
+  ],
+  "evidence": {
+    "tests": [
+      "app/server/test_ground_notes.py",
+      "app/server/test_activity_service.py",
+      "app/server/test_local_data.py",
+      "app/scripts/ground-notes-browser-smoke.js"
+    ],
+    "overlap_red_log": "app/private/feature-work-20261103/ground-note-overlap-red.txt (ignored)"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "e9977e03fbfa37a4cb42bb910bdc5d969ab56bfedbb66e2ab59191670c022091",
+    "app/scripts/ground-notes-browser-smoke.js": "f072fd4c6098b391783ffc363c5316c8fcd857cd4bedfd0b6e3eff8b6ebe8b78",
+    "app/scripts/map-browser-smoke.js": "c2722c6d8f99d47dc7a206e9276a0edf9ad84a5ab6c8f40df3a822199c6465a0",
+    "app/scripts/map-locations-browser-smoke.js": "d75df853e314bfb7dbe97a6ccf1e5d290cc77286eb04bb8249cdacf7cf01f0ed",
+    "app/scripts/map-revisions-browser-smoke.js": "04c8cb558fd92d96fddba15f22e8adce3dd1e7d93caf4cd2929dc3177a5bc622",
+    "app/server/ground_notes.py": "e2c8acd05db4e4e5ee129fb5e613ee77ac2c34ed349cfdec712d25e5d1c8d8b0",
+    "app/server/main.py": "edd14d3a082ec6a7f58d6cd8d739154c8f0ac490daea01c3bdcf041c76d1126e",
+    "app/server/service.py": "f2275c596d9f9c44435e512746b06a2baca1e200450520c685c79c1df153b4e7",
+    "app/server/store.py": "46469e65f353abdc1d11c5bbcf81634e753774f5348b7aae9b9c6289f4bac79d",
+    "app/server/test_activity_service.py": "457041d267133b09541167f76f5315e0fc2fac014f9a0305a61cbb44aa955c73",
+    "app/server/test_ground_notes.py": "61d6f26a13dabf9afffcf2a6e65a1fefc8cf9192989114a585309dcbbf288561",
+    "app/server/test_local_data.py": "c053e66f82ad5922c38dd8503c0d0aa88c68aacd071156ded8bc592d27ba0a52",
+    "app/src/GroundNotes.tsx": "e85666aca203bbc945978f46d738eac5fcacb158f8ba2dad49f335519433771c",
+    "app/src/MapLocations.tsx": "353aa884c33fb31dc077ac76dd91db43fa936b2e7d9ee88687cf15e2bc43e19d",
+    "app/src/SiteMapView.tsx": "859b6ff9609171a0e21ad2bddfa43fa63263678198cd67de00222edf244b29af",
+    "app/src/ground-notes.css": "6c0fb39c7d32baa35d8f016e6e0d2016285caea4b194b37cf07a4c5a85fb94f7",
+    "app/src/locationTypes.ts": "567ee3e8e08cbb0633ebf66e8591c3271c669e6a566ba7cb1c8160b7c2891de6",
+    "app/src/useGroundNotes.ts": "a5c63001ed8c27c5a51406dce9c65dd5158732777db898785f3112bffa1b61ab"
+  }
+}

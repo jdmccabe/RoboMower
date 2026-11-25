@@ -1,0 +1,36 @@
+{
+  "date_utc": "2026-11-14T14:38:39.113570+00:00",
+  "status": "PAUSED_FIXED_PAIR_HOST_ADMISSION_OFFLINE_CHECKED_LIVE_UNRUN",
+  "mower_contacted": false,
+  "key_read": false,
+  "firmware_installed": false,
+  "source_sha256": {
+    "firmware-research/paused_wifi_service_install.py": "ff1b0e23e4a685d168fcb6920300d167048474ccbc679c36c2270ecfb099ee65",
+    "firmware-research/test_paused_wifi_service_install.py": "3ece2405bff9dfd7b542f075197c0a8beed75920b66c4fc8756667a6d46579b7",
+    "firmware-research/stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "firmware-research/collector_read_trial.py": "ee38517d37dc5ab3bdc15348e708c903d10f062ffbe0fa3940e4431d3efdefa6",
+    "firmware-research/finish_collector_read_trial.py": "7f8bb5adb5b0da9fdfd0e5823bb5a626b04c4e12527306aa221552a10e68b559",
+    "firmware-research/continue_collector_capacity_trial.py": "39023560257e15fa901d1c4ae41a261ef38eb378dc727da9bf6e479b489ae374",
+    "firmware-research/collector_settings_snapshot_trial.py": "f942d367d5c720b04d9260a04f5c921e9fb3f8e7ee0d62898c3a4d5e87a7cc24",
+    "firmware-research/no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "firmware-research/verified_wireless_worker.py": "925c489ce5fdced608fe8277adfd5418ead5d572439c54a5a4617e16195c865e"
+  },
+  "verification": {
+    "tests": 15,
+    "log": "firmware-research/private/paused-wifi-service-20261114/host-checks-v1.txt",
+    "log_sha256": "8e9c700322b5e19dd54db6838f5c9253e9635097df36ffb906f2d6da318bcd7c",
+    "owner_database_unchanged": true,
+    "scope": "Inherited exact pair/loader/PIN guards; mocked native getters and admission-phase upload only. Windows event-loop sockets limited to loopback."
+  },
+  "accepted_behavior": [
+    "Actual state2/5 is retained; state6 or driver1 refuses admission.",
+    "Error, PIN, power, trusted-safety-PIN and login checks remain; local HMI0/1 is still permitted.",
+    "Post-boot verification retains the existing Paused retirement path.",
+    "No PIN helpers, arbitrary images or existing claim replay; native lease and exclusive driver claims preserved.",
+    "Source shadow changes only the original upload state predicate in an isolated namespace."
+  ],
+  "limits": [
+    "Upload admission fixtures stop before image read/authentication and use no real signed file delivery.",
+    "No physical installation or connection is proven."
+  ]
+}

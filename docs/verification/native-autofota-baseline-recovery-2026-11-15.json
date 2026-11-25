@@ -1,0 +1,71 @@
+{
+  "status": "EXACT_BASELINE_IMAGE_RESTORED_STARTUP_UNACCEPTED_OWN_RESTORE_MARKER_PENDING",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "current_last_verified_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "full_baseline_blocks_independently_verified": 128,
+  "current_native_state": {
+    "battery_percent": 35,
+    "mower_state": 2,
+    "error": 0,
+    "driver_owner": 0,
+    "power_mode": 1,
+    "local_operator_logged_in": false,
+    "safety_pin_trust": false,
+    "session_login": 0
+  },
+  "failed_C1_invalidation": {
+    "status": "OWNED_FAILED_INSTALLER_INVALIDATED_CURRENT_IMAGE_UNCHANGED",
+    "acknowledged": true,
+    "native_result": 0,
+    "reply_bytes": 0,
+    "before_blocks": 128,
+    "after_blocks": 128,
+    "public_logout": "00",
+    "diagnostic_startup_accepted": false
+  },
+  "baseline_restore": {
+    "status": "STOPPED_MATCHED_WIRELESS_WORKER_KEEP_POWER_NO_RETRY",
+    "stage_commands": 1,
+    "restart_commands": 1,
+    "retirement_commands": 0,
+    "signed_sources_fully_read_and_closed": true,
+    "before_blocks": 128,
+    "installer_result_after_blocks": 0,
+    "separate_complete_postimage_blocks": 128,
+    "stable_version_checks": 12,
+    "startup": {
+      "kind": "UNEXPLAINED_STARTUP_SEQUENCE",
+      "reason": "Missing ordered config_cycle_request"
+    },
+    "startup_accepted": false,
+    "installer_retired": false,
+    "new_reset_or_install_after_stop": false,
+    "operator_pin_requests_sent": 0
+  },
+  "observation": "The same unexplained two-start pattern occurred after restoring the exact baseline. The new Wi-Fi guard is not established as its cause. A matching image and stable minute do not accept that startup.",
+  "cleanup_preparation": {
+    "status": "OFFLINE_BASELINE_MARKER_CLEANUP_PREPARED",
+    "checks": 6,
+    "hardware_contacted": false,
+    "executed": false,
+    "owner_screen_report_pending": true,
+    "minimum_battery_percent": 25,
+    "scope": "Two fresh complete baseline image checks, exact typed native readiness, one owned restore-marker invalidation recorded as recovery and verified public logout. No stage, restart, firmware, file, settings, endpoint, PIN or movement writes. Startup remains unaccepted."
+  },
+  "sources_sha256": {
+    "firmware-research/native_autofota_baseline_cleanup.py": "6a3bfae9e5b04ddc751a9fc9661178bc95c6915fc0c5b678a0fe36235c69d8b6",
+    "firmware-research/test_native_autofota_baseline_cleanup.py": "edaaa5b55b898a79c9866c43ea10c3dea257dc8141bb9cb3afc5132c4da84cd7",
+    "firmware-research/service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "firmware-research/native_autofota_recovery.py": "79185ca2605f306bdacb017e1f15400df857dc71862383b51656cbceaacc6814",
+    "firmware-research/fota_flag_baseline_recovery.py": "b9501fe3024db833379c983b0446144fa818198167ddf828b102db816d64b698"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/invalidation-result.json": "dab04b9ee9fa7c2bb30acac90ba2d91b0695e81b6c3a146b5e4700a75d10bad4",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/restore-20261115T060832273126Z/result.json": "8d81b728fdb4e6f4fb86a2376f7f371b58cb66b96f17c5811025e05cbbd07625",
+    "app/private/firmware-preflight/captures/firmware_preflight-20261115T061545073696Z.json": "01cbb3544900aa01de518b1bd3b0cb5660b357b5db8372b4ac38001aa3acb4bc",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/plan.json": "d4a54848602f30a727424e9296c0cf94b00188c0e3b48d74609fc768e1b3ae25",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/checks.txt": "86ec979181bfa10d7f7004a97172c11d999c58cc117e882695313b8afa05a400"
+  },
+  "limits": "Baseline bytes are independently verified. The owned restore marker has not been cleared and startup cause remains unknown. No dedicated Wi-Fi callback, continuous logging or mowing-time upload is qualified."
+}

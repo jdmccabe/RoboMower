@@ -1,0 +1,113 @@
+{
+  "status": "HISTORICAL_STOP_AND_START_COMPARISON_PC_VERIFIED",
+  "recorded_utc": "2026-11-10T16:35:55.219016+00:00",
+  "scope": "Selected-mower PC archive of the witnessed stopped and post-local-Start captures.",
+  "source_sha256": {
+    "app/feature-catalogue.json": "26363b934d89139673563c84c151f07a0ba1cd96de9bd8759bac85248fcb03d5",
+    "app/scripts/recovery-reference-browser-smoke.js": "ef72bbd01e2de17fea9c4027ecf5c399cd368feae4e0fb2d81a07b993eff4de5",
+    "app/scripts/recovery-dry-run-browser-smoke.js": "afefd73f10f80c85e443bd9871586c89412a26b825336be190d9d66c0f3226e3",
+    "app/server/main.py": "346bcdf88e69f957df3cda6a53b748310dccc1719b68a03778db5a1324127334",
+    "app/server/recovery_reference.py": "14103294104839f94d62c5486e821420a448e63b049d186541fb5f41e76cc782",
+    "app/server/service.py": "ddfd09cdb29a3fbca8667e26db3d87f896b8fc0a68f9176f37e8fc85411297d1",
+    "app/server/test_native_telemetry_service.py": "8e727d115ce89c3235744efc158c64fa52c75a28a8b77ff2e14f1322d79f4dd6",
+    "app/server/test_recovery_reference.py": "f4a935868a8737b0644304eeded3d13d8640ae25152e64f052f6358e3096d76a",
+    "app/src/RecoveryReference.tsx": "edb644d8e79fbd0ba63d8c22590f47b8ea9b119c905875432ec5ba16ac62967f",
+    "app/src/RoboApp.tsx": "a7bf969b871daef654213adc3cb819b551060c772849ac74cb96510e8009b4d7",
+    "docs/verification/recovery-gates-2026-11-01.json": "e39ed66d9e92ac10bc237ee12137c002959cdba9817fec910a5743c3c0435477",
+    "docs/verification/recovery-start-comparison-2026-11-01.json": "814581a8b5f7e0faf20ccb1073a1ca3bc6124bb8dec243035775e9ecdd5768c2"
+  },
+  "production_panel_sha256": "0cd9d00fb431848a1d0b30d0db246caaebfb6986a6a18104f5adcef5af24661c",
+  "checks": {
+    "focused_test_failed_before_reference_reader_existed": true,
+    "raw_capture_digests_match_existing_witnesses": true,
+    "capture_windows_preserved": true,
+    "checksum_mismatch_and_wrong_capture_order_refused": true,
+    "unknown_values_retained": true,
+    "atomic_local_save_preserves_an_existing_different_reference": true,
+    "archive_endpoint_selected_mower_bound": true,
+    "backend_tests_passed": 173,
+    "frontend_tests_passed": 75,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108
+  },
+  "owner_archive": {
+    "status": "ready",
+    "capture_count": 2,
+    "comparisons": {
+      "changed": 9,
+      "same": 9
+    },
+    "selected_readings": {
+      "inactive_reason": [
+        "None",
+        "Planning"
+      ],
+      "physical_stop": [
+        "Released",
+        "Released"
+      ],
+      "software_stop": [
+        "Active",
+        "Inactive"
+      ],
+      "release_block": [
+        "Active",
+        "Active"
+      ],
+      "wheel_latch": [
+        "Active",
+        "Inactive"
+      ],
+      "blade_latch": [
+        "Active",
+        "Inactive"
+      ],
+      "wheel_gate": [
+        "Closed",
+        "Open"
+      ],
+      "blade_gate": [
+        "Closed",
+        "Closed"
+      ],
+      "height_gate": [
+        "Closed",
+        "Open"
+      ]
+    }
+  },
+  "isolated_edge_browser": {
+    "archived_reference": {
+      "timestampsPreserved": true,
+      "distinctGateAndLatchReadings": true,
+      "unknownPreserved": true,
+      "currentStatusSeparate": true,
+      "mowerSwitchClearedReference": true,
+      "apiWrites": 0,
+      "mobileOverflow": false
+    },
+    "dry_run_regression": {
+      "currentScenario": true,
+      "activeCauseBlocked": true,
+      "savedMowerFilter": true,
+      "savedStopReview": true,
+      "historicalAttemptsUnknown": true,
+      "commandEvidenceResetsScenario": true,
+      "acceptedOutcomeBlocked": true,
+      "savedReads": 1,
+      "apiWrites": 0,
+      "mobileOverflow": false
+    }
+  },
+  "limits": {
+    "mower_association": "Local association from the existing selected mower map.",
+    "timestamps_scope": "Saved capture windows. Readings were collected within the windows.",
+    "hardware_contacted_this_turn": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "observed_planning_after_local_start": true,
+    "physical_mowing_or_original_lockup_verified_by_this_work": false
+  }
+}

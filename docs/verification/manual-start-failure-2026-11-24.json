@@ -1,0 +1,635 @@
+{
+  "status": "NATURAL_START_FAILURE_CAPTURED_READ_ONLY_ROOT_CAUSE_UNPROVEN",
+  "date": "2026-11-24",
+  "owner_report": "Responsive display; local Start ineffective; phone manual-action banner blocks commands; preceding Lifted error. No power cycle or error clear before capture.",
+  "identity": {
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "full_firmware_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+    "blocks_verified": 128
+  },
+  "capture_window": {
+    "start": "2026-11-24T17:19:46.588613+00:00",
+    "finish": "2026-11-24T17:30:00.111924+00:00"
+  },
+  "current_state": {
+    "native_state": "STOPPED",
+    "error": 0,
+    "hmi": "StateEnteringPin / PIN entry",
+    "software_stop": true,
+    "stop_deactivation_blocked": true,
+    "wheel_two_action_required": true,
+    "blade_two_action_required": true,
+    "active_lift_tilt_collision_upside_down": false,
+    "local_operator": false,
+    "require_pin_preference": false,
+    "battery_before": 32,
+    "battery_after": 31
+  },
+  "observed_start_getters": {
+    "MowerApp.GetMode": {
+      "modeOfOperation": {
+        "value": 0,
+        "units": "",
+        "enum": "IMOWERAPP_MODE_AUTO"
+      }
+    },
+    "MowerApp.GetState": {
+      "mowerState": {
+        "value": 2,
+        "units": "",
+        "enum": "IMOWERAPP_STATE_STOPPED"
+      }
+    },
+    "MowerApp.GetActivity": {
+      "mowerActivity": {
+        "value": 0,
+        "units": "",
+        "enum": "IMOWERAPP_ACTIVITY_NONE"
+      }
+    },
+    "MowerApp.GetError": {
+      "errorCode": {
+        "value": 0,
+        "units": "",
+        "enum": "MSG_ID_NO_MESSAGE"
+      }
+    },
+    "MowerApp.IsErrorConfirmable": {
+      "confirmable": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "MowerApp.IsWaitingForStartTrigger": {
+      "isWaiting": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "MowerApp.GetInactiveReason": {
+      "inactiveReason": {
+        "value": 0,
+        "units": "",
+        "enum": "IMOWERAPP_INACTIVE_REASON_NONE"
+      }
+    },
+    "Driver.GetDriverOwner": {
+      "owner": {
+        "value": 0,
+        "units": "",
+        "enum": "IDRIVER_TIF_OWNER_NONE"
+      }
+    },
+    "Planner.GetRestrictionReason": {
+      "restrictionReason": {
+        "value": 0,
+        "units": "",
+        "enum": "IPLANNER_RESTRICTION_REASON_NONE"
+      }
+    },
+    "Hmi.GetInternalState": {
+      "internalState": {
+        "value": 5,
+        "units": "",
+        "enum": "StateEnteringPin"
+      }
+    },
+    "Hmi.GetActiveView": {
+      "activeView": {
+        "value": 551,
+        "units": "",
+        "enum": "IViewPinEntry_ID"
+      }
+    },
+    "StopButton.IsActivated": {
+      "isActivated": {
+        "value": true,
+        "units": ""
+      }
+    },
+    "StopButton.IsDeactivationBlocked": {
+      "isDeactivationBlocked": {
+        "value": true,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetSafeGates": {
+      "wheelsOkToStart": {
+        "value": false,
+        "units": ""
+      },
+      "bladeOkToStart": {
+        "value": false,
+        "units": ""
+      },
+      "heightOkToStart": {
+        "value": false,
+        "units": ""
+      },
+      "chargerOkToCharge": {
+        "value": true,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetWheelGateStatus": {
+      "pinCodeNeeded": {
+        "value": false,
+        "units": ""
+      },
+      "stopButtonActive": {
+        "value": true,
+        "units": ""
+      },
+      "onOffSwitchInactive": {
+        "value": false,
+        "units": ""
+      },
+      "memoryFailure": {
+        "value": false,
+        "units": ""
+      },
+      "powerModeLedFailure": {
+        "value": false,
+        "units": ""
+      },
+      "twoSeparateActionsNeeded": {
+        "value": true,
+        "units": ""
+      },
+      "noLoopSignal": {
+        "value": false,
+        "units": ""
+      },
+      "outsideBoundary": {
+        "value": false,
+        "units": ""
+      },
+      "tiltSensorFailure": {
+        "value": false,
+        "units": ""
+      },
+      "upsideDown": {
+        "value": false,
+        "units": ""
+      },
+      "isCharging": {
+        "value": false,
+        "units": ""
+      },
+      "collisionSensorFailure": {
+        "value": false,
+        "units": ""
+      },
+      "isSpeedAboveLimit": {
+        "value": false,
+        "units": ""
+      },
+      "childFootWheelBlocked": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetBladeGateStatus": {
+      "pinCodeNeeded": {
+        "value": false,
+        "units": ""
+      },
+      "stopButtonActive": {
+        "value": true,
+        "units": ""
+      },
+      "onOffSwitchInactive": {
+        "value": false,
+        "units": ""
+      },
+      "memoryFailure": {
+        "value": false,
+        "units": ""
+      },
+      "powerModeLedFailure": {
+        "value": false,
+        "units": ""
+      },
+      "twoSeparateActionsNeeded": {
+        "value": true,
+        "units": ""
+      },
+      "noLoopSignal": {
+        "value": false,
+        "units": ""
+      },
+      "outsideBoundary": {
+        "value": false,
+        "units": ""
+      },
+      "tiltSensorFailure": {
+        "value": false,
+        "units": ""
+      },
+      "upsideDown": {
+        "value": false,
+        "units": ""
+      },
+      "isCharging": {
+        "value": false,
+        "units": ""
+      },
+      "lifted": {
+        "value": false,
+        "units": ""
+      },
+      "tilted": {
+        "value": false,
+        "units": ""
+      },
+      "collision": {
+        "value": false,
+        "units": ""
+      },
+      "childfoot": {
+        "value": false,
+        "units": ""
+      },
+      "needWarningSound": {
+        "value": true,
+        "units": ""
+      },
+      "collisionSensorFailure": {
+        "value": false,
+        "units": ""
+      },
+      "standStillTimedOut": {
+        "value": true,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetHeightGateStatus": {
+      "pinCodeNeeded": {
+        "value": false,
+        "units": ""
+      },
+      "stopButtonActive": {
+        "value": true,
+        "units": ""
+      },
+      "onOffSwitchInactive": {
+        "value": false,
+        "units": ""
+      },
+      "memoryFailure": {
+        "value": false,
+        "units": ""
+      },
+      "powerModeLedFailure": {
+        "value": false,
+        "units": ""
+      },
+      "isCharging": {
+        "value": false,
+        "units": ""
+      },
+      "collisionSensorFailure": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetWheelTwoSeparateActionsStatus": {
+      "active": {
+        "value": true,
+        "units": ""
+      },
+      "lift10s": {
+        "value": false,
+        "units": ""
+      },
+      "upsideDown": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "SafetySupervisor.GetBladeTwoSeparateActionsStatus": {
+      "active": {
+        "value": true,
+        "units": ""
+      },
+      "lift10s": {
+        "value": false,
+        "units": ""
+      },
+      "tilt10s": {
+        "value": false,
+        "units": ""
+      },
+      "collision10s": {
+        "value": false,
+        "units": ""
+      },
+      "upsideDown": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "Authentication.IsTrustedToEnterSafetyPin": {
+      "trusted": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "Authentication.IsLocalOperatorLoggedIn": {
+      "localOperatorLoggedIn": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "TheftProtection.GetStopProtectionEnabled": {
+      "StopProtectionEnabled": {
+        "value": false,
+        "units": ""
+      }
+    },
+    "SystemPower.GetPowerMode": {
+      "mode": {
+        "value": 1,
+        "units": "",
+        "enum": "ISYSTEMPOWER_MODE_ACTIVE"
+      }
+    },
+    "Battery.GetBatteryLevel": {
+      "batteryLevel": {
+        "value": 31,
+        "units": "%"
+      }
+    },
+    "SystemIntegrity.GetError": {
+      "errCode": {
+        "value": 0,
+        "units": "",
+        "enum": "MSG_ID_NO_MESSAGE"
+      }
+    },
+    "SystemIntegrity.GetNumberOfActiveErrors": {
+      "errors": {
+        "value": 0,
+        "units": ""
+      }
+    }
+  },
+  "backup": {
+    "source": "native_ble_read_only_file_backup",
+    "files": 48,
+    "samples": 553,
+    "unchanged_selected_listing": true,
+    "close_verified": true,
+    "power_requests": 0,
+    "files_sha256": {
+      "1936": "4e4d0bffbd853d5b664439aee0d63158b6ce38da20b43a1021186d83fff2ddaa",
+      "1937": "b315111d7f118e55e0ebd791b2ba5f4b634982f5172b3ca8e5e129f3e9d5a156",
+      "1938": "6f37973a2758fc9484783bb8b3dd321d95fa403713894e02d62c3d4d3ff92bd8",
+      "1939": "259f4e97ab3e2351f8966322ae1a3b17d28f0a3245c11ca0bea0dd410d0b606c",
+      "1940": "9339eb7193962f56200f284f3b394b7e655b88da21c1b71d3ddbb00b3c713c5f",
+      "1941": "20428bdc81dd46e4f492148a0d3a2eca0b6e958c0db31a82c307ecbc55223a3a",
+      "1942": "720ac8ac0563ab33ce78c8509a6338971440529fcc6657929777b6201b0a357f",
+      "1943": "4bcb571eb15aae716444b80670715cec75bb7ff22ca365f35e969af2f970fe9c",
+      "1944": "a04f7544cd4c388ffdffbb612e6a6c7652a0141c759ee464ee4ea1f515bf6d3d",
+      "1945": "4757579c7ceebead8a8dce712b05cc33110e9b32445db5fa11ebff9dca5e1254",
+      "1946": "ed1ee7b23e1c271cb91f5fa215841382c7f96444a2adcf90e25e1a13e0750e28",
+      "1947": "e0ec6b68730aa1939ccd831d65c06036896f6b80ae374652b0950c06c51ab8b9",
+      "1948": "705c504c9c680b15430df9adab378d8725b39c1b2c6218d2e46b897cba3dc381",
+      "1949": "4be1f9eb22b1d77b2c2475cde69e5fa39e24cfc0d1163474d2ebd275d387bef9",
+      "1950": "2b7a524f4b29c1ebb1ba8a169e9e0878edb10b1fd738ef674d744c019b416fbb",
+      "1951": "3597223c6e9dc5b878a6c0bae9c405ec297ca887def143bb044dfe382cb36e22",
+      "1952": "91bf2d5f8da9aebf9359a81f93b4e8e6eab26bc498dadb984332de2628c63cc7",
+      "1953": "c2b2c6f89027f295e1a1f5648ffd35116ddfee9552cdac29f93851e14de0e080",
+      "1954": "63a25109830e89968695a8d130638571081e6cb23fedcae70bb4e04ae4bf4f96",
+      "1955": "a4c767fe3e6ea4cba62a65291a8e6a2c5f390434f14ee818652ceb3616762cf3",
+      "1956": "f52a2156226d45facb97b918b1dd9003f0ed42144a8375af50220aa8d5040deb",
+      "1957": "6ffde4835826a05003aa1363978c5a4c4ec934f1071a30faec7ddb41a71d2ead",
+      "1958": "b369cfb776d1e5e3226e3ea4be6c7c51f3f248e9b2ac364ffcd0e25800b11c23",
+      "1959": "12459c30f9a582c4fcd91563f44138ae5efe01ac3fb1dd15218cf584ffb141ff",
+      "1960": "78a976a60ddd7aa969f8a6c8cb85e85c19d0fc98e566fcfea2eb0d1c5964c2bc",
+      "1961": "7d3dac3110ec4112730fe45b0df7524f0f1fa6dd7f8fa4d920ec1ee5cbdaef49",
+      "1962": "c6d999db084e2c7453adb28bfaa73cacce693d1e3631f20dc0f160077ab2a85a",
+      "1963": "ede1978951faf897451fab284d2ca06fa45ae5d0baf1afa8e406834fd243b150",
+      "1964": "c2c37331dd85fecfa01f2dae82cfe66c1020a4338845fd285332717816fdff4d",
+      "1965": "55122db87c7727a145991613164b4eacb9f2a631405cddc59f938642ae5740ba",
+      "1966": "5104e0d241fcf6385da20768a21ac190968a56b547fb79ecf33c526ab89ca290",
+      "1967": "3e4a32970fc3a7d47e36cffc8670fcbcb39a795fdc125cbd4d35c693fee4e067",
+      "1968": "d73583cda824b5ea1b6502ecb604e1af4a71f4a12f192b8793388f225154d191",
+      "1969": "559c58f177b3440abac1462336884d8bcba8741c3668aaf5267e5fc8bd3df38e",
+      "1970": "414743db26e33417975885c1efb5d096b939ef3204d6c0f64d8a84ec16a768d8",
+      "1971": "30616840be6c96aeb3635081a0e36a61568198c0cc438046e0736aef8d3d8d8f",
+      "1972": "cba5bb50dcafabcfb56e4e13a1de58661fc6034f737858511799144eaa80788c",
+      "1973": "f6ef985e8af451fe64e5f6d1fd63dd35d3aba21012232c2ec9f802f723324f42",
+      "1974": "12ca5b674a068879a9a7d635076c88b249185f40a1aa1292f90aa9e218a51919",
+      "1975": "cdb377d23b73578167697192a29724749e5070e50dfdf31c1a52f1107b06b884",
+      "1976": "67624c34cb7ce308dc8eeb1b0857a825fad8ba6ac2e7a16e4510b840228d1cd9",
+      "1977": "1c7143c49e8e847254c81f947a5c012db65513184292de5ee984987417b06cc9",
+      "1978": "eeb6989ad49daf6044ee17e38bed193db87a386146da53f71eb50bd38b81c288",
+      "1979": "3badd7f536b8425295e66adb4013746a0d0477555c4f007a0c876ee74ade74ff",
+      "1980": "23d97ecb0d63b6b5d3c83a9b502b7a9a9b03d55f6c8250cb32493fdefb96a11d",
+      "1981": "029c9605fc8f5402a7fbe85a0f4e3afb94edfd5924979502eb8d030a46b56ea8",
+      "1982": "2d94b1a3513064fd546cfa7d216b69edd8878ccd0b230a9cdde688fb97dea34b",
+      "1983": "8f698f59b2f23ff3cf1b85c8e587adb17f7831f296adb9eaca8fc259893f1d6b"
+    }
+  },
+  "mowing_segment": {
+    "samples": 290,
+    "elapsed_between_first_last_seconds": 1456.302,
+    "consecutive_cycles": true,
+    "cadence_ms": {
+      "min": 5029,
+      "max": 5072
+    },
+    "pitch_tenths_degrees": {
+      "min": -154,
+      "max": 109
+    },
+    "roll_tenths_degrees": {
+      "min": -100,
+      "max": 96
+    },
+    "speed_mm_s": {
+      "min": -200,
+      "max": 550
+    },
+    "blade_rpm": {
+      "min": 0,
+      "max": 2538
+    }
+  },
+  "transitions": [
+    {
+      "file": "1936.decoded.json",
+      "boot_identity": [
+        13716,
+        0
+      ],
+      "cycle": 1056,
+      "ms_raw": 5328394,
+      "state": "IMOWERAPP_STATE_IN_OPERATION",
+      "error": 0
+    },
+    {
+      "file": "1960.decoded.json",
+      "boot_identity": [
+        13716,
+        0
+      ],
+      "cycle": 1346,
+      "ms_raw": 6789726,
+      "state": "IMOWERAPP_STATE_FATAL_ERROR",
+      "error": 15
+    },
+    {
+      "file": "1964.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 1,
+      "ms_raw": 16131,
+      "state": "IMOWERAPP_STATE_FATAL_ERROR",
+      "error": 15
+    },
+    {
+      "file": "1966.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 31,
+      "ms_raw": 167049,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1967.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 40,
+      "ms_raw": 212333,
+      "state": "IMOWERAPP_STATE_PENDING_START",
+      "error": 0
+    },
+    {
+      "file": "1967.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 42,
+      "ms_raw": 222397,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1967.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 43,
+      "ms_raw": 227431,
+      "state": "IMOWERAPP_STATE_PENDING_START",
+      "error": 0
+    },
+    {
+      "file": "1967.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 45,
+      "ms_raw": 237492,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1968.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 52,
+      "ms_raw": 272714,
+      "state": "IMOWERAPP_STATE_PENDING_START",
+      "error": 0
+    },
+    {
+      "file": "1968.decoded.json",
+      "boot_identity": [
+        13717,
+        0
+      ],
+      "cycle": 56,
+      "ms_raw": 292838,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1973.decoded.json",
+      "boot_identity": [
+        13718,
+        0
+      ],
+      "cycle": 1,
+      "ms_raw": 16095,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1976.decoded.json",
+      "boot_identity": [
+        13719,
+        0
+      ],
+      "cycle": 1,
+      "ms_raw": 19254,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    },
+    {
+      "file": "1981.decoded.json",
+      "boot_identity": [
+        13720,
+        0
+      ],
+      "cycle": 1,
+      "ms_raw": 16318,
+      "state": "IMOWERAPP_STATE_STOPPED",
+      "error": 0
+    }
+  ],
+  "limits": [
+    "Current physical STOP input not read: requires privileged access. Owner handling/STOP history awaits clarification.",
+    "Software STOP deactivation-blocked also occurred in a working historical capture; it alone is not evidence of a defect.",
+    "Boot identity changes are observed; cause is unknown. No inference of crashes or owner power cycles.",
+    "Native calendar was about 4h50m behind PC; raw monotonic sequence retained, no absolute event time inferred.",
+    "Pending Start observations show repeated state transitions; actor and exact rejection reason are not recorded.",
+    "No Start, ACK, PIN login, settings, firmware, power/keepawake or motion command was sent during this incident capture.",
+    "BLE backups do not qualify automatic Wi-Fi delivery or the 30-minute field acceptance criterion.",
+    "No root cause, recovery fix or vendor security vulnerability established."
+  ],
+  "checks": {
+    "queue_only_cases": 9,
+    "failures": 0,
+    "errors": 0,
+    "limits": "Fake transport only; separate live read completed successfully."
+  },
+  "proof_sha256": {
+    "firmware-research/private/manual-lockup-20261124-01/start-state-original.json": "65413a1a191822daa845c3b87cef4d197a14b233b7e2376f9991ac08ceaf43eb",
+    "firmware-research/private/manual-lockup-20261124-01/security-original.json": "22dfe71be57a50b31a1a1296af6480f8ace915278939e0465571520a3b1bf064",
+    "firmware-research/private/manual-lockup-20261124-01/cloud-raw.json": "b483f469fd40dae1d136d36ac0c589cd38acc78f1eef2f256e1b4c3fba2047c0",
+    "firmware-research/private/manual-lockup-20261124-01/cloud-diagnostic.json": "21c308e8cbca50411dd7da8752988d777d4b43980c65ad8fb620b409d41fdf2e",
+    "firmware-research/private/owner-closed-logs-20261124/lockup-01/result.json": "93fab3aa47112327dcac94940482b2c490376464ef9d5561e06ac01fbf0a4b44",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/result.json": "dbce45315e528b92719017f1a7948facc97cef9bd32231208478c34e0e5bed83",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/files.json": "c88cc6a73add87bb2b69f08d8122ce0e5b795c09ec9c426ed9a8afb7f4e3afc3",
+    "firmware-research/private/manual-lockup-20261124-01/closed-log-checks/stderr.txt": "45c1b60f99801e041c563d61101c4a155f3e81554ee876eb8bea312769effb25",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/LogMultiFile__debug_99989.log.gzip": "fa784cdfe710224c3cd9cdf100753ee5be6bf65e915344015709f171eb9c03c9",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/LogMultiFile__debug_99990.log.gzip": "3ee9fb06391a2f943e8bde2aec0e357915d9b73f775167baa3731f4e431d58fb",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/LogMultiFile__debug_99991.log.gzip": "f5e02f89135d8f7a5a998592b0e75c16ca1dfa8d00cd5fb5f290fac511fcca6c",
+    "firmware-research/private/manual-lockup-20261124-01/debug-original/LogMultiFile__debug_99992.log.gzip": "8de572131776bbfbff35a097f4ed1bcf71881b3a5b0ae5b96a7ab6838a4873eb"
+  }
+}

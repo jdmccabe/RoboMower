@@ -1,0 +1,127 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "scope": "One normal owner PIN login, level check and logout; no other settings or firmware operations.",
+  "methods": [
+    {
+      "key": "level",
+      "name": "Authentication.GetLoginLevel",
+      "operation": [
+        4664,
+        0
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "loginLevel",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IAUTHENTICAITON_LEVEL_NONE",
+            "1": "IAUTHENTICATION_LEVEL_OPERATOR",
+            "2": "IAUTHENTICATION_LEVEL_SERVICE",
+            "3": "IAUTHENTICATION_LEVEL_ADVANCED",
+            "4": "IAUTHENTICATION_LEVEL_SUPER",
+            "5": "IAUTHENTICATION_LEVEL_INTERNAL_LINK"
+          }
+        ]
+      ],
+      "login_levels": [
+        "IAUTHENTICAITON_LEVEL_NONE",
+        "IAUTHENTICATION_LEVEL_OPERATOR",
+        "IAUTHENTICATION_LEVEL_SERVICE",
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "key": "pin",
+      "name": "Authentication.EnterOperatorPin",
+      "operation": [
+        4664,
+        4
+      ],
+      "arguments_hex": "",
+      "inputs": [
+        [
+          "pin",
+          "uint16",
+          2,
+          "",
+          {}
+        ]
+      ],
+      "outputs": [],
+      "login_levels": [
+        "IAUTHENTICAITON_LEVEL_NONE",
+        "IAUTHENTICATION_LEVEL_OPERATOR",
+        "IAUTHENTICATION_LEVEL_SERVICE",
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "key": "logout",
+      "name": "Authentication.Logout",
+      "operation": [
+        4664,
+        15
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [],
+      "login_levels": [
+        "IAUTHENTICAITON_LEVEL_NONE",
+        "IAUTHENTICATION_LEVEL_OPERATOR",
+        "IAUTHENTICATION_LEVEL_SERVICE",
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    },
+    {
+      "key": "attempts",
+      "name": "Authentication.GetRemainingLoginAttempts",
+      "operation": [
+        4664,
+        22
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "operator",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "service",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "advanced",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "operatorPin",
+          "uint32",
+          4,
+          "",
+          {}
+        ]
+      ],
+      "login_levels": [
+        "IAUTHENTICAITON_LEVEL_NONE",
+        "IAUTHENTICATION_LEVEL_OPERATOR",
+        "IAUTHENTICATION_LEVEL_SERVICE",
+        "IAUTHENTICATION_LEVEL_ADVANCED"
+      ]
+    }
+  ]
+}

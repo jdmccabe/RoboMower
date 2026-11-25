@@ -1,0 +1,2 @@
+# Preserve the exact source bytes used by hash-bound qualification records.
+* -text

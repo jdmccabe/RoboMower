@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-11-10T16:49:13.353764+00:00",
+  "scope": "Isolated PC tests and read-only inspection of the saved Park command and activity archive.",
+  "parent_commit": "b6f2c93",
+  "source_sha256": {
+    "app/feature-catalogue.json": "033cd24f6cd35d47b125d260f2e57b0f2e1f075923fc5e6e2c1d4808ac328db5",
+    "app/scripts/commands-browser-smoke.js": "c7e46ef4c748a91a07d53902e67a60015f4f34c2b1fbe911cbb3e4d8842e1fc6",
+    "app/server/commands.py": "3ca89c3f9324f3b610b8193b5db5e8b2b354cbe63aaf41a35568d12f0059a758",
+    "app/server/service.py": "b1baabddd29799f5aefe9c3d091a2a7490de174b452d2678babc8e9e4173e5b2",
+    "app/server/test_commands.py": "6c23e8d1bae7814adffedf58cf73f688cb8f322e6a0fdf80125d07baa342d361",
+    "app/src/CommandPanel.tsx": "71f9f0fa712a44cfb5d00a013d85a6ed07bd96e411214fb68e923e9e34779bbd",
+    "app/src/types.ts": "50b2ead59efbaaedcd6025338ccc93384d0498d3bf323cca4528340d360f136d",
+    "docs/440IQ_APP_CONTROLS.md": "ed0e537b90b4a9d5af5f9009c79acdbe782f3c5649303c5deaa255ef2745f19b",
+    "docs/440IQ_APP_FEATURES.md": "0f13ddeec97b8055982a66b5f8a20c3bf41f76bc8f2b30c6f59edfa900ba434c",
+    "docs/440IQ_MANUAL_ACTION_AND_RECOVERY.md": "1843c8485d58cd2baa2dda54dd1e395f074498ba1d0b6b1c53c806025f1fd18c"
+  },
+  "isolated_browser_bundle_sha256": "8313cbdc16c8ffadb5e4656ad3bfcbebe2590846c4519eabc61935fa4cb7756c",
+  "checks": {
+    "prechange_going_home_incorrectly_matched": true,
+    "prechange_charging_incorrectly_failed_to_match": true,
+    "focused_backend_tests_passed": 4,
+    "backend_tests_passed": 177,
+    "frontend_tests_passed": 75,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "refresh_uses_one_existing_read": true,
+    "manual_status_check_after_refresh_window": true,
+    "stale_and_offline_reports_retain_last_fresh_report": true
+  },
+  "browser": {
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "api_and_travel_and_arrival_are_distinct": true,
+    "refresh_shows_return_to_stopped": true,
+    "cached_result_retains_last_fresh_report": true,
+    "legacy_travel_match_does_not_show_arrival": true,
+    "park_submissions": 1,
+    "park_status_checks": 3,
+    "mobile_overflow": false
+  },
+  "owner_archive": {
+    "date": "2026-11-07",
+    "operation": "ParkUntilNextSchedule",
+    "submission_http_status": 202,
+    "preflight_state": "STOPPED",
+    "preflight_activity": "NOT_APPLICABLE",
+    "preflight_report_age_ms": 48669,
+    "saved_reports": [
+      {
+        "seconds_after_submission_approx": 2,
+        "state": "IN_OPERATION",
+        "activity": "NOT_APPLICABLE",
+        "error_code": 0,
+        "source_age_ms": -418
+      },
+      {
+        "seconds_after_submission_approx": 31,
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "error_code": 0,
+        "source_age_ms": 17052
+      }
+    ],
+    "old_command_card_retained_first_report": true,
+    "travel_report_present": false,
+    "charger_report_present": false,
+    "native_stop_cause": "unknown"
+  },
+  "live": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "physical_arrival_verified": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false
+  }
+}

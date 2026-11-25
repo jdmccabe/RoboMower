@@ -1,0 +1,57 @@
+{
+  "status": "EXACT_BASELINE_RESTORE_VERIFIED_RETIRED_RECONNECT_INVESTIGATION_CONTINUES",
+  "image_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "post_restore_blocks": 128,
+  "stable_version_samples": 12,
+  "fresh_retirement_blocks": 128,
+  "retirement_acknowledged": true,
+  "public_close_verified": true,
+  "final_state": {
+    "battery": 76,
+    "state": 2,
+    "error": 0,
+    "driver": 0,
+    "power": 1,
+    "fota": 1,
+    "connection": 1,
+    "auto_fota": 0,
+    "apply": 0,
+    "pin_required": 0,
+    "ready": 1,
+    "level": 0
+  },
+  "pc_cleanup_correction": "External installer retirement uses verified file-operation admission; full image and causal stage proof required. No stage/restart gate changed.",
+  "offline_checks": {
+    "cleanup_admission": 5,
+    "native_sdk_retirement": 1,
+    "receiver_loopback_and_failure_diagnostics": 6
+  },
+  "wifi_evidence": {
+    "files": 2,
+    "samples": 24,
+    "source": "authenticated_native_wifi",
+    "durable_after_pc_restart": true,
+    "latest_file_source_cycles": [
+      12,
+      23
+    ],
+    "uninterrupted_field_run": false
+  },
+  "root_cause": "UNRESOLVED. Network snapshot idle/no blockers; later FOTA transport remained Connecting/Connected even with PC receiver stopped. Snapshot does not prove whether a connect was attempted.",
+  "next": "Monitor new bounded receiver failure diagnostics during owner-started outdoor mowing; measure reconnect and outages. Preserve all firmware/security settings.",
+  "acceptance": "All five full field criteria remain unpassed",
+  "proof_sha256": {
+    "execution/owner-off-restore-20261123-01/result.json": "483ab4828a504ed58e3271930a156072891201007a446f793c63d1c29193ad1e",
+    "execution/owner-off-restore-finalization-20261124-01/result.json": "7d11097f2d05284b98ee2a3550c30449af76a4ebc55ac320d59b9210ca194d6b",
+    "execution/owner-off-restore-retirement-20261124-04/result.json": "a2f410e6828eaf9056095735202d4b4ccf442b4682d7062077a7f96f9a00aad7",
+    "receiver-before-stop-20261124-01.json": "22e690f4f019fa0db5daf2c9e99a5ba7fe2fc55ce986d48a4562e7882e473dda",
+    "receiver-after-restart-20261124-01.json": "dee13dd5c8fe3fb9b8bf71b6b3d0eae9acfad0370995393809fd8532f6f1098c"
+  },
+  "source_sha256": {
+    "app\\server\\collector_runtime.py": "9302b75f42cc3f5772c74bdeb5ac4b44a7033728912483f125e5f16047b65ec9",
+    "app\\server\\test_collector_listener.py": "12290de186df80f542784cb43a010650ab80ca2967615c5e3fa849ef90b609a5",
+    "app\\server\\test_collector_connection_diagnostic.py": "8df1c183839a9886adceb71b0c9918bb1191c25c7eda6d41a14a194c38a2ebad",
+    "firmware-research\\owner_retirement_file_gate.py": "81bf8b98263f1d9e1c6f3b1615ec20cb6cb57855db4b94d8dec30a66b902c8fa",
+    "firmware-research\\test_owner_retirement_file_gate.py": "1c7ab3b37ae2778066cece1a44e7538742bb599227f838c940dda9e62ddf05a8"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "HOST_OFFLINE_QUALIFIED_DIAGNOSTIC_NOT_INSTALLED",
+  "date": "2026-11-25",
+  "firmware_release_sha256": "ae9c6634ca8b0814e5c9bdeef44488ed4ab9d2377656db8093b86b6d9cc26cde",
+  "baseline_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "diagnostic_sha256": "f8175b004728099c568946322110149f432416ebe417c6bd2968822c65e24968",
+  "firmware_bytes_changed_by_host_correction": false,
+  "encryption_added": false,
+  "vendor_credentials_used": false,
+  "sources": {
+    "owner_retained_pair_transfer.py": "82ecd41c03ea4862cd5d5a5ef8eaa6d33a60fb0292e3f36ce5b101effa2970ed",
+    "test_owner_retained_pair_transfer.py": "4ea0a3e5e073fdb899b9df7589cdd3955b1cdbc3b62f891fa6fc4663fa665f0c",
+    "logging_retry_retained_host.py": "fdd99bf0fb5c7a7a68f6fab46a9265c298147b6aca09073385eedaf5594b9fb6",
+    "test_logging_retry_retained_host.py": "4ceddf62f502138931b83d0e427944a78cf6162f841d2d93ff9f2219bb6bde5b",
+    "test_logging_retry_retained_form.py": "7e92077e8378d65ba86e7d0032d846e801099bd43dc4c86c13e46c9bbe38561a"
+  },
+  "offline_checks": [
+    {
+      "path": "retained-host-checks-01.txt",
+      "sha256": "7bc3a3a6eef28242818d99364d0f9280f2da31d38f0404e0d683348edaa114ac",
+      "tests": 17,
+      "exit_code": 0
+    },
+    {
+      "path": "retained-form-checks-01.txt",
+      "sha256": "0ebd0f371e88e2722c025e8d707d78db49e50f24e8d9cca229a4e3a52bed9e4c",
+      "tests": 3,
+      "exit_code": 0
+    }
+  ],
+  "live": {
+    "revised_preflight": {
+      "battery_percent": 88,
+      "driver": 0,
+      "status": "OWNER_LOGGING_PUBLIC_PREFLIGHT_VERIFIED_NOT_SENT",
+      "matched_blocks": 128,
+      "native_state": 5
+    },
+    "ordinary_cloud_pause": "HTTP202 followed by native Paused5 driver0",
+    "initial_owner_attempt": {
+      "stopped_at": "Existing restore path absence check",
+      "logout_verified": true,
+      "link_close_verified": true,
+      "files_created": 0,
+      "cycle_sent": false,
+      "stage_sent": false
+    },
+    "diagnostic_installed": false,
+    "retained_restore": [
+      {
+        "kind": "bin",
+        "matched_image_blocks": 128,
+        "sha256": "65cac17b4fe85bb4f8ee1b385a214b72c1287e687c34c1dddcd09348f5dd9516",
+        "link_close_verified": true,
+        "bytes": 266240
+      },
+      {
+        "kind": "sig",
+        "matched_image_blocks": 128,
+        "sha256": "5dd19c49a1ce0554a8fc03f90e777b79d20928a68f80e8c478577ecd6447f569",
+        "link_close_verified": true,
+        "bytes": 256
+      }
+    ]
+  },
+  "all_five_field_criteria_passed": false,
+  "limits": "Host tests, full-image preflight and retained-file stat/hash are distinct from a firmware install or field log delivery."
+}

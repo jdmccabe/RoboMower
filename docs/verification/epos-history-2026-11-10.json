@@ -1,0 +1,213 @@
+{
+  "status": "EPOS_HISTORY_CHARTS_PC_VERIFIED",
+  "scope": "Read-only chart projection of saved nearby GPS, RTK and correction-link measurements, with shared state labels and per-getter timing.",
+  "parent_commit": "9098cdffc5e1e27afe0429e9b1914cbb5f3e62c5",
+  "baseline": {
+    "backend": "The existing telemetry-history API rejected view=epos with HTTP 422.",
+    "browser": "The existing source selector had no EPOS history option.",
+    "legacy_archive": "One completed owner archive had the verified earlier 14-getter quality layout.",
+    "reconnect": "A saved-chart read could reject the unchanged mower when the fixture restored the account connection."
+  },
+  "checks": {
+    "full_backend_tests_passed": 275,
+    "frontend_tests_passed": 129,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "feature_counts": {
+      "ready": 62,
+      "planned": 13,
+      "research": 33,
+      "total": 108
+    },
+    "exact_mower_and_firmware_match_required": true,
+    "unsupported_and_malformed_captures_skipped": true,
+    "legacy_archive_layout_supported": true,
+    "live_location_reader_default_still_requires_full_schema": true,
+    "per_getter_reply_times_used": true,
+    "receiver_fix_times_separate": true,
+    "unverified_timestamps_limited_at_capture_completion": true,
+    "missing_percentages_distinct_from_zero": true,
+    "percentages_outside_range_unavailable": true,
+    "state_labels_shared_with_connections_view": true,
+    "each_capture_kept_separate": true,
+    "state_values_not_interpolated": true,
+    "same_mower_reconnect_read_allowed": true,
+    "current_account_and_selection_rechecked": true,
+    "raw_coordinates_and_serials_excluded": true,
+    "archive_read_is_local_only": true,
+    "archive_capture_limit": 100,
+    "archive_scan_limit": 256,
+    "archive_window_limit_reported": true,
+    "owner_observation_database_unchanged": true
+  },
+  "archived_owner_replay": [
+    {
+      "captures": 5,
+      "channels": 14,
+      "quality_counts": {
+        "gps_satellites": {
+          "recorded": 5
+        },
+        "rtk_satellites": {
+          "recorded": 5
+        },
+        "gps_fix": {
+          "recorded": 5
+        },
+        "rtk_solution": {
+          "recorded": 5
+        },
+        "gps_accuracy": {
+          "missing": 1,
+          "recorded": 4
+        },
+        "local_accuracy": {
+          "missing": 5
+        },
+        "reference_signal": {
+          "recorded": 5
+        },
+        "reference_available": {
+          "recorded": 5
+        },
+        "reference_channel": {
+          "recorded": 3,
+          "missing": 2
+        },
+        "cloud_signal": {
+          "missing": 5
+        },
+        "cloud_enabled": {
+          "recorded": 5
+        },
+        "cloud_connection": {
+          "recorded": 5
+        },
+        "cloud_state": {
+          "recorded": 5
+        },
+        "cloud_service_status": {
+          "recorded": 5
+        }
+      },
+      "archive_files_unchanged": true,
+      "reference_signal_percent": [
+        76,
+        1,
+        1,
+        50,
+        75
+      ],
+      "rtk_solution_codes": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_satellite_signal_strength_available": false
+    }
+  ],
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "screenshot_reviewed": true,
+    "results": {
+      "telemetry-history": {
+        "batteryGaps": true,
+        "keyboardReading": true,
+        "nativeCaptureSeparation": true,
+        "collectorFileSelection": true,
+        "eposCaptureGaps": true,
+        "eposZeroValueAndMissingSignalDistinct": true,
+        "eposCategoricalLabels": true,
+        "eposFixAndGetterTimesSeparate": true,
+        "nativeClockResetSeparate": true,
+        "onboardBootSelection": true,
+        "onboardSequenceGapVisible": true,
+        "exactBootTicksAndReceiptsSeparate": true,
+        "onboardClockFallback": true,
+        "onboardSamplingByBoot": true,
+        "exactLongPause": true,
+        "samplingAtPhoneAndDesktopWidths": true,
+        "demoSourceSeparated": true,
+        "savedReads": 8,
+        "apiWrites": 0,
+        "mobileControlsStacked": true,
+        "mobileOverflow": false
+      },
+      "epos-status": {
+        "scope": "Isolated browser with simulated status reads",
+        "staleLabel": true,
+        "cloudServiceFaultVisible": true,
+        "referenceSignalVisible": true,
+        "activeSourceNotInferred": true,
+        "explicitReads": 2,
+        "failedReadRetainedStatus": true,
+        "cachedReadExpiresWithoutPolling": true,
+        "phoneCachedOnly": true,
+        "mobileOverflow": false
+      }
+    }
+  },
+  "sources": {
+    "schema": "firmware-research/map_location_schema.json",
+    "schema_sha256": "2b1833e1233fd169557300adeb817fc6b998313a359958eae3252cd3f5e9ddf7",
+    "vendor_correction_signal_guide": "https://www.husqvarna.com/uk/support/why-does-automower-keep-stopping-epos-wire-free-signal-issues-ka-70353/"
+  },
+  "limits": {
+    "owner_mower_contacted": false,
+    "owner_cloud_requests": 0,
+    "owner_service_started": false,
+    "actual_android_tested": false,
+    "continuous_mowing_logging_qualified": false,
+    "per_satellite_signal_strength_available": false
+  },
+  "isolated_build_index_sha256": "af6810b6d198718ce42dc78cb66cb3db5549674102220ee07c7755cc428b2ef8",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-Jwa1pY95.js": "3478cf06802ba45d5c4d95dc95b0003bcb792df40c4181a7bd1601b616f85828",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-CSA5n7v1.js": "6a92a9f00f1c6c90ad12f713d7b8347c6e77469ed676aafb008b023b77dff158",
+    "DeadReckoningPanel-BIGtrSts.js": "5578d489db5152d28e5223e0d5c71277ffc2dfa40897eca8d8755f6d4b7f5714",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-Chuw4Ts5.js": "67107b1e43b8da5e09910238b361f0d23bc8e1fc7b9848e6d11bfd9cde6bfee0",
+    "index-Dp3D2-ox.css": "fb3e5ff812580fc00f6cb0e02c3c2be633a0377d4e080a08519dcbf13dda93a0",
+    "index-DrfZa8zm.js": "d3436cbb6ca9afb1d05580fa8dbd7b34a04913ae4bbfe581eff7ba069291dbca",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-CJ9kGVTH.js": "062773edb4c7823c1f68957287af1bbc5399be6e202bcc0ac7422818bb218347",
+    "MowingTimeSuggestion-CJYsHoZU.js": "421d4fb0874fa67ccdede4b6577f7ad4aaabf1c97fac815e8653153111432888",
+    "PhoneAccessPanel-q9se7nOk.js": "eb2b17bcf83237ebfaff20a7f05de736977f74f3681345a461c29a5dd7806a32",
+    "RecoveryDryRun-ZaXMXrk2.js": "1f65a8bdea37fbb9975a4c786f84c80089c629d9a886a807768275b5e6fb4f3e",
+    "RecoveryReference-BP1eBdWL.js": "7c4727e534a7e19b19baae5886ecdcf12084c666a8530b0c11fabb5fc551f26d",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "TelemetryHistory-koNHSRnv.js": "a79d4670418977de42916eb818574fbbe657eb828d215989f124aecb173c738a",
+    "WeatherRulesPanel-DXndTDhV.js": "a00f469277dabe05ff476e1f493ae657519c6ee2a9c2ede2f71accf6b43df04a"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "27ee9e52086d7032e6c2db81d3d6c130946ef226dce6c3c44d47a61ca0f08644",
+    "app/scripts/telemetry-history-browser-smoke.js": "787d08f0f57fb64f25d1b26adb46c61450591bab7521e139d0d77f93eaaf0cd5",
+    "app/server/main.py": "868f3acce39db1c74727e52146b4b7b1479db14e7461c14bb5a63846a8137f00",
+    "app/server/map_locations.py": "37047546fa3599692aa43eb3795e6b7206a30edf5689347faa9d57fd53fb71f1",
+    "app/server/service.py": "d635e55a488cc0b50b0ee54530ab0db8e8e9430fe3fe8837e77a1d52a6cafd08",
+    "app/server/telemetry_history.py": "e3bd6eed3ae0a84125bedf185e7ad0fc5cf2b077c0e37ab8cb0766d0b059beaa",
+    "app/server/test_telemetry_history.py": "6024159312945eedcd7df724363cdd3e6f2fd17559097e7a3236d4c34b78c50b",
+    "app/src/EposStatusPanel.tsx": "c6227a30abd25b51e11eb6e003e9a92bd94113d433ba4d6498fd944eed6d40ed",
+    "app/src/TelemetryHistory.tsx": "616e4d6457323c6e96aa2b813beb3f38b61bea3a8651e46f3a967e62368aa4c6",
+    "app/src/eposLabels.ts": "78aa3138d73482e1b65964c65503d761513af8f9c8aece6dfe8723e11f3f64d9",
+    "app/src/telemetryChart.ts": "d1a04bdcc168166780941df47379b77388ab3af1bd52cbf4c0e0570e0be814b3",
+    "docs/440IQ_APP_FEATURES.md": "ad4ea5ee237089d72169262b3c2209bc09ffcf9fac68d7ca1e4c328f4f430f7b",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "fb7156896e2d8ec38717d89fa9ad10cdf69a2eaadd2656b84d8db4db603a19ca"
+  }
+}

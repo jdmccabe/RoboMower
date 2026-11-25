@@ -1,0 +1,184 @@
+{
+  "status": "OFFLINE_AUTHENTICATED_STATUS_CANDIDATE_SIGNED_PHYSICAL_INSTALL_UNRUN",
+  "client_local_date": "2026-11-04",
+  "firmware_version": "40.16_Main-App-P21NA_112.3",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_sha256": "4b0a7be3b990f2a3fe9df521227c14e17976706793e2bda6deb337df3adf1d05",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "native_policy": {
+    "entry": "0x08032978",
+    "table": "0x08032C50",
+    "records": 1541,
+    "collector_families_absent": [
+      5412,
+      5612,
+      7108
+    ],
+    "default_advanced_bit": 8,
+    "extension": "Original decision first; exact service level2 only after denial. Fixed getters, exact argument lengths, channels8/9 only. No authentication-state or permission-table write."
+  },
+  "sources": {
+    "prepare_collector_diagnostics.py": "d9146ab9ca4fdf94c2585bbcad16830367b812a0904ef5c8a30b66637b1e2b33",
+    "test_collector_diagnostics.py": "42e318653168d2fd147f5f3a85baeecbf403fa8915220515bc2e71b3fc4b2bee",
+    "prepare_collector_read_workers.py": "be20e6e45762520426550bf42386b2dc0214c0c1433fd530888e2ab447983c79",
+    "test_collector_read_workers.py": "e224cdcb82598230a7f086eef67bf369832419d67aff918b819d7301c1252884",
+    "collector_read_recovery.py": "22c01ae0086888eaf60ce6a2064ee75ee4299701003f2d104d7a24f282371cbb",
+    "collector_read_trial.py": "9b9c7c0dc4d1dfdfe5199629c7df97e1ee69eaade30fd8493561c732dccea498",
+    "test_collector_read_trial.py": "ef66ed047b4f84147ebffe49e2c6d4fc485e1502331b3d2ae5254729c6989a7a",
+    "read_collector_management.py": "4da334e8c6fac6433514f3bc3270de8fc3be7a16df9bf3ca5205a02035c11594",
+    "test_read_collector_management.py": "76f3552c1cf233328d21655a912b90f2580d3d497a9a7a9b17c3d93e49a508bc",
+    "decode_collector_capture.py": "e5bfd0f391ec548aa0643a1132ba19924d52269cc15d2f350489f29bbc077f11"
+  },
+  "plan_sha256": "e3d8f135b2669fc9aad85d815b8fb381db1de45be5fa22eda994fbd3f722aaab",
+  "proofs": {
+    "policy-native-final.json": "dfa438b297e0fc239f3c75c72c3ca7fe0edfd7be2e5df8511e8b0d51852c9273",
+    "policy-native-final.txt": "b7ff055c522905df81697a4337513ba5069299f1ce4cd24eccdcfa57225d0199",
+    "worker-native-v2.json": "dc78398dd444591530f211a2aee11929de394e263eea169e51a30b1395110145",
+    "worker-native-v2.txt": "2d74b6f8996615893f30f8899368e74bb6226dff05b0945751886119db2acdd0",
+    "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+    "recovery/result.json": "9a4c492eccedbe4fb72daa8edf3f83eae2e3d8f0922f737120519c32f4bf7a4a",
+    "recovery/openocd.log": "43561d01bee0081794853e05c76e686f9956356c2cd90b7cf3592366b9ac1f27",
+    "packages/manifest.json": "fdf732d5d64301d87830519afeb4661c037c4e322a61d99cbe40971607dc8f78",
+    "trial-host-checks.txt": "70c58a68e8b14398e819b4590436802a4d76ce6cb53e732ba244cddf1788117c",
+    "management-reader-checks.txt": "ee54d91a7c10d5a7cd5d1b900a950989a7ea3d1f2cf54037d35fb31f21d431b0",
+    "preflight-stop-review.json": "81ac18fc6c71d299dc8c493a9f50d9673531e10866f11770daf7dde7514129ca",
+    "preflight-rejection/upload-result.json": "aa6edb0f2ef54940d202a979fb62928c2952a20c36f68505dc097a380a38e11c",
+    "preflight-rejection/original-trial-source.py": "9b313c66396ba70b8ebdfaca68c7c3ab92181b6418fed6ca77e91fd6b34a3666",
+    "preflight-rejection/original-trial-plan.json": "02ecaad47edf7c5e25b23325f176fd0c8ad9c4eac21930a5bdd34ed1eccd3a6c",
+    "owner-power-limit.json": "38ba721ea734b3bbf3386d3ba080887752dff7c23447e55b4bf6ffefa5e4a13e",
+    "power-preflight-stop-review.json": "3ca5c443f5d0e5065c1682b970e0e2be2cc4462aedf8ae8fae0721b4a16fc413",
+    "power-preflight-rejection/upload-result.json": "401d547164463f8dedf4f07efab6c83d842e0b6927dfe898ac10b2b4941e360f",
+    "power-preflight-rejection/original-trial-source.py": "bbbba15185f0a2bbc7a77910833620794f33944196affef84500f6d553332691",
+    "power-preflight-rejection/original-trial-plan.json": "0c08e8e9d4bcf56e8aa935db2a1b1b3008bf87b1b6d460211e0d7f392763a280"
+  },
+  "offline_checks": {
+    "native_policy_cases": 9,
+    "new_worker_mmio_cases": 8,
+    "native_jim_tcl_recovery_cases": 15,
+    "host_protocol_cases": 10,
+    "management_reader_cases": 3,
+    "total": 45,
+    "all_passed": true,
+    "native_permission_comparisons": 9246,
+    "fixture_limits": "Synthetic login and runtime state; modeled flash/CRC/watchdogs and mocked BLE. No scheduler, physical flash timing, actual RSA service authentication or acquisition exercised by these tests."
+  },
+  "reuse_basis": "Patch bytes, adapted worker template, exact payloads and recovery sources unchanged after their native passes. Later changes affect only host admission, reporting, owner25% gate and fixed reader; those have current focused checks and v4 source/proof seal.",
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-aa8af0003475db46.bin",
+      "payload_sha256": "aa8af0003475db46288dc2a0ec880b6bb53aeb099053290b3ef6202caba0e484",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "4b0a7be3b990f2a3fe9df521227c14e17976706793e2bda6deb337df3adf1d05",
+      "bytes": 266240,
+      "signature_locally_verified": true,
+      "sectors": [
+        5,
+        23
+      ]
+    },
+    "restore": {
+      "filename": "cxu-9816d3946af63899.bin",
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "before_sha256": "4b0a7be3b990f2a3fe9df521227c14e17976706793e2bda6deb337df3adf1d05",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "bytes": 266240,
+      "signature_locally_verified": true,
+      "sectors": [
+        5,
+        23
+      ]
+    }
+  },
+  "live_preflights": [
+    {
+      "evidence_sha256": "aa6edb0f2ef54940d202a979fb62928c2952a20c36f68505dc097a380a38e11c",
+      "native_state": 5,
+      "battery_percent": 25,
+      "active_error": 0,
+      "driver_owner": 0,
+      "require_pin": 0,
+      "power_mode": 1,
+      "identity_and_version_verified": true,
+      "full_image_fingerprint_reached": false,
+      "file_transfer_reached": false,
+      "reported_error": "RuntimeError: Service operation 4664/15 failed: 1",
+      "primary_error": "Native Paused5 failed required Stopped2 before later phases; subsequent logout refusal masked this exception.",
+      "final_login_level": null
+    },
+    {
+      "evidence_sha256": "401d547164463f8dedf4f07efab6c83d842e0b6927dfe898ac10b2b4941e360f",
+      "native_state": 2,
+      "battery_percent": 24,
+      "active_error": 0,
+      "driver_owner": 0,
+      "require_pin": 0,
+      "power_mode": 1,
+      "identity_and_version_verified": true,
+      "full_image_fingerprint_reached": false,
+      "file_transfer_reached": false,
+      "reported_error": "RuntimeError: Battery below the owner25% minimum",
+      "primary_error": "RuntimeError: Battery below the owner25% minimum",
+      "final_login_level": 0
+    }
+  ],
+  "hardware_actions_this_pass": {
+    "bluetooth_status_connections": 2,
+    "service_authentication_attempts": 0,
+    "advanced_authentication_attempts": 0,
+    "operator_pin_requests": 0,
+    "file_uploads": 0,
+    "installer_stages": 0,
+    "restart_requests": 0,
+    "firmware_writes": 0,
+    "collector_getters": 0,
+    "collector_setting_changes": 0,
+    "motion_requests": 0,
+    "endpoint_changes": 0
+  },
+  "qualifications": {
+    "actual_service_collector_access": false,
+    "new_diagnostic_install": false,
+    "new_exact_restore": false,
+    "unused_generic_channels": false,
+    "live_sampling_profile": false,
+    "continuous_onboard_logging": false,
+    "unattended_wifi_upload": false,
+    "terrain_or_cutting_credit": false
+  },
+  "owner_limit": {
+    "minimum_battery_percent": 25,
+    "inclusive": true,
+    "latest_and_earlier_read_both_required": true,
+    "measurement_maximum_age_seconds_before_stage": 30
+  },
+  "next_step": "Owner recharges above25% with margin, returns awake within PC Bluetooth range and physical STOP pressed; phone Bluetooth off, Pico detached. One fresh preflight/file delivery, then separately qualified one-shot diagnostic/read/restore phases.",
+  "limits": "New sector5/23 physical trial remains unrun; previous sector6/23 physical results do not qualify this geometry. A failed wireless update may require opening the mower for explicit Pico recovery.",
+  "parked_preflight_followup": {
+    "client_local_date": "2026-11-05",
+    "status": "PREFLIGHT_STOPPED_BEFORE_TRANSFER_AWAITING_PHYSICAL_STOP",
+    "evidence_sha256": "bb644735aec77eef6867741ca0495bd065557d8fd936a4941776d8adcaf0fff5",
+    "native_state": 5,
+    "battery_percent": 84,
+    "active_error": 0,
+    "driver_owner": 0,
+    "require_pin": 0,
+    "power_mode": 1,
+    "minimum_battery_percent": 25,
+    "primary_error": "Stopped error-free PIN-off mower required",
+    "final_login_level": 0,
+    "full_image_fingerprint_reached": false,
+    "service_authentication_started": false,
+    "file_transfer_reached": false,
+    "stage_or_restart_reached": false,
+    "collector_requests": 0,
+    "review_sha256": "482736afd75cf04304737bcaa9419a2c04fbaab8ba40ec65c527e4da1528f6e7",
+    "new_plan_sha256": "1375bc0b424aba4abf9278424caae12f9c3cf43433b59491ab6b8ec5bf0dbde8",
+    "host_source_sha256": "ee38517d37dc5ab3bdc15348e708c903d10f062ffbe0fa3940e4431d3efdefa6",
+    "host_test_source_sha256": "93ab7e9bef22e133c193f217eedc87b0554d9f1d971d3b4d97faaa44c5fc61c6",
+    "initial_missing_continuation_test_sha256": "f9718c084a8fbeec924fb8af0b791fbc100a73cf5e9ceccf5dd629176f20ea72",
+    "passing_host_test_log_sha256": "60e06742b22bd081e78004c0674296bd24824228071aea9e7d035f29297c0fdb",
+    "host_checks_passed": 11,
+    "payloads_and_native_tests_unchanged": true,
+    "next_step": "Await physical STOP confirmation. Run one new preflight with fresh native state and battery readings."
+  }
+}

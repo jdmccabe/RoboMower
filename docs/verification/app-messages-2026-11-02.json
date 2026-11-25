@@ -1,0 +1,43 @@
+{
+  "local_date": "2026-11-02",
+  "status": "REAL_CLOUD_MESSAGES_AND_REFERENCE_DISPLAY_VERIFIED",
+  "scope": "Read-only owner details and local firmware reference; no mower action or setting change",
+  "live_cloud_reads": {
+    "messages": {
+      "http": 200,
+      "count": 50,
+      "rendered": 50
+    },
+    "profiles": {
+      "http": 200,
+      "count": 1
+    },
+    "work_area": {
+      "http": 200,
+      "calendar_tasks": 1
+    },
+    "stay_out_zones": {
+      "http": 200,
+      "attributes": "empty",
+      "meaning": "API supplies no zone data; not an empty-zone claim"
+    }
+  },
+  "browser": {
+    "actual_owner_message_count_matches": true,
+    "page_errors": [],
+    "phone_horizontal_overflow": false,
+    "private_screenshot": "app/test-results/owner-message-history.png"
+  },
+  "synthetic_checks": [
+    "response envelopes, wrong-area rejection, malformed data, last-good cache, source separation",
+    "message refresh failure retains old messages",
+    "fault search and empty search result",
+    "reported hours and phone layout"
+  ],
+  "limits": [
+    "Native policy is the previously inspected Main112.3 table, not a fresh native status capture.",
+    "No physical clear conditions or automatic fault recovery were implemented.",
+    "Profiles and work-area detail reads are integration foundations; editing needs separate controls.",
+    "Bluetooth map registration remains blocked by range/weather."
+  ]
+}

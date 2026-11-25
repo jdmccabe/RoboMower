@@ -1,0 +1,42 @@
+{
+  "local_date": "2026-11-02",
+  "status": "SAVED_LOGIN_AND_CONNECTION_FEEDBACK_VERIFIED",
+  "scope": "PC account connection and encrypted storage; no mower command or settings change",
+  "live": {
+    "owner_entered_once": true,
+    "saved_credentials": true,
+    "service_stopped_and_restarted": true,
+    "reconnected_without_entry": true,
+    "connection_source_after_restart": "saved",
+    "active_after_restart": true,
+    "recording_started": false
+  },
+  "checks": {
+    "backend_tests": 26,
+    "frontend_contract_tests": 7,
+    "build": "passed",
+    "lint": "passed",
+    "synthetic_browser": {
+      "explicit_failure": true,
+      "success_feedback": true,
+      "current_connection_changes": true,
+      "secret_cleared": true,
+      "no_automatic_failed_login_retry": true,
+      "mobile_overflow": false
+    },
+    "native_windows_dpapi_roundtrip": "passed"
+  },
+  "storage": {
+    "path": "app/private/credentials/cloud-login.dpapi",
+    "current_windows_user": true,
+    "plaintext_fallback": false,
+    "returned_to_browser": false,
+    "git_ignored": true
+  },
+  "limits": [
+    "Phone network access is still unimplemented.",
+    "Synthetic failure checks do not submit guessed credentials to Husqvarna.",
+    "Disconnect retains the login; Forget saved login removes it."
+  ],
+  "verified_at": "2026-11-03T05:21:33.163086+00:00"
+}

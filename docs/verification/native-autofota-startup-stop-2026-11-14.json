@@ -1,0 +1,36 @@
+{
+  "status": "CORRECTED_C1_IMAGE_READ_ONLY_VERIFIED_STARTUP_UNACCEPTED_INSTALLER_PENDING",
+  "date": "2026-11-14",
+  "mower_contacted": true,
+  "image_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "last_accepted_baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "full_current_blocks": 128,
+  "startup_accepted": false,
+  "stable_version_checks": 12,
+  "startup_classification": {
+    "kind": "UNEXPLAINED_STARTUP_SEQUENCE",
+    "reason": "Missing ordered config_cycle_request"
+  },
+  "stage_commands": 1,
+  "restart_commands": 1,
+  "retirement_commands": 0,
+  "installer_retired": false,
+  "wifi_check_sent": false,
+  "operator_pin_requests_sent": 0,
+  "owner_screen_report": "Screen off; owner did not press buttons or attempt wake.",
+  "independent_read": {
+    "authentication": false,
+    "installer_touched": false,
+    "power_mode": 1,
+    "mower_state": 2,
+    "driver_owner": 0,
+    "error": 0,
+    "battery_percent": 43
+  },
+  "private_witness_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/diagnostic-20261115T045242124885Z/result.json": "e607c180ad9d60387d1a8196462268d10b569a3a421920e1f6c91c25a689de72",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/public-current-20261115T050401115048Z.json": "61f98124931aa1c3a69016d647c6c03fed124f08d595919c443d564ea94a91b4",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/public_current_read.py": "fb02f9bf6b1d04be07db29af994fac36310856ea5a634bdf036cc4082dfdc5f5"
+  },
+  "limits": "ActualC1 flash bytes verified independently. Extra Main start remains unexplained; image matching and a stable minute do not accept it. No owned retirement, baseline rollback or Wi-Fi callback was attempted after this stop."
+}

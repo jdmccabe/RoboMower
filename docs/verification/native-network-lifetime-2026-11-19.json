@@ -1,0 +1,84 @@
+{
+  "status": "NATIVE_RAW_TCP_FILE_COPY_PARTIAL_CONNECTION_LIFETIME_UNRESOLVED",
+  "installed_main_sha256": "27ceaadbddd4bb09774a02aef7b22db0366beeba68bbef0712eb9db634eafea2",
+  "hardware_contacted": true,
+  "firmware_actions": 0,
+  "motion_commands": 0,
+  "pin_requests": 0,
+  "configured_backend_host_writes": 0,
+  "actual_trials": {
+    "native-network-probe": {
+      "result_sha256": "1c58c28c17522c852b2773d33038adcb6d36858748a58e7d65f3ed4d4b361650",
+      "status": "NATIVE_TCP_COPY_FAILED_PROFILE_RESTORED",
+      "tcp_status": "SAVED_LOG_LAN_READ_STOPPED_NO_REPLAY",
+      "tcp_error": "EOFError: Mower closed the test connection",
+      "file_bytes": null,
+      "file_sha256": null,
+      "profile_restored": true,
+      "public_logout": true,
+      "close_verified": true
+    },
+    "native-network-active-probe": {
+      "result_sha256": "e6c94282bd52b43cda0c6e862980b83ac21b0e52e9169f6551cdc8c24a2ebfd0",
+      "status": "NATIVE_TCP_COPY_FAILED_PROFILE_RESTORED",
+      "tcp_status": "ACTIVE_LINK_SAVED_LOG_STOPPED_NO_REPLAY",
+      "tcp_error": "EOFError: Mower closed the test connection",
+      "file_bytes": 325,
+      "file_sha256": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+      "profile_restored": true,
+      "public_logout": true,
+      "close_verified": true
+    },
+    "native-network-managed-probe": {
+      "result_sha256": "480ac2759579fadd8f5f2eb263c03d0889c43d18c68e10bfbc577fac10db9eb3",
+      "status": "NATIVE_TCP_COPY_FAILED_PROFILE_RESTORED",
+      "tcp_status": "MANAGED_NATIVE_TCP_STOPPED_NO_REPLAY",
+      "tcp_error": "EOFError: Mower closed the test connection",
+      "file_bytes": null,
+      "file_sha256": null,
+      "profile_restored": true,
+      "public_logout": true,
+      "close_verified": true
+    },
+    "native-network-lifetime": {
+      "result_sha256": "03c58b56ddeb30150013f46bc4406e326976ffdacc2e4c25fe2f5d7456dea6d4",
+      "status": "NATIVE_NETWORK_LIFETIME_STOPPED_NO_RETRY",
+      "tcp_status": "NATIVE_TCP_LIFETIME_PENDING",
+      "tcp_error": null,
+      "file_bytes": null,
+      "file_sha256": null,
+      "profile_restored": false,
+      "public_logout": true,
+      "close_verified": true
+    },
+    "native-network-lifetime-v2": {
+      "result_sha256": "316288e2263c6f921935e8ba4b49080051a6f428798abe4b53dac32022cd20c9",
+      "status": "NATIVE_NETWORK_LIFETIME_CAPTURED_PROFILE_AND_LOG_FORWARDING_RESTORED",
+      "tcp_status": "NATIVE_TCP_PEER_EOF_DURING_PUBLIC_READ",
+      "tcp_error": null,
+      "file_bytes": null,
+      "file_sha256": null,
+      "profile_restored": true,
+      "public_logout": true,
+      "close_verified": true
+    }
+  },
+  "observations": {
+    "PC_initiated_Main_handshake_verified": true,
+    "verified_saved_file_bytes": 325,
+    "service_authentication": "PC to mower only; no TLS or mutual device authentication",
+    "public_only_connection_seconds": 1.525,
+    "public_heartbeat_reads": 2,
+    "native_forwarded_log_rows": 23,
+    "explicit_socket_disconnect_logged": true,
+    "log_forwarding_disable_verified": true,
+    "exact_original_profile_recovery_and_final_restore_verified": true
+  },
+  "causal_limits": "Logout was not established as the cause. A later read failed before logout, and the public-only connection also received EOF. Native network log shows an explicit socket disconnect. The compiled backend ownership/cleanup path is under investigation; its exact live caller is not observed.",
+  "next": "Qualify a native connection owner and bounded release before changing the autonomous client. Correct the independently proven cycle-counter reference. All five full field/app criteria remain unpassed.",
+  "native_cycle_correction": {
+    "status": "OFFLINE_ONLY_NOT_PACKAGED_OR_INSTALLED",
+    "old_offset": "0xBF0",
+    "independent_native_total_offset": "0xE30"
+  }
+}

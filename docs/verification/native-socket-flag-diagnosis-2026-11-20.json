@@ -1,0 +1,93 @@
+{
+  "schema": "robomower-live-evidence-v1",
+  "date": "2026-11-20",
+  "status": "WRONG_TLS_BYTE_DIAGNOSED_CORRECTION_OFFLINE_ONLY",
+  "hardware_contacted": true,
+  "installed_image_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "uninstalled_candidate_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+  "private_evidence_sha256": {
+    "checks.txt": "91b2b6f5236120cf0fad87cd79aae5b002925f8ade58a776b7bbe32e3ef52dbb",
+    "plan.json": "7f9840235801ee436957ba40f6a00799486ebed0b6a01a41208cdae8ae556927",
+    "result.json": "3014aab070d184da3665e8b7939759415632cf0eece721133ac69d72ec2c2eed",
+    "recovery/restore.py": "81147706715999acf6465e598397246c5665f1a073e67e7c058b0726d1c14efe",
+    "recovery/result.json": "2ee8eda53b2fe3fb2ae165764d8a4798516f927efaf93d6795b0941edafc9d86",
+    "flags/read.py": "4df6e5420284c2b34ec2bfe2768cef346b9667326ab4e200d87381cfd827dc0a",
+    "flags/plan.json": "71d0872fa4d6b4e889e8665dbbb89136f0a1751ccc8f842c894785ecda54bdaf",
+    "flags/result.json": "6898f13a163c5100e337f4d7907e4fee271c0caf8c68f48d3a724105144261f8",
+    "flags/decoded.json": "857fa30fabe087c51fb2b97dd1878a930e244e62cb362462a5cc4af92e00d414",
+    "flags/flags.cbor.gzip": "476df8322114058077347f5d2b2f1ebb2aa180145b6ff9320d7dfd810428359a",
+    "owner-tls-checks.txt": "563e66f7836f776a69dad19c13fbb3e9c15cb073c9259ea4a1627b72a5d89b5d"
+  },
+  "source_sha256": {
+    "logging_socket_snapshot.py": "5795d86cb4de9342d5e6abc5e4969770d50b12fcdfeb84c082667bcfbffb1bc0",
+    "test_logging_socket_snapshot.py": "8af4b5e4b83ac0bd1def51a7e0f622da7312b3ddfa8f05b1204b34b6fc71b3f6",
+    "prepare_logging_owner_tls.py": "98944a33772b0ab4e82c5e8b182851e0ef44ebd5d4fb61404104945e095e7c42",
+    "test_logging_owner_tls.py": "5e2fb2808b3e72ae06c5bc3e8bc5ce9e9eb5bdbabd68862b72d414b10f6b91c7"
+  },
+  "snapshot": {
+    "saved_files": [
+      {
+        "path": "GenericDataCollector/Channel8/Configs/RoboMowerTelemetry1_157.cbor.gzip",
+        "bytes": 502,
+        "sha256": "bc0d1718c59d9948fa5fa0c16fb49471c59f813917c4b794cb3d3e172410138d",
+        "samples": 11
+      },
+      {
+        "path": "GenericDataCollector/Channel8/Configs/RoboMowerTelemetry1_158.cbor.gzip",
+        "bytes": 417,
+        "sha256": "9ea20be263a041147ebe9a265e78cd29440acfa04176379d00984a8af10ec0bf",
+        "samples": 4
+      }
+    ],
+    "complete_getter_records": 15,
+    "failed_at": "Cleanup hit the640-exchange host bound before profile restoration; no new firmware",
+    "separate_exact_recovery": "EXACT_ORIGINAL_LOGGING_PROFILE_RECOVERY_VERIFIED",
+    "recovery_public_logout_verified": true,
+    "recovery_close_verified": true,
+    "trace_metadata_overflow": true
+  },
+  "narrowed_flags": {
+    "saved_file": {
+      "path": "GenericDataCollector/Channel8/Configs/RoboMowerTelemetry1_163.cbor.gzip",
+      "bytes": 269,
+      "sha256": "476df8322114058077347f5d2b2f1ebb2aa180145b6ff9320d7dfd810428359a",
+      "samples": 3
+    },
+    "tls_enabled": true,
+    "external_available": true,
+    "socket_ready": true,
+    "all_three_samples_identical": true,
+    "exact_profile_settings_host_tls_restored": true,
+    "logging_resumed": true,
+    "public_logout_verified": true,
+    "close_verified": true
+  },
+  "native_abi": {
+    "tls_getter": "0x808754a",
+    "tls_byte_load": "0x8087596",
+    "tls_offset": "0xd9",
+    "external_getter": "0x80874e0",
+    "external_byte_load": "0x80874fc",
+    "external_offset": "0xdb",
+    "wrong_helper_loads": [
+      "0x81ea8c6",
+      "0x81ea9c8"
+    ],
+    "root_cause": "Helper tests external availability as TLS and refuses when external availability is true."
+  },
+  "correction": {
+    "installed": false,
+    "bytes_changed_in_helper": 2,
+    "footer_recomputed": true,
+    "four_native_checks_passed": true,
+    "fixture_limits": "Actual ROM getter/lease/socket staging run; I/O/timers/backend adoption are mocked."
+  },
+  "prior_finding_correction": "native-collector-tls-observation-2026-11-20.json incorrectly equates the live TLS getter with the helper guard. Native disassembly and the live external flag supersede that interpretation.",
+  "firmware_actions_this_turn": 0,
+  "movement_commands_except_qualified_pause": 0,
+  "limits": [
+    "No autonomous delivery, app import, field recording or outage acceptance.",
+    "Snapshot-only getter records are not full telemetry.",
+    "All five complete field acceptance criteria remain unpassed."
+  ]
+}

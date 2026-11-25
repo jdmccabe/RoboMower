@@ -1,0 +1,431 @@
+{
+  "date_utc": "2026-11-13T02:20:03.104823+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "cec4dbbb389b7ee0a2caaa508f8295463506c8b7",
+  "status": "ARCHIVED_MAIN_STOCK_WIFI_REQUEST_ABI_CHECKED_OFFLINE_ONLY",
+  "scope": "Exact Main native role setter, FOTA request, backend connection request and client admission. Synthetic RAM/SDRAM; no complete RTOS, network, adapter or mower trial.",
+  "mower_contacted": false,
+  "firmware_image_changed": false,
+  "package_prepared": false,
+  "inputs": {
+    "main_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6"
+  },
+  "source_sha256": {
+    "firmware-research/onboard_logger/inspect_stock_wifi_request.py": "bbb9c7841e13c526d83a96c728a6aa3d034284f67e627b9fd51aa27b0891faaa",
+    "firmware-research/onboard_logger/inspect_bindings.py": "87e7e55d531b15420364ae414356ecb2b4e4dec13ec6e1ee002dd89027ffbabb"
+  },
+  "evidence": {
+    "private_result": "firmware-research/private/stock-wifi-request-20261113/observed-final-v2.json",
+    "sha256": "1a4c495d3f9731b0ab9003f24948a5ee25e106fb73a5e86791262a84541a26eb"
+  },
+  "native_entries": {
+    "role_setter": "0x80326f4",
+    "fota_request": "0x8103fa8",
+    "backend_request": "0x806f044"
+  },
+  "verification": {
+    "cases": 20,
+    "role_replacement": [
+      {
+        "initial_role": 0,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "initial_role": 1,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "initial_role": 2,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "initial_role": 3,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "initial_role": 4,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      },
+      {
+        "initial_role": 5,
+        "requested_role": 1,
+        "final_role": 1,
+        "return_value": 1,
+        "state_writes": [
+          {
+            "offset": 13,
+            "bytes": 1,
+            "value": 0
+          },
+          {
+            "offset": 12,
+            "bytes": 1,
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "fota_requests": [
+      {
+        "case": "available_read_zero",
+        "entry_return": 0,
+        "writes": 0,
+        "backend_requests": 0
+      },
+      {
+        "case": "unavailable",
+        "entry_return": 0,
+        "writes": 0,
+        "backend_requests": 0
+      },
+      {
+        "case": "disabled",
+        "entry_return": 0,
+        "writes": 0,
+        "backend_requests": 0
+      },
+      {
+        "case": "both_enabled",
+        "entry_return": 1,
+        "writes": 1,
+        "backend_requests": 1
+      },
+      {
+        "case": "enabled_read_zero_fallback",
+        "entry_return": 1,
+        "writes": 1,
+        "backend_requests": 1
+      },
+      {
+        "case": "write_return_zero",
+        "entry_return": 1,
+        "writes": 1,
+        "backend_requests": 1
+      },
+      {
+        "case": "notification_return_zero",
+        "entry_return": 1,
+        "writes": 1,
+        "backend_requests": 1
+      }
+    ],
+    "backend_clients": [
+      {
+        "case": "invalid_backend",
+        "backend": 4,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          0,
+          0,
+          0
+        ],
+        "entry_return": 0,
+        "clients": [
+          0,
+          0,
+          0
+        ],
+        "counter": 2779096485,
+        "calls": [],
+        "state_writes": []
+      },
+      {
+        "case": "no_configured_sockets",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 0,
+        "initial_clients": [
+          0,
+          0,
+          0
+        ],
+        "entry_return": 0,
+        "clients": [
+          0,
+          0,
+          0
+        ],
+        "counter": 2779096485,
+        "calls": [
+          {
+            "kind": "logging"
+          }
+        ],
+        "state_writes": []
+      },
+      {
+        "case": "first_free_client",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          0,
+          0,
+          0
+        ],
+        "entry_return": 1,
+        "clients": [
+          600,
+          0,
+          0
+        ],
+        "counter": 0,
+        "calls": [
+          {
+            "kind": "backend_state_dispatch",
+            "slot": "0xc0000190",
+            "event": 1,
+            "argument": 0
+          }
+        ],
+        "state_writes": [
+          {
+            "offset": 24,
+            "bytes": 4,
+            "value": 600
+          },
+          {
+            "offset": 36,
+            "bytes": 4,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "case": "second_free_client",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          7,
+          0,
+          0
+        ],
+        "entry_return": 1,
+        "clients": [
+          7,
+          600,
+          0
+        ],
+        "counter": 0,
+        "calls": [
+          {
+            "kind": "backend_state_dispatch",
+            "slot": "0xc0000190",
+            "event": 1,
+            "argument": 0
+          }
+        ],
+        "state_writes": [
+          {
+            "offset": 28,
+            "bytes": 4,
+            "value": 600
+          },
+          {
+            "offset": 36,
+            "bytes": 4,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "case": "third_free_client",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          7,
+          8,
+          0
+        ],
+        "entry_return": 1,
+        "clients": [
+          7,
+          8,
+          600
+        ],
+        "counter": 0,
+        "calls": [
+          {
+            "kind": "backend_state_dispatch",
+            "slot": "0xc0000190",
+            "event": 1,
+            "argument": 0
+          }
+        ],
+        "state_writes": [
+          {
+            "offset": 32,
+            "bytes": 4,
+            "value": 600
+          },
+          {
+            "offset": 36,
+            "bytes": 4,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "case": "already_registered",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          600,
+          7,
+          8
+        ],
+        "entry_return": 1,
+        "clients": [
+          600,
+          7,
+          8
+        ],
+        "counter": 0,
+        "calls": [
+          {
+            "kind": "backend_state_dispatch",
+            "slot": "0xc0000190",
+            "event": 1,
+            "argument": 0
+          }
+        ],
+        "state_writes": [
+          {
+            "offset": 36,
+            "bytes": 4,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "case": "client_slots_full",
+        "backend": 1,
+        "client": 600,
+        "configured_socket_count": 1,
+        "initial_clients": [
+          7,
+          8,
+          9
+        ],
+        "entry_return": 0,
+        "clients": [
+          7,
+          8,
+          9
+        ],
+        "counter": 2779096485,
+        "calls": [
+          {
+            "kind": "logging"
+          }
+        ],
+        "state_writes": []
+      }
+    ],
+    "execution_and_memory_write_allowlists": true,
+    "stack_restored": true,
+    "flash_rx_only": true,
+    "dispatch_bindings_checked": true,
+    "archive_and_metadata_hashes_checked": true
+  },
+  "access": {
+    "fota_rpc_login_levels": [
+      "IAUTHENTICATION_LEVEL_OPERATOR",
+      "IAUTHENTICATION_LEVEL_ADVANCED"
+    ],
+    "backend_connect_rpc_login_levels": [
+      "IAUTHENTICATION_LEVEL_ADVANCED"
+    ],
+    "rpc_permissions_changed": false,
+    "authentication_state_changed_on_mower": false
+  },
+  "remaining_gates": [
+    "Strict successful configuration reads rather than Enabled helper fallback.",
+    "Safe native task/caller context and backend state-machine completion.",
+    "Native endpoint ownership, exact restoration and bounded one-shot failure handling.",
+    "Data-only authenticated export and observed bytes outside Bluetooth range.",
+    "Fresh live identity/version/state/image checks before any firmware installation."
+  ],
+  "limits": [
+    "The native entry has no PIN argument; public RPC access still requires Operator/Advanced.",
+    "Native fallback after an enabled-read zero and ignored mocked write/backend returns require extra gates and observed completion.",
+    "Native backend client admission is exercised; its state-machine dispatcher is stubbed and does not qualify task context or connection completion.",
+    "No network connection, mowing behavior, file transfer, Main-owned proxy, firmware adapter or unattended upload is qualified.",
+    "Main role behavior does not prove the unavailable WifiBle executable has the same implementation."
+  ]
+}

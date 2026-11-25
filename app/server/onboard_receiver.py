@@ -1,0 +1,77 @@
+"""Data-only uploader endpoint. This server has no mower control or firmware API."""
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import ipaddress
+import socket
+import threading
+from .onboard_protocol import MAX_PACKET,AuthenticationError,ProtocolError
+from .onboard_store import OnboardFull,OnboardConflict
+from .collector_protocol import MAX_PACKET as MAX_COLLECTOR_PACKET, MEDIA_TYPE as COLLECTOR_MEDIA_TYPE
+
+MEDIA_TYPE='application/vnd.robomower.onboard-v1'
+
+def receiver_address(bind):
+    address=ipaddress.ip_address(bind)
+    if address.version!=4 or not(address.is_loopback or any(address in ipaddress.ip_network(n) for n in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))):raise ValueError('Use loopback or an explicit private LAN IPv4 address.')
+    return address
+
+def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,collector_profiles=None,native_cleartext=False):
+    address=receiver_address(bind)
+    if native_cleartext and (tls_context is not None or collector_store is None or not collector_profiles):
+        raise ValueError('The native transport needs a provisioned collector inbox and no added TLS layer.')
+    if not address.is_loopback and tls_context is None and not native_cleartext:raise ValueError('TLS is required before enabling LAN uploads.')
+    if not profiles:raise ValueError('Provisioned device profiles are required before listening.')
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version='HTTP/1.0'
+        def setup(self):
+            self.request.settimeout(3);super().setup()
+        def log_message(self,*args):pass
+        def answer(self,status,body=b'',content='text/plain'):
+            self.send_response(status);self.send_header('Content-Type',content);self.send_header('Content-Length',str(len(body)))
+            self.send_header('Cache-Control','no-store');self.send_header('Connection','close');self.end_headers();self.wfile.write(body)
+        def do_GET(self):
+            self.answer(200,b'RoboMower onboard upload receiver v1\n') if self.path=='/health' else self.answer(404)
+        def do_POST(self):
+            native = self.path == '/upload/native-v1' and collector_store is not None and collector_profiles
+            if (self.path!='/upload/v1' and not native) or (native_cleartext and not native):self.answer(404);return
+            content = COLLECTOR_MEDIA_TYPE if native else MEDIA_TYPE
+            maximum = MAX_COLLECTOR_PACKET if native else MAX_PACKET
+            if self.headers.get('Transfer-Encoding') is not None or self.headers.get_all('Content-Type',[])!=[content]:self.answer(400);return
+            lengths=self.headers.get_all('Content-Length',[])
+            if len(lengths)!=1 or not lengths[0].isascii() or not lengths[0].isdigit():self.answer(411);return
+            size=int(lengths[0])
+            if not 0<size<=maximum:self.answer(413);return
+            try:
+                packet=self.rfile.read(size)
+                if len(packet)!=size:self.answer(400);return
+                ack,_=(collector_store.accept(packet,collector_profiles) if native else store.accept(packet,profiles))
+            except AuthenticationError:self.answer(401,b'Upload rejected\n');return
+            except OnboardConflict:self.answer(409,b'Conflicting source data\n');return
+            except ProtocolError:self.answer(400,b'Invalid upload\n');return
+            except ValueError:self.answer(400,b'Invalid upload\n');return
+            except (socket.timeout,TimeoutError):self.answer(408);return
+            except (OnboardFull,OSError):self.answer(503,b'Upload not committed\n');return
+            except Exception:self.answer(503,b'Upload not committed\n');return
+            self.answer(200,ack,content)
+    class LimitedServer(ThreadingHTTPServer):
+        daemon_threads=True
+        request_queue_size=4
+        def __init__(self,*args):self.workers=threading.BoundedSemaphore(4);super().__init__(*args)
+        def process_request(self,request,address):
+            if not self.workers.acquire(blocking=False):self.shutdown_request(request);return
+            try:super().process_request(request,address)
+            except BaseException:self.workers.release();raise
+        def process_request_thread(self,request,address):
+            secured=request
+            try:
+                # Handshake belongs to a bounded worker, never the accept loop.
+                request.settimeout(3)
+                if tls_context:secured=tls_context.wrap_socket(request,server_side=True)
+                self.finish_request(secured,address)
+            except Exception:
+                # Failed/closed/slow clients receive no success ACK. Do not
+                # print raw data, peer identifiers or authentication material.
+                pass
+            finally:
+                self.shutdown_request(secured);self.workers.release()
+    result=LimitedServer((bind,port),Handler)
+    return result

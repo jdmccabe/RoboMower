@@ -1,0 +1,311 @@
+{
+  "local_date": "2026-11-04",
+  "generated_at": "2026-11-04T16:09:06.142153+00:00",
+  "status": "NATIVE_COLLECTOR_FILES_READ_AND_DECODED_MANAGEMENT_ACCESS_UNQUALIFIED",
+  "scope": "Five existing configs and one saved log copied/read offline; no custom acquisition enabled or firmware installed.",
+  "source_sha256": {
+    "firmware-research/read_collector_files.py": "3f654ba81ad88e22b460576ca7319000de7a44a0ac79ac1b059289fa3d39cd99",
+    "firmware-research/test_read_collector_files.py": "a848fb1faeda2408926a64006aeee74a474314fa0cfe53cbb9ed501e62211382",
+    "firmware-research/decode_collector_capture.py": "e5bfd0f391ec548aa0643a1132ba19924d52269cc15d2f350489f29bbc077f11",
+    "firmware-research/test_decode_collector_capture.py": "3a61fc8af638c619d53eab0e3c00226b94bede815b8227b892f865cfee96daf1"
+  },
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "physical_preflight": "Owner confirmed awake/stopped near PC, phone Bluetooth off, Pico disconnected.",
+  "phases": [
+    {
+      "capture": "firmware-research/private/onboard-logging-20261103/collector-read-20261104T151254037078Z",
+      "status": "NATIVE_COLLECTOR_FILES_COPIED",
+      "reader_sha256": "7f3c9782eaf93414579eaeb8fc9359c6d58a56984719ce26e8a0a7794f2c1a0d",
+      "reader_source_seal": "pre-execution hash matched the preserved preparation",
+      "owner_serial_verified": true,
+      "version_verified": "40.16_Main-App-P21NA_112.3",
+      "finished_at": "2026-11-04T15:13:15.782662+00:00",
+      "normal_close": true
+    },
+    {
+      "capture": "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152155960837Z",
+      "status": "NATIVE_COLLECTOR_FILES_COPIED",
+      "reader_sha256": "3f654ba81ad88e22b460576ca7319000de7a44a0ac79ac1b059289fa3d39cd99",
+      "reader_source_seal": "runtime source hash in capture result",
+      "owner_serial_verified": true,
+      "version_verified": "40.16_Main-App-P21NA_112.3",
+      "finished_at": "2026-11-04T15:22:13.100027+00:00",
+      "normal_close": true
+    },
+    {
+      "capture": "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152319284674Z",
+      "status": "NATIVE_COLLECTOR_FILES_COPIED",
+      "reader_sha256": "3f654ba81ad88e22b460576ca7319000de7a44a0ac79ac1b059289fa3d39cd99",
+      "reader_source_seal": "runtime source hash in capture result",
+      "owner_serial_verified": true,
+      "version_verified": "40.16_Main-App-P21NA_112.3",
+      "finished_at": "2026-11-04T15:23:38.360572+00:00",
+      "normal_close": true
+    }
+  ],
+  "copied_files": [
+    {
+      "mower_path": "Configs/LonaTimerData_emb.jbor",
+      "bytes": 1153,
+      "sha256": "5bb963b34c03e73987de9924ad23fb83086c746a5984952b1eac68a5f22477cd"
+    },
+    {
+      "mower_path": "GenericDataCollector/Channel4/multiChannel_20194.cbor.gzip",
+      "bytes": 4110,
+      "sha256": "e2d76a1c9c4d8e42927c403a8d36c7ffd29914e7affb0a3ff536d6f26b8ec37b"
+    },
+    {
+      "mower_path": "Configs/MowerCyclePositionData_emb.jbor",
+      "bytes": 826,
+      "sha256": "6439094e428984206923e7eb8fc0b8734dcc461e17bf2787d5321d64305147a3"
+    },
+    {
+      "mower_path": "Configs/MowerCycleSlowPositionData_emb.jbor",
+      "bytes": 4922,
+      "sha256": "20b933a5cbabc491ff890bf56294dbd433debdaa9a3a5c4a44e6e8b3751fae82"
+    },
+    {
+      "mower_path": "Configs/MowerCyclePeriodicData_emb.jbor",
+      "bytes": 12256,
+      "sha256": "bf06154fe76556ed7aa0b083c805cdac464b94177c28e2894c76684caf34173d"
+    },
+    {
+      "mower_path": "Configs/MowerCycleMowerStateData_emb.jbor",
+      "bytes": 18400,
+      "sha256": "f7084af6339ad2128e830960e7233260599853eaead76aea683df2d01c69b11d"
+    }
+  ],
+  "total_copied_bytes": 41667,
+  "configs": [
+    {
+      "path": "Configs/LonaTimerData_emb.jbor",
+      "file_type": "GenericDataCollector",
+      "commands": 9,
+      "node_count": 1,
+      "known_side_effect_commands": []
+    },
+    {
+      "path": "Configs/MowerCyclePositionData_emb.jbor",
+      "file_type": "GenericDataCollector",
+      "commands": 7,
+      "node_count": 1,
+      "known_side_effect_commands": [
+        "Obstacle.StackPop"
+      ]
+    },
+    {
+      "path": "Configs/MowerCycleSlowPositionData_emb.jbor",
+      "file_type": "GenericDataCollector",
+      "commands": 52,
+      "node_count": 4,
+      "known_side_effect_commands": []
+    },
+    {
+      "path": "Configs/MowerCyclePeriodicData_emb.jbor",
+      "file_type": "GenericDataCollector",
+      "commands": 105,
+      "node_count": 6,
+      "known_side_effect_commands": []
+    },
+    {
+      "path": "Configs/MowerCycleMowerStateData_emb.jbor",
+      "file_type": "GenericDataCollector",
+      "commands": 162,
+      "node_count": 2,
+      "known_side_effect_commands": [
+        "Obstacle.StackPop"
+      ]
+    }
+  ],
+  "log": {
+    "compressed_bytes": 4110,
+    "expanded_bytes": 15694,
+    "nodes": [
+      {
+        "ni": 0,
+        "name": "Main",
+        "type": 40,
+        "swVersionString": "40.16_Main-App-P21NA_112.3"
+      },
+      {
+        "ni": 1,
+        "name": "RTKMower",
+        "type": 46,
+        "swVersionString": "46.9_RTKMower-App_112.1"
+      },
+      {
+        "ni": 2,
+        "name": "BMS",
+        "type": 42,
+        "swVersionString": "42.3_BMS-App_112.1"
+      },
+      {
+        "ni": 4,
+        "name": "WifiBle",
+        "type": 51,
+        "swVersionString": "51.1_Wifi-BLE-App_112.1"
+      },
+      {
+        "ni": 5,
+        "name": "AccessoryHub",
+        "type": 50,
+        "swVersionString": "50.1_AccessoryHub-App_112.1"
+      },
+      {
+        "ni": 6,
+        "name": "MotorControl",
+        "type": 39,
+        "swVersionString": "39.9_MotorControl-App_112.1"
+      }
+    ],
+    "records": 32,
+    "main_command_counts": {
+      "Position.GetPosition": 21,
+      "MowerApp.GetMode": 21,
+      "MowerApp.GetState": 21,
+      "MowerApp.GetActivity": 21,
+      "MowerApp.GetError": 21,
+      "MowerApp.IsErrorConfirmable": 21,
+      "MowerApp.GetMission": 21,
+      "MowerApp.GetInactiveReason": 21,
+      "PatternDocking.GetStatistics": 3,
+      "Planner.GetRestrictionReason": 3,
+      "Planner.GetNextStartTime": 3,
+      "Planner.GetOverride": 3,
+      "SystemPower.GetPowerMode": 3,
+      "Driver.GetCoverageDistance": 3,
+      "UndockingTestLoopSensors.GetSensorLevels": 3,
+      "LocalPosition.GetCoordinate2D": 32,
+      "LocalPosition.GetCoordinateZ": 32,
+      "LocalPosition.GetHeading": 32,
+      "SafetySupervisor.IsPositionTrusted": 14,
+      "Orientation.GetOrientation": 14,
+      "Orientation.GetSlope": 14,
+      "GnssRtk.GetRtkSolution": 21,
+      "PatternManager.GetLastPatternResult": 60,
+      "CutIntensity.GetAverageCurrent": 18,
+      "Driver.GetSpeed": 18,
+      "Driver.GetTargetSpeed": 18,
+      "Driver.GetSteeringAngle": 18,
+      "Gnss.GetNumSatUsed": 18,
+      "Gnss.GetGpsFix": 18,
+      "GnssRtk.GetNumSatUsed": 18,
+      "LineOffsetEstimation.GetRtkOffsets": 18,
+      "LocalPosition.GetHeadingBias": 18,
+      "SpeedRestriction.GetRestrictingId": 18,
+      "Wifi.IsConnected": 18,
+      "Wifi.GetRssi": 18,
+      "Battery.GetBatteryLevel": 18,
+      "Battery.GetBatteryVoltage": 18,
+      "Battery.IsCharging": 18,
+      "Battery.GetBatteryCurrent": 18,
+      "Battery.GetBatteryTemperature": 18,
+      "Charger.IsChargingPowerConnected": 18,
+      "ReferenceStation.GetSignalPsr": 18,
+      "ReferenceStation.GetSignalQuality": 18,
+      "ReferenceStation.GetSignalRssi": 18,
+      "SafetySupervisor.GetBudgetType": 18,
+      "LoopSystem.GetSignalQuality": 17,
+      "LoopSystem.GetLoopSignals": 18
+    },
+    "main_response_entries": 839,
+    "main_fully_typed_entries": 773,
+    "main_raw_only_limits": {
+      "Unsupported scalar tUnixTime": 6,
+      "Response width differs from exact RPC schema.": 60
+    },
+    "foreign_entries_kept_raw": 472,
+    "clock_summary": {
+      "raw_ms_span": 368496,
+      "maximum_raw_ms_step": 231085,
+      "counter_or_clock_breaks": []
+    },
+    "absolute_clock_calibrated": false,
+    "source_is_historical_saved_file": true,
+    "blade_measured_speed_present": false,
+    "wheel_rotation_counter_present": false,
+    "origin_present": false
+  },
+  "management_probe": {
+    "result": "GETTER_REFUSED_NO_RETRY",
+    "operation": [
+      5412,
+      0
+    ],
+    "reply_code": 5,
+    "metadata_access_level": "Advanced",
+    "reported_availability": null,
+    "remaining_getters_sent": false,
+    "authentication_attempts": 0,
+    "normal_close": true,
+    "source_sha256": "afc0288b4198b3d503eead5cb17bb3243af06bd5237e90b9f569d5436da738ae"
+  },
+  "request_audit": {
+    "connections": 4,
+    "automatic_retries": 0,
+    "sent_frames": 385,
+    "rpc_counts": {
+      "96/0": 4,
+      "4698/10": 4,
+      "4826/2": 6,
+      "4826/4": 335,
+      "4826/3": 6,
+      "4826/11": 1,
+      "4826/13": 15,
+      "4826/12": 1,
+      "5412/0": 1
+    },
+    "link_controls": {
+      "14": 4,
+      "08": 4,
+      "02": 4
+    },
+    "maximum_file_read_bytes": 128,
+    "every_sent_packet_crc_checked": true,
+    "every_operation_and_file_namespace_checked": true,
+    "file_open_flags_read_only_noncreating": true,
+    "authentication_attempts": 0,
+    "state_configuration_or_firmware_writes": 0,
+    "recording_triggers": 0,
+    "restart_or_motion_requests": 0
+  },
+  "checks": {
+    "offline_tests": 18,
+    "reader_tests": 9,
+    "decoder_tests": 9,
+    "passed": true,
+    "test_log": "firmware-research/private/onboard-logging-20261103/collector-live-read-decode-final-20261104.txt",
+    "test_log_sha256": "1b189d7267f6c97d5da80b22ec1f6098dd55be5be4ed625847508d28a07c7a5c",
+    "current_decoder_ran_on_all_three_captures": true,
+    "evidence_reuse_basis": "Adding the explicit-node-ID regression and regrouping a duplicate-node test did not alter decoder source. Actual decoded outputs match the current decoder hash."
+  },
+  "evidence_sha256": {
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T151254037078Z/lona-timer.jbor": "5bb963b34c03e73987de9924ad23fb83086c746a5984952b1eac68a5f22477cd",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T151254037078Z/native-collector.cbor.gzip": "e2d76a1c9c4d8e42927c403a8d36c7ffd29914e7affb0a3ff536d6f26b8ec37b",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T151254037078Z/result.json": "b975440a6c53ac2540821fdbed37dca6676e11498d7be2de4f386ac7721fe424",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T151254037078Z/decoded-inspection-e5bfd0f391ec.json": "c11fb799cfee843b69eb31d6c498bead9356c0df5a301563022068db4baf4cd3",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152155960837Z/mower-position.jbor": "6439094e428984206923e7eb8fc0b8734dcc461e17bf2787d5321d64305147a3",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152155960837Z/mower-slow-position.jbor": "20b933a5cbabc491ff890bf56294dbd433debdaa9a3a5c4a44e6e8b3751fae82",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152155960837Z/result.json": "e4f65a32845ab6d4194a7b46567c68b90ee55e3567e397b3159164e7740b1a15",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152155960837Z/decoded-inspection-e5bfd0f391ec.json": "3cf07c57a7a0d5517876f52a8ef50c906feb76b3fe1e1ffd25663f9eb5a5cf0e",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152319284674Z/mower-periodic.jbor": "bf06154fe76556ed7aa0b083c805cdac464b94177c28e2894c76684caf34173d",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152319284674Z/mower-state.jbor": "f7084af6339ad2128e830960e7233260599853eaead76aea683df2d01c69b11d",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152319284674Z/result.json": "6a1a1fc1126b17110f9210f613129fb6bd3854da542fe9defec8bee966b448a2",
+    "firmware-research/private/onboard-logging-20261103/collector-read-20261104T152319284674Z/decoded-inspection-e5bfd0f391ec.json": "0c054d5ba632ea98ae6be041f0f2aec48b4a58b7400ff4b829708c00d7a0a9aa",
+    "firmware-research/private/onboard-logging-20261103/collector-status-20261104T153110084093Z/result.json": "c954191e3e25bb6c25812defe8f3c79b66bbf9c862901092ea33db2ed360429b"
+  },
+  "qualification": {
+    "native_file_retrieval": true,
+    "config_and_log_byte_format": true,
+    "fresh_live_sensor_sampling": false,
+    "collector_channel_management": false,
+    "new_custom_logger_installed": false,
+    "unattended_wifi_upload": false,
+    "app_history_import": false,
+    "terrain": false,
+    "cutting_coverage": false
+  },
+  "next_step": "Establish a qualified owner-controlled management path for an isolated sensor-only channel; inspect resource/retention settings before a finite capture. Wi-Fi delivery remains separate.",
+  "owner_action_now": null,
+  "privacy": "No exact coordinates, raw measurement values, owner serial, credentials or signatures included; copies remain ignored/private."
+}

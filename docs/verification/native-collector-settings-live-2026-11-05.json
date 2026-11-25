@@ -1,0 +1,108 @@
+{
+  "status": "LIVE_READ_ONLY_SNAPSHOT_EXACTLY_RESTORED_AND_PROFILE_PARSER_OFFLINE_QUALIFIED",
+  "client_local_date": "2026-11-05",
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "preparation_commit": "9674524f30862ca957e9c90d93ec791501e39eea",
+  "upload": {
+    "result_sha256": "36d126639682f63ae7bd9e3507eea3c97e8214fa8777af644feeee340f140ff6",
+    "files_verified": 4,
+    "verified_before_blocks": 128,
+    "staged": false
+  },
+  "diagnostic": {
+    "result_sha256": "ca23ca6491a058c97be1652a43842e18aefa659920aa7ad33f364951e4ed7b0b",
+    "image_after_sha256": "636d8ed4feb05e658f10a61437039d4a97b8a5967a81c9caa9cfcf22ed380958",
+    "blocks_before": 128,
+    "blocks_after": 128,
+    "stage_commands": 1,
+    "restart_commands": 1,
+    "own_stage_retired": true,
+    "service_logged_out": true,
+    "battery_at_stage_percent": 79,
+    "native_state": 2,
+    "active_error": 0,
+    "automatic_config_power_cycle_logged": true
+  },
+  "live_snapshot": {
+    "result_sha256": "555387c08b476b613262d080d9c25218a1bfda124d15de11ba41b47ea722dfc1",
+    "diagnostic_blocks": 128,
+    "successful_slices": 72,
+    "matching_sweeps": 2,
+    "valid_records": 12,
+    "raw_bytes_private": true,
+    "channel8_record_sha256": "0129fc2566971ac3095179cce6ce0d753c6ba59cda0e7b6974e52fd153f6a202",
+    "channel8_state": "unused, idle, non-internal",
+    "scheduler_heap": {
+      "total": 83968,
+      "free": 744,
+      "minimum_ever_free": 744
+    },
+    "heap_context": "Active authenticated Bluetooth session",
+    "external_heap_measured": false,
+    "link_pool_occupancy_measured": false,
+    "native_state": 2,
+    "active_error": 0,
+    "driver_owner": 0,
+    "service_logged_out": true
+  },
+  "restore": {
+    "result_sha256": "4aabbeec83d4f96ca97890c7825cbd1d7dcc5603b58085c955ce76092e784f69",
+    "image_after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "blocks_before": 128,
+    "blocks_after": 128,
+    "stage_commands": 1,
+    "restart_commands": 1,
+    "own_stage_retired": true,
+    "service_logged_out": true,
+    "battery_at_stage_percent": 78,
+    "native_state": 2,
+    "active_error": 0,
+    "automatic_config_power_cycle_logged": true
+  },
+  "settings_file_acl_offline": {
+    "result_sha256": "85949b1040a9976b37d8a2730c94fe1e163a521bcafbf49676b7f824b447b22b",
+    "native_cases": 12,
+    "minimum_login": 3,
+    "live_settings_file_open_attempted": false
+  },
+  "command_file_offline": {
+    "profile_manifest_sha256": "201ef38048fdd1b802ef994e71ac3358077c1f24f3105221a4c0e2203c56497d",
+    "config_bytes": 885,
+    "config_sha256": "af738d512dcce78686b0c9b4642c1bbc95d330a3d5a4a47d9da86ad94d342cac",
+    "settings_sha256": "4370f1311e3b68a2e46db3e9d4c06d893db0acdc2eb5bb9a5c84e1399fb1e2cd",
+    "builder_sha256": "8381ceff4c9b96d66b8304c80be064f97772dc7e6b56d331539f9fc6c02bf8dd",
+    "fixture_sha256": "d0069bac9e15a6f1721203a8dc13e3276add88919c592cfdd32f12532d8be730",
+    "passing_log_sha256": "d054ceb5924bfb6940a8a9098498e49c5ec60d9c5ad6b22c3b214e3c6a8e3f6c",
+    "focused_checks": 3,
+    "related_checks": 4,
+    "static_link_slots": 11,
+    "allocator_cases": 12,
+    "matching_commands": 8,
+    "read_only_handle_closed": true,
+    "link_reusable": true,
+    "modeled_file_operations": {
+      "stat": 1,
+      "open": 1,
+      "read": 569,
+      "seek": 481,
+      "close": 1
+    }
+  },
+  "finite_counter_offline": {
+    "result_sha256": "dcda96fbae2c6776867c04606b03cc22d22782f0eadefb3971d4438c59a1c04c",
+    "requested_cycles": 12,
+    "completed_cycles_at_stop": 12,
+    "final_native_state": 8,
+    "zero_count_uses_unlimited_sentinel": true,
+    "live_samples_flush_and_idle_verified": false
+  },
+  "limits": {
+    "settings_mutations": 0,
+    "recording_started": false,
+    "owner_post_restore_screen_observed": false,
+    "durable_settings_proven": false,
+    "profile_parsed_on_mower": false,
+    "wifi_upload_qualified": false
+  }
+}

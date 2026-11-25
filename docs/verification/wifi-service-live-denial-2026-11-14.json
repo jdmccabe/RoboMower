@@ -1,0 +1,150 @@
+{
+  "utc": "2026-11-14T18:11:19.762991+00:00",
+  "status": "LIVE_SERVICE_WIFI_CHECK_DENIED_CLEAN_AND_EXACT_BASELINE_RESTORED",
+  "mower_contacted": true,
+  "companion_service_started": false,
+  "current_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "trials": {
+    "diagnostic": {
+      "run": "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z",
+      "result_sha256": "2d65ed14e204787ef59d15b646c467ddf69e1581363e4faf558e1ca843c693d2",
+      "before_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_image_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": "00",
+      "pin_requests": 0,
+      "native_state": 5,
+      "driver_owner": 0,
+      "active_error": 0,
+      "last_battery_percent": 62,
+      "startup": "AUTO_CONFIG_REQUEST_AND_SHUTDOWN_PREPARE_TWO_MAIN_STARTS"
+    },
+    "restore": {
+      "run": "firmware-research/private/paused-wifi-policy-20261114/restore-20261114T174633583830Z",
+      "result_sha256": "bc6918b1e56b83285a3b31deb8ff1686efdd7a27a515c24bbb950c96ed1cbab9",
+      "before_image_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "after_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": "00",
+      "pin_requests": 0,
+      "native_state": 5,
+      "driver_owner": 0,
+      "active_error": 0,
+      "last_battery_percent": 61,
+      "startup": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE"
+    }
+  },
+  "callback": {
+    "result": "RPC5296/8 returned5",
+    "native_denial_cause": "Unknown; no grant broadened or request replayed",
+    "firewall_preflight_blocks": 128,
+    "transaction_before_blocks": 128,
+    "endpoint_restored": true,
+    "logout_verified": true,
+    "cleanup_errors": [],
+    "tcp_identity_verified": false,
+    "installer_header_retired_at_time_of_check": false,
+    "limit": "Connection-only protocol independently admitted exact image/current state; no installer acceptance asserted by this test."
+  },
+  "windows": {
+    "local_machine_script_policy": "Restricted",
+    "inert_probe_without_process_option_exit": 1,
+    "inert_probe_with_process_option_exit": 0,
+    "persistent_policy_changed": false,
+    "frozen_helper_unchanged_sha256": "0a4cb4e05e13a5cbc5c3ad896ecb3b9a9536c1fc6e7e143d8c12eb5faee3e808",
+    "corrected_child_option": [
+      "-ExecutionPolicy",
+      "Bypass"
+    ],
+    "actual_ready_receipt_verified": true,
+    "temporary_rule_removed": true,
+    "directory_prefix_hypothesis": "Disproved; original source contains one separator; helper unchanged.",
+    "actual_python_process_image": "C:/Python314/python.exe",
+    "temporary_rule_program": "firmware-research/tools/ble-venv/Scripts/python.exe",
+    "existing_rules": "Pre-existing actual-interpreter TCP allow rules found on Private and Public profiles. None changed; not a TCP session result."
+  },
+  "startup": {
+    "diagnostic": "Ordered native config/power-cycle request and shutdown preparation, two Main starts, stable minute; no countdown timing/reset-source inference. Separate source-bound review.",
+    "restore": "Original countdown-observed classifier passed.",
+    "power_preflight": "One retirement preflight failed Battery below20%; initial query value not captured. Independent public read63%, subsequent original gate passed62%, then full target/retirement/logout passed. Failure preserved; only query observation added."
+  },
+  "public_read_after_denial": {
+    "battery": 63,
+    "mower_state": 5,
+    "driver_owner": 0,
+    "active_error": 0,
+    "fota_available": 1,
+    "fota_enabled": 1,
+    "fota_state": 1,
+    "connection": 0,
+    "auto_fota": 0,
+    "apply_suitable": 0
+  },
+  "verification_runs": [
+    {
+      "module": "test_paused_wifi_approved_cycle",
+      "tests": 6,
+      "exit_code": 0,
+      "scope": "Initial sequence; inherited by later policy suite"
+    },
+    {
+      "module": "test_paused_wifi_policy_cycle",
+      "tests": 7,
+      "exit_code": 0
+    },
+    {
+      "module": "test_paused_wifi_policy_phases",
+      "tests": 4,
+      "exit_code": 0
+    },
+    {
+      "module": "test_paused_wifi_config_review",
+      "tests": 8,
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "firmware-research/paused_wifi_approved_cycle.py": "8aac33c53924433f9dc4cecaa6084c719eab172e05a95690798c378d8922386b",
+    "firmware-research/test_paused_wifi_approved_cycle.py": "c197e3c0e10dfcecda958751dc1eb56a76ddaf3134879323726bf01ff463a8e9",
+    "firmware-research/paused_wifi_policy_cycle.py": "df00105fa0804632da8f44f7b1a42a74c3f46eca53ac96b02f653d2f54c669c5",
+    "firmware-research/test_paused_wifi_policy_cycle.py": "8bec887a0f32c2a93556c3c8982b64c280cbbc3d327274ba11faa0e850558f5c",
+    "firmware-research/paused_wifi_policy_phases.py": "32664ef641d2159a5cd93f40546466f9b6ab29ebdf5e99c1220c0f97396b8387",
+    "firmware-research/test_paused_wifi_policy_phases.py": "c6393083ef8b939db5487b7155e82852b6461d33b9a33d3a78ae7a9d1002b41a",
+    "firmware-research/paused_wifi_config_review.py": "63e771caa2a836b4f87a5fe027c6582ac3249d5ec0f70c4f2046e8ad6b3c6e53",
+    "firmware-research/test_paused_wifi_config_review.py": "3002e44154837aef111fa8ae456d99c522e7a06a0efb2028a36ee00b9d889f10",
+    "firmware-research/request_wifi_approval.ps1": "0659719d51bb164c1c161517cee393ebf0086ed4b528201a6f4a8ca15893bc10",
+    "firmware-research/allow_wifi_transport.ps1": "0a4cb4e05e13a5cbc5c3ad896ecb3b9a9536c1fc6e7e143d8c12eb5faee3e808"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z/result.json": "2d65ed14e204787ef59d15b646c467ddf69e1581363e4faf558e1ca843c693d2",
+    "firmware-research/private/paused-wifi-policy-20261114/restore-20261114T174633583830Z/result.json": "bc6918b1e56b83285a3b31deb8ff1686efdd7a27a515c24bbb950c96ed1cbab9",
+    "firmware-research/private/paused-wifi-policy-20261114/continued-callback/result.json": "59fa29e56657c63f5e6d4010af0b6d7dd8faf0b99d1a552233f9c0845c5bd140",
+    "firmware-research/private/owner-wifi-approval-20261114/firewall/firewall-state.json": "7bc3b2c2309ed6a10348907438d504488c5d8eb0727a8b4db0efeabd072e975b",
+    "firmware-research/private/paused-wifi-policy-20261114/cycle-plan.json": "34ab86ae83fa2cddee8eda68bfdec457d665dd895a83110a414abb732c69b3d6",
+    "firmware-research/private/paused-wifi-policy-20261114/cycle-result.json": "5513da6cf782c4de5ff6aa5456ced3581ce9a7bf83bcacab3ab22fd4923a8045",
+    "firmware-research/private/paused-wifi-policy-20261114/phase-continuation-plan.json": "eab0b994877b4aec01f4cf6f19f0f4437776e8b3aaea83738c698726abddb814",
+    "firmware-research/private/paused-wifi-policy-20261114/configuration-review-plan.json": "7ff6cf9e8e589844c57c40462ce20f4091601c6604e2bb573e882d3d2d6ea710",
+    "firmware-research/private/paused-wifi-policy-20261114/new-host-checks-receipt.json": "ec92d0792be5d068751b8d2798dbac12eb1ba73517cc1e076afdfe23257da839",
+    "firmware-research/private/paused-wifi-policy-20261114/independent-identity-attempt.json": "06278afebbbd8f08f517a867436fbd7279768d8d6f0f91fba9945a05ece1e59f",
+    "firmware-research/private/paused-wifi-policy-20261114/independent-identity-probe.py": "9c2e4ba83a6358146e4c3c6f1b6e0727cc59fba0ea87b4b5e07cf12771f405e0",
+    "firmware-research/private/paused-wifi-policy-20261114/public-fota-and-power-read.json": "d092719bfac7212dc21080744003cf6849d640cbdb2ca29335ba1c26d7070831",
+    "firmware-research/private/paused-wifi-policy-20261114/power-read-continuation-attempt.json": "a371bee68ea6355c39ad01d942f3d711b0f329f80c715472b61508c8ec0e5e8d",
+    "firmware-research/private/paused-wifi-policy-20261114/continue-owned-retirement.py": "0b85d32b91e1c0aae137d88d167885f4fa2cc48e5ff9db6403fbf2b49fc7cf32",
+    "firmware-research/private/paused-wifi-approved-20261114/policy-diagnostic/result.json": "9c47c770524328f30ee7a00d65eb85b9214772fee8c1791bc666e0eb316e8917",
+    "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z/configuration-review-original.json": "287a6527c1bc1d7c6bd75f492151b34b9904866d3493fa3867fb38fd6ece0cd5",
+    "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z/first-retirement-power-stop.json": "ed8e1da4ec3b4b81b8c1e5137a53fb099d572665e4e6cb259256676bde58c2da",
+    "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z/retirement-linked-observation.json": "5b8738a1e0e82a3499fb724c26806d9f234a1c3a814472e32ab155eae830926d",
+    "firmware-research/private/paused-wifi-policy-20261114/diagnostic-20261114T172006864229Z/configuration-review-retirement.json": "2d65ed14e204787ef59d15b646c467ddf69e1581363e4faf558e1ca843c693d2"
+  },
+  "limits": [
+    "No successful Wi-Fi identity exchange or continuous upload.",
+    "Public scalar values do not establish every native guard parameter-read return status.",
+    "Check preceded installer retirement; distinguish that condition before changing admission.",
+    "No physical STOP, PIN entry, Pico, motion, map edit or factory reset; no fresh physical-menu/field-mowing acceptance.",
+    "Prior failures and all consumed claims preserved."
+  ]
+}

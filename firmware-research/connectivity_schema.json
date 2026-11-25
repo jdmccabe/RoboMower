@@ -1,0 +1,320 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "scope": "Fixed public scalar connection getters; no passwords, SSIDs, scan, network writes or advanced IP requests.",
+  "excluded": {
+    "Wifi.GetConnectionInfo": "Advanced-only; no IP address is inferred from public status.",
+    "Wifi.GetConnectedAccessPoint": "SSID bytes are not read by this scalar status capture."
+  },
+  "methods": [
+    {
+      "name": "Wifi.GetAvailable",
+      "key": "Wifi.GetAvailable",
+      "operation": [
+        5916,
+        0
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "available": {}
+      }
+    },
+    {
+      "name": "Wifi.GetEnabled",
+      "key": "Wifi.GetEnabled",
+      "operation": [
+        5916,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "enabled": {}
+      }
+    },
+    {
+      "name": "Wifi.GetNumberOfSavedAccessPoints",
+      "key": "Wifi.GetNumberOfSavedAccessPoints",
+      "operation": [
+        5916,
+        7
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "numberOfSavedAccessPoints",
+          "uint32",
+          4,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "numberOfSavedAccessPoints": {}
+      }
+    },
+    {
+      "name": "Wifi.GetMaxAccessPoints",
+      "key": "Wifi.GetMaxAccessPoints",
+      "operation": [
+        5916,
+        8
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "maxSavedAccessPoints",
+          "uint32",
+          4,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "maxSavedAccessPoints": {}
+      }
+    },
+    {
+      "name": "Wifi.IsConnected",
+      "key": "Wifi.IsConnected",
+      "operation": [
+        5916,
+        17
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "connected",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "connected": {}
+      }
+    },
+    {
+      "name": "Wifi.GetRssi",
+      "key": "Wifi.GetRssi",
+      "operation": [
+        5916,
+        20
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "rssi",
+          "sint8",
+          1,
+          "dBm",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "rssi": {}
+      }
+    },
+    {
+      "name": "Wifi.GetOwner",
+      "key": "Wifi.GetOwner",
+      "operation": [
+        5916,
+        52
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "owner",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IWIFI_OWNER_OPERATOR",
+            "1": "IWIFI_OWNER_REFERENCE_STATION"
+          }
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "owner": {
+          "0": "IWIFI_OWNER_OPERATOR",
+          "1": "IWIFI_OWNER_REFERENCE_STATION"
+        }
+      }
+    },
+    {
+      "name": "AutomowerConnect.GetAllSettings",
+      "key": "AutomowerConnect.GetAllSettings",
+      "operation": [
+        4738,
+        9
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "connectToIotGw",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "available": {},
+        "enabled": {},
+        "connectToIotGw": {}
+      }
+    },
+    {
+      "name": "AutomowerConnect.GetAllStatus",
+      "key": "AutomowerConnect.GetAllStatus",
+      "operation": [
+        4738,
+        10
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "status",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NOT_APPLICABLE",
+            "1": "IAUTOMOWERCONNECT_CONNECTION_STATUS_CONNECTED",
+            "2": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NOT_CONNECTED",
+            "3": "IAUTOMOWERCONNECT_CONNECTION_STATUS_SIM_CARD_ERROR",
+            "4": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NO_SIM_CARD"
+          }
+        ],
+        [
+          "strength",
+          "uint8",
+          1,
+          "%",
+          {}
+        ]
+      ],
+      "valid_ranges": {
+        "strength": {
+          "start": 0,
+          "stop": 100
+        }
+      },
+      "enum_labels": {
+        "status": {
+          "0": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NOT_APPLICABLE",
+          "1": "IAUTOMOWERCONNECT_CONNECTION_STATUS_CONNECTED",
+          "2": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NOT_CONNECTED",
+          "3": "IAUTOMOWERCONNECT_CONNECTION_STATUS_SIM_CARD_ERROR",
+          "4": "IAUTOMOWERCONNECT_CONNECTION_STATUS_NO_SIM_CARD"
+        },
+        "strength": {}
+      }
+    },
+    {
+      "name": "AutomowerConnect.GetConnectionStats",
+      "key": "AutomowerConnect.GetConnectionStats",
+      "operation": [
+        4738,
+        16
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "connects",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "disconnects",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "disconnectsByUser",
+          "uint32",
+          4,
+          "",
+          {}
+        ],
+        [
+          "upTime",
+          "uint32",
+          4,
+          "s",
+          {}
+        ],
+        [
+          "downTime",
+          "uint32",
+          4,
+          "s",
+          {}
+        ]
+      ],
+      "valid_ranges": {},
+      "enum_labels": {
+        "connects": {},
+        "disconnects": {},
+        "disconnectsByUser": {},
+        "upTime": {},
+        "downTime": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "DETOUR_PREVIEW_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T14:33:52.822273+00:00",
+  "source_sha256": {
+    "app/package.json": "26e3e3d33e5bdbaa399cb6714f18f22d080c5c45fa711bad52d14a670bc2267d",
+    "app/src/detourPreview.ts": "7a2e2ac56f5a773c00ffd31ce9c0cc44daf698d0cea27a9c60ea46ca27c3f887",
+    "app/src/detourPreviewWorker.ts": "7be6f74a0baa85d9f3ae6bdb22cd27c1202830eebb61c59ebfc6bee2a74f0f15",
+    "app/src/DetourPreviewPanel.tsx": "5dec8ddebd8edd12dcf8b3ae3744fef5c49aa222aed173fe164b978b94d2313a",
+    "app/src/SiteMapView.tsx": "24b8f6f5ae57bff5c0e2644b7a2426a467043faf0cf4de876e1414f2eeb23cdc",
+    "app/src/site-map.css": "4c9508d1552fbd7223c8476c4c77fedc6f5ae62466068754224b9ad8b0ca488d",
+    "app/src/workAreaGeometry.ts": "3a1bb274f0b9d91f4430864d7ac243a55c53da46ea0afb9ac8946ce5fd13ddb0",
+    "app/tests/detourPreview.test.ts": "ec0fe682ac7d53c38a56d528dd19fc43a2dd68fd16bbc511815ac7d040d3a5e8"
+  },
+  "default_clearance_mm": 500,
+  "rounding_allowance_mm": 2,
+  "checks": {
+    "initial_focused_tests_failed_before_module_existed": true,
+    "independent_segment_samples_kept_clear_of_stay_out_and_search_cells": true,
+    "concave_signed_geometry_not_shortcut": true,
+    "closed_detour_retained_baseline": true,
+    "invalid_endpoints_and_disconnected_areas_reported": true,
+    "ambiguous_and_malformed_inputs_rejected": true,
+    "focused_tests_passed": 7,
+    "frontend_tests_passed": 32,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "larger_geometry_fixture": {
+    "work_area_m2": 6400,
+    "distinct_search_cells": 60,
+    "baseline_cells_within_clearance": 10,
+    "detour_cells_within_clearance": 0,
+    "initial_candidate_limit_reproduced": true,
+    "final_test_elapsed_ms": 23.3251
+  },
+  "browser_loopback_fixture": {
+    "real_local_api_and_bundled_worker": true,
+    "desktop_pointer_and_390_px_touch_selection_passed": true,
+    "length_and_nearby_cell_comparison_passed": true,
+    "invalid_clearance_reported_without_route": true,
+    "search_dates_and_map_change_invalidated_preview": true,
+    "same_origin_map_reregistered_before_new_comparison": true,
+    "sampled_travel_browser_regression_passed": true,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "field_route_or_turn_validation": false,
+    "onboard_routing_or_return_to_charge_verified": false
+  }
+}

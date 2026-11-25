@@ -1,0 +1,22 @@
+{
+  "status": "NATIVE_NETWORK_OWNER_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "hardware_contacted_by_this_candidate": false,
+  "before_sha256": "27ceaadbddd4bb09774a02aef7b22db0366beeba68bbef0712eb9db634eafea2",
+  "candidate_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "helper_bytes": 684,
+  "helper_sha256": "611a8b3c229d6e9e80f5b00d358da833c21a5990e2131eb38cc683c45af77fff",
+  "native_ARM_cases": 10,
+  "worker_loader_cases": 11,
+  "simulated_recovery_cases": 15,
+  "host_admission_cases": 21,
+  "physical_handoff_readiness_receipt_cases": 15,
+  "actual_changed_flash_sectors": [23],
+  "changes": [
+    "Read native total cycles at offset 0xE30 rather than the zero-valued 0xBF0 field.",
+    "Every twelfth five-second sample, acquire a distinct native backend owner before connecting the PC socket.",
+    "Adopt an already connected PC socket without changing vendor host settings.",
+    "Release only the logger owner on disconnect/failure and restore the normal callback and idle timer."
+  ],
+  "proof_scope": "Fresh compiled-helper and unchanged native lease/socket ARM fixtures. Timers, I/O, bounded libc copy and high-level adoption are mocked. The native connected-socket selection window is separately executed to its scheduler boundary. Fixed signed worker/loader and simulated recovery checks cover the exact candidate and rollback. Host tests cover current-image, power/state/role gates, startup settling and immutable terminal receipts.",
+  "limits": "No live RTOS, autonomous connection, authenticated delivery, persistent app import or field logging acceptance. Failed initial libc and symbolic-sector fixtures are retained privately. No new task, vendor host change, PIN change or movement command. All five full field/app acceptance criteria remain unpassed."
+}

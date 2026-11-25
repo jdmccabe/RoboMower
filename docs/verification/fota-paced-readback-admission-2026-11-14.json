@@ -1,0 +1,30 @@
+{
+  "status": "SMALLER_PACED_RESTORE_READBACK_OFFLINE_QUALIFIED_NOT_EXECUTED",
+  "date": "2026-11-14",
+  "original_diagnostic_accepted": false,
+  "baseline_recovered": false,
+  "failed_restore_result_sha256": "11dad5c6a86207e531e91b84ee8187237ff41c035bf731e085477721a406c380",
+  "invalidation_result_sha256": "80c3170b6bd49b4b02998920ed8c1cd7ec43dd57ccfd7ea864c51d74aaeff159",
+  "failed_stage_commands": 0,
+  "failed_restart_commands": 0,
+  "first_invalidation_current_blocks_before": 128,
+  "first_invalidation_current_blocks_after": 128,
+  "reader_change": {
+    "chunk_bytes": 512,
+    "pace_seconds": 0.02,
+    "retry": false,
+    "exact_bytes_eof_close_required": true
+  },
+  "root_cause_proven": false,
+  "checks": 7,
+  "source_sha256": {
+    "firmware-research/fixed_package_readback.py": "8a487815e0c8db29526b63b0437eccc9acfa8f88d50d4fd8b5f0c6fab5f84caf",
+    "firmware-research/fota_flag_restore_readback.py": "46893f42ebc882ca19ed9255ea26d4420c8a56f8059b437a0a5a796345604e57",
+    "firmware-research/test_fixed_package_readback.py": "5e686d335a4853e137a8a2e130d5a3869846df40d32e9d986ac3b8f9a644bb28"
+  },
+  "private_proof_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/paced-read-restore/plan.json": "b0f64f49b8f405f358d1891f2099b2e076d03ba1797d45aa4a6eed5be5e0c6cc",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/paced-read-restore/checks.txt": "ed9ca112597d6366c61362596b908d5f83d459f6f825753ead22caaad93d25b9"
+  },
+  "limits": "New source readback and baseline restore remain unrun. The unchanged native worker, full-image, signature, power, identity, startup and owned-stage retirement gates remain mandatory."
+}

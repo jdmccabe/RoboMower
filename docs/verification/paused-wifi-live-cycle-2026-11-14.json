@@ -1,0 +1,131 @@
+{
+  "date_utc": "2026-11-14T16:24:43.135545+00:00",
+  "status": "PAUSED_FIXED_DIAGNOSTIC_AND_EXACT_RESTORE_VERIFIED_NO_PHYSICAL_STOP_PIN_OR_PICO",
+  "hardware_contacted": true,
+  "companion_service_started": false,
+  "current_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "delivery_transport": "Bluetooth; four files completely read back and closed",
+  "physical_setup": "Owner-approved assembled safe space with Pico detached; no further physical action requested or observed in this cycle",
+  "trials": {
+    "diagnostic": {
+      "run": "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z",
+      "result_sha256": "990afdbbd582ebafe1f8f39ed0f61e966091b8b6e89009c2127d89138d2e563f",
+      "status": "SIGNED_WORKER_TARGET_WIRELESSLY_VERIFIED_OWN_STAGE_RETIRED",
+      "before_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_image_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "native_state": 5,
+      "driver_owner": 0,
+      "active_error": 0,
+      "battery_percent_at_last_read": 69,
+      "pin_requests": 0,
+      "stage_restart_retirement_requests": [
+        1,
+        1,
+        1
+      ],
+      "retired": true,
+      "final_login_level": "00",
+      "startup_classification": "CONFIGURATION_CYCLE_THEN_LOGGED_STANDBY_AND_MAIN_START",
+      "stable_version_checks": 12
+    },
+    "restore": {
+      "run": "firmware-research/private/paused-wifi-service-20261114/restore-20261114T161709249636Z",
+      "result_sha256": "47491695ce4ec7b9ee006cf37d146760b33a42654d22a634b1524657e2f84341",
+      "status": "SIGNED_WORKER_TARGET_WIRELESSLY_VERIFIED_OWN_STAGE_RETIRED",
+      "before_image_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "after_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "native_state": 5,
+      "driver_owner": 0,
+      "active_error": 0,
+      "battery_percent_at_last_read": 67,
+      "pin_requests": 0,
+      "stage_restart_retirement_requests": [
+        1,
+        1,
+        1
+      ],
+      "retired": true,
+      "final_login_level": "00",
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "stable_version_checks": 12
+    }
+  },
+  "wifi_callback": {
+    "status": "NOT_SENT_WINDOWS_APPROVAL_TIMEOUT",
+    "installed_image_preflight_blocks": 128,
+    "service_authentication_started": false,
+    "endpoint_changed": false,
+    "check_requested": false,
+    "tcp_identity_observed": false,
+    "original_result_status": "SERVICE_VERSION_PROBE_UNCERTAIN",
+    "original_cleanup_errors": [
+      "firewall: RuntimeError: Scoped firewall removal is not verified"
+    ],
+    "independent_review": {
+      "expired_helper_count": 0,
+      "temporary_rules_on_exact_test_port": 0,
+      "rules_changed_by_review": false
+    }
+  },
+  "postcheck_diagnosis": {
+    "original_failure": "BLE disconnected during full-filesystem listing; original failure and claim preserved",
+    "filtered_read": "Complete closed log-prefix listing and bounded1800-byte reads with EOF checks passed",
+    "first_filtered_classification": "Frozen classifier refused three Main starts; preserved without retirement",
+    "separate_review": "Accepted unchanged two-start configuration-cycle prefix, ordered switch-to-standby and completion, one subsequent Main start and stable minute",
+    "native_emulation": "Requested mode4 is logged at native line1054 and dispatches to standby branch; code bytes unchanged in diagnostic",
+    "wake_trigger": "Unknown; no claim about independent cold-off wake or reset-source register",
+    "restore": "Filtered observer passed original two-start configuration-cycle classifier"
+  },
+  "verification": {
+    "selected_checks": 21,
+    "new_postcheck_checks": 14,
+    "reused_filtered_reader_checks": 4,
+    "restore_adapter_checks": 3,
+    "native_logger_test_modes": [
+      4,
+      5,
+      2
+    ],
+    "initial_sandbox_asyncio_run": "Stalled before completing a fixture; only the two exactly identified offline test processes were stopped. The changed Windows execution context passed."
+  },
+  "source_sha256": {
+    "firmware-research/capture_mow_start.py": "6bf02ed7d9f635a635bfdeea6ec52f64efa2f70b690486173092360be8baeaed",
+    "firmware-research/firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "firmware-research/paused_wifi_filtered_restore.py": "198dc973c54a91ad203b1a0531ce666a3cd61fa9f8e0c8c6d5e8bb91c14f934f",
+    "firmware-research/paused_wifi_postcheck.py": "c5f0672faad1b852f0b4400e3b90892a78a65b2d958d41d48302bf73d10a5cc5",
+    "firmware-research/paused_wifi_service_install.py": "ff1b0e23e4a685d168fcb6920300d167048474ccbc679c36c2270ecfb099ee65",
+    "firmware-research/paused_wifi_standby_postcheck.py": "69a8b1b3733b2f513189daef12bafa960e89d81395f7d4b64dca93e83910f853",
+    "firmware-research/startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "firmware-research/test_native_staged_loader.py": "1124069a9c8a47fdf82373a47c850275bae09ab9b9824b51255e2d8cf0834523",
+    "firmware-research/test_paused_wifi_filtered_restore.py": "58c4f5e0aabcb9013e08239ce13ab60d7390e34ea5168a20cfa3fb42e5e48fec",
+    "firmware-research/test_paused_wifi_postcheck.py": "6c24c9d89dad8ae8a4914103752bc1536f3312cf743e13d4e615dded7ca5a696",
+    "firmware-research/test_paused_wifi_standby_postcheck.py": "f264ad92d01c00983c42a2f5f09e84ac0c0b4acd600a976da6497b705fa52b59",
+    "firmware-research/test_startup_config_cycle.py": "c95ba091cbdf73414c5835dd578ea5235be9d0ee72a00eca3a2a07ba85d7a678"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/result.json": "990afdbbd582ebafe1f8f39ed0f61e966091b8b6e89009c2127d89138d2e563f",
+    "firmware-research/private/paused-wifi-service-20261114/restore-20261114T161709249636Z/result.json": "47491695ce4ec7b9ee006cf37d146760b33a42654d22a634b1524657e2f84341",
+    "firmware-research/private/paused-wifi-service-20261114/upload-result.json": "8b74026f2f4335decbd603fa874e949436fba72fd9742bebdb49d4807fa4f66e",
+    "firmware-research/private/paused-wifi-service-20261114/installation-plan.json": "caa9e19c3e42910ca3ac18ed10a05f000d1e39d7a65a755cc4b109a73a61bec5",
+    "firmware-research/private/paused-wifi-service-20261114/filtered-restore-plan.json": "da7b6aaee2340120f26b3208e9274db993eed6070823a762d34b3f71faece17b",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/initial-postcheck-stop.json": "d04e13f0f11dd21c19749905b653bddc572d8fb12560d31afefe6105915216bf",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/filtered-postcheck-plan.json": "a1ec19565bd88de727ee6833493fa1174c4045f9742f30e6799b15faae4b5db5",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/postcheck-completion.json": "521ca87515c152cefcfad8e8c668f4b3836f91e9d31a0fa95f9331f162d584bd",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/public-target-read.json": "a545082ade0d8954ecc99d933260bb74160486d66173d315de58f4554fb3f2ee",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/standby-postcheck-plan.json": "8f14e41fe1c7c87869800c689271e69097330dc85ec52946722ec88361013d2b",
+    "firmware-research/private/paused-wifi-service-20261114/diagnostic-20261114T155118843552Z/standby-postcheck-retirement.json": "990afdbbd582ebafe1f8f39ed0f61e966091b8b6e89009c2127d89138d2e563f",
+    "firmware-research/private/paused-wifi-service-20261114/connection-probe/service-version-20261114T161312268297Z/result.json": "6b7c0c681c0aef32d75cc0be715a60e2d53a7c388e708424f2f01d9cc078e969",
+    "firmware-research/private/paused-wifi-service-20261114/connection-probe/service-version-20261114T161312268297Z/firewall-independent-review.json": "804c3b762afbc3e1681fca72aaf5cf775682d1937ea18e071685ab4944e46e75",
+    "firmware-research/private/paused-wifi-service-20261114/postcheck-tests-receipt-20261114.json": "834e00703037f034cf99643d30642fe481481c12f11a387e8a107c28831a2828"
+  },
+  "limits": [
+    "Native startup, state and full-image evidence; no fresh owner physical-menu or field-mowing acceptance.",
+    "No Service-only Wi-Fi callback, continuous data upload or normal-mowing logging result.",
+    "No fault-recovery/PIN policy changes, arbitrary-image update, stock software bootstrap or cold-power-loss qualification.",
+    "All activation/probe claims are consumed; no replay. A future callback test needs separately reviewed fresh claims and Windows approval."
+  ]
+}

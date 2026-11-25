@@ -1,0 +1,170 @@
+{
+  "status": "OFFLINE_NATIVE_RESET_HISTORY_SEMANTICS_VERIFIED_CAUSE_UNKNOWN",
+  "hardware_contacted": false,
+  "image_changed": false,
+  "archive_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "model_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "inspector_sha256": "a5596852c536e528f3647f508805e63243a78acdd40065453694393870ee7045",
+  "methods": {
+    "GetRestartReason": {
+      "operation": [
+        4562,
+        2
+      ],
+      "login_level": "Advanced",
+      "dispatch_record": "0x802b8c4",
+      "handler": "0x81acbc6"
+    },
+    "GetApplicationStartCount": {
+      "operation": [
+        4562,
+        3
+      ],
+      "login_level": "Advanced",
+      "dispatch_record": "0x802b8d0",
+      "handler": "0x81acbe6"
+    },
+    "LogMCUResetFlagsStatus": {
+      "operation": [
+        4562,
+        5
+      ],
+      "login_level": "Advanced",
+      "dispatch_record": "0x802b8e8",
+      "handler": "0x81acbda"
+    }
+  },
+  "native_findings": {
+    "append_function": "0x8003066",
+    "rcc_csr": "0x40023874",
+    "bank_address": "0x40002850",
+    "bank_bytes": 80,
+    "append_rule": "First zero byte receives ((RCC_CSR >> 24) | 1); full history is not overwritten. This function does not clear RCC_CSR.",
+    "log_and_clear_function": "0x80427e4",
+    "log_rule": "Logs nonzero bytes in address order, then clears all twenty words, including initially empty words. This is destructive.",
+    "get_restart_reason_function": "0x804286a",
+    "get_restart_reason_rule": "Returns 1 only when the halfword at RAM 0x20000000 equals 0xA5A5. It does not read RCC reset flags.",
+    "application_start_count_function": "0x8042906",
+    "application_start_count_ram": "0x20000002",
+    "application_start_count_rule": "Returns the RAM halfword only when its neighboring halfword is its complement; otherwise returns 0. It is not a physical reset cause.",
+    "synthetic_append_and_consume_examples": [
+      {
+        "synthetic_rcc_csr": "0x0",
+        "saved_byte": "0x1"
+      },
+      {
+        "synthetic_rcc_csr": "0x2000000",
+        "saved_byte": "0x3"
+      },
+      {
+        "synthetic_rcc_csr": "0x4000000",
+        "saved_byte": "0x5"
+      },
+      {
+        "synthetic_rcc_csr": "0x8000000",
+        "saved_byte": "0x9"
+      },
+      {
+        "synthetic_rcc_csr": "0x10000000",
+        "saved_byte": "0x11"
+      },
+      {
+        "synthetic_rcc_csr": "0x20000000",
+        "saved_byte": "0x21"
+      },
+      {
+        "synthetic_rcc_csr": "0x40000000",
+        "saved_byte": "0x41"
+      },
+      {
+        "synthetic_rcc_csr": "0x80000000",
+        "saved_byte": "0x81"
+      },
+      {
+        "synthetic_rcc_csr": "0xfe000000",
+        "saved_byte": "0xff"
+      }
+    ]
+  },
+  "saved_startup": {
+    "result_sha256": "d09009ea38c763a19ea5e5ea3939a59e8532f81abc4f5c4f2405ba1ec90a6ac3",
+    "closed_logs": [
+      {
+        "name": "LogMultiFile/debug_96976.log.gzip",
+        "bytes": 1445,
+        "sha256": "c72268439a6d632717e4ee0495f884e1855c62fad37670e742702ab1254b9bda"
+      },
+      {
+        "name": "LogMultiFile/debug_96977.log.gzip",
+        "bytes": 3921,
+        "sha256": "ea162037f9ff50d810ffa86c23ff980d1eafa9a85adcb58aba2c4dc6d2dc3500"
+      },
+      {
+        "name": "LogMultiFile/debug_96978.log.gzip",
+        "bytes": 4156,
+        "sha256": "3ff16ae309c8de08eba5b17e81b56123a180350042c90b10464dbb19576a8aed"
+      },
+      {
+        "name": "LogMultiFile/debug_96979.log.gzip",
+        "bytes": 3922,
+        "sha256": "338889212ca08fd8ec3c085d5e2275ec5ddb742b56c45991ab752e806d1dc78c"
+      },
+      {
+        "name": "LogMultiFile/debug_96980.log.gzip",
+        "bytes": 3854,
+        "sha256": "a769e75d0ae6df68ecb26ec5f721ef6b9b276e566e0c98477ee32700d49ede42"
+      },
+      {
+        "name": "LogMultiFile/debug_96981.log.gzip",
+        "bytes": 4195,
+        "sha256": "8882a4c6f5aff85466f4bd0bbe8490977a164f18dd23e464b7630ce3fd33a02d"
+      }
+    ],
+    "stable_version_checks": 12,
+    "main_starts": [
+      {
+        "file": "LogMultiFile/debug_96977.log.gzip",
+        "line": 4,
+        "clock": "2026-11-14T14:24:45.020"
+      },
+      {
+        "file": "LogMultiFile/debug_96980.log.gzip",
+        "line": 4,
+        "clock": "2000-01-01T00:00:00.401"
+      }
+    ],
+    "reset_history_log_entries": [],
+    "classification": {
+      "kind": "UNEXPLAINED_STARTUP_SEQUENCE",
+      "reason": "Missing ordered config_cycle_request",
+      "main_starts": 2
+    },
+    "startup_accepted": false,
+    "interpretation": "No reset-history entries were captured. The bank was not read; its contents and actual reset cause remain unknown. Missing log lines do not prove a particular reset cause."
+  },
+  "limits": "Exact archived instructions, synthetic registers/RAM, bounded execution and a logger stub. No live reset flags, privileged authentication, transport, startup reclassification, recovery, stage retirement or firmware acceptance.",
+  "date": "2026-11-14",
+  "checks": {
+    "focused_native_tests": 9,
+    "result": "passed",
+    "initial_fixture_failure": "Preserved native-checks-v1.txt; wrong neighboring literal-pool word corrected before v2."
+  },
+  "source_sha256": {
+    "firmware-research/inspect_restart_history.py": "a5596852c536e528f3647f508805e63243a78acdd40065453694393870ee7045",
+    "firmware-research/test_restart_history.py": "ebc148386dbf7cc09b8be93650c793af6bd7f138216abad0ed5a83bffd22c10c",
+    "firmware-research/startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "firmware-research/onboard_logger/inspect_bindings.py": "87e7e55d531b15420364ae414356ecb2b4e4dec13ec6e1ee002dd89027ffbabb"
+  },
+  "private_proof_sha256": {
+    "firmware-research/private/restart-history-20261114/native-checks-v1.txt": "5ae911c248fac0bed5d81cb8f2a815871287937d18a68ed42c4e8ef3e7628dc4",
+    "firmware-research/private/restart-history-20261114/native-checks-v2.txt": "5269622375b1d94ca6cbd5dbe08a0def8c6a1e75ab2cca666d4a46e3b2cf31fa",
+    "firmware-research/private/restart-history-20261114/inspection.json": "bb1624e4e4cb75b6c5767d7ec6b805b12885a7a7d81df9282bb25de284449abb"
+  },
+  "native_fixture": {
+    "unicorn": "2.1.4",
+    "real_archived_code": true,
+    "synthetic_memory": true,
+    "logger_stub": true,
+    "actual_reset_cause": "unknown"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "NATIVE_UART4_AND_PROBE_TRANSMIT_SETUP_COMPARED_OFFLINE",
+  "main_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "probe_sha256": "d6602dc737e85c952d6d35e9b21a3f769b8457c33fdd99a43d827d4f0663ac3a",
+  "core_sha256": "9b5d5b0c7067118a1566bc690f801eb32cfefd9e344f4e5ae8bb6fbc370f6cde",
+  "symbols_sha256": "b92c324cc9fe4d957bf4967b42f4ac3cd83057b44be72236e593f2ac86a5f62b",
+  "checker_sha256": "187a096d5794c339516a84a2a56aa37700b0a364136a8ed3fd92835c65f6a76d",
+  "baud": 115200,
+  "modeled_pclk1_hz": 45000000,
+  "frame_bytes": 46,
+  "frame_sha256": "4b96d4421c692e777d8f013c2c5a8782b3608871790a20a71f34e1fa955a27d2",
+  "register_order": [
+    "BRR",
+    "CR1",
+    "CR2",
+    "CR3",
+    "S4CR",
+    "S4NDTR",
+    "S4PAR",
+    "S4M0AR",
+    "S4M1AR",
+    "S4FCR"
+  ],
+  "stock": [
+    "0x187",
+    "0x202c",
+    "0x0",
+    "0xc0",
+    "0x8010451",
+    "0x2e",
+    "0x40004c04",
+    "0x2001eeb4",
+    "0x0",
+    "0x23"
+  ],
+  "probe": [
+    "0x187",
+    "0x200c",
+    "0x0",
+    "0xc0",
+    "0x8000441",
+    "0x2e",
+    "0x40004c04",
+    "0x2001eeb4",
+    "0x0",
+    "0x0"
+  ],
+  "stock_uart_tx_dma_request_already_enabled_at_stream_enable": true,
+  "scope": "Offline CPU fixture with modeled clocks, registers and RTOS boundaries. The fixture supplies the same frame to both paths and observes the queued DMA transfer.",
+  "recorded_utc": "2026-11-10T12:35:16.982566+00:00",
+  "previous_live_record": "docs/verification/radio-probe-deadline-live-2026-11-09.json",
+  "previous_live_record_sha256": "e28535cced72b6d648277c0295642bf7e45421a3856dfd50d94ad21fd78a717c",
+  "verified_related_checks": [
+    "ARM_UART4_HANDOFF_NATIVE_REOPEN_MODELED",
+    "SCHEDULED_ARM_RADIO_PROBE_VERIFIED_OFFLINE"
+  ],
+  "hardware_contacted": false,
+  "next_check": "Passively measure the waveform at the radio receive input before changing the probe."
+}

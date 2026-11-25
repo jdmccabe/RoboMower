@@ -1,0 +1,66 @@
+{
+  "status": "LIVE_CORRECTED_RADIO_PROBE_SYNC_TIMEOUT_EXACT_MAIN_RESTORE_VERIFIED",
+  "local_date": "2026-11-09",
+  "timezone": "America/Chicago",
+  "recorded_utc": "2026-11-09T10:47:10.246925+00:00",
+  "preparation_commit": "d4eba81",
+  "plan_sha256": "ab4dfa399401563f2be81ad42cb1cd14d08223886dad2cea5caa1a9bc1eb615e",
+  "prior_probe_receipt_sha256": "7ed040b06ccb5b3522444f612fada00a750c7b5f8d87c9b2ce1eac8cb2419ef0",
+  "readiness": {
+    "case_closed": true,
+    "pico_detached": true,
+    "new_manual_stop_or_wake_requested": false,
+    "initial_native_state": 2,
+    "initial_battery_percent": 75,
+    "battery_percent_at_upload_check": 74,
+    "operator_pin_requests": 0
+  },
+  "delivery": {
+    "receipt_sha256": "26a658ffc3f922b80eb25220040052b49840105c39de9e3270d40faa729f6b90",
+    "files_read_back_and_closed": 4
+  },
+  "installations": {
+    "diagnostic": {
+      "receipt_sha256": "c9725f1c04e653b4b0f9169583d33a02571e75aef261fb3cfbb7778c04d20445",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "db6c9cdf86cc20e0cabd6b10c89dc1aeb1172546c1e9d1af79fad17ee563ad64",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 73,
+      "native_stopped_state_at_postboot_check": 2
+    },
+    "restore": {
+      "receipt_sha256": "13063dcde70fabb945e805c0a44f5d2a757262a40ed9fdeadefc895cd13ffe63",
+      "before_sha256": "db6c9cdf86cc20e0cabd6b10c89dc1aeb1172546c1e9d1af79fad17ee563ad64",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 72,
+      "native_stopped_state_at_postboot_check": 2
+    }
+  },
+  "probe": {
+    "receipt_sha256": "5e5ddaf62ba9da7c46b954ce6947c659b6b9bedbc4304d41922725d16d58115d",
+    "arm_commands": 1,
+    "arm_acknowledged": true,
+    "outcome": "SYNC_DEADLINE",
+    "elapsed_ms_from_arm": 911,
+    "bytes_counted": 117,
+    "prior_probe_bytes_counted": 117,
+    "uart_io_fault_reported": false,
+    "fault_snapshot_captured": false,
+    "stock_uart_reopened": true,
+    "bluetooth_returned": true,
+    "before_probe_blocks_matched": 128,
+    "after_probe_blocks_matched": 128,
+    "security_info_verified": false
+  },
+  "limits": "The received bytes and the transmit completion state were not captured at the deadline. Radio boot mode and security settings remain unknown.",
+  "next_check": "Capture the bounded receive prefix and transmit status at the deadline before changing the radio reset or serial sequence."
+}

@@ -1,0 +1,52 @@
+{
+  "status": "SATELLITE_SEARCH_MAP_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T14:06:44.710668+00:00",
+  "source_sha256": {
+    "app/server/activity.py": "164ca7f8980039d56846a07d38f35bacf83416371d56f60dab5959b04c7efffe",
+    "app/server/native_telemetry.py": "6ed251c7ee54f047d2be070f2a117dbe201700325cf6fd8d4b4770be708aaca6",
+    "app/server/satellite_search_map.py": "bd76b8ea357300d3a1767a06125dcca57fb47711b4042f413d56fc5e58fe914d",
+    "app/server/test_satellite_search_map.py": "c18bbd82dab205cf295fa1175132bee8d154fd8ba7da30764292ccdc169d2301",
+    "app/server/test_native_telemetry_service.py": "f9e82ba2c2652cfd149c49cc79665191aac56b1cddd85126975454984de05a32",
+    "app/src/SatelliteSearchMap.tsx": "ad9356a9b99870fd8a445104e83201f947d4f6d0ed68bce0970331d1a91d4148",
+    "app/src/useSatelliteSearchMap.ts": "281e3ed96ec3f8ea2aedcdbbb5f4b5dabc2c8d567145e94983f69426d36bbda5",
+    "app/src/SiteMapView.tsx": "c0fbf6d83dd68f118170af7ed6a272e8daad30ee9a8bb608efd98d30a910da01"
+  },
+  "cell_size_mm": 2000,
+  "maximum_reported_accuracy_mm": 500,
+  "maximum_prior_read_age_seconds": 30,
+  "maximum_first_report_to_pc_receipt_seconds": 180,
+  "checks": {
+    "initial_focused_tests_failed_before_implementation": true,
+    "first_vendor_report_used_instead_of_later_pc_receipt": true,
+    "latest_qualified_read_selected": true,
+    "stale_imprecise_unreliable_and_clock_mismatched_reads_excluded": true,
+    "unregistered_and_changed_origin_positions_hidden": true,
+    "demo_and_other_mower_episodes_excluded": true,
+    "target_bound_api_reads_only_saved_data": true,
+    "backend_tests_passed": 165,
+    "frontend_tests_passed": 25,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "browser_loopback_fixture": {
+    "real_local_api": true,
+    "episodes": 4,
+    "prior_positions": 3,
+    "density_eligible_episodes": 2,
+    "density_cells": 1,
+    "boundary_crossing_accuracy_ring_kept_out_of_cell_count": true,
+    "unlocated_episode_kept_visible": true,
+    "utc_date_filters_and_locate_passed": true,
+    "same_origin_map_edit_requires_registration_and_preserves_history": true,
+    "390_px_phone_layout_passed": true,
+    "mower_commands": 0,
+    "stationary_terrain_regression_passed": true
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "outage_location_or_signal_recovery_verified": false,
+    "continuous_field_capture_verified": false,
+    "incident_exposure_or_routing_verified": false
+  }
+}

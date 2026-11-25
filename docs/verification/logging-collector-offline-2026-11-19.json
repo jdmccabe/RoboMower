@@ -1,0 +1,42 @@
+{
+  "status": "LOGGING_COLLECTOR_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "current_installed_sha256": "0582d7e64415ef611342ad8cf38ee70722de6639b070140e6825f33bb9fba9a5",
+  "candidate_sha256": "27ceaadbddd4bb09774a02aef7b22db0366beeba68bbef0712eb9db634eafea2",
+  "profile": {
+    "path": "Configs/RoboMowerTelemetry1.jbor",
+    "bytes": 1483,
+    "sensor_getters": 14,
+    "maintenance_receipt_bytes": 16,
+    "target_interval_ms": 5000,
+    "autostart": true,
+    "unlimited_cycles": true,
+    "proposed_maximum_files": 64,
+    "flush_every_native_cycles": 12
+  },
+  "native_controller_checks": 9,
+  "worker_loader_checks": 11,
+  "simulated_recovery_cases": 15,
+  "host_admission_checks": 20,
+  "physical_handoff_checks": 7,
+  "preparation_hardware_contacted": false,
+  "all_five_feature_acceptance_criteria": "UNPASSED",
+  "proof_sha256": {
+    "private/logging-collector-20261119/offline-qualification.json": "fcb80b4534d81259f6e4c2636acc56839338566bbc88eee83af2dbad2cf117e4",
+    "private/logging-collector-20261119/packages/manifest.json": "d2a772753f1caebbfd70d0437c2e65e9c14678d15e04d27d3598255528bcc02d",
+    "private/logging-collector-20261119/host-checks-v3.txt": "c56cc95968735707603372288c2cc0ff92a599401f6eeeffca2e9f517cdc6bf2",
+    "private/logging-collector-20261119/physical-execution-checks.txt": "9c0cefc5e5573db722082a301e97fc894b033b0b708c9482b13f5ec65938bc35"
+  },
+  "source_sha256": {
+    "logging_collector_workers.py": "602a402b48466d6882046884b83af984a66f95da817749708cd85120a28e6c7a",
+    "test_logging_collector_workers.py": "33911d8a0964e834e93a646c3cf4d9587a5ef566fd8abc5bcf792d2eafcd1386",
+    "prepare_logging_collector.py": "f18caa5b83d29321d454f356183b31272d9436053217b597c380d990dbe520e4",
+    "logging_collector_profile.py": "ab88b0a3014f8095f3315f2b47bc080ddf54ce23744e89be8a48772b568e9f0a",
+    "test_logging_collector.py": "f682c68612b92bfeb4839bb86832f9f02423ecc7c3d3f665380ba679ec18ba0f"
+  },
+  "limits": [
+    "No logging or settings configuration has been applied.",
+    "No sustained data, mowing, outage/restart retention, PC History persistence or autonomous Wi-Fi delivery result.",
+    "Native flush acknowledgement does not prove file persistence; closed gzip readback is required.",
+    "Original failed fixture observations remain preserved privately."
+  ]
+}

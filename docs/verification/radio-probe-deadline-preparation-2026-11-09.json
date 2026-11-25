@@ -1,0 +1,78 @@
+{
+  "status": "DEADLINE_CAPTURE_AND_EXACT_RESTORE_SIGNED_OFFLINE",
+  "local_date": "2026-11-09",
+  "timezone": "America/Chicago",
+  "recorded_utc": "2026-11-10T04:02:02.244102+00:00",
+  "prior_live_result_commit": "882d079",
+  "plan_sha256": "0008b8d298d355d0b28a8e0b79bfd491c1e1f8077a90eda1b040b0cd30136eb0",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_sha256": "9506ae3c4e67c9fb9dd9cb31d4f44b94039b68763baa77a186577da9b5550444",
+  "prior_trial_receipts": {
+    "probe": "5e5ddaf62ba9da7c46b954ce6947c659b6b9bedbc4304d41922725d16d58115d",
+    "restore": "13063dcde70fabb945e805c0a44f5d2a757262a40ed9fdeadefc895cd13ffe63"
+  },
+  "sectors": [
+    5,
+    23
+  ],
+  "report_schema": 3,
+  "header_bytes": 92,
+  "rx_prefix_limit": 128,
+  "result_index": "0x524d5504",
+  "offline": {
+    "arm_sha256": "d6602dc737e85c952d6d35e9b21a3f769b8457c33fdd99a43d827d4f0663ac3a",
+    "scheduled_cases": [
+      "ROM success",
+      "TX request order and fault register snapshot",
+      "SYNC deadline retains prefix and completed TX",
+      "deadline prefix cap and incomplete TX",
+      "deadline before ROM buffer initialization",
+      "STOP lost",
+      "stuck DMA native reset request",
+      "wrong task queue and readiness",
+      "fragmented heap",
+      "busy port expires"
+    ],
+    "archived_deadline_capture_failure_reproduced": true,
+    "native_policy_and_worker_tests": 19,
+    "host_and_loader_tests": 7,
+    "recovery_fault_cases": 15,
+    "proof_sha256": {
+      "packages/manifest.json": "b84e7a27b1d3cdebc250c1511a5853b6a48e55748b4c7bf7ae5f8b3fcfdf2f6a",
+      "arm/manifest.json": "c47463a4e516f0f7703a00e9520f372cc146667341342890890ac129cff272d8",
+      "arm/symbols.json": "b92c324cc9fe4d957bf4967b42f4ac3cd83057b44be72236e593f2ac86a5f62b",
+      "arm/wifi-probe-check.json": "be79f5f6b172c9c16244a5c14c9c35e7fbb04a0b53e387d59d53e3166ceead2a",
+      "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+      "recovery/result.json": "c4f847cba3e37ac2a232d74aadc288a544212301ebad0cb28c3687f971214671",
+      "recovery/openocd.log": "579a85d43abdd364753b4ccae0d77b3e6e5ccad618971402d0e71c0421eb704d",
+      "deadline-regression-before.txt": "bb797af23a3b2d0f2fe5eafd9388aa729fc0fc74541c0c427320298c4b8f5254",
+      "native-v3.txt": "6fae4d62bcd99ffc739903d0be9b16ab816e06b248177379df4201e96d489c25",
+      "host-v3.txt": "8840c3316d4369023daa011749abf1666d1d61dfaa3bda66f3607acfba0087ed"
+    }
+  },
+  "live_readiness": {
+    "native_stopped_state": 2,
+    "battery_percent": 63,
+    "minimum_battery_percent": 25,
+    "new_manual_stop_or_wake_requested": false
+  },
+  "live_probe_started": false,
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-c0db4984239cee6d.bin",
+      "bytes": 266240,
+      "payload_sha256": "4fd498c657f7840db9ef67ba42de2469cef160f0f68def6d08ec32e061ebb0be",
+      "signature_sha256": "4f9bc3f5df279412f4be06700941fdfb0b3dda88306a74068317ca6b65d98708",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "9506ae3c4e67c9fb9dd9cb31d4f44b94039b68763baa77a186577da9b5550444"
+    },
+    "restore": {
+      "filename": "cxu-62db3403f362b1db.bin",
+      "bytes": 266240,
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "signature_sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+      "before_sha256": "9506ae3c4e67c9fb9dd9cb31d4f44b94039b68763baa77a186577da9b5550444",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45"
+    }
+  }
+}

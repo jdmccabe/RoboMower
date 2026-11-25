@@ -1,0 +1,232 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "methods": [
+    {
+      "key": "refresh",
+      "operation": [
+        5794,
+        0
+      ],
+      "name": "SystemNodeInfo.Update",
+      "input": "none",
+      "output": "none",
+      "metadata_inputs": [],
+      "metadata_outputs": []
+    },
+    {
+      "key": "count",
+      "operation": [
+        5794,
+        1
+      ],
+      "name": "SystemNodeInfo.GetNbOfNodes",
+      "input": "none",
+      "output": "uint32",
+      "metadata_inputs": [],
+      "metadata_outputs": [
+        {
+          "name": "nbOfNodes",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:NbOfNodes",
+            "RangeSize:tISystemNodeInfo_NodeIndex"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "node_type",
+      "operation": [
+        5794,
+        2
+      ],
+      "name": "SystemNodeInfo.GetNodeType",
+      "input": "index",
+      "output": "uint32",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:NodeType"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "nodeType",
+          "type": "uint32",
+          "tags": [
+            "Attribute:NodeType"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "name",
+      "operation": [
+        5794,
+        3
+      ],
+      "name": "SystemNodeInfo.GetNodeName",
+      "input": "index",
+      "output": "ascii",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:NodeName"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "nodeName",
+          "type": "ascii",
+          "length": "-1",
+          "tags": [
+            "Attribute:NodeName"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board_type",
+      "operation": [
+        5794,
+        4
+      ],
+      "name": "SystemNodeInfo.GetBoardType",
+      "input": "index",
+      "output": "version",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:BoardType"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "boardType",
+          "type": "tSimpleVersion",
+          "tags": [
+            "Attribute:BoardType"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "boot_version",
+      "operation": [
+        5794,
+        5
+      ],
+      "name": "SystemNodeInfo.GetSwVersionStringBoot",
+      "input": "index",
+      "output": "ascii",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:SwVersionStringBoot"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "versionStr",
+          "type": "ascii",
+          "length": "-1",
+          "tags": [
+            "Attribute:SwVersionStringBoot"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "application_version",
+      "operation": [
+        5794,
+        6
+      ],
+      "name": "SystemNodeInfo.GetSwVersionStringAppl",
+      "input": "index",
+      "output": "ascii",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:SwVersionStringAppl"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "versionStr",
+          "type": "ascii",
+          "length": "-1",
+          "tags": [
+            "Attribute:SwVersionStringAppl"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "serial_number",
+      "operation": [
+        5794,
+        8
+      ],
+      "name": "SystemNodeInfo.GetHwSerialNumber",
+      "input": "index",
+      "output": "ascii",
+      "metadata_inputs": [
+        {
+          "name": "index",
+          "type": "tISystemNodeInfo_NodeIndex",
+          "tags": [
+            "Attribute:HwSerialNumberString"
+          ]
+        }
+      ],
+      "metadata_outputs": [
+        {
+          "name": "serialNumberStr",
+          "type": "ascii",
+          "length": "-1",
+          "tags": [
+            "Attribute:HwSerialNumberString"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "package",
+      "operation": [
+        4698,
+        22
+      ],
+      "name": "System.GetSwPackageVersionString",
+      "input": "none",
+      "output": "ascii64",
+      "metadata_inputs": [],
+      "metadata_outputs": [
+        {
+          "name": "swPackageVersion",
+          "type": "ascii",
+          "length": "64",
+          "tags": [
+            "Attribute:SwPackageVersionString"
+          ]
+        }
+      ]
+    }
+  ]
+}

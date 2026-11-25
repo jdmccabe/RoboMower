@@ -1,0 +1,57 @@
+{
+  "date_utc": "2026-11-14T14:15:25.269236+00:00",
+  "local_date": "2026-11-14",
+  "status": "OWNER_NATIVE_PAUSE_RELEASED_DRIVER_NO_PIN_OR_PHYSICAL_STOP",
+  "mower_serial_number": 123456789,
+  "main_version": "40.16_Main-App-P21NA_112.3",
+  "source_sha256": {
+    "firmware-research/native_pause_once.py": "87e3bae3c8eb0aab9da48da4a28ef1c197a1043d65beb854ccc8b27bf142d37d",
+    "firmware-research/test_native_pause_once.py": "9acf22235e85264fc2dc04bc5a50c8794b78b876d6982f2bd32b65b4902f31e2"
+  },
+  "host_checks": {
+    "tests": 5,
+    "log": "firmware-research/private/native-pause-20261114/offline-checks.txt",
+    "log_sha256": "5ea58287ebf432e6f73fcfa1f242a977939396ce223f2eaa6e97d929f4fbdb2e",
+    "hardware_contacted": false
+  },
+  "cloud_pause": {
+    "http_status": 202,
+    "native_state_after": 6,
+    "driver_owner_after": 1,
+    "record": "app/private/test-workspaces/remote-pause-20261114-attempt.json",
+    "record_sha256": "586e1504dbb67a22ab35ebb1e6a3858f1f00b4f2851f397df86c20d1d10fe250",
+    "scope": "Cloud acceptance did not establish a native stopped/paused state before the separate local command."
+  },
+  "native_pause": {
+    "operation": [
+      4586,
+      5
+    ],
+    "service_login_level": 2,
+    "operator_pin_requests": 0,
+    "physical_stop_requested_but_not_used_for_this_trial": true,
+    "response_result": 0,
+    "state_before": 6,
+    "driver_owner_before": 1,
+    "three_post_reads_state": 5,
+    "three_post_reads_driver_owner": 0,
+    "active_error_after": 0,
+    "final_login_level": 0,
+    "record": "firmware-research/private/native-pause-20261114/attempt.json",
+    "record_sha256": "bed2009662e989c30883cf957df1e063d6da7441a2b6c29da670428cd624f291"
+  },
+  "image_readback": {
+    "public_only": true,
+    "blocks": 128,
+    "matched_complete_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "record": "firmware-research/private/native-pause-20261114/paused-image-preflight.json",
+    "record_sha256": "22665185e27c2950673f55c7041e72e9cf2630fd5f774c1478f66be270a6fed9",
+    "owner_database_unchanged": true
+  },
+  "limits": [
+    "Normal Pause, not a forced state, error clear, safety bypass, start or firmware command.",
+    "Paused5 with no driver owner is observed; Stopped2 was not established.",
+    "Existing installer and connection candidate still require Stopped2. No admission rule was changed in this trial.",
+    "No package was uploaded, staged or installed. Paused installation/connection admission needs separate qualification."
+  ]
+}

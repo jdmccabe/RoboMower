@@ -1,0 +1,228 @@
+{
+  "status": "PUBLIC_NATIVE_SETTINGS_APP_VIEW_VERIFIED",
+  "scope": "Read-only public settings snapshot with native availability and unknown enums; not native editing or mowing-effect qualification.",
+  "parent_commit": "b992983bfc43f16c3c60a4826a79a76eaa8d506b",
+  "baseline": {
+    "backend": "The new settings cache/API tests failed because the implementation was absent.",
+    "browser": "The previous installed Mower screen had no nearby settings panel."
+  },
+  "checks": {
+    "backend_tests_passed": 292,
+    "frontend_tests_passed": 129,
+    "public_reader_tests_passed": 3,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "feature_counts": {
+      "ready": 65,
+      "research": 33,
+      "planned": 10,
+      "total": 108
+    },
+    "complete_editing_features_marked_ready": false,
+    "snapshot_groups": 5,
+    "stored_settings_fields": 8,
+    "availability_flags": 3,
+    "zero_enum_and_unknown_code_preserved": true,
+    "unavailable_stored_enabled_flag_not_coerced": true,
+    "failed_capture_retains_previous_report": true,
+    "mower_identity_schema_types_time_and_arguments_checked": true,
+    "cached_get_does_not_contact_hardware": true,
+    "phone_cache_get_allowed_capture_post_denied": true,
+    "real_bridge_fixed_cli_vector_and_capture_path_tested": true,
+    "shared_reader_lock_busy_tested": true,
+    "late_cache_response_cannot_overwrite_explicit_read": true,
+    "freshness_expires_without_api_read": true,
+    "native_settings_write_endpoint_added": false,
+    "owner_observation_database_unchanged": true,
+    "native_health_existing_report_unchanged": true,
+    "native_health_fixed_time_report_fingerprint": "e13de634e1cfba8720b76da2c5bd8fe4f24ad48e29f4340e3f744e3c480d321d",
+    "reuse_basis": "The physical read CLI and frozen wire schema are unchanged from the verified baseline. The new bridge invokes that same exact argument vector. The owner raw capture was parsed through the new cache. Health storage envelope and rendered owner values are unchanged; its CLI and schema are also unchanged."
+  },
+  "owner_public_read": {
+    "started_at": "2026-11-11T03:14:58.706895+00:00",
+    "scope": "One fixed public native-settings capture. No owner login, cloud connection or settings change.",
+    "status": "OWNER_PUBLIC_NATIVE_SETTINGS_CAPTURED",
+    "identity_verified": true,
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "getters": 5,
+    "successful_getters": 5,
+    "settings": {
+      "Headlights.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "available": {
+            "value": true,
+            "units": ""
+          },
+          "errorIndicationEnabled": {
+            "value": true,
+            "units": ""
+          },
+          "scheme": {
+            "value": 0,
+            "units": "",
+            "enum": "IHEADLIGHTS_SCHEME_ALWAYS_ON"
+          }
+        }
+      },
+      "Autotimer.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "available": {
+            "value": true,
+            "units": ""
+          },
+          "enabled": {
+            "value": true,
+            "units": ""
+          },
+          "sensitivity": {
+            "value": 2,
+            "units": "",
+            "enum": "IAUTOTIMER_SENSITIVITY_MEDIUM"
+          }
+        }
+      },
+      "SpotCutting.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "enabled": {
+            "value": false,
+            "units": ""
+          },
+          "sensitivity": {
+            "value": 2,
+            "units": "",
+            "enum": "ISPOTCUTTING_SENSITIVITY_MEDIUM"
+          },
+          "available": {
+            "value": true,
+            "units": ""
+          }
+        }
+      },
+      "ChargingStation.GetEcoModeEnabled": {
+        "result": 0,
+        "values": {
+          "ecoModeEnabled": {
+            "value": true,
+            "units": ""
+          }
+        }
+      },
+      "ChargingStation.GetMowerHouseInstalled": {
+        "result": 0,
+        "values": {
+          "mowerHouseInstalled": {
+            "value": true,
+            "units": ""
+          }
+        }
+      }
+    },
+    "raw_capture_sha256": "d8fd8556beb72a10da32ee6d479366fcad820d0e9d88259dce30d430f3216d14",
+    "reader_sha256": "c5b7c473780294317215a599833891d79efb43e9c206ad1c3f534ea38c905114",
+    "captured_at": "2026-11-11T03:14:58.978945+00:00",
+    "finished_at": "2026-11-11T03:15:05.972534+00:00",
+    "operator_pin_used": false,
+    "settings_changes": 0,
+    "observation_database_unchanged": true
+  },
+  "owner_saved_report_replay": {
+    "groups": 5,
+    "fields": 8,
+    "all_values_match": true,
+    "availability_visible": true,
+    "zero_enum_visible": true,
+    "api_writes": 0,
+    "page_errors": 0
+  },
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "explicit_fixture_reads": 3,
+    "late_cached_response_ignored": true,
+    "unavailable_stored_values_labelled": true,
+    "unknown_enum_visible": true,
+    "failed_read_retained_sample": true,
+    "phone_cached_only": true,
+    "freshness_expires": true,
+    "mobile_overflow": false,
+    "health_and_firmware_inventory_regressions_passed": true,
+    "actual_owner_health_values_match_after_refactor": 12
+  },
+  "limits": [
+    "Native edits remain pending. No setting, login, firmware or motion command was changed.",
+    "Reported availability and stored settings do not qualify their effects during mowing.",
+    "Consumer-label equivalence for Autotimer and SpotCutting remains unassumed.",
+    "Actual Android execution remains unrun.",
+    "Original start lockup and continuous onboard logger remain unresolved.",
+    "The owner app service was not started; build promotion follows while stopped."
+  ],
+  "source_sha256": {
+    "app/README.md": "5797ae2afa518f4d088bf559d5219e9a7bafc2fa8e4aa9643d59b8e8913d8681",
+    "app/feature-catalogue.json": "2f232e85643188ab6ab24fd9a9510efe0065474ac2cb3b459df7d120191ec4e4",
+    "app/scripts/feature-docs.py": "c8e94a4e712873b98aba1978266b1aa5702a74460db8776491986c909c7681ee",
+    "app/scripts/native-settings-browser-smoke.js": "efaed632b5c3f52dc71bc585b805fa9138ff9a10f842957c3ad5ca40900995c0",
+    "app/server/health.py": "6fe798409c343908de61c2fa26d758eef01237e5b0e9af0a962912a81b5e1186",
+    "app/server/main.py": "da78e0baac1c7865b2a63ed341bb4bc02921e2ee8368f82541ffc15c7b34698c",
+    "app/server/phone_access.py": "07269de7404e977f1d90a2776a4367f409e9535a7b1b23ede3066300b462adaa",
+    "app/server/service.py": "e406d160b556ee40f950fedee3b1e9a863b85e13c8813816a5f61e3caa74de74",
+    "app/server/test_phone_access.py": "3883e406178863da4a7770927cc48c5ce47b30bc41d286c82841bd67401269c3",
+    "app/server/native_settings.py": "09e6b97b9538dfaa9f5a6edbc2fadcc35a5209676d5d806885295852a0054a39",
+    "app/server/public_reports.py": "dc5a99238c0df8279ae990dfac5066134d51b545031a7ba1872f92a11563da32",
+    "app/server/test_native_settings.py": "92ca3679b5d5b426552bba8c8e4dc04ab86c5e775ec1492580dc20a2fb6eeedf",
+    "app/src/HealthPanel.tsx": "edaa23e10de0d1b81dab5c588ab113c37efbb7556c20d31e3899c37a2eab6a5c",
+    "app/src/NativeSettingsPanel.tsx": "c22f45148420a6dd22f357ec80679b343326b2e2df7b66c690ff20cf82436153",
+    "app/src/useNearbyReport.ts": "3d8c6b28a85ceae7b80aacd0cc923625b22a0620367b13f2eeb1972fd05b2d41",
+    "app/src/RoboApp.tsx": "8093971f071d3c27097a3e95c6bc13a2242b22d0ce88229e037954fc49b621ed",
+    "app/src/api.ts": "d8cb84a611af72be496faebd9c8756ac431c6f33771e69b078c34252e84cca40",
+    "app/src/editors.css": "28e2912d6eabb92bf1e86ed3b60724b9d43c7f66b167fc1c458cdd201fea4a93",
+    "app/src/types.ts": "9c719f78499bebc6fd23cc986a01e26d083cdb472fda75423b5f78359d38d05c",
+    "docs/440IQ_APP_FEATURES.md": "bdba34064dd6ece6954efc4ee1383c04beddff882139fd87973a9f5a1fe8e7bb",
+    "docs/440IQ_NATIVE_SETTINGS.md": "e0a03a3fd2c9b56139d2db1d150534ad8a6c37b9d627e6706733fa035f040670"
+  },
+  "unchanged_wire_source_sha256": {
+    "firmware-research/capture_native_settings.py": "c5b7c473780294317215a599833891d79efb43e9c206ad1c3f534ea38c905114",
+    "firmware-research/native_settings_schema.json": "b405bceaa00fef64bff26ff2db6d40fc9d5228eb4be62ca4c35de8c51424504b",
+    "firmware-research/test_capture_native_settings.py": "e11200d59ee217b356a6c419c67d19c4bb590f4b8012010517e9132b6e0f891e"
+  },
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-BFe9FLNA.js": "a2ee564c468fef337fb113fe67beb139293077ddd29d84354ef26594f1c65253",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-D9ZVMDHJ.js": "838fa026db46f07d336866128169fff695955c9cd5bf5cc57a80ff5614bbf2eb",
+    "DeadReckoningPanel-1YofR6qq.js": "965b50998cbb354e7eaf16e16bb31992e6226f5fe428c681b8cfdfa05441b504",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-BgM9APL3.js": "5b40d51f941ad0921d243fe2f6fd23e7c92bb51f2dc018d2964dcbc9407580f0",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-BwtD9iTJ.js": "e23795221a1f162828d48b097e100f57fe55da2a2faa74a999a1da029686cfda",
+    "HealthPanel-Cy-S26gO.js": "38cec4fe3d47c24ab3e3acc4d904de2615b1ee2d09016dec7c3a4ce02a58f058",
+    "index-Dmv6bInD.css": "4bc7de48ee49f05c7229f73a371db3b32cac6af259ac2f843a86e3d5b60ebac7",
+    "index-DqkF0b4K.js": "2da2f26f0bcc77b07ab300be84a19c53c44939182b78896474bccfeb09bc9458",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-Bz8ze4Iu.js": "e46318b5fff27f21b64533752d3dad80d4e69cec2a3cbdfc20d43ea1ce70a5e0",
+    "MowingTimeSuggestion-a6qqlaQi.js": "3fd96ef423641f116c9228e9745893264fb40f81082f7ed5638e6b396cfdaba4",
+    "NativeSettingsPanel-C_7Z5cDe.js": "3f30be8b3c366bd49f4df7ea8bf53fe37db1afd3474ed31911ff4bb367ebe7c5",
+    "PhoneAccessPanel-IK3fdW9K.js": "cccded455381429adfc36760b008256f6daa3b1ac664babd8b69b1feb732419c",
+    "RecoveryDryRun-C6IGv16S.js": "f0819a31a84de8769aabc3511f45aa9eabf110210dea2cdeb1b7fefd86c73694",
+    "RecoveryReference-Dfpb5Tp6.js": "ebbe936c77443bd96f9d0a9a18ce2c7c7a85fa501857ce230935c0485e82eebd",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "StartRequirementsPanel-DOWv7YWF.js": "2d26e6c41b31fc12ae60ed4694fd7d5a80fffde1268fc9465e31be9a64b942df",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "TelemetryHistory-XjJQV60g.js": "672ad70af6f95137f0502290082425611ef3357a16ac08b11406602d5abfd749",
+    "useNearbyReport-BMSShgUb.js": "d588464bf7c51816692d73469bf29373df2a5769a61629806d279050abd8a8d2",
+    "WeatherRulesPanel-BAriWSD1.js": "06449c78f52c24b83ca816b2b129906a872132d14f327c13411bb9721b73ebed"
+  },
+  "isolated_build_index_sha256": "1ca0716985d11c9bd7969709fe3e86dda350aca1417f092013378e567ab08066",
+  "isolated_build_file_count": 38
+}

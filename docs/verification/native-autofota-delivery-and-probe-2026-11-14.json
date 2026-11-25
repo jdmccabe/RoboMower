@@ -1,0 +1,67 @@
+{
+  "status": "CORRECTED_PAIR_DELIVERED_VERIFIED_NOT_STAGED_AND_PRIVATE_IDENTITY_PROBE_READY",
+  "date": "2026-11-14",
+  "mower_contacted_for_delivery": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_installed": false,
+  "delivered_files": [
+    {
+      "name": "cxu-f5e7c0843826a73f.bin",
+      "bytes": 266240,
+      "written": 266240,
+      "read": 266240,
+      "verified": true,
+      "closed": true
+    },
+    {
+      "name": "cxu-f5e7c0843826a73f.sig",
+      "bytes": 256,
+      "written": 256,
+      "read": 256,
+      "verified": true,
+      "closed": true
+    },
+    {
+      "name": "cxu-fc6d965737359c87.bin",
+      "bytes": 266240,
+      "written": 266240,
+      "read": 266240,
+      "verified": true,
+      "closed": true
+    },
+    {
+      "name": "cxu-fc6d965737359c87.sig",
+      "bytes": 256,
+      "written": 256,
+      "read": 256,
+      "verified": true,
+      "closed": true
+    }
+  ],
+  "delivery_result_sha256": "463873816fbf9d2fb517c9c8dd464464a8b0b3f572b7e4f2c659846ef53c6031",
+  "delivery_final_login_level": 0,
+  "operator_pin_requests_sent": 0,
+  "native_identity_transaction_tests": 13,
+  "existing_policy_fixture_tests": 5,
+  "network": {
+    "bind": "192.168.50.10",
+    "client_network": "192.168.1.0/24",
+    "port": 59747
+  },
+  "policy_changed": false,
+  "connectivity_proven": false,
+  "source_sha256": {
+    "firmware-research/native_autofota_connection.py": "bb89fe7e52ff0bbee70876446fa2d897d4555d5703e259f81a06db26e54e9653",
+    "firmware-research/test_native_autofota_connection.py": "ba0aa669b6c8431280ce45d4f452f984f8202843a342d186f6462dc78eeae3a5",
+    "firmware-research/existing_python_firewall.py": "fe2066a03283fe0c07a4f1eea7b4982f9f7df8e2fb9c43a34d4bf5afa22d7a3b",
+    "firmware-research/test_existing_python_firewall.py": "ce613b437e6f537657586d9e33ebd23140688160dbebda30c658077796b137c8"
+  },
+  "private_proof_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-connection-20261114/plan-v2.json": "564a077c791929fa622be7021183ce8449dda25d65e156b922c8087c9beb1874",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-connection-20261114/plan-v2.sha256": "db860cbc2fc58e38e64165146dc5ccf1d217457c343002c087c20b2590b9d2ff",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-connection-20261114/connection-checks-v2.txt": "2b25ef8262a541711f6c96f643ab2fcb9f75fa3d4d8debaaf57d3c1006e99336",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-connection-20261114/policy-checks-v1.txt": "6685ea6b77f95fc10196b7a942edcc00ba470588b0b375c1708ac3c815e852b9",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-connection-20261114/existing-policy-precheck.json": "5ac172c46549697e931fbc62c6f284da7ea23bfc43251f54b30d78e66af286b8"
+  },
+  "limits": "No corrected firmware installation or actual LAN callback yet. Existing effective rule is an allowance observation, not proof that packets reach the listener. No authenticated file upload is established."
+}

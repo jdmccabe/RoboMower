@@ -1,0 +1,230 @@
+{
+  "status": "PUBLIC_HEALTH_OWNER_READ_AND_APP_VERIFIED",
+  "scope": "Fixed public battery/temperature/orientation readings, separate charge and condition fields, cached PC and paired-phone display.",
+  "parent_commit": "0ba45992c163b9254892394880c5b54bd635eeb5",
+  "baseline": {
+    "backend": "The new health API/cache regression failed because its implementation was absent.",
+    "browser": "The prior installed build had no health panel on Mower & maintenance.",
+    "signed_scalar": "A valid -32768 sint16 current was rejected by the shared decoder; values 32768..65535 could incorrectly pass.",
+    "temperature_scale": "The first display exposed 102 decidegree Celsius instead of the human-readable 10.2 \u00b0C."
+  },
+  "checks": {
+    "backend_tests_passed": 288,
+    "frontend_tests_passed": 129,
+    "public_reader_tests_passed": 3,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "feature_counts": {
+      "ready": 65,
+      "research": 33,
+      "planned": 10,
+      "total": 108
+    },
+    "original_metadata_public_permissions_widths_units_and_ranges_checked": true,
+    "fixed_getters": 6,
+    "fixed_outputs": 12,
+    "all_getter_arguments_rejected": true,
+    "mower_identity_and_exact_main_checked_before_health_getters": true,
+    "signed_16_bit_bounds_reproduced_then_corrected": true,
+    "temperature_tenths_scale_reproduced_then_corrected": true,
+    "raw_temperature_value_and_unit_retained": true,
+    "charge_health_and_life_separate": true,
+    "health_zero_not_reclassified_as_capacity_failure": true,
+    "unavailable_and_out_of_range_explicit": true,
+    "wrong_identity_version_schema_units_operation_arguments_and_time_rejected": true,
+    "cached_get_does_not_contact_mower": true,
+    "failed_read_retains_report": true,
+    "phone_cache_get_allowed_and_capture_post_denied": true,
+    "read_deadline_seconds": 45,
+    "bridge_deadline_seconds": 70,
+    "freshness_seconds": 90,
+    "nearby_reader_lock_shared": true,
+    "operator_pin_used": false,
+    "service_authentication_used": false,
+    "owner_observation_database_unchanged": true,
+    "existing_launcher_health_route_preserved": true,
+    "inventory_browser_regression_passed": true
+  },
+  "owner_public_read_original_units": {
+    "started_at": "2026-11-11T02:54:41.024469+00:00",
+    "scope": "One fixed public health capture; no owner cloud connection.",
+    "status": "OWNER_PUBLIC_HEALTH_CAPTURED",
+    "identity_verified": true,
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "capture_fingerprint": "039314a2c32f933d6424fc387b749bf7974ccedacb9a6e8951525464bb51649d",
+    "getters": 6,
+    "successful_getters": 6,
+    "fields": 12,
+    "successful_fields": 12,
+    "observations": {
+      "charge": {
+        "value": 44,
+        "units": "%",
+        "availability": "reported"
+      },
+      "health": {
+        "value": 0,
+        "units": "%",
+        "availability": "reported"
+      },
+      "battery_life": {
+        "value": 90,
+        "units": "%",
+        "availability": "reported"
+      },
+      "voltage": {
+        "value": 18204,
+        "units": "mV",
+        "availability": "reported"
+      },
+      "current": {
+        "value": -399,
+        "units": "mA",
+        "availability": "reported"
+      },
+      "battery_temperature": {
+        "value": 7,
+        "units": "\u00b0C",
+        "availability": "reported"
+      },
+      "charging": {
+        "value": false,
+        "units": "",
+        "availability": "reported"
+      },
+      "charge_cycles": {
+        "value": 463,
+        "units": "",
+        "availability": "reported"
+      },
+      "battery_ready": {
+        "value": true,
+        "units": "",
+        "availability": "reported"
+      },
+      "system_temperature": {
+        "value": 102,
+        "units": "decidegree Celsius",
+        "availability": "reported"
+      },
+      "temperature_ready": {
+        "value": true,
+        "units": "",
+        "availability": "reported"
+      },
+      "orientation_sensor": {
+        "value": true,
+        "units": "",
+        "availability": "reported"
+      }
+    },
+    "operator_pin_used": false,
+    "service_authentication_used": false,
+    "captured_at": "2026-11-11T02:54:41.307570+00:00",
+    "finished_at": "2026-11-11T02:54:48.480083+00:00",
+    "new_raw_captures": 1,
+    "observation_database_unchanged": true,
+    "raw_capture_sha256": "bfa34f54e10438d4a44a30c98271ed52a40e5ef31ffbbe053df3424b7722cf3c"
+  },
+  "temperature_display_conversion": {
+    "raw_value": 102,
+    "raw_units": "decidegree Celsius",
+    "value": 10.2,
+    "units": "\u00b0C",
+    "display": "10.2 \u00b0C",
+    "same_saved_capture_reinterpreted": true,
+    "additional_hardware_read": false
+  },
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "explicit_fixture_reads": 3,
+    "no_mower_commands": true,
+    "failed_read_retains_previous_report": true,
+    "charge_and_health_distinct": true,
+    "signed_readings_visible": true,
+    "unavailable_and_range_errors_visible": true,
+    "board_inventory_linked": true,
+    "phone_cached_only": true,
+    "freshness_expires_without_api_read": true,
+    "mobile_document_overflow": false,
+    "page_errors": 0,
+    "owner_report_replay": {
+      "all_12_values_match": true,
+      "scaled_temperature_visible": true,
+      "zero_health_and_90_percent_life_both_visible": true,
+      "api_writes": 0,
+      "page_errors": 0
+    }
+  },
+  "limits": [
+    "Health and battery-life percentages are distinct firmware fields, not a capacity test.",
+    "The owner reported health 0% and battery life 90%; the relationship is unqualified.",
+    "Battery.GetErrorStatus is excluded because its referenced tUnixTime type is absent from the model.",
+    "The orientation OK and readiness flags do not establish whole-mower health.",
+    "The original intermittent start lockup and continuous mowing logger remain unresolved.",
+    "Actual Android execution remains unrun; the responsive layout and phone gateway were checked on the PC.",
+    "No firmware, setting, motion, error-clear or authentication request was sent.",
+    "The owner service was not started; build promotion happens separately while it is stopped."
+  ],
+  "source_sha256": {
+    "app/README.md": "38bdaecdacca72f69dd899100ff638cb1178986dacc364dd2a3d40baac9b9daa",
+    "app/feature-catalogue.json": "58da2e852717e4621778b986c7320760698002e3b08f95d6e48e160e8e6a6057",
+    "app/scripts/feature-docs.py": "a1b855af05caa670c2d1be3b7a5c0757016d9b242cb46918fcd4955a59ee019d",
+    "app/scripts/health-browser-smoke.js": "872b14f3873a16816936b9d033beb8cdedcf1b011563a4d29fd38985995573d2",
+    "app/server/health.py": "d720c59cfa950576394d801d261979fef185bd935230251bf959c4978f34941d",
+    "app/server/test_health.py": "3a876ad0298fd19bb6a279374c3b691f99c887590f0cb45a3572e4b76141de3b",
+    "app/server/main.py": "a8bcb04a6de62a7f3a74b5f79ab191bc27b02f9b8f111044f247eb3ee1bc7181",
+    "app/server/map_locations.py": "02e480c737e498e1a55a94e84815bd1098db3b9c012b238bed0e2dbac259d39d",
+    "app/server/phone_access.py": "1a343603ce1d84e0476099feeaf661839037d9bb68e399698c2dc52c27560f49",
+    "app/server/service.py": "ed6545b9671f3cf72d06f99052df6d1fd05f56004e76f1e3510a4283c1630fd5",
+    "app/server/test_map_locations.py": "41b1425504c5303c2454cd55116a9d3dca60586b36988377d8581e40b5462775",
+    "app/server/test_phone_access.py": "75e48165972d0483950cbb84f2f2057d16b85c5bf16546d3be2eec030360ce33",
+    "app/src/HealthPanel.tsx": "59f6a2b6517e68b1386a45916c11d154e39885c5d145fe924bf0fae5ba3f26fb",
+    "app/src/RoboApp.tsx": "14880576148165800207007f5267cb12b8c58f69c70424bc981c93b50d0a0bcb",
+    "app/src/api.ts": "4321f25183ea75452f6a3de84ec4b0c3dd367f5fb37399094b24a400f974e538",
+    "app/src/editors.css": "e374d5c41c5e1c87e91942f759d198f9fe0ff22f2625a7e6d8123f810c3342d0",
+    "app/src/types.ts": "d4103cb60ac5a3c680cced90b07e97127b86d3f2bb11b00792234b541182f70b",
+    "docs/440IQ_APP_FEATURES.md": "8bd6d01bec4c0d4dd381a1caa8683537026c6778b6982c2bc5beb6ccf00a4ec7",
+    "docs/440IQ_APP_HEALTH.md": "98c41cef4a88d75a9134784968bafbe77b8b9afa085657a139f7f99e6c698b2c",
+    "firmware-research/capture_health.py": "928132ee9ed103a68e91de832927fd091c1c4cc9e173a36f348781a2753f9990",
+    "firmware-research/health_schema.json": "51adfb9c44873ade0707bd5bfc5b9f797600d8374cbb2539dcd874ca5a468a83",
+    "firmware-research/test_capture_health.py": "61e59c74650d992842054a2bb0b0e18821090d81add6ea44b718d524aec35f00"
+  },
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-DZZO00-L.js": "517eaeffe3c482586869e3367a7236ed7ed43bc06aa23915835c296c86218196",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-B8_G_NvM.js": "1c578d4dff3e7022a129227b735579e5b82511ec2c7a55a16ff77cd929a2b679",
+    "DeadReckoningPanel-BBr-ZBQM.js": "e2accacc5ca8004595f3e2de75f43b11acb7219aee40b260fdb8cd6c8747efe1",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-BwUHvlpK.js": "d3a4b4d810548b039b81b0b165d9c99015e63f2491a9524a97202358da035101",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-DUqTFtvg.js": "834ff3f2ffbbcc10e5e3aa04b66bb53ba927ded12f3f1e91d25ebaf6c64954e0",
+    "HealthPanel-Ibt_5a0X.js": "a75b9be6d35d5615c903069db698e67c9d3f31cd3f386449897f39345b33e414",
+    "index-9Ehh3w2Y.js": "d1b5fa9d0af7b3987520d78c6391dda397303438eb3cb30af9d14774578c9e9f",
+    "index-BJje98pD.css": "207e05494a5a367563918281e23be88434d8e03a72ea46fc4b9672b12e811572",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-noSMVv2G.js": "313114e291135b71915fc9f609ad217de62f7533e995a4111c36748eacef05ea",
+    "MowingTimeSuggestion-rcH0HWIV.js": "54408fa831dd39bb41feef3b31671b060b8e6a8aea539404158520e83c91fae9",
+    "PhoneAccessPanel-BDQ5MQAl.js": "76b552384d945a961cd7a7fe1341fd0f375d9b92689d3e89076461f642045007",
+    "RecoveryDryRun-DMYcd81Q.js": "d9cfb3f73f69b84e330663207c564d60314b90ff9872d8e5d27b875bddee911c",
+    "RecoveryReference-Df_EmtVk.js": "9ce2b29185703e746c8ea797b8351906ad3172953094e0b113818fbc95d9314f",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "StartRequirementsPanel-CRYZbltH.js": "cc02f4eb2717491387b5e4790947d2db3e3e025cd0b1cd8191752f7eafe3215e",
+    "TelemetryHistory-CrIEU24t.js": "13270bf050519fb63f290a015629fa02425907aee64570c106e10a816c625ed6",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "WeatherRulesPanel-Dm2ZQNjl.js": "88fdce0f0e06f6ea3eff245cb5498b2f144afc21309d2ed953f33c4e707a9151"
+  },
+  "isolated_build_index_sha256": "340d6c33052b6dafc291e778d631cd86656f68e3dafd02a944fe47bdf84a9a7c",
+  "isolated_build_file_count": 36
+}

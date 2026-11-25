@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-10-30T20:53:44.254217+00:00",
+  "status": "OFFLINE_NATIVE_LOCAL_PIN_PROTOTYPE_NOT_INSTALLED",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "candidate_sha256": "f97a09aa6ba63d5b3991740610d348ed79b7580f6f2ce7ab04c8bfc756099d68",
+  "changed_bytes": 221,
+  "sectors": [
+    5,
+    23
+  ],
+  "native_tests": 17,
+  "default": "Byte-identical baseline unless capability explicitly enabled; native Require PIN must also be explicitly off.",
+  "evidence": {
+    "native-policy-baseline-regression.txt": "a7d4e6f80299bad15dc5e4fb24938c97a86b4479a4a33066304e1f4de333044b",
+    "native-policy-expanded-v1.txt": "9a9bc659d14e1c84a80b3802e28835a406891f003a329755c1793bddc2bf4263"
+  },
+  "sources": {
+    "prepare_pin_policy.py": "727dfee4ed491839b9fbd4659309448bd07b56db711d68baf54ab6955a72b793",
+    "test_pin_policy.py": "c1d366c70e909fb63ce4a45d7782fe07ca44eabde6ab2d1e051d454674217aa8",
+    "inspect_pin_policy.py": "b7381907f6b8aa4f7d0bea87551fa1210f3a065a5d51e73a4d515128a0b60b37"
+  },
+  "fixture_limits": [
+    "Instruction-level HMI branch and native local-login execution; platform storage/map/mutex/log services mocked.",
+    "Native safety-PIN setter observed at boundary; original PIN cryptography delegated, not requalified."
+  ],
+  "unrun": [
+    "Physical cold-start, wake, alarm, app, security-menu and safety checks.",
+    "Signed 5/23 worker and recovery qualification."
+  ],
+  "current_installed_policy": "Unchanged original PIN behavior on accepted owner-enabled 0ec500 image."
+}

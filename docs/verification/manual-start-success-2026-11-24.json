@@ -1,0 +1,648 @@
+{
+  "status": "NORMAL_LOCAL_START_ACCEPTED_STOP_AND_TWO_ACTIONS_RELEASED_CAUSE_UNRESOLVED",
+  "date": "2026-11-24",
+  "owner_report": "Selected Mow and pressed physical START; it started.",
+  "hardware_contacted": true,
+  "captured_at": "2026-11-24T20:28:02.530814+00:00",
+  "finished_at": "2026-11-24T20:28:10.253077+00:00",
+  "main_version": "40.16_Main-App-P21NA_112.3",
+  "observed": {
+    "state": "In Operation6",
+    "inactive_reason": "Searching for satellites2",
+    "error": 0,
+    "driver_owner": "MowerApp1",
+    "hmi": "Status screen21 / view1244",
+    "software_stop": false,
+    "wheel_two_action": false,
+    "blade_two_action": false,
+    "wheel_gate_open": true,
+    "height_gate_open": true,
+    "blade_gate_open": false,
+    "remaining_blade_gate_flags": [
+      "needWarningSound",
+      "standStillTimedOut"
+    ],
+    "stop_deactivation_blocked": true,
+    "local_operator": true,
+    "battery_percent": 28
+  },
+  "changes": {
+    "MowerApp.GetState": {
+      "before": {
+        "mowerState": {
+          "value": 2,
+          "units": "",
+          "enum": "IMOWERAPP_STATE_STOPPED"
+        }
+      },
+      "after": {
+        "mowerState": {
+          "value": 6,
+          "units": "",
+          "enum": "IMOWERAPP_STATE_IN_OPERATION"
+        }
+      }
+    },
+    "MowerApp.GetInactiveReason": {
+      "before": {
+        "inactiveReason": {
+          "value": 0,
+          "units": "",
+          "enum": "IMOWERAPP_INACTIVE_REASON_NONE"
+        }
+      },
+      "after": {
+        "inactiveReason": {
+          "value": 2,
+          "units": "",
+          "enum": "IMOWERAPP_INACTIVE_REASON_SEARCHING_FOR_SATELLITES"
+        }
+      }
+    },
+    "Driver.GetDriverOwner": {
+      "before": {
+        "owner": {
+          "value": 0,
+          "units": "",
+          "enum": "IDRIVER_TIF_OWNER_NONE"
+        }
+      },
+      "after": {
+        "owner": {
+          "value": 1,
+          "units": "",
+          "enum": "IDRIVER_TIF_OWNER_MOWERAPP"
+        }
+      }
+    },
+    "Hmi.GetInternalState": {
+      "before": {
+        "internalState": {
+          "value": 7,
+          "units": "",
+          "enum": "StateInMenu"
+        }
+      },
+      "after": {
+        "internalState": {
+          "value": 21,
+          "units": "",
+          "enum": "StateStatusScreen"
+        }
+      }
+    },
+    "Hmi.GetActiveView": {
+      "before": {
+        "activeView": {
+          "value": 518,
+          "units": "",
+          "enum": "IViewMainMenu_ID"
+        }
+      },
+      "after": {
+        "activeView": {
+          "value": 1244,
+          "units": "",
+          "enum": "IViewStatusScreen_ID"
+        }
+      }
+    },
+    "StopButton.IsActivated": {
+      "before": {
+        "isActivated": {
+          "value": true,
+          "units": ""
+        }
+      },
+      "after": {
+        "isActivated": {
+          "value": false,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetSafeGates": {
+      "before": {
+        "wheelsOkToStart": {
+          "value": false,
+          "units": ""
+        },
+        "bladeOkToStart": {
+          "value": false,
+          "units": ""
+        },
+        "heightOkToStart": {
+          "value": false,
+          "units": ""
+        },
+        "chargerOkToCharge": {
+          "value": true,
+          "units": ""
+        }
+      },
+      "after": {
+        "wheelsOkToStart": {
+          "value": true,
+          "units": ""
+        },
+        "bladeOkToStart": {
+          "value": false,
+          "units": ""
+        },
+        "heightOkToStart": {
+          "value": true,
+          "units": ""
+        },
+        "chargerOkToCharge": {
+          "value": true,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetWheelGateStatus": {
+      "before": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": true,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "twoSeparateActionsNeeded": {
+          "value": true,
+          "units": ""
+        },
+        "noLoopSignal": {
+          "value": false,
+          "units": ""
+        },
+        "outsideBoundary": {
+          "value": false,
+          "units": ""
+        },
+        "tiltSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "isSpeedAboveLimit": {
+          "value": false,
+          "units": ""
+        },
+        "childFootWheelBlocked": {
+          "value": false,
+          "units": ""
+        }
+      },
+      "after": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": false,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "twoSeparateActionsNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "noLoopSignal": {
+          "value": false,
+          "units": ""
+        },
+        "outsideBoundary": {
+          "value": false,
+          "units": ""
+        },
+        "tiltSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "isSpeedAboveLimit": {
+          "value": false,
+          "units": ""
+        },
+        "childFootWheelBlocked": {
+          "value": false,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetBladeGateStatus": {
+      "before": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": true,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "twoSeparateActionsNeeded": {
+          "value": true,
+          "units": ""
+        },
+        "noLoopSignal": {
+          "value": false,
+          "units": ""
+        },
+        "outsideBoundary": {
+          "value": false,
+          "units": ""
+        },
+        "tiltSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "lifted": {
+          "value": false,
+          "units": ""
+        },
+        "tilted": {
+          "value": false,
+          "units": ""
+        },
+        "collision": {
+          "value": false,
+          "units": ""
+        },
+        "childfoot": {
+          "value": false,
+          "units": ""
+        },
+        "needWarningSound": {
+          "value": true,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "standStillTimedOut": {
+          "value": true,
+          "units": ""
+        }
+      },
+      "after": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": false,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "twoSeparateActionsNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "noLoopSignal": {
+          "value": false,
+          "units": ""
+        },
+        "outsideBoundary": {
+          "value": false,
+          "units": ""
+        },
+        "tiltSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "lifted": {
+          "value": false,
+          "units": ""
+        },
+        "tilted": {
+          "value": false,
+          "units": ""
+        },
+        "collision": {
+          "value": false,
+          "units": ""
+        },
+        "childfoot": {
+          "value": false,
+          "units": ""
+        },
+        "needWarningSound": {
+          "value": true,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        },
+        "standStillTimedOut": {
+          "value": true,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetHeightGateStatus": {
+      "before": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": true,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        }
+      },
+      "after": {
+        "pinCodeNeeded": {
+          "value": false,
+          "units": ""
+        },
+        "stopButtonActive": {
+          "value": false,
+          "units": ""
+        },
+        "onOffSwitchInactive": {
+          "value": false,
+          "units": ""
+        },
+        "memoryFailure": {
+          "value": false,
+          "units": ""
+        },
+        "powerModeLedFailure": {
+          "value": false,
+          "units": ""
+        },
+        "isCharging": {
+          "value": false,
+          "units": ""
+        },
+        "collisionSensorFailure": {
+          "value": false,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetWheelTwoSeparateActionsStatus": {
+      "before": {
+        "active": {
+          "value": true,
+          "units": ""
+        },
+        "lift10s": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        }
+      },
+      "after": {
+        "active": {
+          "value": false,
+          "units": ""
+        },
+        "lift10s": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        }
+      }
+    },
+    "SafetySupervisor.GetBladeTwoSeparateActionsStatus": {
+      "before": {
+        "active": {
+          "value": true,
+          "units": ""
+        },
+        "lift10s": {
+          "value": false,
+          "units": ""
+        },
+        "tilt10s": {
+          "value": false,
+          "units": ""
+        },
+        "collision10s": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        }
+      },
+      "after": {
+        "active": {
+          "value": false,
+          "units": ""
+        },
+        "lift10s": {
+          "value": false,
+          "units": ""
+        },
+        "tilt10s": {
+          "value": false,
+          "units": ""
+        },
+        "collision10s": {
+          "value": false,
+          "units": ""
+        },
+        "upsideDown": {
+          "value": false,
+          "units": ""
+        }
+      }
+    },
+    "Battery.GetBatteryLevel": {
+      "before": {
+        "batteryLevel": {
+          "value": 29,
+          "units": "%"
+        }
+      },
+      "after": {
+        "batteryLevel": {
+          "value": 28,
+          "units": "%"
+        }
+      }
+    }
+  },
+  "scope": "Only public zero-input getter and closed-file reads. No firmware, setting, PIN login, reset, acknowledgement or motion command sent by PC.",
+  "log_capture": {
+    "status": "READ_ONLY_START_SNAPSHOT_COMPLETE",
+    "closed_files": 16,
+    "contains_new_start": false,
+    "note": "Newest closed file ends before successful Start; active log excluded. No claimed native transition trace for this successful attempt yet."
+  },
+  "later_observation": {
+    "status": "READ_ONLY_START_SNAPSHOT_COMPLETE",
+    "battery_percent": 27,
+    "native_state": 6,
+    "local_operator": true,
+    "closed_log_read_count": 4,
+    "same_file_hashes": true,
+    "note": "Still In Operation/searching for satellites. Same newest closed log; no extra successful transition trace. No further log read repeated."
+  },
+  "wifi_receiver": {
+    "state": "waiting",
+    "current_session_connections": 0,
+    "current_session_received_files": 0,
+    "note": "Loopback PC status only. Earlier persisted uploads remain separate; no current delivery pass."
+  },
+  "passive_pc_network": {
+    "captured_at": "2026-11-24T20:34:41.6809570Z",
+    "fixed_receiver_address_present": true,
+    "listener_bound_to_expected_address_and_port": true,
+    "cached_mower_neighbor_matches_expected_peer": true,
+    "hardware_contacted": false,
+    "limits": "Cached neighbor only; no ping, live Wi-Fi connectivity, firewall traversal or end-to-end delivery proof."
+  },
+  "limits": [
+    "Accepted start admission, not physical cutting or satellite-lock qualification.",
+    "Local PIN entry and the later Mow-plus-START sequence precede success; intervening time/standby prevents assigning a unique recovery cause.",
+    "Prior failed physical START attempts remain valid owner evidence. No proof of missed presses, button fault, stale latch, PIN-only defect or firmware fix.",
+    "Stop deactivation blocked remains true in the working state; that flag alone does not diagnose the defect.",
+    "Current version and owner identity verified; full128-block hash belongs to the earlier failed-state capture, not a fresh post-start proof.",
+    "No deliberate new fault reproduction or remote-start qualification. All five logging field criteria remain unpassed."
+  ],
+  "next": "Preserve the incident and successful gate comparison, then resume Wi-Fi reconnect diagnosis without interrupting this run.",
+  "proof_sha256": {
+    "firmware-research/private/manual-lockup-20261124-01/start-state-after-pin.json": "e30420b237b7160ea69ecb33de36d2c0db437e5087df909426cceecd9bef0d8c",
+    "app/private/start-requirements/captures/start-20261124T202802530706Z.json": "84a2354ba68af08c73df04570e6edf61572765d616abca6b4e4cff8e33db514e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/result.json": "29208a92bd5b9e04c48fba73420d38098f713344e281754c5e3837da940c9ba8",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/files.json": "362f43fd9685f3aca6148b5380a47325dda0fb113c2aca5f7a528a37ade202e1",
+    "firmware-research/private/manual-lockup-20261124-01/receiver-after-start.json": "116249f8af099f4bef2c9e0408a228d30e0d40c15765c9a81ff0d2f1b78b53c1",
+    "firmware-research/private/restart-analysis-20261024/start-bench-20261124T203145988807Z/result.json": "e4cfc86b46b9a932d7fdb6580b823eb3a331a4ffd38745c71326a5d51b619a45",
+    "firmware-research/private/restart-analysis-20261024/start-bench-20261124T203145988807Z/files.json": "aa1dc57ea33e270074db09d1cd241344358265d55c237d252aa9ccf8b6125553",
+    "firmware-research/private/manual-lockup-20261124-01/pc-network-after-start.json": "108b97aa4f34cb5618703ef90e29a25d01ddf236b4683a48dfdb337feba5c362",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100000.log.gzip": "5406b567fa73adabfb2e718cce314eeff537ff3a604b870a245a4b9ad2c9a436",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100001.log.gzip": "4d2e8d9bd9a9ede8b3349f2ebbea607febdeb24cd0fb7c47112b617747cb7727",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100002.log.gzip": "e3c3f3419ca69131148bee3cabac77859493bbcf07c784f8e9b129a6dea024a9",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100003.log.gzip": "92da0cd080b0ecfa2908e3c3c9136fd95a54f5fe12323a875e3ce0f0a6931e2d",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100004.log.gzip": "3801312f1b930ddbc9ff6be3456d9c39a1236738068d331251ef7a4b0c371f98",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100005.log.gzip": "8810211030206fa4aaeb578841e7d8c216bbc934db8c83c063701a8a95373c59",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100006.log.gzip": "951c09648d0fd33e9a802d5d41d3e5572eb08c3a637b546728c3e71db8944ed8",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100007.log.gzip": "f152a471779b5454bf90de3fdaed6fb813a3dd2444b77672a3751c9fb32f8595",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100008.log.gzip": "1cd4d4a1434964f76c3ab49f19861b906ca97de2222e220376ed960f27bc260e",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100009.log.gzip": "9416232ba384ad85c47c48c71b72369830c2b2f20c06f7e8422b7cc627a746fa",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100010.log.gzip": "e48e62203c721847ed201788f5498a3229f8dbab229dac34321f72edb4894c74",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100011.log.gzip": "d93207150a39817b630d6346e357712ef0d4e951748e14d6f97e86f0b92be9dd",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100012.log.gzip": "f1ed3ef17655f4f9c478e03fd24e98119649bcd32bae031de9dd97d846e05e25",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_100013.log.gzip": "c3b30b3229225fbf7ad9403caffe5cba32ec59c8c2a902604f2255372828fa97",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_99998.log.gzip": "e46f987e0413aa3b0550e57335ef6e49e5fd7e23cd38cf3a808aac0f9ecf5b47",
+    "firmware-research/private/restart-analysis-20261024/start-start-refused-20261124T202825637569Z/LogMultiFile__debug_99999.log.gzip": "734818b62d37453f5d27514fb7e927be8cf1fba187c5005fbb6bf623046861e1"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "BASELINE_PRESERVED_OWN_RESTORE_INVALIDATED_FOR_RECOVERY_STARTUP_UNACCEPTED",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "current_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before": 128,
+  "baseline_blocks_after": 128,
+  "owner_report": "Owner woke the display; responsive PIN prompt shown; PIN not entered.",
+  "owned_invalidation_acknowledged": true,
+  "native_result": 0,
+  "reply_bytes": 0,
+  "public_logout_verified": true,
+  "clear_commands": 1,
+  "stage_commands": 0,
+  "restart_commands": 0,
+  "firmware_writes": 0,
+  "settings_writes": 0,
+  "endpoint_writes": 0,
+  "operator_pin_requests_sent": 0,
+  "motion_requests": 0,
+  "pico_detached": true,
+  "cleanup_rpc_count": 365,
+  "native_state": {
+    "battery_percent": 31,
+    "power_mode": 1,
+    "mower_state": 2,
+    "error": 0,
+    "driver_owner": 0
+  },
+  "startup_accepted": false,
+  "actual_reset_cause": "unknown",
+  "wifi_upload_verified": false,
+  "offline_checks_reused": 6,
+  "reuse_basis": "Unchanged sealed source, fixtures, plan and passing result; fresh complete physical image/state/power/identity gates executed.",
+  "source_sha256": {
+    "native_autofota_baseline_cleanup.py": "6a3bfae9e5b04ddc751a9fc9661178bc95c6915fc0c5b678a0fe36235c69d8b6",
+    "test_native_autofota_baseline_cleanup.py": "edaaa5b55b898a79c9866c43ea10c3dea257dc8141bb9cb3afc5132c4da84cd7",
+    "service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "native_autofota_recovery.py": "79185ca2605f306bdacb017e1f15400df857dc71862383b51656cbceaacc6814",
+    "fota_flag_baseline_recovery.py": "b9501fe3024db833379c983b0446144fa818198167ddf828b102db816d64b698"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/cleanup-20261115T101656918102Z/result.json": "d0dc511f6d5b544287c74878866289bbe44dea9911f5b0d787b4e1f8d8ebf5c5",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/plan.json": "d4a54848602f30a727424e9296c0cf94b00188c0e3b48d74609fc768e1b3ae25",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/checks.txt": "86ec979181bfa10d7f7004a97172c11d999c58cc117e882695313b8afa05a400",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/baseline-marker-cleanup/attempt.json": "2e662f1880f4396624fdb99d1020ef33b1ef0a50b9e06bee52e5f3301f537189"
+  },
+  "limits": "Owned restore marker invalidated for recovery, not startup acceptance. Raw SPI header bytes were not read. Both startup failures are preserved. No new firmware install, reset, local PIN, Wi-Fi callback or file upload occurred."
+}

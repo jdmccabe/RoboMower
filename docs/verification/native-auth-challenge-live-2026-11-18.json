@@ -1,0 +1,80 @@
+{
+  "status": "PUBLIC_CHALLENGE_RESPONSE_VERIFIED_STRICT_TRIAL_PARTIAL",
+  "local_date": "2026-11-18",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks": 128,
+  "challenge_reply_seconds": 1.371295,
+  "challenge_reply_bytes": 36,
+  "challenge_key_id": 2,
+  "challenge_request_transmissions": 1,
+  "host_write_calls": 2,
+  "reply_result": 0,
+  "unmatched_frames": 0,
+  "stop_protection_before": true,
+  "remaining_attempts_before": [
+    5,
+    5,
+    5,
+    4
+  ],
+  "signature_requests": 0,
+  "pin_requests": 0,
+  "pin_setting_writes": 0,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "motion_requests": 0,
+  "logout_result": 1,
+  "logical_link_close_verified": true,
+  "strict_trial_status": "DIRECT_CHALLENGE_TRACE_STOPPED_NO_RETRY",
+  "strict_trial_error": "RuntimeError: Challenge trace or cleanup incomplete",
+  "fresh_public_followup_status": "AFTER_NONCE_PUBLIC_STATE_STOPPED_NO_RETRY",
+  "post_counter_and_pin_equality_verified": false,
+  "offline_checks": 17,
+  "battery_observation": {
+    "samples": 12,
+    "ready_all": true,
+    "levels": [
+      87
+    ],
+    "voltage_mv_range": [
+      19754,
+      19775
+    ]
+  },
+  "declared_challenge_timeout_ms": 30000,
+  "older_custom_timeout_ms": 10000,
+  "earlier_timeout_cause": "unknown; current reply took less than10s",
+  "native_logout_review": {
+    "method": "0x08031c66",
+    "lookup_remove": "0x08035fa4",
+    "adapter": "0x0817f0a4",
+    "scope": "Static archived instructions: missing login-list entry produces false and RPC result1. No full RTOS emulation or retrospective logout acknowledgement."
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/auth-challenge-trace-20261115/trace-20261118T141108567124Z/result.json": "53ca6f9b7f2fbc4d7808fcb917f8299ae2391e08c12e632df594ffbbb9ddf7a7",
+    "firmware-research/private/auth-challenge-trace-20261115/challenge-attempt.json": "ff04b15e28b37f7f98482db17a19964b5d0ae93044f2922f74954fb19be8ab25",
+    "firmware-research/private/auth-challenge-trace-20261115/plan-v4.json": "6fba630aeddf9258960f0ea20c3a3b4cfad5b3bf4f377c530bc6dcd3493ccfe5",
+    "firmware-research/private/auth-challenge-trace-20261115/checks-v4.txt": "20461e654c51894841d842a2eefa219604f1fb4238f073f601ef597ae314e12a",
+    "firmware-research/private/auth-challenge-trace-20261115/battery-readiness-20261118T140922209168Z.json": "68e7a91cc653ae8c0108402b25713e48a0c5e0ed4af0ef97851c7b31fcb69068",
+    "firmware-research/private/auth-challenge-trace-20261115/after-nonce-public-state-20261118T141439541696Z.json": "4a0e92d1c1d9072450c3319819e5273c2211a134d1baa99066af53f5c055ffd6",
+    "firmware-research/private/auth-challenge-trace-20261115/trace-20261118T135405911092Z/result.json": "061bf9fb0605a1f6c0f039409d766cb8f03362d02478157288a25e601977fd1c",
+    "firmware-research/private/auth-challenge-trace-20261115/trace-20261118T140136527466Z/result.json": "464763d8abdf3df665aff20be91306b054470e5c647c071e2ddb0bed85c46e30",
+    "firmware-research/private/auth-challenge-trace-20261115/trace-20261118T140707461806Z/result.json": "b32e32352c634f4aeba901b9bbcec84d5786d164c2d2673eb0cc47b3e710595d"
+  },
+  "source_sha256": {
+    "trace_auth_challenge.py": "cb9c732a89c45e8a0b453fa43a42e24920e4923436207fd3651907c65255fdde",
+    "test_trace_auth_challenge.py": "db0d68bad3082c8e9749b76fc7d1f238d9ce1938a8cdf9b8dbe7a9dd61bee7ba",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032"
+  },
+  "limits": "One valid unsigned nonce response only. No privileged login, restart, firmware or Wi-Fi qualification. Full trial remains partial; original failed startups and old authentication timeout remain unexplained. Used challenge claim must never be replayed."
+}

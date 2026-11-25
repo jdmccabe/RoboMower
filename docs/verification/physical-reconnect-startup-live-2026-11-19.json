@@ -1,0 +1,149 @@
+{
+  "status": "NORMAL_RESTART_FRESH_PHYSICAL_BLE_IMAGE_AND_STARTUP_VERIFIED",
+  "client_date": "2026-11-19",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before": 128,
+  "baseline_blocks_after": 128,
+  "restart_commands": 1,
+  "firmware_actions": 0,
+  "pin_requests": 0,
+  "settings_writes": 0,
+  "motion_requests": 0,
+  "remove_commands": 0,
+  "old_physical_transport_closed": true,
+  "obsolete_main_link_not_reused": true,
+  "fresh_physical_attempts": 1,
+  "logging_enable_after_restart_ms": 12006.362,
+  "stable_version_checks": 12,
+  "live_messages": 289,
+  "logging_disable_acknowledged": true,
+  "captured_frames": 307,
+  "captured_bytes": 24503,
+  "logs": [
+    {
+      "name": "LogMultiFile/debug_97815.log.gzip",
+      "bytes": 2815,
+      "sha256": "b34998bda8c92d6bed31e2580a33894c4629fd2d51e68b2ae461e5e252333fef"
+    },
+    {
+      "name": "LogMultiFile/debug_97816.log.gzip",
+      "bytes": 3921,
+      "sha256": "6a5d89e8769ad153fca4f0e3f36b46f84ca8e8a11c48223d23f1ba37f75dac7c"
+    },
+    {
+      "name": "LogMultiFile/debug_97817.log.gzip",
+      "bytes": 4133,
+      "sha256": "85f1f71eed3c452f3a5254864524386817403875e62d0d9f75c247516437b91f"
+    }
+  ],
+  "startup_classification": {
+    "kind": "SINGLE_MAIN_START",
+    "evidence": [
+      {
+        "file": "LogMultiFile/debug_97816.log.gzip",
+        "line_number": 4,
+        "line": "2026-11-19T01:57:52.114/5/D/InstallerResult.c/109/^1^0^1784372651"
+      }
+    ]
+  },
+  "native_before": {
+    "Battery.GetBatteryLevel": 69,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": true,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "native_after": {
+    "Battery.GetBatteryLevel": 68,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": true,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "attempts_before": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "attempts_after": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "pin_preference_unchanged": true,
+  "auth_counters_unchanged": true,
+  "physical_attempt_cleanup": [
+    {
+      "attempt": 1,
+      "link_close_errors": []
+    }
+  ],
+  "offline_checks": 60,
+  "source_sha256": {
+    "ble_files.py": "eb3bef7965ac2e453394e133c6b4f0f0e0a836e5cc646dc97a30dc6bc1fb789b",
+    "ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_mow_start.py": "6bf02ed7d9f635a635bfdeea6ec52f64efa2f70b690486173092360be8baeaed",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "early_restart_logging.py": "0827e1600b2054097c0762d532c9b0421a9b4ebccb681713214db0f521769896",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "inert_handoff_host.py": "da2ddfc25e5dbd47465d16659389a0dced92af07372518b0d4f4ace5cb37ee77",
+    "ordinary_restart_control.py": "ef1eeee32a3813b2d3b4d88a7958b7e38c12e2e4343f9f40e2a8e8bfa1728ad4",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "physical_restart_control.py": "622832acc7f9030a23a9c6287963a01374c3ce9f1d8b9215f8a59cb9db904c74",
+    "ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "service_login_diagnostic.py": "def6a753052aca2ba19fd955ade876e0a07649853aa7c7f535911d9767226ff4",
+    "startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "test_early_restart_logging.py": "c355f524281bc1aa263b020b2fa83a00c49611f0bc96223f75bc3bb903fe6cdc",
+    "test_ordinary_restart_control.py": "eff40d5d7333ac717cca0abd69584096c0b04242792394c1eae0461010e07dfc",
+    "test_physical_restart_control.py": "a892f8b887c35e8c419c95b166bb74606ef9f10e350de8be183e1588f88c487c",
+    "test_service_login_diagnostic.py": "0177996596a97e90f36e7dd821fbb1ae0cca74c1e572733037ca985f23469409",
+    "trace_auth_challenge.py": "e2c13d4a8a95baebd3e2e61d67508dbbdbc84612323ac374c87805ba54d6dca7",
+    "wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/result.json": "e4d01054487fbcf5246429b8e885f5809905b668078b540e0cf0ab9f8372b045",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/files-before.json": "8023e5b55ce306cd1cd533a74d0b7f1ac8028d645be7aa9c004998954911d3a4",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/files-after.json": "755f2d2031726ffcba98024004599405bfa3e40915a3c0373bb01b5e60cb7388",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/live-messages.json": "500c05740de712a9c7db4dbcf4b177e206d02c01fc454df33ac01fc4316b6d34",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/live-frames.bin": "603870c61c92ab6c2c4a29a482bcbfc73a950cd82c3a8d27f7ea98cc264be9bb",
+    "firmware-research/private/physical-reconnect-startup-20261119/plan.json": "78de6b8ead8cda3e2c9ae3eb9b58f5a4c0be9b0ae707e492b3d95b376c9c1662",
+    "firmware-research/private/physical-reconnect-startup-20261119/source-bound-checks.json": "bd2aaded1c2ec1e2a3f664b247dba1f0c0afb0fa03c75d67626d2ee818daa5bb",
+    "firmware-research/private/physical-reconnect-startup-20261119/authentication-attempt.json": "32744c4998cd703e73e35cacbea3ef28e3d2fa5438bb351bc1c89ec26d3cb779",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-attempt.json": "889bf70653367b52f28f2f2ac675d01d505e6e5b9534f896ba1be05c881ec143",
+    "firmware-research/private/physical-reconnect-startup-20261119/observation-attempt.json": "0bea108b0c4ba215c2a8f7019e5c172a6db1f59b9fda2d09a66570b8258b6b7b",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/LogMultiFile__debug_97815.log.gzip": "b34998bda8c92d6bed31e2580a33894c4629fd2d51e68b2ae461e5e252333fef",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/LogMultiFile__debug_97816.log.gzip": "6a5d89e8769ad153fca4f0e3f36b46f84ca8e8a11c48223d23f1ba37f75dac7c",
+    "firmware-research/private/physical-reconnect-startup-20261119/restart-20261119T064706805951Z/LogMultiFile__debug_97817.log.gzip": "85f1f71eed3c452f3a5254864524386817403875e62d0d9f75c247516437b91f"
+  },
+  "limits": "One ordinary reset on the unchanged baseline with prompt new physical BLE connection and its own current observation window. No firmware install or radio/Wi-Fi request. Earlier C1 and delayed observer records remain unchanged; this does not resolve every field restart/manual-action case or qualify continuous logging/upload."
+}

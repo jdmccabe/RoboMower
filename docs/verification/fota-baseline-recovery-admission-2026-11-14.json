@@ -1,0 +1,43 @@
+{
+  "status": "EXPLICIT_BASELINE_RECOVERY_HOST_OFFLINE_QUALIFIED_NOT_EXECUTED",
+  "date": "2026-11-14",
+  "original_diagnostic_accepted": false,
+  "baseline_recovered": false,
+  "current_image_last_verified_sha256": "7b8ebf201b09e1e3952cf368f54c08f05e2567cbb2449765db6a68d459bc7f68",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "owner_screen_normal_no_new_error": true,
+  "owner_requested_explicit_recovery": true,
+  "readiness": {
+    "mower_contacted": true,
+    "battery_percent": 51,
+    "native_state": 2,
+    "error": 0,
+    "driver": 0,
+    "power": 1,
+    "fota": 1,
+    "fota_connection": 0,
+    "operator_logged_in": true,
+    "image_blocks": 0,
+    "reason_no_image_blocks": "Older reader requires local menu logged out; no preimage claim follows from this capture.",
+    "capture_sha256": "3ad955d6fa15d4b1a4fdd2a0fe78cfda8facebc5c099686ea6636282bc05e6c4"
+  },
+  "host_tests": 10,
+  "scope": [
+    "Fresh128-block current-image read and signed restore source readback",
+    "One owned installer invalidation for recovery; no stage or restart",
+    "Public logout and128-block unchanged current image",
+    "Separately claimed exact baseline restore through unchanged native worker/startup/postimage/retirement gates"
+  ],
+  "minimum_battery_percent": 25,
+  "restore_payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+  "restore_payload_name": "cxu-d2a17942e9e0c532.bin",
+  "source_sha256": {
+    "firmware-research/fota_flag_baseline_recovery.py": "b9501fe3024db833379c983b0446144fa818198167ddf828b102db816d64b698",
+    "firmware-research/test_fota_flag_baseline_recovery.py": "be8bbea030b55a19f87c76c6dd05b3889aceab8c3d5725baac6797c782b4d3c1"
+  },
+  "private_proof_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/recovery-plan.json": "00b1ff04f28fc3a6d7b97f3dc6212b365d39d11754e848e4ea3c6af67145d5f5",
+    "F:/repos/RoboMower/firmware-research/private/fota-flag-snapshot-20261114/baseline-recovery-20261114/host-checks.txt": "33d82c6c7dc0c9b9690b20d51a2b27f9350dd144dd378fbd88e3b1ad39d52755"
+  },
+  "limits": "No new host mutation has run. Original diagnostic startup stays unaccepted. SPI header and actual reset cause are unknown; cold-power-loss recovery is unqualified."
+}

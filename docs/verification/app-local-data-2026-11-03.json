@@ -1,0 +1,39 @@
+{
+  "local_date": "2026-11-03",
+  "status": "LOCAL_DATA_AND_REFERENCE_BACKUPS_VERIFIED",
+  "scope": "PC-local data operations and actual owner downloads; no owner maintenance entry or mower state modified",
+  "verification": {
+    "backend_tests": 47,
+    "existing_cloud_client_tests": 9,
+    "frontend_contract_tests": 8,
+    "focused_browser_scenarios": 6,
+    "production_build": "passed",
+    "lint": "passed",
+    "actual_download": {
+      "archive_files": 6,
+      "manifest_hashes_matched": 5,
+      "map_objects": 117,
+      "cloud_observations": 0,
+      "complete_history_count_matches": true,
+      "unexpected_command_attempts": 0,
+      "mobile_overflow": false,
+      "page_errors": []
+    }
+  },
+  "feature_catalogue": {
+    "total": 98,
+    "stages": {
+      "ready": 29,
+      "planned": 38,
+      "research": 31
+    },
+    "available_means": "implemented; each actual-write/native qualification remains separate"
+  },
+  "limits": [
+    "Reference backup is not a mower restore or firmware package.",
+    "Maintenance due dates are local-panel reminders, not OS notifications.",
+    "No native map marker registration, automatic fault recovery or firmware change.",
+    "Owner physical execution of cloud commands/settings remains unrun.",
+    "Phone network access, advanced local settings, terrain/incident/cutting layers and firmware controls remain planned or research."
+  ]
+}

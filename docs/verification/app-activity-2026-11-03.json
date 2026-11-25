@@ -1,0 +1,96 @@
+{
+  "local_date": "2026-11-03",
+  "status": "ACTIVITY_PREFERENCES_AND_OBSERVED_JOBS_IMPLEMENTED",
+  "scope": "PC-local preferences, observed transitions, inbox, optional desktop notifications and observed mowing windows; no recovery or motion changes.",
+  "checks": {
+    "backend_tests": 73,
+    "frontend_contract_tests": 11,
+    "synthetic_browser_suites": 8,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "owner_browser": {
+      "scope": "actual owner account; read-only UI checks",
+      "cloudReconnected": true,
+      "preferencesDisplayed": true,
+      "preferencesUnchanged": true,
+      "activityEvents": 1,
+      "initialKind": "baseline",
+      "baselineGeneratedNoAlert": true,
+      "jobHistoryDisplayed": true,
+      "commandAttempts": 0,
+      "commandCountUnchanged": true,
+      "desktopNotificationsEnabled": false,
+      "pageErrors": [],
+      "phoneOverflow": false
+    },
+    "notifications": "Synthetic Notification API only; no real OS notification sent",
+    "backup": "Hash, credential exclusion and original-workspace binding tested",
+    "owner_restart_and_backup": {
+      "actualAccountReconnected": true,
+      "baselineCountAfterRestart": 1,
+      "actualEventCount": 2,
+      "commandCount": 0,
+      "desktopNotificationsDefaultOff": true,
+      "ownerBackupAllHashesMatch": true,
+      "ownerBackupIncludesNewAppData": true,
+      "backupBytes": 19707
+    }
+  },
+  "regressions": {
+    "area_switch": "Failed with one combined job; fixed and passed with separate area windows.",
+    "backup_contents": "Failed when new persistent app data were absent; fixed and hash-checked.",
+    "backup_source": "Failed under simulated workspace change; fixed to retain original source/mower.",
+    "satellite_offline": "Failed when an offline report did not reset search duration; fixed and passed."
+  },
+  "limits": [
+    "Events require successful explicit reads or opt-in recording; no new automatic cloud/radio polling was enabled.",
+    "First observation is a baseline, not a job start or alert.",
+    "Observation gaps over 180 seconds break continuous windows. Job history is not exact runtime or verified cutting.",
+    "Satellite search alert needs more than 600 seconds of online, observed search status without a gap over 180 seconds; no physical outage onset/location inferred.",
+    "View/export includes latest 200 events/commands; jobs use latest 2000 events and flag truncation.",
+    "Desktop delivery defaults off, needs explicit browser permission and the app open; delivery is best effort and real OS/Android delivery remains unrun.",
+    "English UI; listed display timezones only. Native mower clock fields retain their original meaning.",
+    "Fault clear and automatic/app recovery requirements remain unchanged."
+  ],
+  "evidence": {
+    "red_logs": "app/private/feature-work-20261103/ (ignored)",
+    "owner_screenshots": "app/test-results/owner-preferences-20261103.png and owner-event-history-20261103.png (ignored)",
+    "public_tests": [
+      "app/server/test_activity.py",
+      "app/server/test_preferences.py",
+      "app/server/test_activity_service.py",
+      "app/server/test_local_data.py",
+      "app/tests/display.test.ts",
+      "app/scripts/activity-browser-smoke.js"
+    ]
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "8360e0e33bf886fd017fc539214a97a2f7989ed2753659d224870e5a6303a279",
+    "app/package.json": "16bf6c7e404bbd76b776f4fafb43f59c2c7fa777e6132d57062afdfdf8aef10f",
+    "app/scripts/activity-browser-smoke.js": "9427a007d7726711ba05329a63fc5a9bf40330cf31c104b1cd60e5dd0e4134a4",
+    "app/scripts/feature-docs.py": "8b98a20d478db96aa63eb3d85063fa7407545f5663a477172e78870ecb340a18",
+    "app/server/activity.py": "0561e4bc01972b9c905e47e1e0d4dbbfee80c157842746e63ff66d34959b6476",
+    "app/server/local_data.py": "0c2610ce9e835c523c695dbed4ae1f20edc60da57751f440da6e588782be26c4",
+    "app/server/main.py": "00cbfcb5a90252c96193c4a5bcb830adc6287733f0fc8badc7deea7deda6b242",
+    "app/server/preferences.py": "485ceb1089428b9c314a0390bf968ff1f999261e6e3ab1aaf7113ba92d8de1fd",
+    "app/server/service.py": "8f57e584fe8482dfd52de37cd94fde37ee31652602b4ee4d2ac8af524e036f2d",
+    "app/server/store.py": "92de714ef0268a63a577f5ce7483ab8694bd73fd902edebaaebc038a31a660af",
+    "app/server/test_activity.py": "d38e293d390dad159e4ef8a681cbc3f2f77c788da4432254aaf26183f037b462",
+    "app/server/test_activity_service.py": "93e6275cd22c9ce17a2968c5eedb2cf63a3ebd2e06e52575d5e4c541489b384a",
+    "app/server/test_local_data.py": "4935be2a1b382cf994dd353c349656936c0c9c5b5a938f7bdc20b77a9a0a2986",
+    "app/server/test_preferences.py": "eab0af24d30471820446dfe0d2d487e30e0dcd5de3a8a78f88019da76e29c12c",
+    "app/src/Activity.tsx": "f396afe3491e0fd143cc9c91dc1a41b8a2840c1483d24058f1faba9c7e442fd5",
+    "app/src/CloudDetails.tsx": "ed4e43b43bdd0e402a764488cc0fa97a124b86bf96793e9ef0021ab072de2753",
+    "app/src/CommandPanel.tsx": "4138b3c53e166efc2e5faff57e01a4c3dd6d17e2dd5db6c80e128ef56a263d6c",
+    "app/src/ConnectionsView.tsx": "de3c4d99a1db8038df69dc3a50a156b34c0a8efc38db9c8d5d9d3b09238caf79",
+    "app/src/MapLocations.tsx": "f07ad833541aeb957b10b1a7024cf8e73beec0e1ef376a2931b9d5a1e70bf297",
+    "app/src/MowerStatistics.tsx": "da32f8121a64e5b89f7e3d61a527eadf3aafa8b7618cfdf6dddc2f445029ed6b",
+    "app/src/Preferences.tsx": "0b2a3c234ecda0b9bd6012f0330f426b85066f934cd40e56e00736e51cf3b4ad",
+    "app/src/RoboApp.tsx": "1886bb439a757a429e4a57b9cee3183010c619f5755dca66d7093013f277d4f7",
+    "app/src/SiteMapView.tsx": "aee10f5ace26ebe362adb08ce591bf5f1b56cc297528783b6d724b0141ab6c28",
+    "app/src/activity.css": "d394fe0a78ea72f18a00b9094e3be2ed4f5a53bba275f01827ae967516ce7557",
+    "app/src/display.ts": "300aefe86636477a0facdf8b0a5bffd8c12fcabb036e72491a87c2a126c756ec",
+    "app/src/preferenceContext.ts": "07468d36deccd479e255426e2c1223c77f7cd0fb06e7634a35744c8aab447e79",
+    "app/tests/display.test.ts": "482f3e7561b3ae015cf4b56d4d5248e7231b8acee365de19234588c4232d0f6a"
+  }
+}

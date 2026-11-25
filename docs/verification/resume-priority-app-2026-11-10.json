@@ -1,0 +1,47 @@
+{
+  "status": "RESUME_PRIORITY_PREVIEW_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T13:44:05.853041+00:00",
+  "source_sha256": {
+    "app/src/resumePriority.ts": "f18277ecc59faf91357c4f1895a38866ac090882cf8bd1993da4a37e36041090",
+    "app/src/workAreaGeometry.ts": "3a1bb274f0b9d91f4430864d7ac243a55c53da46ea0afb9ac8946ce5fd13ddb0",
+    "app/src/resumePriorityWorker.ts": "73afb73df74235ae1c73b4fb01773d362b4c9c49c6a55c7d8df094edadc75ef5",
+    "app/src/ResumePriorityPanel.tsx": "3902afa70e09d076af0dfe70631b8478a921e5220a45467ca9dc97bd3fbe1d19",
+    "app/src/SiteMapView.tsx": "6a7eeb32070dfb1711da16e94bf5638829c2ad538c5168902859c71a64c1933a",
+    "app/tests/resumePriority.test.ts": "94af389f377c9c76d911dacb6db13a347d34c93817538544c47e3d45fac39e8f"
+  },
+  "checks": {
+    "focused_red_missing_module": true,
+    "preview_geometry_tests_passed": 4,
+    "frontend_tests_passed": 25,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "dense_synthetic_calculation": {
+    "work_area_m2": 6400,
+    "recorded_squares": 2560000,
+    "older_m2": 3200,
+    "recent_m2": 3200,
+    "unknown_m2": 0,
+    "older_targets": 800,
+    "node_calculation_elapsed_ms": 917
+  },
+  "browser_loopback_fixture": {
+    "real_api_and_production_worker": true,
+    "ranked_dated_cuts_and_separate_unknown_layer": true,
+    "recent_cut_window_change_recomputed_plan": true,
+    "recent_cuts_and_stay_out_areas_excluded": true,
+    "same_origin_edit_preserved_overlap_and_excluded_removed_ground": true,
+    "new_ground_shown_as_unknown": true,
+    "refresh_and_edit_invalidated_preview": true,
+    "focus_target_and_390_px_layout_passed": true,
+    "last_cut_pixel_regression_passed": true,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "physical_cut_calibration_verified": false,
+    "continuous_cutting_trace_qualified": false,
+    "onboard_planner_integration_verified": false
+  }
+}

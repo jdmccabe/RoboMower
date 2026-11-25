@@ -1,0 +1,78 @@
+{
+  "date_utc": "2026-11-13T03:19:33.042817+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "6f913996ae3507bee5725dfabdfa46f50aaef199",
+  "status": "SERVICE_ONLY_CONNECTION_TRANSACTION_FAKE_PEER_CHECKED_LIVE_DRIVER_UNRUN",
+  "mower_contacted": false,
+  "listener_started": false,
+  "firmware_installed": false,
+  "owner_database_opened": false,
+  "scope": "Callable transaction primitive; fake framed peer and observer. No standalone live launcher, native lease integration, network observer or installed candidate was exercised.",
+  "candidate_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+  "candidate_preparation_proof": {
+    "path": "docs/verification/stock-wifi-service-preparation-2026-11-12.json",
+    "sha256": "2ade1b751354415f58351f150c5f7c1281d7a269b76cdc2535634231ee1914e3"
+  },
+  "source_sha256": {
+    "firmware-research/stock_wifi_service_connection.py": "87f341856e7bcea05409d55241f7e2b42421b1ada23d6014f100f7f3b88de463",
+    "firmware-research/test_stock_wifi_service_connection.py": "29d690d041212aceed0298dd59faab7b8d2e4b7973c3c2d71d11de1a99b8bfd6",
+    "firmware-research/prepare_stock_wifi_service.py": "8b7272bd05d816d9d85cc68334037b8b78259a8eba373477f7c570d9fbe31031",
+    "firmware-research/capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "firmware-research/firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "firmware-research/ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "firmware-research/ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "firmware-research/wifi_transport_capture.py": "72700c6066ea5aa48707da7d9fa187b1e05c69bb6124bf79a552a5348bdf91ee",
+    "firmware-research/wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+    "firmware-research/prepare_wireless_verifier.py": "d1bfc9f84ddd2e788c3223423234fafc462df3e74da0ef226ee56991426fc283",
+    "firmware-research/prepare_collector_diagnostics.py": "d9146ab9ca4fdf94c2585bbcad16830367b812a0904ef5c8a30b66637b1e2b33",
+    "firmware-research/440iq_private_lan_tls.S": "e4f93ff0788bf8238fc45bcc3aac729ecd35102dbfc211a1c58c5066736b98ad"
+  },
+  "verification": {
+    "tests": 8,
+    "log": "firmware-research/private/stock-wifi-service-20261113/service-connection-tests-final.txt",
+    "log_sha256": "a5da3f729b7cde4bd0897e265bbb8d1db61882741c5968c6fbe274ce92f728c3",
+    "fake_mower_client": true,
+    "socket_connect_restricted_to_loopback": true,
+    "full_before_after_fingerprints": 128,
+    "observer_deadline_seconds": {
+      "start": 10,
+      "result": 45,
+      "close": 5
+    }
+  },
+  "accepted_behavior": [
+    "Exact Main identity and candidate image before service authentication or redirect.",
+    "Typed stopped/power/error/driver/auto-apply/PIN/trust gates and inclusive25% floor.",
+    "No operator PIN helper; frame filter excludes files, installation, restart and motion.",
+    "One service challenge/response and at most one armed connection request.",
+    "No replay after lost redirect/check acknowledgement; mutation claims precede sends.",
+    "Native Main version observation required; endpoint ownership and exact restore readback.",
+    "Logout and128 final image fingerprints required for success.",
+    "Authentication trace redaction during the one login.",
+    "Timeout and cancellation restore the owned endpoint and logout when available.",
+    "Unrelated endpoint changes preserved and classified uncertain."
+  ],
+  "cancellation_regression": {
+    "red_log": "firmware-research/private/stock-wifi-service-20261113/connection-cancellation-red.txt",
+    "red_sha256": "9384e3b1a0d741ac38c63377c089f8b2e3e8286415dbe5583d60e2bb480c90cf",
+    "before_source": "firmware-research/private/stock-wifi-service-20261113/connection-before-cancellation.py",
+    "before_source_sha256": "fe86670decdd11422238f03dfd01dad72c5519994c521a90339530c269d2e14b",
+    "cause": "CancelledError bypassed the Exception handler, allowing finally to record success without a LAN result.",
+    "fix": "Capture the original base exception, perform cleanup once, mark cancellation explicitly and propagate it.",
+    "final_regression_passed": true
+  },
+  "connection_only_policy": [
+    "Known local HMI login is permitted with PIN-after-STOP off; no installer rule changed.",
+    "Final read-only fingerprints accept Idle connection0/2; any installer still needs a fresh disconnected preflight."
+  ],
+  "remaining": [
+    "Leased live driver, bounded real observer and fresh owner readiness.",
+    "Matched candidate signing/delivery/install and exact restoration through the qualified fixed kernel.",
+    "Actual Service-only Wi-Fi connection and cleanup on the owner mower.",
+    "Autonomous collection and authenticated data-only export beyond Bluetooth range."
+  ]
+}

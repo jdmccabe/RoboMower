@@ -1,0 +1,100 @@
+{
+  "status": "RECOVERY_POLICY_DRY_RUN_PC_VERIFIED",
+  "recorded_utc": "2026-11-10T16:21:58.971292+00:00",
+  "scope": "Read-only PC acknowledgement scenarios for selected current and saved cloud observations.",
+  "source_sha256": {
+    "app/feature-catalogue.json": "951436d8a4d62540e85e6040d620bd51801da4d7fa90ea7e2377b4449999c42b",
+    "app/package.json": "f414f6e51b80af195b9db5c61ec7930f2bd6ee72ba6112bf83fdfd1c018b7ecb",
+    "app/scripts/commands-browser-smoke.js": "27fd0e6420474afa3214e5a1c53db8023b8ff23e8321512c2f81c4b8bd28389d",
+    "app/scripts/recovery-dry-run-browser-smoke.js": "d2c8cf45ef0ce44e4a28a37116533134f7e518c1eed4f96ba34eabcb530ed6fe",
+    "app/server/commands.py": "d8d78b5cd7462f3066c7049d0b18e78608af175692c0f2677fdefa4cb6608ed1",
+    "app/server/service.py": "3487a7506bf3fa4bc44ff044554da6096338fd97a0cc726a847708f48f910545",
+    "app/src/RecoveryDryRun.tsx": "b44394c2087446d4c641452487e6f4587a5f5d1ff81c4b88422ff7bfbf373868",
+    "app/src/RoboApp.tsx": "44009d35b289e75ffed5d29605acc3e685faec78edf973622dffdb562dec17b5",
+    "app/src/recoveryPreview.ts": "1a87b818169c9b728d9cb6d7755d88343fe02c2b6a42fa1c28de0f420f35b73c",
+    "app/tests/recoveryPreview.test.ts": "87017830fef514ee976b515688a203f812b65dd57d54b25665188a9a456d7247"
+  },
+  "production_panel_sha256": "f23dd1bed5218fe94e46378ac982ab827e08843e23c8607473907a71fcc538cf",
+  "checks": {
+    "focused_test_failed_before_evaluator_existed": true,
+    "focused_recovery_tests_passed": 7,
+    "frontend_tests_passed": 75,
+    "existing_backend_command_tests_passed": 8,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 107
+  },
+  "modeled_policy": {
+    "status_max_age_seconds": 180,
+    "operator_check_codes": [
+      9,
+      12,
+      16,
+      17
+    ],
+    "assumptions": [
+      "cause inspected and cleared",
+      "STOP and interlocks inspected and clear"
+    ],
+    "earlier_attempts": "Accepted or uncertain acknowledgement requires a verified clearing report before a new occurrence passes.",
+    "historical_clock": "Evaluate at the saved PC receipt time with unknown prior attempts."
+  },
+  "saved_owner_archive_read_only": {
+    "saved_cloud_reports_checked": 1,
+    "states": {
+      "PAUSED": 1
+    },
+    "error_codes": {
+      "0": 1
+    },
+    "stopped_without_error": 0,
+    "confirmable_reports": 0,
+    "commands_checked": 2,
+    "confirm_error_attempts": 0
+  },
+  "saved_owner_report_replay": {
+    "state": "PAUSED",
+    "error_code": 0,
+    "decision": "saved_only",
+    "checks": {
+      "source": "pass",
+      "state": "blocked",
+      "cloud": "pending",
+      "cause": "pending",
+      "interlocks": "pending",
+      "attempts": "pending"
+    }
+  },
+  "isolated_edge_browser": {
+    "dry_run": {
+      "currentScenario": true,
+      "activeCauseBlocked": true,
+      "savedMowerFilter": true,
+      "savedStopReview": true,
+      "historicalAttemptsUnknown": true,
+      "commandEvidenceResetsScenario": true,
+      "acceptedOutcomeBlocked": true,
+      "savedReads": 1,
+      "apiWrites": 0,
+      "mobileOverflow": false
+    },
+    "command_regression": {
+      "scope": "synthetic browser; no mower commands",
+      "timedAreaStart": true,
+      "acceptanceSeparateFromExecution": true,
+      "readOnlyStatusVerification": true,
+      "mobilePause": true,
+      "errorBoundAcknowledgement": true,
+      "submittedExactly": 3,
+      "mobileOverflow": false
+    }
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "physical_clearance_or_recovery_verified": false,
+    "automatic_recovery_enabled": false
+  }
+}

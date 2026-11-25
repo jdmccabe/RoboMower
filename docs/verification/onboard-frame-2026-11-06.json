@@ -1,0 +1,22 @@
+{
+  "status": "EPOS_FRAME_MATCHING_VERIFIED_OFFLINE",
+  "scope": "Standalone ARM frame calculation and companion fixtures. One saved owner registration was checked offline. Native capture and map credit remain unqualified.",
+  "build_manifest_sha256": "40e0b47011445c96d67b095b7aad5dbcb4f1104a5ab131ad2fde8013728fcd5c",
+  "arm_blob_sha256": "f2798b9d2aa74f4766db0ef28e9d04660cf69249d55ad330e2f06c337301783f",
+  "arm_upload_report_sha256": "6b6cefa0e2d91d6d4653dfd11cdcdaa502213b9263904f8627938ce29b085a69",
+  "arm_ring_and_journal_report_sha256": "5dab709ada117bbb5806fefd9e2e170290c130e850f1373148eefe245d7b399b",
+  "arm_frame_cases": 9,
+  "saved_owner_registration_matches": true,
+  "fixture": {
+    "accepted_records": 3,
+    "current_origin_matches": 1,
+    "matches_after_edit_before_registration": 0,
+    "matches_after_registration_at_same_origin": 1,
+    "retained_records_after_edit": 3,
+    "unverified_origin_ignored": true,
+    "mismatched_serial_and_version_ignored": true
+  },
+  "backend_tests": 142,
+  "frontend_tests": 17,
+  "frontend_build_and_lint": true
+}

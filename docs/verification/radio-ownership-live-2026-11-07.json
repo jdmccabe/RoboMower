@@ -1,0 +1,54 @@
+{
+  "status": "RADIO_OWNERSHIP_CAPTURE_AND_EXACT_RESTORE_VERIFIED_WITHOUT_MANUAL_STOP_OR_WAKE",
+  "local_date": "2026-11-07",
+  "timezone": "America/Chicago",
+  "recorded_utc": "2026-11-08T02:33:44.412758+00:00",
+  "preparation_commit": "24ad52f",
+  "plan_sha256": "7cd0cfdaa8b578c5bcc7beca48593c87a8d7de0404e10122019d7ef3b0bb2592",
+  "readiness": {
+    "receipt_sha256": "f065a60b43baf9259a839a77613be56b405687b05ebcee24361b705dca6fbf7d",
+    "connection": "Uncached Bluetooth and native SystemPower.KeepAlive",
+    "initial_native_state": 2,
+    "initial_battery_percent": 28,
+    "new_manual_stop_or_wake_requested": false,
+    "operator_pin_requests": 0
+  },
+  "delivery": {
+    "receipt_sha256": "ef78dd959041cc8355967b93d6198affbae4c0c9e5c23543095ee922152afa18",
+    "files_read_back_and_closed": 4
+  },
+  "installations": {
+    "diagnostic": {
+      "receipt_sha256": "d3ec89f737710fe019134152ed30d8948c36af17fc64342a3b0e9c261b3feb2c",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "30ed0f648513716f743e6a5cc3bbc83c237fddf199ba1e03a9b0cf4dc8024b3c",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 26,
+      "native_stopped_state_at_postboot_check": 2
+    },
+    "restore": {
+      "receipt_sha256": "0b5fe424fc6003ee1408ffdae54c6d8e6fb820992f3d4e77c7664c3c5e091702",
+      "before_sha256": "30ed0f648513716f743e6a5cc3bbc83c237fddf199ba1e03a9b0cf4dc8024b3c",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 25,
+      "native_stopped_state_at_postboot_check": 2
+    }
+  },
+  "ownership": {
+    "receipt_sha256": "4e0e6a2231b13028f86ddde020a1bcc60875aa4b4194bfbb0cc9044ce32cbd03",
+    "live_snapshots": 2,
+    "shared_linkmanager_wifible_uart_polling_and_default_queue": true,
+    "uart4_stock_port_ready_both_times": true,
+    "stock_baud": 460800
+  },
+  "scope": "Live, case-closed task ownership snapshot and exact Main restore. The radio ROM exchange is a separate test."
+}

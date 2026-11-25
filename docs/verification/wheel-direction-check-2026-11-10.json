@@ -1,0 +1,162 @@
+{
+  "status": "SAVED_WHEEL_DIRECTION_CHECK_PC_VERIFIED",
+  "scope": "Review travel and turn signs against saved pose brackets and compare four sign choices over non-overlapping windows.",
+  "parent_commit": "461b01b",
+  "checks": {
+    "prechange_wheel_direction_module_absent": true,
+    "prechange_browser_wheel_review_absent": true,
+    "focused_wheel_and_replay_tests_passed": 11,
+    "frontend_tests_passed": 93,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "backend_tree_matches_parent": true,
+    "backend_tests_passed_at_parent": 202,
+    "backend_tests_rerun": false,
+    "heading_wrap_and_projection_uncertainty_checked": true,
+    "overlapping_windows_excluded_from_all_convention_counts": true,
+    "one_window_and_archive_views_use_saved_data_only": true
+  },
+  "browser_fixture": {
+    "compared_windows": 2,
+    "as_reported": {
+      "travel": {
+        "agrees": 2,
+        "conflicts": 0,
+        "unclear": 0
+      },
+      "turn": {
+        "agrees": 1,
+        "conflicts": 0,
+        "unclear": 1
+      }
+    },
+    "both_inverted": {
+      "travel": {
+        "agrees": 0,
+        "conflicts": 2,
+        "unclear": 0
+      },
+      "turn": {
+        "agrees": 0,
+        "conflicts": 1,
+        "unclear": 1
+      }
+    }
+  },
+  "isolated_browser": {
+    "widths": [
+      1440,
+      390
+    ],
+    "wheel_review_and_replay": {
+      "scope": "synthetic native sensor captures and terrain references",
+      "explicitRead": true,
+      "targetAndMapBound": true,
+      "zeroRPMRetained": true,
+      "noFalseCuttingOrTerrainCredit": true,
+      "onlyQualifiedObservationPoints": true,
+      "cacheReadNoRadio": true,
+      "failedReadRetainsSamples": true,
+      "noAutomaticRetry": true,
+      "exportMowerBound": true,
+      "bearingZeroSaved": true,
+      "eastAndNorthArrowsVerified": true,
+      "staleRegistrationHidesTerrain": true,
+      "originChangeKeepsMagnitudeOnly": true,
+      "savedReplayRequiresCalibration": true,
+      "savedAnchorAndTimingPreserved": true,
+      "endingPoseSeparate": true,
+      "calibrationAndRegistrationInvalidateSavedReplay": true,
+      "savedReplayPhoneFits": true,
+      "simulatedReplayStillWorks": true,
+      "replayReads": 3,
+      "wheelDirectionTravelTurnAndUnclear": true,
+      "fourWheelSignChoicesCompared": true,
+      "wheelReviewUsesCachedWindows": true,
+      "wheelReviewPhoneColumnsFit": true,
+      "staleRegistrationHidesWheelReview": true,
+      "calibrations": 1,
+      "positionReads": 1,
+      "mowerCommands": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "fault_and_detour_regression": {
+      "scope": "synthetic archived fault reports and observed episodes",
+      "densityCells": true,
+      "mowerClockDateFilter": true,
+      "categoryFilter": true,
+      "unlocatedNotPlotted": true,
+      "individualGPS": true,
+      "registrationGate": true,
+      "oneExplicitMessageRefresh": true,
+      "baseMapUnchanged": true,
+      "mixedSearchAndReportDetour": true,
+      "reportFiltersInvalidateRoute": true,
+      "staleRegistrationBlocksReports": true,
+      "searchOnlyStillWorks": true,
+      "automaticCacheReadAfterRegistration": true,
+      "featureCatalogueEntry": true,
+      "episodeCounts": true,
+      "episodeCategoryAndDateFilters": true,
+      "unlocatedEpisodeRetained": true,
+      "episodeRegistrationGate": true,
+      "episodeTimeline": true,
+      "episodeAvoidanceOptIn": true,
+      "episodeDetourUsesOwnGridAndCount": true,
+      "episodeSelectionAndReadInvalidateDetour": true,
+      "staleEpisodeRegistrationBlocksComparison": true,
+      "phoneEpisodeCountsFit": true,
+      "episodeTravelCountedOnce": true,
+      "episodeTravelUsesCurrentDates": true,
+      "unsampledEpisodeTravelExplicit": true,
+      "staleRegistrationHidesEpisodeTravel": true,
+      "episodeTravelLimitWithheld": true,
+      "invalidDatesKeepTravelPanelOpen": true,
+      "phoneEpisodeTravelFits": true,
+      "directionalSlopeEstimatesForBothRoutes": true,
+      "unknownDirectionalDistanceSeparate": true,
+      "terrainRefreshAndRegistrationClearDirection": true,
+      "phoneDirectionalSlopeColumnsFit": true,
+      "mowerCommands": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "phone_tables_visually_checked": true
+  },
+  "saved_owner_archive_read_only": {
+    "saved_native_captures": 0,
+    "saved_terrain_calibrations": 0,
+    "command_submissions_in_progress": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "field_wheel_polarity_verified": false,
+    "physical_turn_response_verified": false,
+    "model_fit_or_vehicle_settings_changed": false
+  },
+  "recorded_utc": "2026-11-10T19:04:42.791846+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "1420d1a5cfd44950a155db5db6b2ed7d41f3ddecb1afdc08c5c7acb2d0393e25",
+    "app/package.json": "bfed050319906a6e624656d5748a1bdd468ee9773e28b690b8d2886b1763c077",
+    "app/scripts/native-sensors-browser-smoke.js": "b4142318199b0662b63f2f3b394cc31ab048f89c9cdfbe64b5cef88bc50e508b",
+    "app/src/DeadReckoningPanel.tsx": "440a9c2ee237cec58ccc5bbacbc08dae8405a6fac9b7211afd3131eeae8ceade",
+    "app/src/deadReckoningReplay.ts": "fa11a842819d11d647529c1e1e65684ae8ab1eaefa6a6984efce2b3d71db031e",
+    "app/src/site-map.css": "86048d77c62be5f354dd77c4d13f132e3221d1c3bb06c1fe75699f4886fcd170",
+    "app/src/wheelDirectionCheck.ts": "2c221392c504b4ade46584ddb35116f19da599e7f92e016b955dd17a3ac1db12",
+    "app/tests/wheelDirectionCheck.test.ts": "323cf7d648b6f938bedadf7ef80f60dee3186e7c040e7bf961e07fb9f1f4a8ba",
+    "docs/440IQ_APP_FEATURES.md": "ddd2acb17cb69f63d03aa835c04ffdb3b4fe3205fbdc1894d0e9d709f38fee18",
+    "docs/440IQ_FEATURE_ROADMAP.md": "a27bb93d4440de03ec9394159a1c27d367ba8458b83551fa8ed8535a3b918ee9",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "d120466309edb284fb59224d725da6105b503ecb136ed8850fe8bd41d1da62a3"
+  },
+  "isolated_build_asset_sha256": {
+    "index-CqE37N0X.js": "31824a5e10642bc0690f3f8fdb7e36f75266738239524ba035c32c6d40a06638",
+    "index-DXOEOE4F.css": "e4c7aed82fd3c074cc7a1e1fa5cfc2cdd446224eb58b737014ba863e00d49dee",
+    "DeadReckoningPanel-C6aBZy7e.js": "869ffa33864ed8ac05656439b77d78b76fb3c4b8c0b10b968c0910e8f3ded342",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8"
+  }
+}

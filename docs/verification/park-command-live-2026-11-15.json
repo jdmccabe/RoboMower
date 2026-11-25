@@ -1,0 +1,145 @@
+{
+  "status": "CLOUD_PARK_ACCEPTED_NATIVE_STOP_BLOCKS_WHEELS_ARRIVAL_NOT_VERIFIED",
+  "local_date": "2026-11-15",
+  "mower_contacted": true,
+  "command": "ParkUntilFurtherNotice",
+  "command_transmissions": 1,
+  "http_status": 202,
+  "cloud_reports": [
+    {
+      "observed_at": "2026-11-16T01:13:21.997684+00:00",
+      "elapsed_seconds": 2.5,
+      "source_timestamp": 1794791601361,
+      "connected": true,
+      "state": "IN_OPERATION",
+      "activity": "NOT_APPLICABLE",
+      "mode": "HOME",
+      "error_code": 0,
+      "battery_percent": 27
+    },
+    {
+      "observed_at": "2026-11-16T01:13:39.915131+00:00",
+      "elapsed_seconds": 20.5,
+      "source_timestamp": 1794791609970,
+      "connected": true,
+      "state": "STOPPED",
+      "activity": "NOT_APPLICABLE",
+      "mode": "HOME",
+      "error_code": 0,
+      "battery_percent": 27
+    },
+    {
+      "observed_at": "2026-11-16T01:13:55.731992+00:00",
+      "elapsed_seconds": 36.3,
+      "source_timestamp": 1794791609970,
+      "connected": true,
+      "state": "STOPPED",
+      "activity": "NOT_APPLICABLE",
+      "mode": "HOME",
+      "error_code": 0,
+      "battery_percent": 27
+    },
+    {
+      "observed_at": "2026-11-16T01:14:11.703711+00:00",
+      "elapsed_seconds": 52.3,
+      "source_timestamp": 1794791609970,
+      "connected": true,
+      "state": "STOPPED",
+      "activity": "NOT_APPLICABLE",
+      "mode": "HOME",
+      "error_code": 0,
+      "battery_percent": 27
+    }
+  ],
+  "native_getters": 26,
+  "native_identity_version": "40.16_Main-App-P21NA_112.3",
+  "native_state": {
+    "MowerApp.GetMode": {
+      "modeOfOperation": 2
+    },
+    "MowerApp.GetState": {
+      "mowerState": 2
+    },
+    "MowerApp.GetActivity": {
+      "mowerActivity": 0
+    },
+    "MowerApp.GetError": {
+      "errorCode": 0
+    },
+    "Driver.GetDriverOwner": {
+      "owner": 0
+    },
+    "Planner.GetRestrictionReason": {
+      "restrictionReason": 0
+    },
+    "Hmi.GetInternalState": {
+      "internalState": 5
+    },
+    "Hmi.GetActiveView": {
+      "activeView": 551
+    },
+    "StopButton.IsActivated": {
+      "isActivated": true
+    },
+    "StopButton.IsDeactivationBlocked": {
+      "isDeactivationBlocked": true
+    },
+    "SafetySupervisor.GetSafeGates": {
+      "wheelsOkToStart": false,
+      "bladeOkToStart": false,
+      "heightOkToStart": false,
+      "chargerOkToCharge": true
+    },
+    "SafetySupervisor.GetWheelGateStatus": {
+      "pinCodeNeeded": false,
+      "stopButtonActive": true,
+      "onOffSwitchInactive": false,
+      "memoryFailure": false,
+      "powerModeLedFailure": false,
+      "twoSeparateActionsNeeded": false,
+      "noLoopSignal": false,
+      "outsideBoundary": false,
+      "tiltSensorFailure": false,
+      "upsideDown": false,
+      "isCharging": false,
+      "collisionSensorFailure": false,
+      "isSpeedAboveLimit": false,
+      "childFootWheelBlocked": false
+    },
+    "SafetySupervisor.GetWheelTwoSeparateActionsStatus": {
+      "active": false,
+      "lift10s": false,
+      "upsideDown": false
+    },
+    "SafetySupervisor.GetBladeTwoSeparateActionsStatus": {
+      "active": false,
+      "lift10s": false,
+      "tilt10s": false,
+      "collision10s": false,
+      "upsideDown": false
+    },
+    "TheftProtection.GetStopProtectionEnabled": {
+      "StopProtectionEnabled": false
+    },
+    "Battery.GetBatteryLevel": {
+      "batteryLevel": 21
+    }
+  },
+  "physical_stop_input_read": false,
+  "firmware_actions": 0,
+  "pin_requests": 0,
+  "fault_clear_requests": 0,
+  "latch_reset_requests": 0,
+  "safety_override_requests": 0,
+  "companion_service_started": false,
+  "charging_verified": false,
+  "private_witness_sha256": {
+    "connect/private/diagnostics/park-return-20261116T011306755005Z/result.json": "2f06bb550bd665f7fa57ce41fced961742f1a4f055436e0030fee542f8a97d44",
+    "connect/private/diagnostics/park-return-20261116T011306755005Z/command-attempt.json": "14913060927f84dc6123152407dd350832441df047b231e69e9bb7f4b9e858b3",
+    "connect/private/diagnostics/park-return-20261116T011306755005Z/native-start-requirements.json": "818d480cd80010fe123cacf3bbce8888dc855ccbbc07bc9d5536d9eb7045cf27"
+  },
+  "reader_sha256": "134f26b35e96851e31da74f0f22abf9cbe564f89cad1aa8d2b9a143959090a77",
+  "schema_sha256": "169ce00d92ee8838ee1a5370460102c41723808f2046846e245e711f7d8625f4",
+  "limits": "The command selected Home mode but did not produce a going-home or charging report. Native wheel gate currently names the active software STOP. The physical STOP input was not measured; stale latch and original intermittent unrecoverable Start bug are not established.",
+  "next_action": "Owner local unlock and normal STOP release for the Home/Park action, or manual charging. Keep chassis sealed and Pico disconnected. No automatic second Park command."
+}

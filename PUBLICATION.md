@@ -1,0 +1,30 @@
+# Public source snapshot
+
+Published from the local research checkout on November 25, 2026.
+
+Included: original companion-app source, cloud toolkit, original research tools,
+tests, protocol notes and compact verification summaries. Firmware images,
+downloaded vendor applications, decompiled vendor inputs, signing keys,
+credentials, mower maps/logs, hardware photos, local runtimes and the private
+Git history are excluded. The only binary assets are the two app icons.
+
+Device serial, Bluetooth/Wi-Fi addresses, account-specific mower/device IDs,
+temporary hotspot details and local usernames were replaced with examples.
+The obsolete vendor authentication-key loader is disabled. No local mower
+firmware, recovery source or private evidence was changed by this export.
+
+Historical verification records describe tests on the private original bytes.
+They do not qualify this redacted snapshot for installation or prove another
+mower will work. Several firmware/ARM tests require undistributed inputs.
+Fresh-clone cloud/app checks are recorded separately below.
+
+Future publication must repeat the tracked-file/privacy review and update this
+sanitized repository. Do not push the private checkout's historical branches.
+
+## Snapshot verification
+
+The production frontend build passed using the installed local dependencies.
+All staged files passed a byte-level privacy/artifact audit; Python source and
+JSON data parsed successfully (the TypeScript build checked its JSONC configs).
+The backend fixture suite is still running; no new hardware qualification is
+claimed for this redacted source snapshot.

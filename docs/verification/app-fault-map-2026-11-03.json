@@ -1,0 +1,105 @@
+{
+  "local_date": "2026-11-03",
+  "status": "ARCHIVED_FAULT_REPORT_MAP_VERIFIED",
+  "scope": "Manufacturer message archive and registered GPS report-density map; no inferred physical impacts, outage duration or route changes.",
+  "checks": {
+    "backend_suite": 100,
+    "frontend_contracts": 17,
+    "synthetic_browser_suites": 13,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "feature_document": "99 entries; catalogue matches generated document",
+    "owner_cache_api": {
+      "scope": "actual cached owner map and message archive; no fresh mower message read",
+      "archivedMessages": 50,
+      "classifiedReports": 10,
+      "positionReports": 10,
+      "allClassifiedLocated": true,
+      "registeredFrame": "ready",
+      "mapObjects": 117,
+      "points": 990,
+      "originalMapAndHistoryUnchanged": true,
+      "recorderOff": true,
+      "mowerCommands": 0,
+      "referenceBackupArchive": true,
+      "diagnosticRawMessageClocksPreserved": true,
+      "messageTimeUnitInference": "seconds; current vendor schema example agrees, prose says ms"
+    },
+    "owner_browser": {
+      "map_objects": 117,
+      "classified_GPS_points": 10,
+      "density_cells": 8,
+      "correct_2026_message_dates": true,
+      "all_50_raw_messages_replay": true,
+      "non_GET_API_requests": 0,
+      "recorder_off": true,
+      "command_ledger_unchanged": true,
+      "phone_overflow": false,
+      "page_errors": []
+    },
+    "backup_manifest": "all hashes verified, including archived-messages.json"
+  },
+  "regressions": {
+    "message_units_RED": "Seconds interpreted as milliseconds yielded 1970-01-21 instead of 2026-11-03 in message display and fault date filters. Three initial focused assertions failed; final shared helper contracts passed.",
+    "foreign_archive_RED": "An archive from a different mower initially supplied report counts. Source/selected-mower checks now discard it; regression passes.",
+    "fixture_correction": "A hand-calculated vendor-example expected time was corrected using Python UTC conversion. A diagnostic metadata assertion was updated to the new explicit field-unit description.",
+    "before_state_harness": "A GET to the nonexistent /api/commands failed before saving baseline. Corrected to the documented workspace.commands field; no mower command was sent."
+  },
+  "clock_evidence": {
+    "official_url": "https://docs.developer.husqvarnagroup.cloud/automower-connect-api/swagger.yml",
+    "download_sha256": "401ad1a3cefadadf934403d349388e3e0b5c7283e132eb5bbb9594ff0cf28043",
+    "observed_message_time_digits": 10,
+    "seconds_year": 2026,
+    "milliseconds_year": 1970,
+    "status_timestamp_digits": 13,
+    "message_unit_inference": "seconds or milliseconds only for modern 2000-2100 clocks; raw otherwise; no timezone conversion"
+  },
+  "limits": [
+    "At most 2000 archived messages in the map; full archive streamed separately.",
+    "Unique code plus raw mower-clock value is a report identity, not guaranteed unique physical-event identity.",
+    "Reported GPS lacks accuracy and fix timestamps; differing valid positions for one identity remain ambiguous.",
+    "Only exact selected-mower, serial, version and registered map frame may project GPS.",
+    "No radar avoidance, measured outage duration, slope, cutting footprint, exposure normalization or learned routing.",
+    "Owner original map/history/notes unchanged; no extra cloud message download, BLE request, control or firmware change.",
+    "Fresh cloud status is read by normal saved-account reconnection after the service restart; the observation recorder remains off."
+  ],
+  "evidence": {
+    "owner_reports": "app/private/feature-work-20261103/fault-owner-api.json (ignored)",
+    "owner_screenshots": "app/private/feature-work-20261103/fault-map-*.png (ignored)",
+    "tests": [
+      "app/server/test_fault_map.py",
+      "app/server/test_activity_service.py",
+      "app/tests/time.test.ts",
+      "app/tests/faultReports.test.ts",
+      "app/scripts/fault-map-browser-smoke.js"
+    ]
+  },
+  "source_sha256": {
+    "app/README.md": "c6213aa60f3b436d42d284ec71f5d2b15975c6ba351b512bb118f33405c345de",
+    "app/feature-catalogue.json": "e1670715bb0ac1f66282fc5d57456908bf5767375ff97c770da52d82564c629e",
+    "app/package.json": "d5ff60694ba7c0ce41a015dcdb24083dbe4c69b4170d46cb585b37a4ce2411f6",
+    "app/scripts/fault-map-browser-smoke.js": "61122a0e2c07d4884306c1163815bbc3a468041e8c26fc4d8298ff613c05cb9e",
+    "app/server/diagnostics.py": "4b0ebaff1e9fe8484f746e2b353470918b8b08df3db3f3a390acb124320df7a4",
+    "app/server/fault_map.py": "92d6969c143002087c8bc4696734d7a3108037c58432544430f71dd755e21b1c",
+    "app/server/history_privacy.py": "93431ce1f77cc9865eff644eccd4f4649dea690e74c5329fb5bbb534939757c2",
+    "app/server/main.py": "4e155a0a6b877403ad661a53280fc4bdd3253056879f62c00a658e0ba77ecd8e",
+    "app/server/message_archive.py": "d46213168810e8bb17592f3d4c017460482cae3906e39cbc824c85cfc2cdd231",
+    "app/server/service.py": "7cdd1e659c45c15a67c73eb180a4c23dc464aef5f8934bc21e56c06df8d1bdc8",
+    "app/server/store.py": "19a4a4181025ce1c3476149560ed422e7777340f16296fb83d7a8f5b1f8a360e",
+    "app/server/test_activity_service.py": "00da8e496c3ff7a4135deaeea9ae5f1456558e46155cb6d106bdfec7a3b5d67f",
+    "app/server/test_diagnostics.py": "4675878b0833d33777c01fa032051b0dda61da27969bb7ef2b01b2afcab5caad",
+    "app/server/test_fault_map.py": "5c2582108ee890dbb5dceed21c976b02358053a454977bfe18bcc3b4d3aad1d9",
+    "app/server/test_local_data.py": "88d427e2c9afb6f599f9a942602581bb7acf518c1b4638e35d8628980dd01bf1",
+    "app/src/CloudDetails.tsx": "41b355013dd3e9225b7c0a2eb0ee499d54fb06a803ffcd63b5fc35a96207d3bb",
+    "app/src/Diagnostics.tsx": "f34e1953661574206d438c834c6fd8d0a13382f8d977d8d39047b29ac3c3c6cb",
+    "app/src/FaultReportView.tsx": "b44feb39e137a09c3cc52a96573ce0961d20726d27cc6e7f71da08b314b6ecfc",
+    "app/src/RoboApp.tsx": "6b03bff0d67bc88015293cf6fc1cd33e3e350bde5ea2e5763c4a520ea9316723",
+    "app/src/SiteMapView.tsx": "70e9b1a519deaa8c095d895cf27e9774fc46615b7ec98ceb82a16f5c17a2b537",
+    "app/src/fault-reports.css": "109a2c981182fcd1e0393b43ccdcc3a4e12bb0722357f87cc043a5450216c294",
+    "app/src/faultReports.ts": "d9a9390375267e7b91923c11326a2062793d372dd0fd90a40e903e084bb2c22b",
+    "app/src/time.ts": "96ed17e8609c46c9d8df43ca78114b9075489cdd597cba60e06b9cc10e4ef131",
+    "app/src/useFaultReports.ts": "36dec4334fb17cdd464e5ed003e971b08db3c64c8987e33388b730b2eec76b8e",
+    "app/tests/faultReports.test.ts": "dfd34b72389f6caa55625266a3e5a9296912f8bfc45ebcbf984854827b73b076",
+    "app/tests/time.test.ts": "1fc213a2894076ba02fd13998d852ada330e05c0ab220d73a10071e793a23713"
+  }
+}

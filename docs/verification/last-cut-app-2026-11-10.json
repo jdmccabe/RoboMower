@@ -1,0 +1,45 @@
+{
+  "status": "LAST_CUT_HISTORY_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T13:31:21.163138+00:00",
+  "source_sha256": {
+    "app/server/cutting_coverage.py": "06640ff52242b727617ea41b6d0afc6fb51ad025baf278e494e30fa1fcd17f1a",
+    "app/server/test_cutting_coverage.py": "d722e238522dd10345f49fddd6746f514b69403562bf99c2dcbd7e411825b2bc",
+    "app/src/CuttingCoverage.tsx": "09330c046f3226a4ecc86331ac17cf25f3423b6a8ac661571902a3e693d85f5e",
+    "app/src/useNativeMapLayer.ts": "340bc5185bdef6d001e339ba9b8fd34881fd8de7355655b0245b8149e9aac553",
+    "app/server/test_native_telemetry_service.py": "334a6f9b0b4a7b4f5b0cdc2452ba5f33ea4e93422278f339a404b6c10700dde9"
+  },
+  "cell_size_mm": 250,
+  "subcell_size_mm": 50,
+  "checks": {
+    "full_subcell_containment_in_eroded_footprint": true,
+    "recalibration_preserves_earlier_measurements": true,
+    "latest_observation_survives_database_reopen": true,
+    "blade_off_bad_pose_and_unsampled_gaps_uncredited": true,
+    "same_origin_area_edit_retains_history": true,
+    "changed_origin_hides_earlier_frame": true,
+    "backend_tests_passed": 156,
+    "frontend_tests_passed": 21,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "browser_loopback_fixture": {
+    "real_api": true,
+    "pixel_checks_of_footprints_and_exclusions": true,
+    "removed_ground_hidden_after_edit": true,
+    "overlapping_ground_preserved": true,
+    "phone_reload_passed": true,
+    "terrain_browser_regression_passed": true,
+    "mower_commands": 0
+  },
+  "owner_pc_archive_at_check": {
+    "native_sensor_captures": 0,
+    "cutting_calibrations": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "physical_cut_calibration_verified": false,
+    "continuous_cutting_trace_qualified": false,
+    "onboard_planner_integration_verified": false
+  }
+}

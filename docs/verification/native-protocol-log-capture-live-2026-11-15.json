@@ -1,0 +1,93 @@
+{
+  "status": "BOUNDED_NATIVE_PROTOCOL_LOGS_CAPTURED_ENABLE_DISABLE_ACKNOWLEDGED",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before": 128,
+  "duration_seconds": 5,
+  "enable_acknowledged": true,
+  "disable_acknowledged": true,
+  "captured_frames": 5,
+  "captured_bytes": 234,
+  "decoded_log_events": 3,
+  "overflow": false,
+  "contains_expected_main_version": true,
+  "source_labels": [
+    "ImageDB.c",
+    "LCD.c",
+    "LogSinkRoboticsProt.c"
+  ],
+  "logging_level": 0,
+  "protocol_counters_after": {
+    "nIgnoredModuleNotEnabled": 713,
+    "nIgnoredTooLowLevel": 0,
+    "nIgnoredFormatFailed": 0,
+    "nIgnoredIncorrectSize": 0,
+    "nIgnoredBufferFull": 0,
+    "nOverwritten": 0,
+    "nSuccessful": 3,
+    "nSent": 3,
+    "logBufferUsed": 0,
+    "logBufferMaxUsed": 72
+  },
+  "rpc_count": 172,
+  "final_native_state": {
+    "mower_state": 2,
+    "error": 0,
+    "driver_owner": 0,
+    "power_mode": 1,
+    "battery_percent": 31,
+    "session_login": 0
+  },
+  "counter_clear_rpc_sent": false,
+  "level_change_rpc_sent": false,
+  "authentication": false,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "motion_requests": 0,
+  "offline_checks_before_live": 8,
+  "native_fixture_scope": "Archived enable/disable routing instructions with synthetic queue/link-format/printf helpers. Real counter getter/native memcpy checked separately. No full RTOS emulation.",
+  "routing_limits": "The native API temporarily assigns this positive-ID external protocol link and disables that route afterward. Previous external routing was not read/restored. Native internal route preservation is supported by the archived branch and synthetic fixture. No persistent logging-level setting changed.",
+  "source_sha256": {
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "test_capture_protocol_logging.py": "550c9bcd6c017c8d944ea910e5e2854db4afcaa96c2e261866437b03c21fb5ca",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/protocol-log-capture-20261115/capture-20261115T104602413286Z/result.json": "84960ba465a6ec8ce1f1fec073c6d592e29ba6a38c4c25a5da38e7d801831a3a",
+    "firmware-research/private/protocol-log-capture-20261115/capture-20261115T104602413286Z/received-frames.bin": "4364112eb0203615142fe18d640708d84c89a24885a7aab28850c9139c4f146b",
+    "firmware-research/private/protocol-log-capture-20261115/capture-20261115T104602413286Z/decoded-logs.json": "27f096df7f1227c8536cc7d232e1b7af169f813b581f0d7336905ed48120fe71",
+    "firmware-research/private/protocol-log-capture-20261115/plan.json": "c16d37c9cae57a78e452bd87256812fb5bbfe349d34d1ed118518d19804cfa1c",
+    "firmware-research/private/protocol-log-capture-20261115/checks-v1.txt": "4c83ac784eef5859fb6348c13f261790cbbf970d9743ca1f17a7698d4f394452"
+  },
+  "limits": "Short stationary native-protocol capture only. No startup/reboot or mowing-time capture was performed. It does not explain either old extra start or qualify continuous onboard logging/Wi-Fi upload. Raw messages remain private.",
+  "stock_archive_comparison": {
+    "hardware_contacted": false,
+    "original_image_sha256": "5f65b6dc6e3952d911c55f69ef4deac486330fe10622400ca70f72af3d375ea9",
+    "matching_native_windows": [
+      {
+        "begin": "0x80282f4",
+        "end_exclusive": "0x8028330",
+        "sha256": "98d5fbee90af6ffec3d064dd9ae0ced041ca1ef3bbf73ff1ed1db96cf89bf3a0"
+      },
+      {
+        "begin": "0x8055ac6",
+        "end_exclusive": "0x8055c28",
+        "sha256": "892164a63dc1025fc78d48625ce7007bf1666a2c80ab00ebf5f2c48041dd5192"
+      },
+      {
+        "begin": "0x81a88b4",
+        "end_exclusive": "0x81a892e",
+        "sha256": "78ed5dcf3464a5a89441643f5ec37e0ccc441676fc36cf41bdbc7fc657248a2c"
+      },
+      {
+        "begin": "0x8035850",
+        "end_exclusive": "0x8035880",
+        "sha256": "f65e8ebb1fc813dd387fe3763788576d380955bfe7ae4e999193da39bd2c6b9a"
+      }
+    ],
+    "inference": "Native logging API predates the custom changes; may support stock diagnostics without soldering.",
+    "stock_admission_qualified": false
+  }
+}

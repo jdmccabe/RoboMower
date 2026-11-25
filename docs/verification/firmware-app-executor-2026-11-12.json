@@ -1,0 +1,271 @@
+{
+  "date_utc": "2026-11-12T23:15:22.419801+00:00",
+  "parent_commit": "e9093dc4cccafb081905641d5bf356a1ecc50642",
+  "scope": "PC review/start/unstarted-cancel and child-owned execution of the existing cached fixed diagnostic/restore pair. App-driven physical execution unrun.",
+  "acceptance": {
+    "explicit_pc_review_required": true,
+    "fresh_cached_preflight_for_review": true,
+    "mode_and_before_after_images_fixed": true,
+    "setup_confirmations": [
+      "safe_space",
+      "pico_detached",
+      "keep_stopped"
+    ],
+    "phone_mutation_routes_denied": true,
+    "duplicate_start_launches_once": true,
+    "reservation_excludes_native_reads_during_handoff": true,
+    "child_holds_os_file_lease": true,
+    "worker_lease_transport": "stdin only; no argv, environment, disk handoff file or public API token",
+    "worker_phase_attempts": 1,
+    "staging_separate_from_restart": true,
+    "fresh_per_job_activation_and_retirement_claims": true,
+    "historical_claims_preserved": true,
+    "typed_state_checks": 13,
+    "minimum_battery_percent_inclusive": 25,
+    "complete_before_after_blocks": 128,
+    "exact_cached_signed_files": 2,
+    "operator_pin_requests": 0,
+    "service_login_level": 2,
+    "motion_commands": 0,
+    "failure_before_stage": "not_activated",
+    "failure_after_stage_claim": "uncertain; retains ownership",
+    "partial_restart_replayed": false,
+    "lost_logout_ack_replayed": false,
+    "complete_target_required_before_retirement": true,
+    "independent_result_validator_required": true,
+    "private_phase_failure_tracebacks": true,
+    "service_restart_resumes_jobs": false,
+    "kill_timeout_or_automatic_restore": false,
+    "cloud_io_lock_held_during_worker": false
+  },
+  "verification": {
+    "backend": {
+      "passed": 358,
+      "loopback_only": true,
+      "temporary_import_store": true,
+      "owner_database_sha256_unchanged": true,
+      "fixture_failures_at_all_eight_phases": true,
+      "prior_file_lease_process_exit_crash_tests_rerun_in_full_suite": true
+    },
+    "protocol": {
+      "passed": 10,
+      "transport": "simulated; no real BleakClient opened",
+      "complete_adapter_flow_independently_accepted": true,
+      "both_full_block_sets": 128,
+      "real_sealed_stage_and_restart_functions_exercised_with_fake_transport": true
+    },
+    "frontend": {
+      "passed": 129
+    },
+    "build": {
+      "passed": true,
+      "existing_large_chunk_warning": true
+    },
+    "lint": {
+      "passed": true
+    },
+    "feature_document": {
+      "passed": true,
+      "screens": 12,
+      "features": 108
+    },
+    "browser": [
+      {
+        "name": "firmware-executor",
+        "result": {
+          "scope": "Simulated job API and static production bundle; no mower",
+          "passiveOpen": true,
+          "explicitReview": true,
+          "threeSetupConfirmations": true,
+          "doubleClickStarts": 1,
+          "requestNotCompletion": true,
+          "unstartedCancel": true,
+          "staleReviewRejected": true,
+          "restoreReview": true,
+          "confirmationsReset": true,
+          "phoneCachedOnly": true,
+          "mobileOverflow": false,
+          "browserErrors": 0
+        }
+      },
+      {
+        "name": "firmware-jobs",
+        "result": {
+          "scope": "Simulated saved jobs; all page requests intercepted",
+          "emptyHistory": true,
+          "distinctOutcomes": true,
+          "uncertaintyVisible": true,
+          "phaseClaimNotExecution": true,
+          "pauseAvailabilityExplained": true,
+          "wrongMowerRejected": true,
+          "noExecutionControls": true,
+          "phoneCachedOnly": true,
+          "mobileOverflow": false,
+          "writeRequests": 0,
+          "cachedGets": 4,
+          "browserErrors": 0
+        }
+      },
+      {
+        "name": "firmware-preflight",
+        "result": {
+          "scope": "Backend-generated simulated report; all page requests intercepted",
+          "stateChecks": 13,
+          "baselineMatch": true,
+          "diagnosticMatch": true,
+          "unknownImageVisible": true,
+          "changedStateVisible": true,
+          "battery25Inclusive": true,
+          "battery24Blocked": true,
+          "localPackageHashesVisible": true,
+          "cachedOpen": true,
+          "failedReadRetainedSample": true,
+          "explicitChecks": 6,
+          "installationControls": 0,
+          "phoneCachedOnly": true,
+          "freshnessExpires": true,
+          "mobileOverflow": false,
+          "browserErrors": 0
+        }
+      },
+      {
+        "name": "commands",
+        "result": {
+          "scope": "synthetic browser; no mower commands",
+          "timedAreaStart": true,
+          "acceptanceSeparateFromExecution": true,
+          "readOnlyStatusVerification": true,
+          "parkTravelSeparateFromDock": true,
+          "parkRefreshShowsStop": true,
+          "parkLastFreshCheckRetained": true,
+          "legacyParkMatchNotTreatedAsArrival": true,
+          "parkSubmissions": 1,
+          "parkChecks": 3,
+          "mobilePause": true,
+          "errorBoundAcknowledgement": true,
+          "submittedExactly": 4,
+          "mobileOverflow": false
+        }
+      }
+    ],
+    "browser_final_run_after_build_completed": true,
+    "screenshots_visually_inspected": [
+      "app/private/test-workspaces/firmware-executor-20261112-desktop.png",
+      "app/private/test-workspaces/firmware-executor-20261112-small-pc.png"
+    ],
+    "offline_entrypoint_actual_local_package_and_historical_source_seals_verified": true,
+    "source_newline_reuse_basis": "Final source preserves existing per-file/mixed line endings. Changes after acceptance tests affect newline representation only; normalized source and Python AST equality were checked. No sealed legacy source changed. Build JavaScript/JSON semantics are unchanged.",
+    "log_sha256": {
+      "app/private/test-workspaces/firmware-executor-acceptance-full-20261112.txt": "23e51dbf2566309d9536407b11a66e58786ebe70f9645ed323f84df59d8764f7",
+      "app/private/test-workspaces/firmware-worker-protocol-host-20261112.txt": "e41bb17d42278ea62dbe51ffd15868a84d1c88bb416b8896839d57c0ce815979",
+      "app/private/test-workspaces/firmware-executor-frontend-20261112.txt": "2de820e3585a91eddfb5d1c277afd80136287a68153a85e2d75f796cc9e1f41b",
+      "app/private/test-workspaces/firmware-executor-build-lint-20261112.txt": "7bfe12d5be4fbe18e1b385f76b43b0f3c7e232efcadb1f45d01d840ac176b34e",
+      "app/private/test-workspaces/firmware-executor-browser-final-20261112.txt": "94f007e094e5b5e68a4909e5ccf478be7451a73ec76c7ac82cfe45a489de36b5"
+    },
+    "initial_failure_evidence": [
+      "app/private/test-workspaces/firmware-executor-red-20261112.txt",
+      "app/private/test-workspaces/firmware-handoff-red-20261112.txt"
+    ],
+    "sandbox_asyncio_test_interruption": "One owned offline protocol fixture process stopped after the known Windows sandbox asyncio hang; host guarded rerun passed."
+  },
+  "physical": {
+    "mower_contact_attempted": false,
+    "firmware_job_launched_on_owner_mower": false,
+    "authentication_or_motion_sent": false,
+    "new_app_installation_and_restore": "unrun",
+    "next_live_dependency": "Prior mower-readiness response pending after connection timeout and negative discovery."
+  },
+  "limits": [
+    "Only the owner-specific fixed sectors6/23 diagnostic and exact baseline restore are exposed.",
+    "Uses existing cached Wi-Fi-delivered files; no integrated delivery or Wi-Fi-only management.",
+    "No arbitrary image or stock software-only bootstrap.",
+    "Recovery inspection for started/unresolved jobs remains pending.",
+    "Last recorded running status is not a process-liveness guarantee."
+  ],
+  "catalogue": {
+    "ready": 65,
+    "planned": 10,
+    "research": 33,
+    "total": 108,
+    "installation_feature_remains_planned_pending_owner_app_execution": true
+  },
+  "sealed_legacy_sources_unchanged_from_parent_sha256": {
+    "firmware-research/no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "firmware-research/verified_wireless_worker.py": "925c489ce5fdced608fe8277adfd5418ead5d572439c54a5a4617e16195c865e",
+    "firmware-research/prepare_verified_workers.py": "6caf57ce77da46687c496a6bca953a98fd90b124d9d9c7eed9ae7f7a557f4ed2",
+    "firmware-research/wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+    "firmware-research/startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "firmware-research/startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "firmware-research/passive_wireless_worker.py": "dfba1e197afd38813e21c4ae380576eda5f08293205b42ccb61766a7ee321b82",
+    "firmware-research/owner_inert_stage.py": "07c523df5376052f20ddd3b0bd2a1be07afb8a9952e35a759f4397d7826ba9ee",
+    "firmware-research/ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf"
+  },
+  "source_sha256": {
+    "app/README.md": "33dfc478a50016765c8c4ad6b75f98b70a09c7c916d7312211e5f55bdcf39eb6",
+    "app/feature-catalogue.json": "a3bd1d74146e873af29fe95be93e7782f54dbcb4ce0d49aff570166ad39f57be",
+    "app/scripts/firmware-executor-browser-smoke.js": "c0731ac7488cd4a1dba0bb94beb0628b29f4441ca92364c75ed46d5fc090eaf1",
+    "app/server/firmware_executor.py": "9b7c8209cdb7268b3917002abfc35a6d0916a4727cf249d695c675e26b77a491",
+    "app/server/firmware_launcher.py": "bc8d48f84db47f6ea236e3ebb2f9f218f2d7d220a0a47aadcb694da3230bdd02",
+    "app/server/main.py": "6b1ed79d4af7f9989cc89d772f236c9d7b60e4938acc547c1524d8c909dfd6ac",
+    "app/server/service.py": "a27bf3305caae0c21aec25aa9dbb47b3cc5fbc23314539a1cfabcf16bdc5e17c",
+    "app/server/test_firmware_executor.py": "4dd9b1d667de24cbb1d5bf8ce2f2e78217637e3c6cb61df695b61feab13877f0",
+    "app/server/test_firmware_handoff.py": "837cc277c370690c717739965c1ceaa8a712824a6e36b7749ac0b8435bae2c12",
+    "app/server/test_phone_access.py": "a0af6d4ce5d91066c6ca9cf76a65c5974d159bb1a0b30f148bcb3c5dc93fd4fa",
+    "app/src/FirmwareJobsPanel.tsx": "c87be5ddeedcd8867e9ece10f4deb63eae49e3a89c76f8a939d678c43aa07d58",
+    "docs/440IQ_APP_FEATURES.md": "82fc223763d5cbfe4fbde5743cbfb847f006887d2125c6c8e3531d16606ac920",
+    "docs/440IQ_APP_FIRMWARE.md": "26a065266b1178884f71c664f34a5b078c0ba778bc775c15d9308795f3393923",
+    "firmware-research/app_firmware_worker.py": "ed2c0d8a098acc98d317683133589a1007416dfe20db9a312aa89cab2a156fdc",
+    "firmware-research/test_app_firmware_worker.py": "db7315e56fdc1d4017f4f5ca52276d6bc45ae3aa74c2c89e57b4704acd77f7bc"
+  },
+  "isolated_build_index_sha256": "5228fe447a2f71cdf5e27600d24571f765ab33332b28561c7455bd3184c5cb61",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-D4L0Bxz6.js": "87e7245e328fa1b0d1b7bbad16a690eb92a3cccaa9c2e180207dca39a0785ef1",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-UIjuLHR8.js": "85503bee8152f4978b613d10027017c3ad45071d95f0506d153848bd43ee881c",
+    "DeadReckoningPanel-CBG0xHwv.js": "8ddf59d59757d5344942d151afc8ca55af6f7e55766a39e9d2f8de159b81e132",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-Dv_mvPlj.js": "f890e858a204aa5361adb9985b92d365ac29948ec977b76e00f9bf60cd590960",
+    "FirmwareJobsPanel-BZiwoQNr.js": "1ba9d77fe4f24f4df0cd252fb9773bd28c7af7e45c147e00791524fc08688eef",
+    "FirmwarePreflightPanel-CZoXKNMq.js": "6c16f938994af5cf611e07d90244ab2830417484d13770ddf4dd234ec34adcae",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-CoZz7662.js": "ed7b298ee322dfc509091406b483c1e54ed0e7217eaedcbad3f97fb1616b6480",
+    "HealthPanel-C3LV4K3b.js": "f7ab388705cff9c39497152386b8ee14741501fc9d62a12110e6c2b978ababa1",
+    "index-B6Z9x8Q-.css": "9ec0b204e39e5932cab4649cda4023b4ba07ffa663d398b94d36f972896f4855",
+    "index-D-Wd0F3V.js": "41ce1d7af8a85f5a8008469b146423b091206dd142413c8615b19845d6cc79f8",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-DYLRHn3H.js": "b43828ee3ea54b86a6644c7e823d66029e5f19890ea74785ad74ae05608ce266",
+    "MowingTimeSuggestion-BVze71rR.js": "e867d4b3de6433af6683e8c91888a7ac262b65edc81c4e5e55049f816d707d5f",
+    "NativeSettingsPanel-DaqSVq-V.js": "cb80bc2291b1351cd590b03e6bf40caf4a62abb1aea2f1a00d8fdcd7101b23bf",
+    "PhoneAccessPanel-BGpvWMoX.js": "9701f481aac0bcd97031f6264d0334706a0165be6a27bd1106e4ff9e5c88f4f3",
+    "RecoveryDryRun-DbFk_9na.js": "116f1a912002a69d5994463e25410e5e4fc48c71f3870d8bac256e411b9f90e2",
+    "RecoveryReference-D7VRl0kM.js": "7c954f55750928a3772d3adf9c485473b8eaef2404faa239715e558767f005a0",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "SecurityPanel-BNLx7GHC.js": "4833a64b9b5d7b6b1c5946e643a8028e08692a17fe50fa3b31af65fc55d5735b",
+    "StartRequirementsPanel-CMHcClhj.js": "5b87cf527a40b019f8353449349759145512260d24bbb80e19fd0554427dd3f4",
+    "TelemetryHistory-CDHdhDoo.js": "289371787a58691306901743fb4c02bf257cb4e3ed9a287bf2fb6f9f7eb45c75",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "useNearbyReport-Ddtn2DyX.js": "b4a04963c052ac28988b819c2bacb40e28d2a54b7027e6f483cae354d1d3995e",
+    "WeatherRulesPanel-CvKBL4cM.js": "e4bcf462bfbe298141d2d7194d5c3fa0117ce39bea352e1f138c1ba79d97df9d"
+  },
+  "isolated_build_other_sha256": {
+    "icon-192.png": "5bc42cab3efae0c0b80f9c81d449b068581505bf5b06df968ebedd5c0c56786f",
+    "icon-512.png": "5c3d35a6fa855983dd19a3bf8c8b90bb4c59dcbd65940145cdb16a6da9915bf4",
+    "icon.svg": "fc4a4d6d00f10c48b7654d57b767f05d8dfa2b4b669e7fbc880313c8af9c6d9f",
+    "manifest.webmanifest": "46271f6a9dc9fce72cea9bb4c652713a7dce371f881d3887d098436259cddfc0",
+    "offline.html": "406ffab30fab8c07b44d9887ef657f6e47f6a7984930ccb2aef1fa056706442c",
+    "sw.js": "3b72c49a4526ccbe13b8932e5b76914225aba2d868a7a544707955f1e9f85d86"
+  },
+  "launcher": {
+    "candidate": "app/private/test-workspaces/firmware-executor-20261112-dist",
+    "service_started": false,
+    "promotion": "Only while stopped; preserve rollback."
+  }
+}

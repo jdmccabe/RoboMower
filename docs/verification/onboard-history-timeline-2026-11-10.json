@@ -1,0 +1,80 @@
+{
+  "status": "SAVED_ONBOARD_HISTORY_PC_VERIFIED",
+  "scope": "Show saved authenticated onboard Wi-Fi measurements in isolated boot timelines.",
+  "parent_commit": "a2b2d1c4b916feb9c72958565a7a12a3677b5e96",
+  "checks": {
+    "prechange_backend_onboard_view_422": true,
+    "prechange_browser_onboard_source_absent": true,
+    "backend_tests_passed": 205,
+    "frontend_tests_passed": 93,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "authenticated_fixture_archive": {
+      "source_device_and_boot_scoped": true,
+      "boot_tick_and_sequence_preserve_uint64": true,
+      "first_pc_receipt_separate": true,
+      "source_loss_and_missing_sequence_slots_separate": true,
+      "late_upload_fills_received_sequence_gap": true,
+      "bounded_boot_and_record_windows": true,
+      "large_clock_range_falls_back_to_record_order": true,
+      "raw_record_and_positions_excluded_from_chart_payload": true,
+      "empty_archive_read_creates_no_database": true
+    }
+  },
+  "isolated_browser": {
+    "scope": "Saved battery, nearby, collector and onboard API fixtures.",
+    "phone_chart_visually_checked": true,
+    "batteryGaps": true,
+    "keyboardReading": true,
+    "nativeCaptureSeparation": true,
+    "collectorFileSelection": true,
+    "nativeClockResetSeparate": true,
+    "onboardBootSelection": true,
+    "onboardSequenceGapVisible": true,
+    "exactBootTicksAndReceiptsSeparate": true,
+    "onboardClockFallback": true,
+    "demoSourceSeparated": true,
+    "savedReads": 7,
+    "apiWrites": 0,
+    "mobileControlsStacked": true,
+    "mobileOverflow": false
+  },
+  "saved_owner_archive_read_only": {
+    "receiver_database_present": false,
+    "owner_observation_store_present": true,
+    "owner_mower_scope_present": true,
+    "command_submissions_in_progress": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "owner_onboard_upload_verified": false,
+    "live_recording_or_transport_verified": false,
+    "terrain_or_cutting_data_qualified": false
+  },
+  "recorded_utc": "2026-11-10T19:15:58.887096+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "1568a6724a592f59cf8805cab5de5e9ac52d47061369c3b5aa10ce87f144253d",
+    "app/scripts/telemetry-history-browser-smoke.js": "dfd8fe06bad631b5f4cd774e7920464820ae88538413665633d09c4f499ff949",
+    "app/server/main.py": "cc556550d1cbeaf4e28b97997dbc057467d33bcb6e023b066e2a3ff99572ca8e",
+    "app/server/onboard_store.py": "67de5f5ad038afabbaef3941d08340b56e14727055db08552d80b62afb8a6592",
+    "app/server/service.py": "94c2b4f4a8e8ba8534c5013f0e5e773c998da3394d38ee4c0404da1ac8e16a87",
+    "app/server/telemetry_history.py": "1039363f5c5dd82f6f9faea03b59381732fb2dc00e292af12b109d837c3d4e11",
+    "app/server/test_telemetry_history.py": "142d43c0a3245597764b5daa796d1295dfe153a8be2975176c050bb70a7b9259",
+    "app/src/TelemetryHistory.tsx": "5392cd34e65f1501bb398466ac299d39a52f2fa1dd06128a5b80bac16904d198",
+    "app/src/telemetry.css": "a40789add28626ed795dd3e2f87c6010aecf530f309f8fcf247b8b9bd68d36f4",
+    "app/src/telemetryChart.ts": "de8d8175305f46e270cfc901a048cdeee1a787ea149305a858e8a1a9eb373ae6",
+    "docs/440IQ_APP_FEATURES.md": "bcc5c64ba411230e5e523798c609660492ad93ee508ceee0cb2ed154f1a190b4",
+    "docs/440IQ_ONBOARD_LOGGING.md": "c5caa11676ce852977b8c6b80a28f60d29462247467a7e4d2da720cdc3bd55bc"
+  },
+  "isolated_build_index_sha256": "cd8e395d801544f6a854020aa23fc2c4841adf7515d183eb94dcd4d4c3ffb201",
+  "isolated_build_asset_sha256": {
+    "index-Dasb4dwr.js": "1f88c12f139b4555d577c48577baa871bfd4e2db85cfb90996e5409a2e385d12",
+    "index-DXOEOE4F.css": "e4c7aed82fd3c074cc7a1e1fa5cfc2cdd446224eb58b737014ba863e00d49dee",
+    "TelemetryHistory-CP4k_9oP.js": "4585f41619a50463c992bdb7dd49b7e46e569102fdd083a036d0d43ea7258338",
+    "TelemetryHistory-DtbVIQAk.css": "9633f4b613eefa830e3ceb33b0ba0641820ff42433761a921e2a263418260d2c"
+  }
+}

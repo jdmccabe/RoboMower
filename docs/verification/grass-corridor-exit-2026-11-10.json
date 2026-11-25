@@ -1,0 +1,202 @@
+{
+  "status": "GRASS_CORRIDOR_EXIT_PC_VERIFIED",
+  "scope": "Compare a modeled stripe visit with a visit that ends aligned on the selected transport path section.",
+  "parent_commit": "e3bbc2919cb29bb6a4e690e01b488a791ba4458d",
+  "checks": {
+    "prechange_exit_unit_cases_failed": 2,
+    "prechange_browser_finish_control_missing": true,
+    "frontend_tests_passed": 119,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "backend_tree_matches_tested_commit": "19d3781",
+    "backend_tests_passed_at_tested_commit": 206,
+    "backend_tests_rerun": false,
+    "same_open_plan_when_exit_requested": true,
+    "eligible_alternative_last_run_selected": true,
+    "exit_heading_and_draft_clearance_checked": true,
+    "direct_exit_only_adds_travel": true,
+    "no_exit_result_preserves_open_visit": true,
+    "changing_entry_clears_exit_overlay": true
+  },
+  "synthetic_geometry": {
+    "bent_corridor": {
+      "open": {
+        "order": [
+          7,
+          5,
+          6
+        ],
+        "cutM2": 2.9889735,
+        "totalM": 31.974312262192885
+      },
+      "withExit": {
+        "end": "end",
+        "order": [
+          6,
+          5
+        ],
+        "cutM2": 2.017084,
+        "totalM": 29.547181042561515,
+        "exitM": 6.1347068198676356,
+        "endpoint": [
+          4500,
+          5547
+        ]
+      },
+      "limited": false
+    },
+    "straight_corridor_direct_exit_mm": 2
+  },
+  "isolated_browser": {
+    "scope": "Synthetic fixtures through the production bundle with network interception.",
+    "widths": [
+      390,
+      1440
+    ],
+    "phone_comparison_table_and_exit_line_visually_checked": true,
+    "grass_corridor": {
+      "staleRegistrationBlocked": true,
+      "flatEndsInset": true,
+      "confirmedDraftDownloads": true,
+      "inputChangeClearsFit": true,
+      "narrowFitWithheld": true,
+      "roundedBendDrawn": true,
+      "boundaryClearanceReported": true,
+      "conflictBlocksFitAndExport": true,
+      "sameMapRegistrationChangeClearsDraft": true,
+      "coverageComparison": true,
+      "stripeRunMarkers": 4,
+      "phoneOverflow": false,
+      "alignedEntry": true,
+      "stripeApproachChecks": 4,
+      "stripeApproachesFitted": 1,
+      "reversingEntryClearsPreview": true,
+      "farEntryDoesNotReverseCenterline": true,
+      "turnedStripeApproachM": 3.321,
+      "visitOrder": [
+        7,
+        5,
+        6
+      ],
+      "visitCut": 2.99,
+      "visitOverlayClearedOnEntryChange": true,
+      "exitOrder": [
+        6,
+        5
+      ],
+      "exitCut": 2.02,
+      "exitOverlayClearedOnEntryChange": true,
+      "modeledCutM2": {
+        "centerline": 1.03,
+        "stripes": 4.9
+      },
+      "remainingM2": {
+        "centerline": 8.97,
+        "stripes": 5.1
+      },
+      "fixturePositionReads": 1,
+      "apiWrites": 0
+    },
+    "contour_preview_regression": {
+      "staleMapBlocked": true,
+      "workerRendered": true,
+      "areaChangeCleared": true,
+      "roundedRunsRendered": true,
+      "levelWindowApplied": true,
+      "inputChangeCleared": true,
+      "insufficientClearanceHidden": true,
+      "comparisonAndScopeVisible": true,
+      "swathOverlaySwitches": true,
+      "bearingChangeClearsAndRebuilds": true,
+      "mobileOverflow": false,
+      "clearWorks": true,
+      "mowerRequests": 0
+    },
+    "resume_pattern_regression": {
+      "staleRegistrationBlocked": true,
+      "editedAreaBound": true,
+      "earlyCutOverlap": true,
+      "swathOverlaySwitches": true,
+      "alternativeRunAndPassScored": true,
+      "startMarkerAndSwathSwitch": true,
+      "fullRoutePreserved": true,
+      "phoneColumnsFit": true,
+      "commonApproachOrigin": true,
+      "approachOverlaySwitch": true,
+      "approachPlusRunSeparate": true,
+      "approachOriginClearance": true,
+      "forwardFitUsesFittedStarts": true,
+      "unfitRetainsGeometry": true,
+      "fitOverlayClears": true,
+      "sharedTravelScoresAllCheckedStarts": true,
+      "totalBudgetSwathAndFit": true,
+      "budgetChangePreservesApproaches": true,
+      "overBudgetStartsExplicit": true,
+      "budgetPhoneColumnsFit": true,
+      "budgetScopeClears": true,
+      "approachPhoneColumnsFit": true,
+      "approachInvalidation": true,
+      "distanceChangeRebuilds": true,
+      "coverageRefreshInvalidates": true,
+      "phoneOverflow": false,
+      "coverageReads": 4,
+      "apiWrites": 0
+    },
+    "map_locations_regression": {
+      "scope": "synthetic browser; no Bluetooth or mower actions",
+      "primaryMarkers": 3,
+      "zeroCoordinateReference": true,
+      "svgProjectionMatches": true,
+      "projectionAfterZoomAndResize": true,
+      "optionalCloudGPS": true,
+      "manualReadOnce": true,
+      "failedLiveReadPaused": true,
+      "previousMarkersRetained": true,
+      "timestampedGPSFallback": true,
+      "accuracyCircle": true,
+      "optionalLastRTK": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    }
+  },
+  "limits": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "travel_past_inset_exit_qualified": false,
+    "return_to_charge_qualified": false,
+    "physical_mowing_on_path_verified": false
+  },
+  "recorded_utc": "2026-11-10T21:12:54.8697019+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "bbf0ea9bfbd2e0e9e7b4260c66fbb00e3d5cd2413912ffb208d1f19b5f2a0dd3",
+    "app/scripts/grass-corridor-browser-smoke.js": "a89248a731113bc2f736f34de57893fcb02977171814dabb3db552fe6b75a4b8",
+    "app/src/GrassCorridorPanel.tsx": "d1f12a278094535bdb068d01f0b428b958ec2c01396d147a84ac65eae02dd3a2",
+    "app/src/corridorVisit.ts": "fd4f6e5e4acf807dbc69b5e628f60af9eefa6a640874cbdecf44f149a58a83e0",
+    "app/src/grassCorridor.ts": "492f6c1326ae4367f3717055b25c37de74b3710e757d9fa5703d560f0833f788",
+    "app/tests/grassCorridor.test.ts": "d7fcc71dfdbfe2e54e438f570e039ba065b9a19a0c27450126390cfe886d82a0",
+    "docs/440IQ_APP_FEATURES.md": "46389d3ecc1bcdeb0132bf042bb589f8d7d25b1ba90a62bc4217f6eeb2558b7f",
+    "docs/440IQ_FEATURE_ROADMAP.md": "8fb66ffc1f686bb231027a7e6457c9342a05dc90cadc837bbd1610f3ac48443b"
+  },
+  "isolated_build_index_sha256": "bd97f1ba3881243e1edee4180b94c4fde48bdcf5ce7d368a7f8bb0bce288a8af",
+  "isolated_build_asset_sha256": {
+    "ContourPreviewPanel-B4qpL1q2.js": "ee327b85939c4f58f710e6ffa8103b96f8c3ac6fc0127cf7ee85bfd439ef1347",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "DeadReckoningPanel-Ba8c98z4.js": "1b1ec223787c81a8bd0572a21b11f62de462b85cab993dc15772e1bde5276b6f",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-Yc4Z4Oqv.js": "d949064c709d8b0f13ed6d146b8589c2ef3975cd1b3e5932eb001a4a2918a7d6",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-RFeOFq2u.js": "c1cccf4e5d1f7c679d2359cb3eae104310fa4bc7acb8ec5c404cae32544e9765",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "index-AYqTmTYG.js": "3cac6b92082bff65e2ab5b07de89eb494f04d0b8c0c2d071911e5996e1514936",
+    "index-Do5Y4qHe.css": "ed2138375d5001a2f33333f4ff116f16e028492590ccb63abb90ef5fe5636528",
+    "RecoveryDryRun-XbCsvCDn.js": "063d076e23c9e1cfb22e6ee887550c555194bc8c3327a271c2a03ed8f98cea89",
+    "RecoveryReference-DyeA_w0-.js": "ecd4f8a6cbaaf282761c42e9a0307249772492d7fa0a84fb715f28eb999b1beb",
+    "ResumeApproachPanel-DyTqfJXe.js": "eb0a4d81b0024f2eb429cdb79f0bf90d14efc61843fe988a584e089a211049b7",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "TelemetryHistory-DNY5R1Ot.js": "300bd548070fae971648e42b30a2f9981ff807940df63cb220864b60de3f36d3"
+  }
+}

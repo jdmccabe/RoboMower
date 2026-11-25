@@ -1,0 +1,44 @@
+{
+  "status": "OWNER_REPORTED_CASE_OPEN",
+  "reported_on_local_date": "2026-11-17",
+  "incident_date_verified": false,
+  "case": "Docked and awake at menu, app requires manual action",
+  "owner_observations": {
+    "location": "charging station",
+    "awake": true,
+    "screen": "normal menu",
+    "phone_app_message": "Manual action required",
+    "required_local_action": "Visit the mower and press a button; specific button and resulting transition not recorded"
+  },
+  "specific_button": null,
+  "button_effect_captured": false,
+  "native_cause": "unknown",
+  "physical_stop_input": "unmeasured for this incident",
+  "native_latch_capture_for_incident": false,
+  "mower_contacted_this_turn": false,
+  "cloud_requests_this_turn": 0,
+  "firmware_actions": 0,
+  "pin_requests": 0,
+  "movement_commands": 0,
+  "requested_fix": "Allow owner-authorized recovery and the requested normal action from the app while docked and awake, without a local button press solely to clear a generic Manual action required state. Show the actual cause and a remote recovery action.",
+  "acceptance": [
+    "Begin docked and awake at menu with the app showing Manual action required.",
+    "Complete owner-requested recovery and the subsequent normal action from the PC or phone with zero local button presses.",
+    "Capture app/cloud state and native cause/gates before and after; verify the requested outcome rather than API acceptance alone."
+  ],
+  "implementation_state": "requested; not implemented or physically qualified",
+  "related_prior_cloud_observation": {
+    "observed_at": "2026-11-17T03:57:51.497070+00:00",
+    "connected": true,
+    "source_timestamp": 1794887815013,
+    "cloud_battery_percent": 100,
+    "state": "RESTRICTED",
+    "activity": "PARKED_IN_CS",
+    "error_code": 0
+  },
+  "evidence_relationship": "The related cloud report and failed BLE readiness reads precede the owner report and are not simultaneous native evidence for this case. The November15 STOP/PIN capture is a separate observation window.",
+  "private_witness_sha256": {
+    "firmware-research/private/auth-challenge-trace-20261115/cloud-readiness-20261117T035750293175Z.json": "11e21ae090235093d3a7309436335fc1b74cd3b6d0aa46f0d229c00060a10337"
+  },
+  "roadmap_stage": "2. Automatic and app-based fault recovery"
+}

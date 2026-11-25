@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-11-10T17:17:23.945952+00:00",
+  "scope": "PC archive projection, rule simulation and isolated browser replay of the saved Park transitions.",
+  "parent_commit": "11c80ea",
+  "source_sha256": {
+    "app/feature-catalogue.json": "03996082904d44fd4c7e18be78bc75047096d958910c66f7f70439f2dcabdf0b",
+    "app/scripts/recovery-dry-run-browser-smoke.js": "784a30289a38708839b0eac4b23249b9d3d6474af3d4edad8b0dd5548919805a",
+    "app/server/activity.py": "c0bcc9d418290097ce7e2957e6206e3cc98bf0350fd7a96f3ea2fcbd03788615",
+    "app/server/main.py": "85242e588dffb52e425f51d31756cbdb2977b103684a819f30884d7492d5d702",
+    "app/server/recovery_reports.py": "dd93786eb0cfd103444026b00f7463b919123aae8073632a5ce4a62b054cb33b",
+    "app/server/service.py": "a984198c85dc191ba52dbc49cfcc68015e622cd8e596f51fd16efbe501541f34",
+    "app/server/test_recovery_reports.py": "46e7b8d3ca9e3a3426b12ccf4acd34987dcba44a161edda1f8395c6a0b7aab39",
+    "app/src/RecoveryDryRun.tsx": "1274f47df8e50a5dfa95ab4b0d08d2d4ae29d9c09758e84ebd42a60ef102b6d7",
+    "app/src/recoveryPreview.ts": "64b56595942afe96f60ccdbe579bf69a6d0ea1eec7283a4b31a0d6e679cb0137",
+    "app/tests/recoveryPreview.test.ts": "18d35058a4dad303302a8db9d04bf276225f4e377b683b89a5cb61251188f0af",
+    "docs/440IQ_APP_FEATURES.md": "ac378bc5a330fa25818e4adf217ca0c6c99ef4270c8188b6b273ae568070b874",
+    "docs/440IQ_MANUAL_ACTION_AND_RECOVERY.md": "ab0af850a0f7322dea2a5d1f7d083110467f4e3169edc57d2b3baac5e34bb00e"
+  },
+  "isolated_browser_panel_sha256": "b20ba18becee776ad918816e3f8f13287aa332a0d87e699f6c135eb5c603c3ad",
+  "checks": {
+    "prechange_archive_route_missing": true,
+    "prechange_missing_connection_reason_generic": true,
+    "focused_backend_tests_passed": 19,
+    "backend_tests_passed": 183,
+    "frontend_tests_passed": 81,
+    "frontend_lint_passed": true,
+    "isolated_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "selection_and_source_bound": true,
+    "legacy_fault_code_preserved": true,
+    "missing_legacy_context_preserved": true,
+    "new_transitions_store_same_report_context": true,
+    "exact_same_receipt_prefers_observation": true,
+    "report_projection_excludes_coordinates": true
+  },
+  "browser": {
+    "synthetic_widths": [
+      1440,
+      390
+    ],
+    "old_transition_selectable": true,
+    "observation_gap_visible": true,
+    "partial_stop_does_not_pass_source_check": true,
+    "complete_stop_can_pass_notice_preview": true,
+    "draft_editor_regression_passed": true,
+    "mower_command_writes": 0,
+    "mobile_overflow": false
+  },
+  "owner_archive": {
+    "read_only": true,
+    "reports_in_picker": 6,
+    "park_transition_reports": [
+      {
+        "seconds_after_park": 1,
+        "state": "IN_OPERATION",
+        "activity": "NOT_APPLICABLE",
+        "error_code": 0,
+        "connected": null,
+        "battery_percent": null,
+        "trigger": "blocked",
+        "decision": "skipped"
+      },
+      {
+        "seconds_after_park": 29,
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "error_code": 0,
+        "connected": null,
+        "battery_percent": null,
+        "trigger": "pass",
+        "decision": "needs_evidence"
+      }
+    ],
+    "isolated_browser_replay": {
+      "park_options": 2,
+      "stopped_selected": true,
+      "unknown_connection_and_battery_visible": true,
+      "preview": "needs_evidence",
+      "api_writes": 0
+    }
+  },
+  "live": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "physical_stop_cause_verified": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false
+  }
+}

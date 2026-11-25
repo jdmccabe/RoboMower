@@ -1,0 +1,31 @@
+{
+  "status": "READ_ONLY_PIN_POLICY_SNAPSHOT_COMPLETE",
+  "local_date": "2026-11-01",
+  "timezone": "America/Chicago",
+  "source_result_sha256": "0b424fa21fa15447119863faf4338dbfc367cde65eb3efa191aa0dcca5294d61",
+  "source_sha256": "b7381907f6b8aa4f7d0bea87551fa1210f3a065a5d51e73a4d515128a0b60b37",
+  "model_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "exact_owner_mower_identity_matched": true,
+  "firmware_identity": "40.16_Main-App-P21NA_112.3",
+  "successful_getters": 12,
+  "settings": {
+    "battery": 55,
+    "mower_state": 2,
+    "mower_error": 0,
+    "local_operator": 1,
+    "blocked": 0,
+    "stop_pin_required": 1,
+    "stop_alarm": 0,
+    "motion_alarm": 0,
+    "geofence": 1,
+    "startup_sequence_required": 0
+  },
+  "physical_setup": "Owner confirmed reassembled, awake/stopped, Pico disconnected.",
+  "scope": "Public read-only settings and status; no PIN, login, setting write, keep-awake, reset, firmware or motion command.",
+  "limits": [
+    "Bluetooth link may wake Main.",
+    "Firmware identity is not a fresh complete-image fingerprint proof.",
+    "PIN behavior after disabling the native preference has not yet been physically tested."
+  ],
+  "next": "Owner disables only Require PIN in the Bluetooth app, leaves other settings unchanged and mower stopped; then read back."
+}

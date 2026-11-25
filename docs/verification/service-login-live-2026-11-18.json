@@ -1,0 +1,90 @@
+{
+  "status": "FIXED_SERVICE_LOGIN_AND_PUBLIC_LOGOUT_VERIFIED_NO_PIN_OR_FIRMWARE",
+  "local_date": "2026-11-18",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks": 128,
+  "battery_ready_samples": [
+    true
+  ],
+  "service_role_verified": true,
+  "public_logout_verified": true,
+  "pin_before": true,
+  "pin_and_counters_unchanged": true,
+  "attempts_before": [
+    5,
+    5,
+    5,
+    4
+  ],
+  "attempts_after": [
+    5,
+    5,
+    5,
+    4
+  ],
+  "logical_link_close_verified": true,
+  "rpc_count": 191,
+  "metadata_overflow": false,
+  "signature_transmissions": 1,
+  "local_pin_requests": 0,
+  "pin_setting_requests": 0,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "motion_requests": 0,
+  "offline_checks": 25,
+  "auth_timings": [
+    {
+      "operation": [
+        4664,
+        10
+      ],
+      "seconds": 5.141096,
+      "result": 0
+    },
+    {
+      "operation": [
+        4664,
+        11
+      ],
+      "seconds": 0.933195,
+      "result": 0
+    },
+    {
+      "operation": [
+        4664,
+        15
+      ],
+      "seconds": 0.029024,
+      "result": 0
+    }
+  ],
+  "source_sha256": {
+    "service_login_diagnostic.py": "f7c2c324f94ca7fc853afdd788acfac46fc7341d5ae189a31f65534b5c26660b",
+    "test_service_login_diagnostic.py": "0177996596a97e90f36e7dd821fbb1ae0cca74c1e572733037ca985f23469409",
+    "trace_auth_challenge.py": "dba03273231604d57a95db90bcf16233ac0332fdc48fcb6bb4b6788ff3caaec5",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+    "ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/service-login-diagnostic-20261118/login-20261118T143044528121Z/result.json": "a79600d1d94b96abb3db9f442c6bd82fe091cb35df9b1b0883620db3c8e4e063",
+    "firmware-research/private/service-login-diagnostic-20261118/authentication-attempt.json": "9571f97e8f43d875d2e916ddf23192e926e901d6cf85bfb8937aa6153cc35d81",
+    "firmware-research/private/service-login-diagnostic-20261118/plan.json": "babcbc2a578b90109628094fa6e5b395df6f0efdd79c0bbb5b0055f79af99e09",
+    "firmware-research/private/service-login-diagnostic-20261118/source-bound-checks.json": "e66c8fd026fdf7d41b9930c37d8adc22cb4d669c754ea2e6f18603039ed698f7",
+    "firmware-research/private/service-login-diagnostic-20261118/test_service_login_diagnostic.py.txt": "9e06666eb83b7e02ecf849cba78cd0cb6dfb0ca34eba056d63db595b3e29b006",
+    "firmware-research/private/service-login-diagnostic-20261118/test_trace_auth_challenge.py.txt": "a76fa08e4c1289eba4aad8b8888ec2fe5ab4e4ae0c796f38c00cf6d6b126780d"
+  },
+  "limits": "One Service management login/logout only. No ordinary restart, firmware installation, radio test, logging installation or Wi-Fi upload. All old failed startup classifications remain unchanged. No authentication replay is admitted by this receipt."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "NATIVE_LOG_SAVE_QUEUED_BUT_NO_CLOSED_LOG_STORAGE_FULL_ERRORS",
+  "local_date": "2026-11-18",
+  "mower_contacted": true,
+  "save_commands": 1,
+  "save_native_result": 1,
+  "save_completed": false,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "signature_requests": 0,
+  "pin_requests": 0,
+  "settings_writes": 0,
+  "motion_requests": 0,
+  "remove_commands": 0,
+  "baseline_blocks_before": 128,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "pin_preference_unchanged": true,
+  "auth_counters_unchanged": true,
+  "logical_close_verified": true,
+  "storage_volume0": {
+    "info": {
+      "result": 0,
+      "total": 14246193,
+      "used": 10757019,
+      "blocks": 448,
+      "freeBlocks": 1,
+      "pageAlloc": 21217,
+      "pageDelete": 6882,
+      "retval": 0
+    },
+    "auto_gc": {
+      "result": 0,
+      "volume": 0,
+      "auto_gc_enabled": true
+    }
+  },
+  "storage_error": {
+    "code": -10001,
+    "meaning": "SPIFFS_ERR_FULL",
+    "primary_source": "https://github.com/pellepl/spiffs/blob/master/src/spiffs.h",
+    "local_evidence": "ordinary-restart-control-live-2026-11-18.json live trace; FileSystemSpiffs.c/435 on native log, settings placeholder and tmp CBOR-export file"
+  },
+  "offline_checks": 7,
+  "source_sha256": {
+    "ble_files.py": "eb3bef7965ac2e453394e133c6b4f0f0e0a836e5cc646dc97a30dc6bc1fb789b",
+    "ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_mow_start.py": "6bf02ed7d9f635a635bfdeea6ec52f64efa2f70b690486173092360be8baeaed",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "early_restart_logging.py": "7ecf0231cfe1cb04baa2bdfc989c92197000f3729aa15cbc032a002deec273ee",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "inert_handoff_host.py": "da2ddfc25e5dbd47465d16659389a0dced92af07372518b0d4f4ace5cb37ee77",
+    "native_log_save.py": "8387ccb76eeac4a06385823b18c35ce4cab0467470ba9db8cb92ec5f63e1783c",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "service_login_diagnostic.py": "def6a753052aca2ba19fd955ade876e0a07649853aa7c7f535911d9767226ff4",
+    "startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "test_early_restart_logging.py": "33ad84c988e1b1c97bbe116a6b502560667f824659841c8a81c4d67c99df3e07",
+    "test_native_log_save.py": "8d0c75400cf0d1cd9969c483fb62bab1dbc551981bfbc56fd389b66737fd0ef3",
+    "test_service_login_diagnostic.py": "0177996596a97e90f36e7dd821fbb1ae0cca74c1e572733037ca985f23469409",
+    "trace_auth_challenge.py": "e2c13d4a8a95baebd3e2e61d67508dbbdbc84612323ac374c87805ba54d6dca7",
+    "wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/native-log-save-20261118/save-20261118T150751075727Z/result.json": "39e38f14cf639713a214ffdb44e069cb220a3517c319f94d1e2e456a60b6e49e",
+    "firmware-research/private/native-log-save-20261118/save-20261118T150751075727Z/files-after.json": "e5fd387aac5323d011b6674d5432ea040fbb4e555840ec7cf51112a3dcc59b58",
+    "firmware-research/private/native-log-save-20261118/plan.json": "6c0ec11368c19bc8d98b65385a48575576a448c84f298121e3b5ab77a1c4532c",
+    "firmware-research/private/native-log-save-20261118/checks.txt": "bbcd6155ec1040d5bb995aa26bb9c41fee83e740cdb440623ffe1b6addce0ad9",
+    "firmware-research/private/native-log-save-20261118/save-attempt.json": "652cfb8778b01f743542dd536e3b05a87b88ebd4d1440362d6f2ddb3fced1b26",
+    "firmware-research/private/native-log-save-20261118/storage-info-20261118T151144199546Z.json": "00cccdee78dfbcb767c4560635ed822698a9870997018821c8e98ea976098dc2"
+  },
+  "limits": "Save acknowledgement means queued, not persisted. No fresh closed file was downloadable. Storage full is observed for these writes; its cause and relation to older restart/manual-action bugs remain unproven. No GC, format, cleanup, firmware update or restart replay was run."
+}

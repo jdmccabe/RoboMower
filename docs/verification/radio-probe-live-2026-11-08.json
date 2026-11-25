@@ -1,0 +1,69 @@
+{
+  "status": "LIVE_UART_HANDOFF_RECOVERED_EXACT_MAIN_RESTORE_VERIFIED_ROM_QUERY_INCOMPLETE",
+  "local_date": "2026-11-08",
+  "timezone": "America/Chicago",
+  "recorded_utc": "2026-11-09T05:07:19.781903+00:00",
+  "preparation_commit": "e396609",
+  "plan_sha256": "bf40d727f7e6e4c6c941a7286cc280eb68612d25ae87721820f1a946259d420e",
+  "readiness": {
+    "case_closed": true,
+    "pico_detached": true,
+    "owner_pressed_stop": true,
+    "owner_wake_requested": false,
+    "initial_native_state": 2,
+    "initial_battery_percent": 80,
+    "minimum_battery_percent": 25,
+    "operator_pin_requests": 0
+  },
+  "delivery": {
+    "receipt_sha256": "a7d8c1ed1404bb572e01d257611a29da843e9f8306c231e9f8fccff7330eab06",
+    "files_read_back_and_closed": 4
+  },
+  "installations": {
+    "diagnostic": {
+      "receipt_sha256": "afe04bf75df2530bc3cbc51cce2a60c100d96dff4490fc07a23f57de86344acd",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "9f1712ffca04238e556becba2e3854de196de6f034bfc87ae37f4c1cf2bc4656",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 79,
+      "native_stopped_state_at_postboot_check": 2
+    },
+    "restore": {
+      "receipt_sha256": "a8faa6b686ec8e92f493c610bcc95f3356acf29be330b17e1b8516a5a469b3c4",
+      "before_sha256": "9f1712ffca04238e556becba2e3854de196de6f034bfc87ae37f4c1cf2bc4656",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "final_login_level": 0,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "battery_percent_at_postboot_check": 78,
+      "native_stopped_state_at_postboot_check": 2
+    }
+  },
+  "probe": {
+    "receipt_sha256": "7ed040b06ccb5b3522444f612fada00a750c7b5f8d87c9b2ce1eac8cb2419ef0",
+    "arm_commands": 1,
+    "arm_acknowledged": true,
+    "outcome": "UART_IO_FAULT",
+    "last_rom_phase": "WAIT_SYNC",
+    "bytes_counted": 117,
+    "ms_from_arm_to_terminal_report": 553,
+    "stock_uart_reopened": true,
+    "bluetooth_returned": true,
+    "after_probe_blocks_matched": 128,
+    "security_info_verified": false
+  },
+  "offline_followup": {
+    "receipt_sha256": "abd56622e9d55e8f21348a63575c97c5102fcb1ca8e45300fcc02072f38bd532",
+    "tx_request_before_stream_enable_observed": true,
+    "injected_fifo_flag_reproduced_live_report": true,
+    "physical_fault_flag_observed": false,
+    "reference": "https://www.st.com/resource/en/application_note/dm00046011.pdf"
+  },
+  "scope": "One physical UART takeover and stock-radio recovery. The SYNC exchange ended with an I/O fault. The exact Main baseline was restored and the stage retired."
+}

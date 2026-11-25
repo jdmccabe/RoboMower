@@ -1,0 +1,49 @@
+{
+  "status": "NATIVE_AUTO_FOTA_FIXED_HOST_OFFLINE_QUALIFIED_SIGNED_NOT_UPLOADED",
+  "date": "2026-11-14",
+  "hardware_contacted_by_host_qualification": false,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "host_checks": 19,
+  "bounded_reader_checks_reused": 7,
+  "source_read_chunk_bytes": 512,
+  "delivery_budget_seconds": 600,
+  "actual_write_ack_trace": true,
+  "native_states": [
+    2,
+    5
+  ],
+  "driver_owner": 0,
+  "minimum_battery_percent": 25,
+  "operator_pin_requests": 0,
+  "filtered_log_reads_before_and_after": true,
+  "unknown_startup_accepted": false,
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-f5e7c0843826a73f.bin",
+      "payload_sha256": "89c01920abd0ef82d11ce7a42f7b2400cbd3b9fa4502c2ce30612ece5caed6a6",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc"
+    },
+    "restore": {
+      "name": "cxu-fc6d965737359c87.bin",
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "before_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45"
+    }
+  },
+  "source_sha256": {
+    "firmware-research/native_autofota_install.py": "195b7daf24b52081b79af9e82055dcfbdb06f486dacc74dd7140e9b725e79457",
+    "firmware-research/test_native_autofota_install.py": "b56919ce268d155d20f5cd5b63acfe1c4612b25db52100aec669cec469d3e08b",
+    "firmware-research/fixed_package_readback.py": "8a487815e0c8db29526b63b0437eccc9acfa8f88d50d4fd8b5f0c6fab5f84caf",
+    "firmware-research/test_fixed_package_readback.py": "5e686d335a4853e137a8a2e130d5a3869846df40d32e9d986ac3b8f9a644bb28",
+    "firmware-research/fota_flag_delivery_after_cleanup.py": "e37e7ec14c43f60b9a00c5008dd9e05410b8ad2438a839162605b3706596718e"
+  },
+  "private_proof_sha256": {
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/installation-plan-v2.json": "75933a486ef25c567e2bdbcb87892ce89b37906809e6484c32714cf0bdccd5c5",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/installation-plan-v2.sha256": "83b6edef30476f24b8eccdd6eaa86adc78355173662d9e94d5761c27b88e30de",
+    "F:/repos/RoboMower/firmware-research/private/native-autofota-service-20261114/host-checks-v3.txt": "4511ee9d33fb1e103678d6d990f4cadfe4e6fcb8023eb4b57f372c774b58fae9"
+  },
+  "reuse_basis": "Exact signed native-getter workers retain their separately verified13 policy,11 worker/loader and15 recovery checks. Matching source/artifact hashes are revalidated by the worker seal. The unchanged512-byte reader and600-second observed-delivery implementation have their own frozen proofs.",
+  "limits": "New host qualification only; no new delivery, installation, Wi-Fi callback or continuous field upload established."
+}

@@ -1,0 +1,248 @@
+{
+  "date_utc": "2026-11-12T21:52:57.262973+00:00",
+  "development_started": "2026-11-11",
+  "parent_commit": "ba7a290c8f8cca6d87f0daa783268567785f6874",
+  "scope": "Fixed signed diagnostic/restore compatibility report. Local signature and software/browser checks passed; one current live connection failed before any TIF RPC. No installation control is exposed.",
+  "acceptance": {
+    "route": "Firmware / Firmware compatibility and power checks",
+    "fixed_public_status_getters": 13,
+    "minimum_battery_percent_inclusive": 25,
+    "complete_image_blocks": 128,
+    "block_bytes": 16384,
+    "image_bytes": 2097152,
+    "known_images": [
+      "baseline",
+      "diagnostic"
+    ],
+    "schema_sha256": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "signed_local_packages": 2,
+    "package_and_signature_files": 4,
+    "local_signatures_verified_by_existing_bundle_reader": true,
+    "private_signing_or_login_key_read": false,
+    "identity_and_typed_status_before_and_after": true,
+    "keep_alive_requests_per_complete_check": 8,
+    "initial_failure_skips_all_flash_reads": true,
+    "matched_unknown_changed_and_blocked_separate": true,
+    "cache_get_is_passive": true,
+    "manual_pc_read_uses_shared_lock": true,
+    "phone_cached_view_only": true,
+    "freshness_expires": true,
+    "failed_capture_preserves_previous_report": true,
+    "legacy_fixed_public_reader_timeout_seconds": 70,
+    "new_preflight_timeout_seconds": 120,
+    "actual_board_setup_qualified_by_this_report": false,
+    "installer_available": false,
+    "no_arbitrary_image_or_rpc_input": true
+  },
+  "verification": {
+    "initial_firmware_red": "Absent capture_firmware_preflight module rejected the new tests.",
+    "initial_backend_red": "Absent firmware_preflight module rejected the new tests.",
+    "firmware_unittests": {
+      "passed": 6,
+      "command": "python -B -m unittest discover -s firmware-research -p test_capture_firmware_preflight.py -v",
+      "scope": "Exact metadata, existing real signed local packages, all conditions/fingerprints/allowlist and fake25/24 percent capture flow."
+    },
+    "metadata_and_local_package_audit": {
+      "passed": true,
+      "command": "python -B firmware-research/capture_firmware_preflight.py --check-model"
+    },
+    "full_backend": {
+      "passed": 325,
+      "date": "2026-11-12",
+      "isolation": "Temporary import Store and loopback-only socket guard",
+      "owner_observation_database_unchanged": true
+    },
+    "frontend": {
+      "passed": 129,
+      "command": "npm test",
+      "date": "2026-11-12"
+    },
+    "build": {
+      "passed": true,
+      "command": "npm run build -- --outDir private/test-workspaces/firmware-preflight-20261112-final-dist",
+      "existing_large_chunk_warning": true
+    },
+    "lint": {
+      "passed": true,
+      "command": "npm run lint"
+    },
+    "feature_document": {
+      "passed": true,
+      "screens": 12,
+      "features": 108
+    },
+    "browser_results": [
+      {
+        "name": "firmware-preflight",
+        "result": {
+          "scope": "Backend-generated simulated report; all page requests intercepted",
+          "stateChecks": 13,
+          "baselineMatch": true,
+          "diagnosticMatch": true,
+          "unknownImageVisible": true,
+          "changedStateVisible": true,
+          "battery25Inclusive": true,
+          "battery24Blocked": true,
+          "localPackageHashesVisible": true,
+          "cachedOpen": true,
+          "failedReadRetainedSample": true,
+          "explicitChecks": 6,
+          "installationControls": 0,
+          "phoneCachedOnly": true,
+          "freshnessExpires": true,
+          "mobileOverflow": false,
+          "browserErrors": 0
+        }
+      },
+      {
+        "name": "firmware-inventory",
+        "result": {
+          "scope": "Isolated browser with simulated inventory reports",
+          "cachedOpen": true,
+          "zeroBoardRevisionPreserved": true,
+          "emptyAndUnavailableDistinct": true,
+          "previousInventoryDated": true,
+          "changedMainReported": true,
+          "failedReadRetainedReport": true,
+          "currentHashNotMeasured": true,
+          "explicitReads": 3,
+          "noMowerCommands": true,
+          "phoneCachedOnly": true,
+          "freshnessExpires": true,
+          "mobileOverflow": false
+        }
+      },
+      {
+        "name": "security",
+        "result": {
+          "scope": "Isolated browser with simulated security reports",
+          "reportedFields": 21,
+          "unicodeVisible": true,
+          "coordinateScaleVisible": true,
+          "zeroClockPreserved": true,
+          "clockTimezoneUnverified": true,
+          "geofenceEnumsDistinct": true,
+          "emptyAndUnavailableDistinct": true,
+          "unknownCodeVisible": true,
+          "outOfRangeVisible": true,
+          "failedReadRetainedSample": true,
+          "cachedOpen": true,
+          "explicitReads": 3,
+          "phoneCachedOnly": true,
+          "freshnessExpires": true,
+          "mobileOverflow": false,
+          "noMowerCommands": true
+        }
+      }
+    ],
+    "browser_all_page_requests_intercepted": true,
+    "browser_fixture": "Backend-generated simulated report",
+    "premature_browser_fixture": {
+      "outcome": "ERR_FAILED because the candidate did not exist yet",
+      "classification": "Orchestration failure; no product or mower credit",
+      "resolved": "Waited for successful build completion before rerunning all3 smokes against the final bundle."
+    },
+    "log_sha256": {
+      "app/private/test-workspaces/firmware-preflight-backend-20261112.txt": "f291a94d85284985cd0d4476e219cdd0d58d903d58fabb1869eee2b06e17fd4e",
+      "app/private/test-workspaces/firmware-preflight-frontend-20261112.txt": "b19f2fce3a916d06355c385e1589f1eb39ef6955934d6ce129737ba8589920de",
+      "app/private/test-workspaces/firmware-preflight-browser-20261112.txt": "bbd4565202c2b3ff559aea46e53a11fdf3fe2487164a6be31326fef113bfc45b"
+    }
+  },
+  "live_attempt": {
+    "result": "CONNECTION_TIMEOUT_BEFORE_ANY_QUERY",
+    "capture_started_at": "2026-11-12T21:43:10.118933+00:00",
+    "capture_finished_at": "2026-11-12T21:43:22.447682+00:00",
+    "capture_sha256": "8001ec104e27684b0c6ffd773a3d4ba6ae3d7c6e19821f495d5a652faec54ec4",
+    "local_signed_pair_verified": true,
+    "mower_link_established": false,
+    "identity_verified": false,
+    "tif_rpc_requests_sent": 0,
+    "keep_alive_requests_sent": 0,
+    "fingerprints_read": 0,
+    "authentication_or_firmware_write_sent": false,
+    "automatic_retry": false,
+    "passive_discovery_seconds": 15,
+    "configured_mower_seen": false,
+    "discovery_sha256": "2ef9afa643c8490e747ab3269df0f744ea88fbd9a482450d0608c95afab0bf0e",
+    "next_dependency": "Owner to leave mower awake/stopped within PC Bluetooth range with phone Bluetooth off; charge if needed.",
+    "successful_owner_capture": "not_qualified"
+  },
+  "catalogue": {
+    "ready": 65,
+    "planned": 10,
+    "research": 33,
+    "total": 108,
+    "firmware_preflight_stays_planned_with_partial_implementation_detail": true
+  },
+  "launcher": {
+    "candidate": "app/private/test-workspaces/firmware-preflight-20261112-final-dist",
+    "service_started": false,
+    "promotion": "Copy verified bundle only while service is stopped; retain existing build as rollback."
+  },
+  "source_sha256": {
+    "app/README.md": "ff2dc3192b84c7e7929f38f0310cf444c88e24a2faddb52245ff334bd9e38191",
+    "app/feature-catalogue.json": "4a2a87faf07fdca7608725b2ae4888feaae2dcad4b616f649b510797703e9e9f",
+    "app/scripts/firmware-preflight-browser-smoke.js": "7feeae3abcc5dd09bf1017e7e83dd20ea7209c69540a37f5e655b7b0db68ae49",
+    "app/server/firmware_preflight.py": "659ef767d84fde9184a026259a389f1990a10f5f55e9b29877824655988987e8",
+    "app/server/main.py": "b2458a39242f467627347afae35bb1a45997abe82d38f2fed1ebda91db00bad7",
+    "app/server/phone_access.py": "516b8b5bc01314df604a15efd212bea73a9a225e98a032ad6b2c9bc70bc290dd",
+    "app/server/public_reports.py": "a5f75bf8f51b78a21949d8025c24c386d930487fc485b34fc54b8153965317e0",
+    "app/server/service.py": "5bc15fd740e28562ca1e882a183b8ed8aff3c77fe335cd8eb21105247deb0de5",
+    "app/server/test_firmware_preflight.py": "3c8ed0887512f629f59ec45d157ed0f80ae28fa9a1025a8935dc5d807096cdfe",
+    "app/server/test_phone_access.py": "ad3b846af9784d628685abe7c43c7001bd2f2e0e708d86682d0549bfe5c258a5",
+    "app/src/FirmwareInventoryPanel.tsx": "459aeb0c6c296ba61745680934d2a936452973256dee97e9a9c91395aff230a5",
+    "app/src/FirmwarePreflightPanel.tsx": "f474df417d542ff5731d959aee04a939e3c505a3885e9edfbcba36eb2b72d21a",
+    "app/src/RoboApp.tsx": "697a856e729b130cea1cfe3d712c752e247cf4e876fffec9de7128c138278d82",
+    "app/src/api.ts": "221bfbc861c103ba390730727f0fa208f239b26e2f83957d76959c3dc74899aa",
+    "app/src/types.ts": "87a76948d438fc80eb164d3b42bcd4639e3dbc82f45c70a763d598af0ebba333",
+    "docs/440IQ_APP_FEATURES.md": "9358d9f82eecbab01733f435c87f4876d9fca4e9436085b94e500361ffb6777d",
+    "docs/440IQ_APP_FIRMWARE.md": "153dd5080b768f9c1949a16123755efd100d25de4dff421a65b2fe77b11a228c",
+    "firmware-research/capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "firmware-research/firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "firmware-research/test_capture_firmware_preflight.py": "3f4e8db2165eb509d7fc137ada73ce062478bf8841734d6eac41fc9712b1e8be"
+  },
+  "isolated_build_index_sha256": "6568bc1166febf129a87315dcc5863a370e233014d0adc29d3ba4462f205d87e",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-FfxAgJvi.js": "a76c805f1c80099278f38c3fbc4b7c45e7ecd3e921f53519a25f07f77424fbf2",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-PgLdga9y.js": "da41c3d59269f7129d622187ad19792fa4fad70052b4bec3223a1e7b0e193cd1",
+    "DeadReckoningPanel-B2l8YqDv.js": "42bba067afd02ee96cce6d42a99a8d007934aefd8eb55da8c7ed44f2942df1ea",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "FirmwareInventoryPanel-C0-okrFh.js": "fe0ee66bce7371f7e82594e6d8f8c83bc9413cbc1fb5379eee131e15745898be",
+    "FirmwarePreflightPanel-CsBRA-La.js": "0919f021638712309d09e4642cb56d38625cccd3fa6c06917f02f2b57a96845e",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-DFKQzkgM.js": "179b1bba41be79a8ff0532e29303d6f84f7786548fbc7425d0fa25f8148a64cc",
+    "HealthPanel-DHaiXBo5.js": "52e57d6689024c4212f220e73a878a611a50fa6d83535bab6b700d8a981b0bd2",
+    "index-B6Z9x8Q-.css": "9ec0b204e39e5932cab4649cda4023b4ba07ffa663d398b94d36f972896f4855",
+    "index-BF1-zj8L.js": "fda5f439cbd00fb18426d9c9476dae8d0bb6c897c5e27dc11b0681d7b8c955c1",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-CGzqXd2S.js": "e080910c8688331f375b820627a0a8e872c7964e786553fcb1c4aaf2912f88f8",
+    "MowingTimeSuggestion-CN7KlCbY.js": "a789e6304aa1f9623678cc34b6c71123b4651f872ce3e0a28cd63678a4f7f1b2",
+    "NativeSettingsPanel-Dd7qmncN.js": "3fdec44f40693c6cd07e17f528bbd873b5288b95ca8cc6fe65687bc027f0d1f5",
+    "PhoneAccessPanel-Dknpv2Lv.js": "e0d75f0bbe759eb7792ca598be0a87bbaf2fe8859128d1ccbdc5de01db7e8c45",
+    "RecoveryDryRun-9h_TCEOC.js": "62a6bf31af8ea1af67c7b4dd878fdeaf015dce9797477cd4da0e07daaf038845",
+    "RecoveryReference-CA2STUg0.js": "120129c57212d89dd7699d64ab03e85ebbb9b18ac218e83445dea0566a25986a",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "SecurityPanel-Ch00SqKy.js": "4969f583175f49c00871cd61f25ae7c501fea3643f357419b948de0009d869dd",
+    "StartRequirementsPanel-DBW5WyI3.js": "33350176b2ddaa5624ef6456f784c49bc3e7d7f4b153cc501254b6a3830bfdb5",
+    "TelemetryHistory-B9a269Mw.js": "956add888fcceeac75d46bac402c29e3cb807e76d7890994fac5f71e26c2f86a",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "useNearbyReport-J7J-X9pQ.js": "14fccb4812a338ae21ea223409a96f7f1ba10ba94e5bf6a9eca29b091045e5f9",
+    "WeatherRulesPanel-BrVJMPxF.js": "c0adb9fab295222901c1c3c8a03730d5e75b5a3330b98eaf0b72f4e7279bea7e"
+  },
+  "isolated_build_other_sha256": {
+    "icon-192.png": "5bc42cab3efae0c0b80f9c81d449b068581505bf5b06df968ebedd5c0c56786f",
+    "icon-512.png": "5c3d35a6fa855983dd19a3bf8c8b90bb4c59dcbd65940145cdb16a6da9915bf4",
+    "icon.svg": "fc4a4d6d00f10c48b7654d57b767f05d8dfa2b4b669e7fbc880313c8af9c6d9f",
+    "manifest.webmanifest": "46271f6a9dc9fce72cea9bb4c652713a7dce371f881d3887d098436259cddfc0",
+    "offline.html": "406ffab30fab8c07b44d9887ef657f6e47f6a7984930ccb2aef1fa056706442c",
+    "sw.js": "3b72c49a4526ccbe13b8932e5b76914225aba2d868a7a544707955f1e9f85d86"
+  }
+}

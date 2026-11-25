@@ -1,0 +1,75 @@
+{
+  "status": "FIXED_RESET_REGISTER_SNAPSHOT_PREPARED_NOT_EXECUTED",
+  "date": "2026-11-15",
+  "mower_contacted": false,
+  "probe_opened": false,
+  "mock_cases": 6,
+  "read_memory_command_help_verified_without_init": true,
+  "target_memory_writes": 0,
+  "core_halt_commands": 0,
+  "core_reset_commands": 0,
+  "reset_logger_called": false,
+  "reset_cause": "unknown",
+  "known_probe_present_in_latest_windows_inventory": false,
+  "reads": [
+    {
+      "address": "0xe0042000",
+      "width": 32,
+      "count": 1
+    },
+    {
+      "address": "0xe000ed00",
+      "width": 32,
+      "count": 1
+    },
+    {
+      "address": "0x40023874",
+      "width": 32,
+      "count": 1
+    },
+    {
+      "address": "0x40002850",
+      "width": 32,
+      "count": 20
+    },
+    {
+      "address": "0x40023874",
+      "width": 32,
+      "count": 1
+    },
+    {
+      "address": "0x40002850",
+      "width": 32,
+      "count": 20
+    }
+  ],
+  "source_sha256": {
+    "440iq_mem_ap_read.cfg": "f139941a9ceb8a820abd8a3c7487f51a3f06c19c6bef4fe840461239cb7c8ea9",
+    "440iq_read_reset_evidence.tcl": "60778530746199fbe3b2a0c4a1503a2eb5527c1e0d95f5eacdba13f8b9a67c5d",
+    "test_440iq_read_reset_evidence.tcl": "161e3eab725327d0f0439a7bc28c9c3b821ccf4dba11f3f1ecc2530dd4507243"
+  },
+  "tool_sha256": {
+    "openocd.exe": "10567f01d37c66a0975537960d66e61f7b4e2a17eb2c9637e2c2cbc569f70c79",
+    "libusb-1.0.dll": "e811df196a8e4e2ee18bcd224d7f6421736fafc78fe20419d76165692668926b",
+    "libftdi1.dll": "a78e1a41e18ae01b1a8e78dd16bfb6ed21a2b35809f18dec65a888ccede093ac"
+  },
+  "public_key_descriptor_review": {
+    "2": {
+      "key_id": 2,
+      "public_modulus_address": "0x81746b0",
+      "bytes": 256,
+      "sha256": "acc3d813a7e30617a180dbe98c51ac9bffc2f0bdcb52f47263887f9f205404b7"
+    },
+    "3": {
+      "key_id": 3,
+      "public_modulus_address": "0x81747b0",
+      "bytes": 256,
+      "sha256": "49eb2952011434739072bd61dc59d83d99250551f7f9c15e4f16096176ba9a39"
+    }
+  },
+  "service_and_advanced_public_keys_differ": true,
+  "advanced_authentication_attempted": false,
+  "private_plan_sha256": "d10352c5fb4507be29ea1daafb0c4af8a6b3e7d2147049988f28a87cc55dad00",
+  "owner_dependency": "Await information about access to existing debug leads; no connection/power change requested yet.",
+  "limits": "Actual RCC and backup-bank contents remain unknown. Sticky/composite flags, an empty/full bank or lost backup power may prevent attribution to the earlier failures. No destructive reset logger will be used. No probe interface or mower target was opened for this preparation."
+}

@@ -1,0 +1,54 @@
+{
+  "status": "LIVE_RADIO_BASELINE_READ_AND_OFFLINE_ROM_PROBE_VERIFIED",
+  "scope": "Read-only device observation and offline execution. Physical ROM entry, a dedicated LAN connection and mowing telemetry are unrun.",
+  "live": {
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "radio_version": "51.1_Wifi-BLE-App_112.1",
+    "main_fingerprints_matched": 128,
+    "main_image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "mower_state_at_status_capture": "Stopped",
+    "battery_percent_at_status_capture": 44,
+    "wifi_connected": true,
+    "wifi_access_point_enabled": false,
+    "fota_state": "Idle",
+    "offered_version_empty": true,
+    "cached_package_version_empty": true,
+    "closed_radio_log_bytes": 3367,
+    "closed_radio_log_sha256": "b4083e40f6c40a1ffba5db64d1ac3c1e39795c4d79692d649dc5cd1f450646da",
+    "listener_evidence_in_log": false,
+    "receipt_sha256": {
+      "initial_link_setup_timeout": "e26da863c5036487389004c849577aad52a97084b218398ac5c07330441ea138",
+      "uncached_link_status": "1af78fe88a4d0b8b3d449944221fdc890b4c751d9770a5abd65cea8e4228f941",
+      "radio_log": "c83b1b4057a16e668def0e914e5e311268053c6e94677cb0bf22b25471010d2a",
+      "main_fingerprints": "61341eb40b8e446c7e79d9f285f8bb411772b3f3f403716d940c4694aa43ed70"
+    }
+  },
+  "native_emulation": {
+    "boot_restart_events": 7,
+    "boot_and_reset_outputs": ["PC12", "PJ15"],
+    "idle_from_upgrade_has_no_reset_pulse": true,
+    "prevent_restart_suppresses_restart": true,
+    "uart4_default_baud": 460800,
+    "close_clears_uart_dma_requests": true,
+    "baud_setup_enables_uart_receive_interrupt": true,
+    "result_sha256": "3b15b8f1a8aaab5409a4f7924703a864e8dceb487ff7d133bc30c68ead0363c8",
+    "rejected_assumption": {
+      "prior_uart_config_assertion_console_sha256": "9a7cc6aaa5f11097793cea6d15d0300b415362bdd6df9280360c236e2691f428",
+      "observation": "The native setup changes CR1 from 0x200c to 0x202c, enabling RXNEIE. The accepted fixture checks this observed effect."
+    }
+  },
+  "standalone_arm": {
+    "build_manifest_sha256": "54fefc9fe115170ce3ed1e7ecd95ed813c1f5c6008db93f64ea95bc3ba10f8f5",
+    "blob_sha256": "582fc123a2198b5f43bb52b12bf7426c5e04934b9695a7359487ae81f27e3b84",
+    "rom_probe_report_sha256": "6628dbe1f97f0011a0f29f239e9a22568fd1a26c6a4efc6908e66f2015854ada",
+    "rom_probe_calls": 93,
+    "receive_limit_bytes": 1024,
+    "ring_and_journal_report_sha256": "3bbe826591364d1d5636f2e6359a036d42392bd75ba793e9fec16e61d1e01e27",
+    "upload_regression_report_sha256": "0753874f504e913968c664dffff47bd1a8480a07e927ed195938a03b7165e9ba"
+  },
+  "remaining": [
+    "Native UART isolation and automatic radio restart through a bounded stopped-state diagnostic",
+    "Physical ROM security-info response and exact radio image acquisition route",
+    "Dedicated authenticated Wi-Fi transfer and continuous logging during normal mowing"
+  ]
+}

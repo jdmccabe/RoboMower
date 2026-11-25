@@ -1,0 +1,149 @@
+{
+  "local_date": "2026-11-19",
+  "status": "LOGGING_SUPPORT_IMAGE_AND_READ_ONLY_NATIVE_INVENTORY_VERIFIED",
+  "before_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "current_sha256": "0582d7e64415ef611342ad8cf38ee70722de6639b070140e6825f33bb9fba9a5",
+  "capability": "Read-only collector settings/resources and backend/network inventory; not an enabled logger or autonomous uploader.",
+  "installation": {
+    "activations": 1,
+    "pin_requests": 0,
+    "pico_connected": false,
+    "own_stable_version_checks": 12,
+    "complete_target_blocks_per_check": 128,
+    "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+    "owned_marker_clear_acknowledged": true,
+    "final_public_close_verified": true,
+    "activation_or_retirement_replays": 0,
+    "preserved_failures": [
+      "Initial upload refused the old baseline before files/authentication; corrected C1-bound upload used new claims.",
+      "Early post-install observer disconnected during the complete native configuration power cycle.",
+      "Retirement acknowledged clear/logout but lacked an extra legacy close-role field; independent public finalization passed."
+    ]
+  },
+  "inventory": {
+    "fixed_read_attempts": 133,
+    "successful_reads": 123,
+    "refused_or_unavailable": [
+      {
+        "operation": [
+          5090,
+          4
+        ],
+        "argument_hex": "04",
+        "result": 1
+      },
+      {
+        "operation": [
+          5090,
+          22
+        ],
+        "argument_hex": "04",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          4
+        ],
+        "argument_hex": "03000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          8
+        ],
+        "argument_hex": "03000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          4
+        ],
+        "argument_hex": "04000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          8
+        ],
+        "argument_hex": "04000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          4
+        ],
+        "argument_hex": "05000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          8
+        ],
+        "argument_hex": "05000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          4
+        ],
+        "argument_hex": "07000000",
+        "result": 1
+      },
+      {
+        "operation": [
+          5092,
+          8
+        ],
+        "argument_hex": "07000000",
+        "result": 1
+      }
+    ],
+    "collector_settings_records": 12,
+    "matching_sweeps": 2,
+    "channels8_and9_unused": true,
+    "scheduler_heap_total": 83968,
+    "scheduler_heap_free": 800,
+    "external_heap_total": 8712192,
+    "external_heap_free": 3914920,
+    "backend0_connected": true,
+    "backends0_through3_have_vendor_hosts": true,
+    "backend4_host_and_socket_configuration_unavailable": true,
+    "settings_writes": 0,
+    "acquisition_requests": 0,
+    "network_changes": 0,
+    "motion_requests": 0,
+    "pin_requests": 0,
+    "logout_and_close_verified": true
+  },
+  "offline_checks": {
+    "read_only_policy": 5,
+    "actual_worker_and_loader": 11,
+    "simulated_recovery": 15,
+    "fixed_host_including_current_preimage": 20,
+    "physical_handoff": 7,
+    "causal_review_immutability": 2,
+    "inventory_scope": 2
+  },
+  "proofs": {
+    "firmware-research/private/logging-access-20261119/packages/manifest.json": "9a6d5e1b9c8dec7d2bfec363044174cc68d97fa96ab1e51a2a7f2b5499ff640d",
+    "firmware-research/private/logging-access-20261119/offline-qualification.json": "48cc69c947fd3d0a67101a83669b2f880a75ee19e0d3b8ccb18f3d780769151e",
+    "firmware-research/private/logging-access-20261119/installation-plan-v2.json": "6a23100d7789b61cb0c6a89abfa781cd7c64e3a13e7f3547553defacc906740e",
+    "firmware-research/private/logging-access-20261119/upload-result.json": "d9199ceba3fb293bab7a34ac3224c80a2f7d2ea3bbb52942419c24d71595d24c",
+    "firmware-research/private/logging-access-20261119/execution/plan.json": "6d5c04f04fd12bc1428196eedfeaef4eef420a45aad0d816f74fecc783ff7676",
+    "firmware-research/private/logging-access-20261119/execution/finalization/acceptance.json": "8f07875e8714823fcd81a9ad0958a0ab293afe8b08d16ad0cf6b9fd361d1e849",
+    "firmware-research/private/logging-access-20261119/inventory/result.json": "4a6fe3a0e16fbc538c67891886b09f7072c27c6e1f1d1c80201f66a47124a59b"
+  },
+  "limits": [
+    "All five whole-feature acceptance criteria remain unpassed.",
+    "No continuous acquisition or autonomous delivery was enabled.",
+    "Configured inactive vendor backends are not established spare sockets. Their ownership must be resolved before use.",
+    "Sensor calibration, cutting coverage and field mowing/charging acceptance remain separate."
+  ]
+}

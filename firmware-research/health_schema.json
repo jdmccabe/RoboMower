@@ -1,0 +1,181 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "methods": [
+    {
+      "name": "Battery.GetBatteryStatus",
+      "key": "Battery.GetBatteryStatus",
+      "operation": [
+        4106,
+        11
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "level",
+          "uint8",
+          1,
+          "%",
+          {}
+        ],
+        [
+          "health",
+          "uint8",
+          1,
+          "%",
+          {}
+        ],
+        [
+          "voltage",
+          "uint16",
+          2,
+          "mV",
+          {}
+        ],
+        [
+          "current",
+          "sint16",
+          2,
+          "mA",
+          {}
+        ],
+        [
+          "temperature",
+          "sint16",
+          2,
+          "C",
+          {}
+        ],
+        [
+          "isCharging",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "batteryLife",
+          "uint8",
+          1,
+          "%",
+          {}
+        ]
+      ],
+      "valid_ranges": {
+        "level": {
+          "start": 0,
+          "stop": 100
+        },
+        "health": {
+          "start": 0,
+          "stop": 100
+        },
+        "batteryLife": {
+          "start": 0,
+          "stop": 100
+        }
+      }
+    },
+    {
+      "name": "Battery.GetBatteryNbrChargingCycles",
+      "key": "Battery.GetBatteryNbrChargingCycles",
+      "operation": [
+        4106,
+        10
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "batteryNbrChargingCycles",
+          "uint16",
+          2,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {}
+    },
+    {
+      "name": "Battery.IsReady",
+      "key": "Battery.IsReady",
+      "operation": [
+        4106,
+        25
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {}
+    },
+    {
+      "name": "Temperature.GetTemperature",
+      "key": "Temperature.GetTemperature",
+      "operation": [
+        4272,
+        0
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "temperature",
+          "sint16",
+          2,
+          "decidegree Celsius",
+          {}
+        ]
+      ],
+      "valid_ranges": {}
+    },
+    {
+      "name": "Temperature.IsReady",
+      "key": "Temperature.IsReady",
+      "operation": [
+        4272,
+        2
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "ready",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {}
+    },
+    {
+      "name": "Orientation.IsSensorOk",
+      "key": "Orientation.IsSensorOk",
+      "operation": [
+        4958,
+        4
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "isOk",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "valid_ranges": {}
+    }
+  ]
+}

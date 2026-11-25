@@ -1,0 +1,655 @@
+{
+  "status": "CURRENT_READ_ONLY_RECOVERY_GATES_VERIFIED_NOT_A_FAILED_START",
+  "local_date": "2026-11-01",
+  "timezone": "America/Chicago",
+  "source_sha256": "cab8a5fef23442954302ec7d9cc97cad41ab10009b15ff6c225d8a7dad416275",
+  "model_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "raw_result_sha256": "fc250819182c92504bfc27f0e3fb8acd54a0d7c2f06376282f2bc24a6649e0ed",
+  "queries": [
+    {
+      "family": "MowerApp",
+      "command": "GetMode",
+      "operation": [
+        4586,
+        1
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "modeOfOperation": {
+          "value": 0,
+          "enum": "IMOWERAPP_MODE_AUTO"
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "GetState",
+      "operation": [
+        4586,
+        2
+      ],
+      "result": 0,
+      "payload_hex": "02",
+      "values": {
+        "mowerState": {
+          "value": 2,
+          "enum": "IMOWERAPP_STATE_STOPPED"
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "GetActivity",
+      "operation": [
+        4586,
+        3
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "mowerActivity": {
+          "value": 0,
+          "enum": "IMOWERAPP_ACTIVITY_NONE"
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "GetError",
+      "operation": [
+        4586,
+        6
+      ],
+      "result": 0,
+      "payload_hex": "00000000",
+      "values": {
+        "errorCode": {
+          "value": 0,
+          "enum": "MSG_ID_NO_MESSAGE"
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "IsErrorConfirmable",
+      "operation": [
+        4586,
+        8
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "confirmable": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "IsWaitingForStartTrigger",
+      "operation": [
+        4586,
+        14
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "isWaiting": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "GetInactiveReason",
+      "operation": [
+        4586,
+        19
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "inactiveReason": {
+          "value": 0,
+          "enum": "IMOWERAPP_INACTIVE_REASON_NONE"
+        }
+      }
+    },
+    {
+      "family": "MowerApp",
+      "command": "GetInternalState",
+      "operation": [
+        4586,
+        100
+      ],
+      "result": 0,
+      "payload_hex": "02",
+      "values": {
+        "state": {
+          "value": 2,
+          "enum": "MOWERAPP_INTSTATE_STOPPED"
+        }
+      }
+    },
+    {
+      "family": "Driver",
+      "command": "GetDriverOwner",
+      "operation": [
+        5000,
+        25
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "owner": {
+          "value": 0,
+          "enum": "IDRIVER_TIF_OWNER_NONE"
+        }
+      }
+    },
+    {
+      "family": "Planner",
+      "command": "GetRestrictionReason",
+      "operation": [
+        4658,
+        0
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "restrictionReason": {
+          "value": 0,
+          "enum": "IPLANNER_RESTRICTION_REASON_NONE"
+        }
+      }
+    },
+    {
+      "family": "Hmi",
+      "command": "GetInternalState",
+      "operation": [
+        5100,
+        4
+      ],
+      "result": 0,
+      "payload_hex": "07",
+      "values": {
+        "internalState": {
+          "value": 7,
+          "enum": "StateInMenu"
+        }
+      }
+    },
+    {
+      "family": "Hmi",
+      "command": "GetActiveView",
+      "operation": [
+        5100,
+        5
+      ],
+      "result": 0,
+      "payload_hex": "06020000",
+      "values": {
+        "activeView": {
+          "value": 518,
+          "enum": "IViewMainMenu_ID"
+        }
+      }
+    },
+    {
+      "family": "Hmi",
+      "command": "GetRemoteControlAvailable",
+      "operation": [
+        5100,
+        12
+      ],
+      "result": 0,
+      "payload_hex": "01",
+      "values": {
+        "remoteControlAvailable": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "StopButton",
+      "command": "GetStatus",
+      "operation": [
+        4464,
+        0
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "status": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "StopButton",
+      "command": "IsActivated",
+      "operation": [
+        4464,
+        5
+      ],
+      "result": 0,
+      "payload_hex": "01",
+      "values": {
+        "isActivated": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "StopButton",
+      "command": "IsDeactivationBlocked",
+      "operation": [
+        4464,
+        9
+      ],
+      "result": 0,
+      "payload_hex": "01",
+      "values": {
+        "isDeactivationBlocked": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetSafeGates",
+      "operation": [
+        4466,
+        10
+      ],
+      "result": 0,
+      "payload_hex": "00000001",
+      "values": {
+        "wheelsOkToStart": {
+          "value": false
+        },
+        "bladeOkToStart": {
+          "value": false
+        },
+        "heightOkToStart": {
+          "value": false
+        },
+        "chargerOkToCharge": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetWheelGateStatus",
+      "operation": [
+        4466,
+        12
+      ],
+      "result": 0,
+      "payload_hex": "0001000000010000000000000000",
+      "values": {
+        "pinCodeNeeded": {
+          "value": false
+        },
+        "stopButtonActive": {
+          "value": true
+        },
+        "onOffSwitchInactive": {
+          "value": false
+        },
+        "memoryFailure": {
+          "value": false
+        },
+        "powerModeLedFailure": {
+          "value": false
+        },
+        "twoSeparateActionsNeeded": {
+          "value": true
+        },
+        "noLoopSignal": {
+          "value": false
+        },
+        "outsideBoundary": {
+          "value": false
+        },
+        "tiltSensorFailure": {
+          "value": false
+        },
+        "upsideDown": {
+          "value": false
+        },
+        "isCharging": {
+          "value": false
+        },
+        "collisionSensorFailure": {
+          "value": false
+        },
+        "isSpeedAboveLimit": {
+          "value": false
+        },
+        "childFootWheelBlocked": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetBladeGateStatus",
+      "operation": [
+        4466,
+        13
+      ],
+      "result": 0,
+      "payload_hex": "000100000001000000000000000000010001",
+      "values": {
+        "pinCodeNeeded": {
+          "value": false
+        },
+        "stopButtonActive": {
+          "value": true
+        },
+        "onOffSwitchInactive": {
+          "value": false
+        },
+        "memoryFailure": {
+          "value": false
+        },
+        "powerModeLedFailure": {
+          "value": false
+        },
+        "twoSeparateActionsNeeded": {
+          "value": true
+        },
+        "noLoopSignal": {
+          "value": false
+        },
+        "outsideBoundary": {
+          "value": false
+        },
+        "tiltSensorFailure": {
+          "value": false
+        },
+        "upsideDown": {
+          "value": false
+        },
+        "isCharging": {
+          "value": false
+        },
+        "lifted": {
+          "value": false
+        },
+        "tilted": {
+          "value": false
+        },
+        "collision": {
+          "value": false
+        },
+        "childfoot": {
+          "value": false
+        },
+        "needWarningSound": {
+          "value": true
+        },
+        "collisionSensorFailure": {
+          "value": false
+        },
+        "standStillTimedOut": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetHeightGateStatus",
+      "operation": [
+        4466,
+        14
+      ],
+      "result": 0,
+      "payload_hex": "00010000000000",
+      "values": {
+        "pinCodeNeeded": {
+          "value": false
+        },
+        "stopButtonActive": {
+          "value": true
+        },
+        "onOffSwitchInactive": {
+          "value": false
+        },
+        "memoryFailure": {
+          "value": false
+        },
+        "powerModeLedFailure": {
+          "value": false
+        },
+        "isCharging": {
+          "value": false
+        },
+        "collisionSensorFailure": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetWheelTwoSeparateActionsStatus",
+      "operation": [
+        4466,
+        15
+      ],
+      "result": 0,
+      "payload_hex": "010000",
+      "values": {
+        "active": {
+          "value": true
+        },
+        "lift10s": {
+          "value": false
+        },
+        "upsideDown": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "SafetySupervisor",
+      "command": "GetBladeTwoSeparateActionsStatus",
+      "operation": [
+        4466,
+        16
+      ],
+      "result": 0,
+      "payload_hex": "0100000000",
+      "values": {
+        "active": {
+          "value": true
+        },
+        "lift10s": {
+          "value": false
+        },
+        "tilt10s": {
+          "value": false
+        },
+        "collision10s": {
+          "value": false
+        },
+        "upsideDown": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "Authentication",
+      "command": "IsTrustedToEnterSafetyPin",
+      "operation": [
+        4664,
+        8
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "trusted": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "Authentication",
+      "command": "IsLocalOperatorLoggedIn",
+      "operation": [
+        4664,
+        12
+      ],
+      "result": 0,
+      "payload_hex": "01",
+      "values": {
+        "localOperatorLoggedIn": {
+          "value": true
+        }
+      }
+    },
+    {
+      "family": "TheftProtection",
+      "command": "GetStopProtectionEnabled",
+      "operation": [
+        4736,
+        1
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "StopProtectionEnabled": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "SystemPower",
+      "command": "GetPowerMode",
+      "operation": [
+        4674,
+        1
+      ],
+      "result": 0,
+      "payload_hex": "01",
+      "values": {
+        "mode": {
+          "value": 1,
+          "enum": "ISYSTEMPOWER_MODE_ACTIVE"
+        }
+      }
+    },
+    {
+      "family": "Battery",
+      "command": "GetBatteryLevel",
+      "operation": [
+        4106,
+        20
+      ],
+      "result": 0,
+      "payload_hex": "2a",
+      "values": {
+        "batteryLevel": {
+          "value": 42
+        }
+      }
+    },
+    {
+      "family": "ChargerConnected",
+      "command": "IsConnected",
+      "operation": [
+        5436,
+        0
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "isConnected": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "Charger",
+      "command": "IsChargingEnabled",
+      "operation": [
+        4486,
+        3
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "isChargingEnabled": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "Charger",
+      "command": "IsChargingPowerConnected",
+      "operation": [
+        4486,
+        4
+      ],
+      "result": 0,
+      "payload_hex": "00",
+      "values": {
+        "isChargingPowerConnected": {
+          "value": false
+        }
+      }
+    },
+    {
+      "family": "Charger",
+      "command": "GetStatus",
+      "operation": [
+        4486,
+        8
+      ],
+      "result": 0,
+      "payload_hex": "00010800",
+      "values": {
+        "status": {
+          "value": 524544
+        }
+      }
+    },
+    {
+      "family": "SystemIntegrity",
+      "command": "GetError",
+      "operation": [
+        5114,
+        0
+      ],
+      "result": 0,
+      "payload_hex": "00000000",
+      "values": {
+        "errCode": {
+          "value": 0,
+          "enum": "MSG_ID_NO_MESSAGE"
+        }
+      }
+    },
+    {
+      "family": "SystemIntegrity",
+      "command": "GetNumberOfActiveErrors",
+      "operation": [
+        5114,
+        10
+      ],
+      "result": 0,
+      "payload_hex": "00000000",
+      "values": {
+        "errors": {
+          "value": 0
+        }
+      }
+    }
+  ],
+  "final_login_level": 0,
+  "identity_verified": true,
+  "limits": "Owner home-screen report and successful33 getters. No Start attempt in this capture, no recovery action or patch; current latches not proven stale. Identity values omitted."
+}

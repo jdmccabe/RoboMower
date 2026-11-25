@@ -1,0 +1,188 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "methods": [
+    {
+      "name": "Headlights.GetAllSettings",
+      "key": "Headlights.GetAllSettings",
+      "operation": [
+        4722,
+        5
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "errorIndicationEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "scheme",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IHEADLIGHTS_SCHEME_ALWAYS_ON",
+            "1": "IHEADLIGHTS_SCHEME_ALWAYS_OFF",
+            "2": "IHEADLIGHTS_SCHEME_EVENING_ONLY",
+            "3": "IHEADLIGHTS_SCHEME_EVENING_AND_NIGHT"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "scheme": {
+          "0": "Always ON",
+          "1": "Always OFF",
+          "2": "Evening only",
+          "3": "Evening & night"
+        }
+      }
+    },
+    {
+      "name": "Autotimer.GetAllSettings",
+      "key": "Autotimer.GetAllSettings",
+      "operation": [
+        4460,
+        8
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "sensitivity",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IAUTOTIMER_SENSITIVITY_VERY_LOW",
+            "1": "IAUTOTIMER_SENSITIVITY_LOW",
+            "2": "IAUTOTIMER_SENSITIVITY_MEDIUM",
+            "3": "IAUTOTIMER_SENSITIVITY_HIGH",
+            "4": "IAUTOTIMER_SENSITIVITY_VERY_HIGH"
+          }
+        ]
+      ],
+      "enum_labels": {
+        "sensitivity": {
+          "0": "Very low",
+          "1": "Low",
+          "2": "Medium",
+          "3": "High",
+          "4": "Very high"
+        }
+      }
+    },
+    {
+      "name": "SpotCutting.GetAllSettings",
+      "key": "SpotCutting.GetAllSettings",
+      "operation": [
+        4710,
+        5
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ],
+        [
+          "sensitivity",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "ISPOTCUTTING_SENSITIVITY_VERY_LOW",
+            "1": "ISPOTCUTTING_SENSITIVITY_LOW",
+            "2": "ISPOTCUTTING_SENSITIVITY_MEDIUM",
+            "3": "ISPOTCUTTING_SENSITIVITY_HIGH",
+            "4": "ISPOTCUTTING_SENSITIVITY_VERY_HIGH"
+          }
+        ],
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {
+        "sensitivity": {
+          "0": "Very low",
+          "1": "Low",
+          "2": "Medium",
+          "3": "High",
+          "4": "Very high"
+        }
+      }
+    },
+    {
+      "name": "ChargingStation.GetEcoModeEnabled",
+      "key": "ChargingStation.GetEcoModeEnabled",
+      "operation": [
+        4692,
+        6
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "ecoModeEnabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {}
+    },
+    {
+      "name": "ChargingStation.GetMowerHouseInstalled",
+      "key": "ChargingStation.GetMowerHouseInstalled",
+      "operation": [
+        4692,
+        4
+      ],
+      "arguments_hex": "",
+      "inputs": [],
+      "outputs": [
+        [
+          "mowerHouseInstalled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ],
+      "enum_labels": {}
+    }
+  ]
+}

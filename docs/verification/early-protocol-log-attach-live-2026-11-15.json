@@ -1,0 +1,44 @@
+{
+  "status": "SAME_BLE_TRANSPORT_EARLY_LOG_ATTACH_VERIFIED",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before": 128,
+  "enable_ack_elapsed_ms": 314.049,
+  "log_events": 5,
+  "enable_acknowledged": true,
+  "disable_acknowledged": true,
+  "logical_links": 2,
+  "unrouted_frames": 0,
+  "pending_partial_frame_bytes": 0,
+  "cleanup_errors": [],
+  "initial_ble_settle_delay_seconds": 5,
+  "fresh_main_link_settle_delay_seconds": 0,
+  "authentication": false,
+  "restart_commands": 0,
+  "firmware_actions": 0,
+  "motion_requests": 0,
+  "offline_checks_before_live": 5,
+  "source_sha256": {
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "test_early_protocol_logging.py": "f2acdb8446d16bc3478c215f3e9066a0ee7d27d2c203ae1aa70c47b2776199ba",
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/early-protocol-logging-20261115/attach-20261115T193139985125Z/result.json": "0f7f93938c8cf4213425337a4ae149912042b07b198cd547f5f1c61f4d0e086e",
+    "firmware-research/private/early-protocol-logging-20261115/attach-20261115T193139985125Z/received-frames.bin": "ee5035c4e0a352c91781bbeef50d79d55b53786e492312833169f00af73003d3",
+    "firmware-research/private/early-protocol-logging-20261115/attach-20261115T193139985125Z/decoded-logs.json": "1ddd87806b79f111156e73ddd1768cc55c59f6dd19a96c38005a8359ff411ce0",
+    "firmware-research/private/early-protocol-logging-20261115/plan-v2.json": "5751f3d818caad742383c507212718a8f5ae9c158f32035878ca9ea3dfe797a8",
+    "firmware-research/private/early-protocol-logging-20261115/checks-v2.txt": "842a3343f034a7735d1ed79ffb449a1bba4c4329dca4586c2a390cf68da10ff8"
+  },
+  "failed_first_attempt": {
+    "status": "EARLY_LOG_ATTACH_STOPPED_NO_RETRY",
+    "logging_enabled": false,
+    "baseline_blocks": 0,
+    "reason": "Initial BLE setup without radio settling delay timed out; source and failure preserved.",
+    "result_sha256": "66cd9ebf649ca709a892d5b2459ca0ec70aa0a109a093487dc6cd5f7a189203d"
+  },
+  "limits": "Fresh logical Main attachment after initial BLE setup, without restarting. This does not establish first-boot log availability, reset cause, continuous recording or Wi-Fi upload. Previous startup failures remain unaccepted."
+}

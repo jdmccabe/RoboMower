@@ -1,0 +1,85 @@
+{
+  "status": "FIXED_READ_ONLY_SETTINGS_SNAPSHOT_SIGNED_PHYSICAL_TRIAL_PENDING",
+  "client_local_date": "2026-11-05",
+  "version": "40.16_Main-App-P21NA_112.3",
+  "prior_verified_restore_sha256": "0cf0cb66b630f2bbd59ae0af2966384ac91b94e152d0e146eedc487ab281ab9f",
+  "plan_sha256": "3a38eb188111f14bda28c0a7a04933b7d778412ef41e81cfeebb91dbe38336d9",
+  "sources": {
+    "collector_read_trial.py": "ee38517d37dc5ab3bdc15348e708c903d10f062ffbe0fa3940e4431d3efdefa6",
+    "collector_settings_snapshot_trial.py": "f942d367d5c720b04d9260a04f5c921e9fb3f8e7ee0d62898c3a4d5e87a7cc24",
+    "prepare_collector_diagnostics.py": "d9146ab9ca4fdf94c2585bbcad16830367b812a0904ef5c8a30b66637b1e2b33",
+    "prepare_collector_settings_snapshot.py": "b2c22a9b27cef2b350b7f98c511bfa863463db797d8d8b9421b9c7b07419c05a",
+    "test_collector_settings_snapshot.py": "7224879a2f7ec11e4c298b39bcc5d4753759c4156f49dac41d3c92972281e1b2",
+    "test_collector_settings_snapshot_host.py": "cc4567428f8ee668d5077d9c8d076b67fe6524808452f4530690a3636091439c"
+  },
+  "proofs": {
+    "native-check-v2.txt": "38c8a7570a11cb8a4251679487f5300def8551cf6075c4292c5410388f72a8c1",
+    "snapshot-host-checks.txt": "5e3c8b84bd5caa80d18dbffaea218316d98cd4a672dbd6d8a2c78accdb30f3e9",
+    "native-access-red.txt": "9e931b6053737c0d63a9ed55006e5178ed9005f2528cfd46fe7d6724eaa23616",
+    "packages/manifest.json": "29338f79a32979b31ecaf1be4cc4d02949d224bba4bb4e5c2c2e1c12bec80e46",
+    "recovery/result.json": "f7baf34498086cb446b34f9d9b6835190397c102a94d10758640c5712f70ab6d",
+    "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+    "recovery/openocd.log": "61d493a97147725b294bd0eddff681691e83667048086280ae1e84ff370551ed"
+  },
+  "sectors": [
+    5,
+    23
+  ],
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-619b83f406c8c02e.bin",
+      "bytes": 266240,
+      "payload_sha256": "fe6eeb033ace3ea151090fc8eeb4da8fb6263bb8ad5e70c1e2eb82d9e35b43f0",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "636d8ed4feb05e658f10a61437039d4a97b8a5967a81c9caa9cfcf22ed380958",
+      "local_owner_signature_verified": true
+    },
+    "restore": {
+      "filename": "cxu-4a22ff393eca81a2.bin",
+      "bytes": 266240,
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "before_sha256": "636d8ed4feb05e658f10a61437039d4a97b8a5967a81c9caa9cfcf22ed380958",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "local_owner_signature_verified": true
+    }
+  },
+  "scope": {
+    "authenticated_service_level": 2,
+    "settings_operation": [
+      4804,
+      2
+    ],
+    "settings_group": 658,
+    "records": 12,
+    "slice_widths": [
+      40,
+      40,
+      4
+    ],
+    "slices_per_sweep": 36,
+    "matching_sweeps_required": 2,
+    "heap_operation": [
+      4512,
+      9
+    ],
+    "baseline_exact_slice_result": 5,
+    "new_settings_write_or_acquisition_grants": 0,
+    "raw_record_data_private": true
+  },
+  "offline_checks": {
+    "native": 13,
+    "recovery": 15,
+    "host": 6,
+    "all_passed": true
+  },
+  "hardware": {
+    "upload_started": false,
+    "snapshot_installed": false,
+    "live_cache_reads": 0,
+    "heap_measured": false,
+    "exact_restore_of_this_trial": false,
+    "settings_writes": 0
+  },
+  "next_gate": "Fresh owner stopped safe-space readiness. Full baseline fingerprint, fixed delivery, verified read-only diagnostic, two matching sweeps, and exact restore.",
+  "limits": "The new image and settings getter have not run on the mower. Two equal sweeps check stable cached bytes; they are not an atomic snapshot or a durability proof."
+}

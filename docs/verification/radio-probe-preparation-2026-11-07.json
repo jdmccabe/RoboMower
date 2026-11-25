@@ -1,0 +1,75 @@
+{
+  "status": "SIGNED_RADIO_ROM_PROBE_AND_EXACT_RESTORE_READY_WAITING_FOR_CHARGE",
+  "local_date": "2026-11-07",
+  "timezone": "America/Chicago",
+  "scope": "Scheduled UART4 ROM security probe with the case closed, followed by exact Main restore.",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_sha256": "9f1712ffca04238e556becba2e3854de196de6f034bfc87ae37f4c1cf2bc4656",
+  "prior_restore_receipt_sha256": "0b5fe424fc6003ee1408ffdae54c6d8e6fb820992f3d4e77c7664c3c5e091702",
+  "plan_sha256": "bf40d727f7e6e4c6c941a7286cc280eb68612d25ae87721820f1a946259d420e",
+  "sectors": [
+    5,
+    23
+  ],
+  "minimum_battery_percent": 25,
+  "offline": {
+    "arm_blob_sha256": "ed16d2f67d2871a7802ff4362addb8cfba7579b7e70d5720a8fc26e98431fe6d",
+    "scheduled_cases": [
+      "ROM success",
+      "silent ROM deadline",
+      "STOP lost",
+      "stuck DMA native reset request",
+      "wrong task queue and readiness",
+      "fragmented heap",
+      "busy port expires"
+    ],
+    "native_and_worker_tests": 11,
+    "host_and_loader_tests": 6,
+    "recovery_fault_cases": 15,
+    "proof_sha256": {
+      "packages/manifest.json": "347e474978b1630026dc2f6980b3e43454cf0894dd32804557ac7098ae2cfb94",
+      "arm/manifest.json": "625ce0a792d0fa146c1b6dbdea26d0945f211fc15b79bc63439e55b55fb564f1",
+      "arm/symbols.json": "2f47838d078ac5f6c4d4477f667d1b88010905fe7c0912161372f18dab493c1b",
+      "arm/wifi-probe-check.json": "37e329669f5f18ccda9ba19d0387539cf997c9b66b18358bfbf4a24935e6cc2e",
+      "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+      "recovery/result.json": "5ed4fdb89ae6ac857f9a4dc7e925b565bbb00c69916ccf3af8c9e021ada87b92",
+      "recovery/openocd.log": "a52cecec0fb4921172a884c04063b7bd3c8437f206389be73205d5b51cfd3c77",
+      "native-v1.txt": "61fa1fdef8299a45fc84039701f490f53fa32451d202e2b43dbdceca0227343e",
+      "host-v1.txt": "1a08125ea944c966b3916372f7ce91af5c885b2a9d2bbd9e28ca137adae08cce"
+    }
+  },
+  "live_readiness": {
+    "native_stopped_state": 2,
+    "battery_percent": 24,
+    "minimum_battery_percent": 25,
+    "manual_stop_or_wake_requested": false,
+    "receipt_sha256": "5bb8560d44dfc5fc6dd42120f556d6998c8f88fcdbca04fae63583406176775c"
+  },
+  "live_readiness_recheck": {
+    "native_stopped_state": 2,
+    "battery_percent": 23,
+    "minimum_battery_percent": 25,
+    "manual_stop_or_wake_requested": false
+  },
+  "live_upload_started": false,
+  "live_install_started": false,
+  "live_probe_started": false,
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-50f28a9ae093c5e5.bin",
+      "bytes": 266240,
+      "payload_sha256": "1d881aeb0e907ad6120973196238b3ec828d3245bdf328e4316157375f1f6a7b",
+      "signature_sha256": "ff01c5a4c3c98ea4484321ca2a197dcda65c30471b2d169a7415c17709795801",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "9f1712ffca04238e556becba2e3854de196de6f034bfc87ae37f4c1cf2bc4656"
+    },
+    "restore": {
+      "filename": "cxu-d1936c8173a0212f.bin",
+      "bytes": 266240,
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "signature_sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+      "before_sha256": "9f1712ffca04238e556becba2e3854de196de6f034bfc87ae37f4c1cf2bc4656",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45"
+    }
+  }
+}

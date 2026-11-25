@@ -1,0 +1,205 @@
+{
+  "status": "PUBLIC_START_REQUIREMENTS_OWNER_READ_AND_APP_VERIFIED",
+  "scope": "Fixed public native start-state capture, cached Recovery report and independent motor-gate reason fields.",
+  "parent_commit": "b83047f2048e5e4a11fdbcaf8151e1b5a861e278",
+  "baseline": {
+    "backend": "The new cache/API test failed because the start-requirements implementation was absent.",
+    "browser": "The prior launcher build had no native start-requirements panel on Recovery."
+  },
+  "checks": {
+    "backend_tests_passed": 279,
+    "frontend_tests_passed": 129,
+    "public_reader_tests_passed": 3,
+    "public_schema_compared_with_original_metadata": true,
+    "scalar_widths_units_and_enum_mappings_checked": true,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "feature_counts": {
+      "ready": 63,
+      "planned": 12,
+      "research": 33,
+      "total": 108
+    },
+    "firmware_and_mower_identity_checked_before_getters": true,
+    "public_getters": 26,
+    "identity_getters": 2,
+    "no_getter_arguments": true,
+    "motion_latch_change_and_authentication_requests_rejected_by_frame_guard": true,
+    "operator_pin_used": false,
+    "service_authentication_used": false,
+    "capture_deadline_seconds": 50,
+    "bridge_deadline_seconds": 70,
+    "nearby_reader_lock_shared": true,
+    "wrong_identity_version_schema_types_operation_and_time_rejected": true,
+    "failed_getters_preserved_as_unknown": true,
+    "corrupted_cache_rejected": true,
+    "motor_gate_values_separate_from_reason_flags": true,
+    "raw_physical_stop_and_internal_state_reported_as_restricted": true,
+    "clock_mismatch_detected": true,
+    "oldest_successful_reply_freshness_seconds": 90,
+    "cached_page_open_does_not_start_a_nearby_read": true,
+    "failed_read_retains_previous_report": true,
+    "phone_cache_get_allowed_and_capture_post_denied": true,
+    "owner_observation_database_unchanged": true,
+    "final_catalogue_update": "The successful live read changed the feature stage. Executable source matches the full backend test run."
+  },
+  "owner_public_read": {
+    "started_at": "2026-11-11T01:54:59.816243+00:00",
+    "scope": "One public nearby start-state capture. No owner cloud connection.",
+    "status": "OWNER_PUBLIC_START_REQUIREMENTS_CAPTURED",
+    "identity_verified": true,
+    "version": "40.16_Main-App-P21NA_112.3",
+    "capture_fingerprint": "56ec134a812c6be2f67ded06289166de2377796cc1ef893625ea0e05c39f0ec8",
+    "getters": 26,
+    "successful_getters": 26,
+    "states": {
+      "application_state": "Stopped",
+      "software_stop": "Active",
+      "wheel_latch": "Inactive",
+      "blade_latch": "Inactive",
+      "battery": "45%"
+    },
+    "raw_stop_availability": "restricted",
+    "gates": [
+      {
+        "id": "wheel",
+        "allowed": false,
+        "active_reasons": [
+          "stopButtonActive"
+        ]
+      },
+      {
+        "id": "blade",
+        "allowed": false,
+        "active_reasons": [
+          "stopButtonActive",
+          "needWarningSound",
+          "standStillTimedOut"
+        ]
+      },
+      {
+        "id": "height",
+        "allowed": false,
+        "active_reasons": [
+          "stopButtonActive"
+        ]
+      }
+    ],
+    "captured_at": "2026-11-11T01:55:00.087371+00:00",
+    "finished_at": "2026-11-11T01:55:14.617698+00:00",
+    "new_raw_captures": 1,
+    "observation_database_unchanged": true,
+    "raw_capture_sha256": "d6d5f4e68808df93b13ae8babcad3c4bd2941d32380e67e440b5e4dc48db72ee"
+  },
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "simulated_report_results": {
+      "start-requirements": {
+        "scope": "Isolated browser with simulated native reports",
+        "cachedOpen": true,
+        "rawStopUnavailable": true,
+        "gateReasonsVisible": true,
+        "failedReadRetainedSample": true,
+        "explicitReads": 2,
+        "noMowerCommands": true,
+        "phoneCachedOnly": true,
+        "freshnessExpires": true,
+        "mobileOverflow": false
+      },
+      "recovery-reference": {
+        "timestampsPreserved": true,
+        "distinctGateAndLatchReadings": true,
+        "unknownPreserved": true,
+        "currentStatusSeparate": true,
+        "mowerSwitchClearedReference": true,
+        "apiWrites": 0,
+        "mobileOverflow": false
+      }
+    },
+    "real_saved_report_results": {
+      "scope": "Owner public sample replayed in a browser with intercepted requests",
+      "actualRows": 26,
+      "actualMotorGroups": 3,
+      "softwareStopVisible": true,
+      "inactiveStartLatchesVisible": true,
+      "rawStopRestricted": true,
+      "closedGateFlagsVisible": true,
+      "apiWrites": 0,
+      "mobileOverflow": false,
+      "pageErrors": 0
+    },
+    "simulated_and_real_saved_report_screenshots_reviewed": true
+  },
+  "sources": {
+    "public_schema": "firmware-research/start_requirements_schema.json",
+    "public_schema_sha256": "169ce00d92ee8838ee1a5370460102c41723808f2046846e245e711f7d8625f4",
+    "original_metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+    "vendor_start_guide": "https://www.husqvarna.com/au/support/automower-won-t-start-or-keeps-stopping-ka-01503/"
+  },
+  "limits": {
+    "original_unrecoverable_start_bug_fixed": false,
+    "owner_mower_contacted": true,
+    "owner_cloud_requests": 0,
+    "owner_service_started": false,
+    "target_association": "Previously verified local mower registration and saved BLE configuration. Serial and Main version rechecked on the mower.",
+    "normal_live_account_api_capture_tested": false,
+    "actual_android_tested": false,
+    "raw_physical_stop_available": false,
+    "main_internal_state_available": false,
+    "other_models_and_firmware_versions_qualified": false
+  },
+  "isolated_build_index_sha256": "680941f8ae952f57de09af6752d09960b6009d03de22cd8a5dbcd6fb38885384",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-BNwWl6m4.js": "c6abf4f49fe3af89da823732b82e21e6c1677c0673cc877b3c38756c2cf85328",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-CSVmiZv0.js": "ce18900ef015d0507a85331f56abd088e9f8c20589b1325f8ee2d2eb50fb727a",
+    "DeadReckoningPanel-BbT3iyx7.js": "df1cbbbaacca1a706e225bc1fda72f443860c8c54933cadaf3ad1b7ab6f60840",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-CbYZ9j6K.js": "4bd34cb3abb83397cb1d18fe3841219b7a593fb576743f0ff54f0e7c1739be99",
+    "index-D7yHi0fu.css": "0e2aea4eb0ba4b90e233de3ae8748c802b03e769d8eef44bf7dd1e9919077dc6",
+    "index-RusAa2Qe.js": "107a560d2ef02974d2264fe4bc8e6ee07b3b177018fceba21d453b820ea6f905",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-B1HPGiOJ.js": "b7714daf6ed04dea9210f8fb3b66ecae7c9e636988d32880b73bded5a8fc447d",
+    "MowingTimeSuggestion-CJ0-Fsr-.js": "5c541673ab3ec2768d7283e06435f8ab3115068b83d2f380a0c05a6852d2cea6",
+    "PhoneAccessPanel-Ds6La2Qe.js": "352d8dbef72cbf5628a14e6913742b3ab57eeb61450b546172cdb339949f0314",
+    "RecoveryDryRun-qIb6dTTb.js": "52a9b167b20516c3bde0ce3d7d5207ae8eda36f5ab3d99d35df703a8bad897ed",
+    "RecoveryReference-C1mRflbC.js": "05e159db057e50dc3fd2d440e0971e7b576b2f9317d196284a46cc584cfffa4c",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "StartRequirementsPanel-C8qGrW_-.js": "ae53471bf1a0a03bb16b13ef25e763d556a7e96421052151135fa530a1d9e98b",
+    "TelemetryHistory-CuiWXfK-.js": "2ab91ce5fd70ebca0f063f1492867a5d675bc133927a7c945de6bb0e700a15b2",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "WeatherRulesPanel-DSOxNGqS.js": "73b986bfd3e4506ff946564501dfd8ab1b2191714e7a2af02cdd8cda1ca27105"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "698de0ecf1e98643c4ba636d47e99ec938643a7f67feb90bda10fb758f9cb9ea",
+    "app/scripts/start-requirements-browser-smoke.js": "b6be0e5268fa56cfaf781537351ba19dba3566495ebbe460ec784a7b30d5c54d",
+    "app/server/main.py": "1b8ff14d06b511f0121ea5be811b9997e26f77e8655d601a53892b99889c2c18",
+    "app/server/phone_access.py": "d73d1d4b96c0925587dcb2f7ababa3800a3549ff626eab2d2a92bd80cea64f1b",
+    "app/server/service.py": "bdcf7cd1f5214f34c2eabc73397e599ced8695a55959c478fa8773baea02e2f0",
+    "app/server/start_requirements.py": "0df931595b37009af0a1c18b1d16f3c7a85815ab53b03cba876bbb06e3634744",
+    "app/server/test_start_requirements.py": "a5cc360543720689072e195818366b3ec312fb50b51dcc2d75a76f9c5c375b36",
+    "app/server/test_phone_access.py": "9203ea315f4f356589bd5d20593604e185acd85e375eb5575b0202c3f8ead299",
+    "app/src/RoboApp.tsx": "560d64745ff7aee78371fcfddff6ac78e0dd0b8b45501e48a5af5097c397cea7",
+    "app/src/StartRequirementsPanel.tsx": "3e02b724ab64e7a97725bc519b69cdc388550cfb71772404558cfcbcd596d202",
+    "app/src/api.ts": "aeafb81bd4c75415151d3b1a61ec6da6ecf8000baf326b55642c3bec158ec13a",
+    "app/src/editors.css": "1447e08b23f37c8603ca69ede07892c0039f0b4ac12b20f742c3db3f365d7f13",
+    "app/src/types.ts": "c681e4d7906968e0215ebef170870b90f6c567fd00dfea7a032bb1777f3adcde",
+    "docs/440IQ_APP_FEATURES.md": "05bf733b4a0afc09b1f66c2dfa9d95710d60cf3f9906b959b679ff748113f476",
+    "docs/440IQ_MANUAL_ACTION_AND_RECOVERY.md": "6cd24ad3fed2eec67b0b0eb07d8a65035a260b68d0821b5ca4c3fd8a28311c3d",
+    "firmware-research/capture_start_requirements.py": "134f26b35e96851e31da74f0f22abf9cbe564f89cad1aa8d2b9a143959090a77",
+    "firmware-research/start_requirements_schema.json": "169ce00d92ee8838ee1a5370460102c41723808f2046846e245e711f7d8625f4",
+    "firmware-research/test_capture_start_requirements.py": "a9354310391d00ede311552e32a2c707dbe5208fa45dbb59d097ff9627ce25b9"
+  }
+}

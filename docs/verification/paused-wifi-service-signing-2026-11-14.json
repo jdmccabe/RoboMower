@@ -1,0 +1,54 @@
+{
+  "date_utc": "2026-11-14T14:43:11.071726+00:00",
+  "status": "PAUSED_FIXED_PAIR_LOCALLY_SIGNED_VERIFIED_NOT_UPLOADED",
+  "candidate_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "installation_plan_sha256": "caa9e19c3e42910ca3ac18ed10a05f000d1e39d7a65a755cc4b109a73a61bec5",
+  "native_states": [
+    2,
+    5
+  ],
+  "driver_owner": 0,
+  "minimum_battery_percent": 25,
+  "mower_contacted_by_signing": false,
+  "packages_uploaded": false,
+  "installer_staged": false,
+  "firmware_installed": false,
+  "packages": {
+    "diagnostic": {
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "target_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "files": {
+        "cxu-f91dbebf3e7f6333.bin": {
+          "bytes": 266240,
+          "sha256": "6f13706f963793a93b47d5cee354c12d1f6d75bfc34d176b3bb2ed30a18d0100"
+        },
+        "cxu-f91dbebf3e7f6333.sig": {
+          "bytes": 256,
+          "sha256": "a9cbd80ea80d0b58522d3dd7a68f282d3c51df32953e1f1c035176096cfdda70"
+        }
+      }
+    },
+    "restore": {
+      "before_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "target_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "files": {
+        "cxu-12abfae10bc18073.bin": {
+          "bytes": 266240,
+          "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+        },
+        "cxu-12abfae10bc18073.sig": {
+          "bytes": 256,
+          "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+        }
+      }
+    }
+  },
+  "qualification": {
+    "native_and_recovery": "docs/verification/paused-wifi-service-preparation-2026-11-14.json",
+    "host": "docs/verification/paused-wifi-install-admission-2026-11-14.json"
+  },
+  "validation_log": "firmware-research/private/paused-wifi-service-20261114/seal-and-sign-validation.txt",
+  "validation_log_sha256": "95eef1892d9982e1e4e6fb6162188ff0a4f79033af995b77660e15634c9f05d9",
+  "scope": "Local exact-pair preparation and signature verification only. Device install/connection and cold-power-loss recovery remain unqualified."
+}

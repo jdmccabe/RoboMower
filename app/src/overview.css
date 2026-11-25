@@ -1,0 +1,60 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.overview-page .source-banner{margin-bottom:16px;padding:8px 12px}
+.overview-grid{align-items:start}
+.dashboard-map{padding:0;min-width:0;margin:0;overflow:hidden}
+.dashboard-map>.panel-heading{padding:16px 20px;margin:0;gap:12px}
+.dashboard-map .map-downloaded-at{margin-top:3px}
+.dashboard-map .epos-layer-bar{padding:0 20px 12px;gap:10px 16px}
+.dashboard-map .layer-toggle,.dashboard-map .map-label-toggle{font-size:11px}
+.map-overlay-bar{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 20px;border-top:1px solid #e5eadd;background:#f6f8f2}
+.map-overlay-bar label{display:flex;align-items:center;gap:6px;font-size:11px;color:#405b36;cursor:pointer}
+.map-overlay-bar input{accent-color:#557c47;margin:0}
+.map-overlay-bar small{color:#7f8b77}
+.map-overlay-bar label:has(input:disabled){color:#7f8b77;cursor:default}
+.map-overlay-status:empty{display:none}.map-overlay-status{padding:8px 20px;background:#f6f8f2;color:#62745a;font-size:11px;line-height:1.5}.map-overlay-status p{margin:0}
+.dashboard-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;min-width:0}
+.dashboard-map .epos-canvas{height:660px}
+.dashboard-map .epos-canvas-wrap{min-width:0;border-bottom:0}
+.dashboard-map .map-inspector{top:12px;left:12px;padding:12px;max-width:220px}
+.dashboard-map .map-inspector h3{font-size:14px}
+.dashboard-map .epos-shape.disabled-object{fill:#d8ded5;fill-opacity:.55;stroke:#899785;stroke-dasharray:6 4}
+.map-objects{height:660px;min-width:0;display:flex;flex-direction:column;background:#fff;border-left:1px solid #e5eadd;border-top:1px solid #e5eadd}
+.map-objects-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 12px 0}
+.map-objects-heading h3{font-size:14px}
+.map-objects-heading>span{font-size:11px;color:#7f8b77}
+.map-objects-help{font-size:10px;line-height:1.5;padding:5px 12px 10px;margin:0;color:#718169}
+.map-object-scroll{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:0 7px 10px}
+.map-object-scroll section{margin:0 0 6px}
+.map-object-scroll h4{font-size:10px;color:#62745a;padding:7px 5px;margin:0;text-transform:uppercase;letter-spacing:.5px}
+.map-object-scroll ul{list-style:none;padding:0;margin:0}
+.map-object-scroll li{display:flex;align-items:center;gap:7px;padding:3px 6px;border:1px solid transparent;border-radius:5px}
+.map-object-scroll li.selected{background:#eaf2e3;border-color:#b9cfa8}
+.map-object-scroll input{margin:0;accent-color:#557c47;flex-shrink:0;width:15px;height:15px}
+.map-object-scroll button{background:none;border:0;padding:6px 0;text-align:left;min-width:0;flex:1;color:#405b36;font:inherit;cursor:pointer}
+.map-object-scroll button>span{display:block;font-size:12px;overflow-wrap:anywhere}
+.map-object-scroll button>small{display:block;font-size:9px;color:#7f8b77;margin-top:3px}
+.map-object-status{margin:0;padding:9px 12px;border-top:1px solid #e5eadd;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.map-object-status.error{color:#963b35}
+.map-tools{border-top:1px solid #e5eadd}
+.map-tools>summary{padding:15px 20px;font-size:12px;font-weight:600;color:#405b36;cursor:pointer}
+.map-tools>.panel{margin:12px}
+.overview-page .mower-card{text-align:left;padding:20px;display:block}
+.overview-page .mower-card h2{margin-top:14px;overflow-wrap:anywhere}
+.overview-page .mower-card>.panel-heading{flex-wrap:wrap;gap:6px}
+.selected-mower-state{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:12px;margin:18px 0}
+.selected-mower-state dt{color:#7f8b77}
+.selected-mower-state dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.selected-mower-job{border-top:1px solid #e5eadd;padding-top:14px;margin-top:18px}
+.selected-mower-job>summary{font-size:12px;font-weight:600;color:#405b36;cursor:pointer}
+.selected-mower-job>.panel{border:0;border-radius:0;box-shadow:none;padding:16px 0 0;margin:0}
+.selected-mower-job>.panel h3{font-size:14px}
+.overview-page .mower-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.overview-page .mower-controls button{min-height:58px;padding:10px;font-size:12px;gap:6px}
+.overview-page .mower-card .definition-list{font-size:11px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.selected-mower-links{display:grid;gap:12px;margin-top:20px}
+.selected-mower-links .text-link{font-size:11px}
+.example-overview-map .lawn-map svg{display:block;width:100%;height:660px}
+.example-overview-map>.small-note{padding:10px 20px}
+@media(max-width:1200px){.dashboard-map-grid{grid-template-columns:minmax(0,1fr) 185px}.map-overlay-bar{gap:10px 12px;padding:10px 14px}.dashboard-map .epos-layer-bar{padding:0 14px 12px;gap:10px 12px}}
+@media(max-width:980px){.overview-page .mower-card{display:block}.overview-page .mower-card>.panel{max-width:none}.dashboard-map-grid{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:760px){.dashboard-map-grid{grid-template-columns:minmax(0,1fr)}.dashboard-map .epos-canvas{height:660px}.map-objects{height:270px;border-left:0}.dashboard-map>.panel-heading{padding:14px}.map-object-scroll li{min-height:44px}.map-object-scroll button{min-height:38px}.overview-page .mower-card{order:-1}.overview-page .source-banner{font-size:10px}.dashboard-map .map-inspector{max-width:200px}.overview-page .overview-grid{gap:16px}}

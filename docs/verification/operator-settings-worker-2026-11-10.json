@@ -1,0 +1,60 @@
+{
+  "status": "OPERATOR_SETTINGS_WORKER_OFFLINE_VERIFIED_PHYSICAL_AND_APP_INTEGRATION_PENDING",
+  "scope": "Prepared exact-version six-field normal operator setting worker. Simulated workflows only; no new mower contact and no app control is qualified by this change.",
+  "baseline": {
+    "initial_missing_module_failure_recorded": true
+  },
+  "checks": {
+    "worker_tests_passed": 12,
+    "owner_login_and_form_regressions_passed": 13,
+    "total_isolated_tests": 25,
+    "exact_original_metadata_checked": true,
+    "public_read_and_owner_auth_schema_hashes_pinned": true,
+    "six_fixed_scalar_setters_only": true,
+    "bool_enum_and_text_types_not_coerced": true,
+    "zero_enum_kept": true,
+    "expected_serial_and_main_checked_before_settings": true,
+    "one_pin_and_one_selected_setter": true,
+    "same_uuid_worker_file_exclusive": true,
+    "fresh_snapshot_before_login_and_before_write": true,
+    "changed_before_login_consumes_no_pin": true,
+    "changed_during_login_not_overwritten": true,
+    "unavailable_feature_refused": true,
+    "target_read_age_seconds": 5,
+    "normal_mode_state_is_context": true,
+    "optional_stopped_qualification_guard": true,
+    "readback_after_missing_ack_without_resubmit": true,
+    "readback_failure_preserves_submission": true,
+    "rejected_pin_sends_no_setting": true,
+    "rejected_setting_retains_reported_value": true,
+    "logout_attempted_after_login": true,
+    "pin_frame_redacted": true,
+    "pin_not_in_record_or_argv": true,
+    "exception_text_omitted": true,
+    "other_setting_service_advanced_update_and_motion_requests_rejected": true,
+    "cli_default_offline": true,
+    "physical_requests_sent": 0,
+    "app_api_or_ui_exposed": false,
+    "owner_service_started": false,
+    "app_launcher_stays_at_commit": "502fb25"
+  },
+  "limits": [
+    "Owner login/logout remains pending the already open masked form; no new PIN form or authentication attempt was started.",
+    "No actual operator setting write, active-mode effect, reboot persistence or mowing behavior is qualified.",
+    "App API, saved owner-PIN preference and editing UI remain to be integrated.",
+    "Continuous onboard logging, radio receive qualification and original Start lockup remain unresolved."
+  ],
+  "parent_commit": "cd98c3d4a8a46c5a328e6a982dc2fe581af7d9b8",
+  "source_sha256": {
+    "firmware-research/change_operator_setting.py": "8b666975094c112e88dfdccb88dbd0d70c6a355c26218fa1e07ceb222c43401d",
+    "firmware-research/native_operator_settings_schema.json": "a55418709fb235170f74c3681ed50fdc46fdab84681bd209b8c1d3d65001ea10",
+    "firmware-research/test_change_operator_setting.py": "849eeb4f56b3c56883ca8ca109c8f24c0210b3739c86c71c9dca9c594666ffec",
+    "docs/440IQ_NATIVE_SETTINGS.md": "ef5790ff07f987d7aad8b9c644eb0cfe167623b712390090f1e962eeb644a7c1"
+  },
+  "unchanged_owner_auth_source_sha256": {
+    "firmware-research/owner_operator_session.py": "ba64c9897c0d01889f54ec59f20306467f3ffa7bd9a955bd4bf10606e723f84e",
+    "firmware-research/check_owner_operator.py": "dc75c2b9e82533912993cd3c96a4b96f82834434e2109dee5539af1fc720897c",
+    "firmware-research/owner_operator_pin_form.py": "477fb6b78af02273d5c8647bf09e077e586f680d69f03335e4a957c130d48030",
+    "firmware-research/owner_operator_schema.json": "f2ab6be22b5bf5006f59c46c656e244cc839ee0f3e6031f5dc646f17c94bbcd5"
+  }
+}

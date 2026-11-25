@@ -1,0 +1,7 @@
+.native-sensor-panel{padding:1.5rem;border-top:1px solid var(--border);min-width:0}.native-sensor-panel>.panel-heading{gap:1rem;flex-wrap:wrap}.native-sensor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.native-sensor-grid .definition-list{margin:0}.native-sensor-panel .notice{display:flex;gap:.6rem;margin:1rem 0}.native-sensor-panel .notice>svg{flex-shrink:0}.native-sample-history,.native-read-windows{margin:1rem 0}.native-points-toggle{display:flex;gap:.5rem;align-items:center}.native-sensor-panel .table-scroll{max-width:100%}@media(max-width:900px){.native-sensor-grid{grid-template-columns:1fr}}@media(max-width:600px){.native-sensor-panel{padding:1rem}.native-sensor-panel .toolbar-actions{flex-wrap:wrap}.native-points-toggle{font-size:.8rem}}
+.sensor-calibration > div { min-width: 0; }
+.sensor-calibration label { display: block; }
+.sensor-calibration select, .sensor-calibration input { width: 100%; max-width: 100%; }
+.coverage-age-legend { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin: .8rem 0; }
+.coverage-age-legend span { display: flex; align-items: center; gap: .4rem; }
+.coverage-age-legend i { width: .8rem; height: .8rem; border-radius: .15rem; }

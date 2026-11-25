@@ -1,0 +1,35 @@
+{
+  "status": "UI_COMMAND_SELECTION_FIXED_PHYSICAL_REMOTE_START_UNVERIFIED",
+  "owner_report": "Both apps failed to start mowing; local buttons started it.",
+  "observed_pc_operations": [
+    "ResumeSchedule",
+    "ResumeSchedule"
+  ],
+  "http_status": 202,
+  "before": {
+    "state": "STOPPED",
+    "activity": "NOT_APPLICABLE",
+    "error": 0,
+    "override": "NOT_ACTIVE"
+  },
+  "after": {
+    "state": "IN_OPERATION",
+    "activity": "NOT_APPLICABLE"
+  },
+  "change": "Mow defaults to existing timed Start at 60 minutes. Resume schedule remains selectable and its verification message reports only the cleared override.",
+  "verification": {
+    "build": "PASSED",
+    "synthetic_browser": "PASSED",
+    "mock_submissions": 6,
+    "desktop_default_start": true,
+    "resume_is_separate": true,
+    "mobile_controls": true,
+    "no_physical_commands_from_tests": true
+  },
+  "physical_remote_start": "UNRUN; do not interrupt the active logging run",
+  "record": "REC-START-03",
+  "source_sha256": {
+    "app/src/CommandPanel.tsx": "6adb0691b39278b99d9bae026516eed732acbb76d086dea74beb729be7df9b5c",
+    "app/scripts/commands-browser-smoke.js": "ba575817902f701ce25922295ee5246c7c527fef6e718e8c0c13c8eeda89b291"
+  }
+}

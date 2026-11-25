@@ -1,0 +1,53 @@
+{
+  "status": "SLOPE_DETOUR_PREVIEW_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T15:00:59.534100+00:00",
+  "source_sha256": {
+    "app/server/terrain.py": "ed78b6b5b65224bff6c06f96cf76f3218878e0f318fb4d0d8b62a7e6a85280cc",
+    "app/server/test_native_telemetry_service.py": "4daba748b3a65c30c3aebfd21d6639f7a3bdc5126b6c4f1e1015edcd24ea8ed3",
+    "app/src/detourPreview.ts": "2cd652d0fdf8322539fbf74a95c1ca5470e697f3206c81d09b5cf580fbbfb3a9",
+    "app/src/detourPreviewWorker.ts": "7be6f74a0baa85d9f3ae6bdb22cd27c1202830eebb61c59ebfc6bee2a74f0f15",
+    "app/src/DetourPreviewPanel.tsx": "ce4782ce79aa669dfebe56c5e28de87934b95f48f3dc0a2d07541a39e5369aa0",
+    "app/src/SiteMapView.tsx": "3114790aeb322f0f6f2c2fa2249fbbeaaf5737ed92bfb447bd5d5ba67792f376",
+    "app/src/site-map.css": "65f96e7918d526058d62a728bbe9d4cd777257edaa174c9e6a96ee61f8c18ae3",
+    "app/src/useTerrainSurvey.ts": "6d54ae3372b7871feb9fe68dfeb7b1b1213400f6a9bcf2e0bfc239296b49ec35",
+    "app/tests/detourPreview.test.ts": "8eaa332b162f93bbb28f8697ac20883ab7c73a6d0af56bbe419fc4a4b19fce39"
+  },
+  "checks": {
+    "initial_focused_tests_reproduced_missing_slope_constraints": true,
+    "terrain_response_bound_to_current_registration": true,
+    "repeat_supported_slope_spread_and_calibration_margin_applied": true,
+    "search_and_steep_cells_used_with_same_clearance": true,
+    "single_conflicting_and_grid_seam_distance_left_unknown": true,
+    "baseline_preserved_when_slope_exclusion_blocks_detour": true,
+    "invalid_limit_and_duplicate_cells_rejected": true,
+    "backend_tests_passed": 169,
+    "frontend_tests_passed": 43,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "dense_synthetic_calculation": {
+    "work_area_m2": 6400,
+    "survey_cells": 6400,
+    "steep_cells": 100,
+    "baseline_steep_cells_within_clearance": 30,
+    "detour_steep_cells_within_clearance": 0,
+    "node_calculation_elapsed_ms": 15
+  },
+  "browser_loopback_fixture": {
+    "real_local_calibration_and_bundled_worker": true,
+    "slope_limit_requires_current_calibration": true,
+    "only_repeat_supported_steep_cell_excluded": true,
+    "inside_surveyed_cells_and_unknown_distances_reported": true,
+    "terrain_refresh_invalidates_only_slope_dependent_preview": true,
+    "higher_limit_and_opt_out_recompute_routes": true,
+    "390_px_phone_layout_passed": true,
+    "search_only_desktop_and_touch_regression_passed": true,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "physical_slope_calibration_or_traction_verified": false,
+    "onboard_navigation_or_return_to_charge_verified": false
+  }
+}

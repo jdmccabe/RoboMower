@@ -1,0 +1,117 @@
+{
+  "status": "PUBLIC_NATIVE_SETTINGS_BASELINE_VERIFIED",
+  "scope": "Fixed public snapshot only; not app controls or live setter qualification.",
+  "parent_commit": "ee1b4b4d97beed20c861795a594705b194c6c604",
+  "checks": {
+    "public_reader_tests_passed": 3,
+    "public_schema_compared_with_original_metadata": true,
+    "setter_login_and_update_requests_rejected": true,
+    "getter_arguments_rejected": true,
+    "zero_lighting_enum_preserved_as_always_on": true,
+    "enum_key_normalization_regression_failed_then_passed": true,
+    "unknown_enum_codes_preserved": true,
+    "capture_deadline_seconds": 45
+  },
+  "owner_public_read": {
+    "started_at": "2026-11-11T03:14:58.706895+00:00",
+    "scope": "One fixed public native-settings capture. No owner login, cloud connection or settings change.",
+    "status": "OWNER_PUBLIC_NATIVE_SETTINGS_CAPTURED",
+    "identity_verified": true,
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "getters": 5,
+    "successful_getters": 5,
+    "settings": {
+      "Headlights.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "available": {
+            "value": true,
+            "units": ""
+          },
+          "errorIndicationEnabled": {
+            "value": true,
+            "units": ""
+          },
+          "scheme": {
+            "value": 0,
+            "units": "",
+            "enum": "IHEADLIGHTS_SCHEME_ALWAYS_ON"
+          }
+        }
+      },
+      "Autotimer.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "available": {
+            "value": true,
+            "units": ""
+          },
+          "enabled": {
+            "value": true,
+            "units": ""
+          },
+          "sensitivity": {
+            "value": 2,
+            "units": "",
+            "enum": "IAUTOTIMER_SENSITIVITY_MEDIUM"
+          }
+        }
+      },
+      "SpotCutting.GetAllSettings": {
+        "result": 0,
+        "values": {
+          "enabled": {
+            "value": false,
+            "units": ""
+          },
+          "sensitivity": {
+            "value": 2,
+            "units": "",
+            "enum": "ISPOTCUTTING_SENSITIVITY_MEDIUM"
+          },
+          "available": {
+            "value": true,
+            "units": ""
+          }
+        }
+      },
+      "ChargingStation.GetEcoModeEnabled": {
+        "result": 0,
+        "values": {
+          "ecoModeEnabled": {
+            "value": true,
+            "units": ""
+          }
+        }
+      },
+      "ChargingStation.GetMowerHouseInstalled": {
+        "result": 0,
+        "values": {
+          "mowerHouseInstalled": {
+            "value": true,
+            "units": ""
+          }
+        }
+      }
+    },
+    "raw_capture_sha256": "d8fd8556beb72a10da32ee6d479366fcad820d0e9d88259dce30d430f3216d14",
+    "reader_sha256": "c5b7c473780294317215a599833891d79efb43e9c206ad1c3f534ea38c905114",
+    "captured_at": "2026-11-11T03:14:58.978945+00:00",
+    "finished_at": "2026-11-11T03:15:05.972534+00:00",
+    "operator_pin_used": false,
+    "settings_changes": 0,
+    "observation_database_unchanged": true
+  },
+  "limits": [
+    "No app integration yet.",
+    "No setting was changed.",
+    "Mowing effects remain untested.",
+    "Operator login and setters remain unqualified."
+  ],
+  "source_sha256": {
+    "firmware-research/capture_native_settings.py": "c5b7c473780294317215a599833891d79efb43e9c206ad1c3f534ea38c905114",
+    "firmware-research/native_settings_schema.json": "b405bceaa00fef64bff26ff2db6d40fc9d5228eb4be62ca4c35de8c51424504b",
+    "firmware-research/test_capture_native_settings.py": "e11200d59ee217b356a6c419c67d19c4bb590f4b8012010517e9132b6e0f891e",
+    "docs/440IQ_NATIVE_SETTINGS.md": "d487da1ac6e6f99432ca6e627bf9fbac1b1b9afa9ed3071f89e244957a758da1"
+  }
+}

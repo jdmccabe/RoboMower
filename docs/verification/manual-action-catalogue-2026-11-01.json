@@ -1,0 +1,1605 @@
+{
+  "status": "EXACT_VERSION_MANUAL_ACTION_AND_ERROR_POLICY_CATALOGUE",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "model_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "app_source_sha256": {
+    "yo/b.java": "094f161a64454344069221280668e7bf80c46b2b798c422c21d44963c0900de9",
+    "qo/e.java": "9efcceb287a7fe1df0765b0a9ce321c7608babcd715a7af390f89d63c50d6b38",
+    "com/husqvarna/automowerconnect/R.java": "4c73d4d6fba6f8e0b13a04cd26de727197fcf6025312e5e639131bc595133f45"
+  },
+  "scope": "Previously captured Android APK and Main40.16/P21NA112.3. No claim about later app/firmware versions or every physical cause.",
+  "dashboard_manual_states": [
+    "OFF",
+    "WAIT_FOR_SAFETY_PIN",
+    "PENDING_START",
+    "STOPPED",
+    "UNKNOWN"
+  ],
+  "dashboard_manual_activity": {
+    "states": [
+      "IN_OPERATION",
+      "RESTRICTED"
+    ],
+    "activity": "STOPPED_IN_GARDEN",
+    "mode_exclusion": "POINT_OF_INTEREST",
+    "inactive_reason_exclusions": [
+      "PLANNING",
+      "SEARCHING_FOR_SATELLITES"
+    ]
+  },
+  "dashboard_precedence": [
+    "Forced update or installation guide suppresses secondary text.",
+    "A pending command substitutes command progress.",
+    "Disconnected substitutes disconnected text except in ERROR/ERROR_FATAL.",
+    "ERROR/ERROR_FATAL use the error-code description, not this literal secondary text."
+  ],
+  "native_hmi_remote_available": {
+    "handler": "0x081a3cca",
+    "result": true,
+    "meaning": "Constant capability response in this build; not a dynamic motor/start safety gate.",
+    "sha256": "8a905cd440f5b34e5d07b8a629ff54df222818e27d941bb5d47d772b4f27c892"
+  },
+  "counts": {
+    "explicit_policy_rows": 89,
+    "explicit_fatal": 35,
+    "explicit_confirmable": 38,
+    "explicit_nonfatal_nonconfirmable": 16,
+    "enum_without_explicit_policy": 81
+  },
+  "table_address": "0x809edd8",
+  "fatal_function": "0x809ecec",
+  "confirm_function": "0x809ed3a",
+  "table_sha256": "8583e9503369ab47947c52f3db1cc6001b2e9ab87fa3891af73582ae46478b49",
+  "native_verification": {
+    "status": "EXACT_NATIVE_ERROR_POLICY_688_EXECUTIONS_PASSED",
+    "executions": 688,
+    "message_values": 172,
+    "all_errors_override_values": [
+      false,
+      true
+    ],
+    "fixture": "Only SafeBool_Get at0x0803fd98 returns the selected override value.",
+    "limits": "Lookup functions only. No whole-mower recovery, sensor, timing or field-fix proof."
+  },
+  "messages": [
+    {
+      "code": 0,
+      "symbol": "MSG_ID_NO_MESSAGE",
+      "label": "No message",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 1,
+      "symbol": "MSG_ID_OUTSIDE",
+      "label": "Outside working area",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 2,
+      "symbol": "MSG_ID_NO_LOOP_SIGNAL",
+      "label": "No loop signal",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 3,
+      "symbol": "MSG_ID_WRONG_LOOP_SIGNAL",
+      "label": "Wrong loop signal",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 4,
+      "symbol": "MSG_ID_F1_LOOP_SENSOR",
+      "label": "Front loop sensor defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 5,
+      "symbol": "MSG_ID_R1_LOOP_SENSOR",
+      "label": "Rear loop sensor defect",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 6,
+      "symbol": "MSG_ID_LEFT_LOOP_SENSOR",
+      "label": "Left loop sensor defect",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 7,
+      "symbol": "MSG_ID_RIGHT_LOOP_SENSOR",
+      "label": "Right loop sensor defect",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 8,
+      "symbol": "MSG_ID_WRONG_PIN",
+      "label": "Wrong PIN",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 9,
+      "symbol": "MSG_ID_TRAPPED",
+      "label": "Trapped",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 10,
+      "symbol": "MSG_ID_UPSIDE_DOWN",
+      "label": "Upside down",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 11,
+      "symbol": "MSG_ID_BATTERY_LOW",
+      "label": "Low battery voltage",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 12,
+      "symbol": "MSG_ID_BATTERY_EMPTY",
+      "label": "Empty battery",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 13,
+      "symbol": "MSG_ID_NO_DRIVE",
+      "label": "No drive",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 14,
+      "symbol": "MSG_ID_TEMPORARY_LIFT",
+      "label": "Temporary lifted",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 15,
+      "symbol": "MSG_ID_LIFT",
+      "label": "Lifted",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 16,
+      "symbol": "MSG_ID_STUCK_IN_CS",
+      "label": "Stuck in charging station",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 17,
+      "symbol": "MSG_ID_DOCKING_FAILURE",
+      "label": "Charging station blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 18,
+      "symbol": "MSG_ID_R_COLLISION_SENSOR",
+      "label": "Rear collision sensor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 19,
+      "symbol": "MSG_ID_F_COLLISION_SENSOR",
+      "label": "Front collision sensor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 20,
+      "symbol": "MSG_ID_R_WHEEL_BLOCKED",
+      "label": "Right wheel motor blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 21,
+      "symbol": "MSG_ID_L_WHEEL_BLOCKED",
+      "label": "Left wheel motor blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 22,
+      "symbol": "MSG_ID_R_WHEEL_DRIVE",
+      "label": "Right wheel drive system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 23,
+      "symbol": "MSG_ID_L_WHEEL_DRIVE",
+      "label": "Left wheel drive system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 24,
+      "symbol": "MSG_ID_CUTTING_DRIVE",
+      "label": "Cutting motor drive defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 25,
+      "symbol": "MSG_ID_CUTTING_BLOCKED",
+      "label": "Cutting means blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 26,
+      "symbol": "MSG_ID_INVALID_MOWER",
+      "label": "Invalid sub-device/mower ID",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 27,
+      "symbol": "MSG_ID_CONFIGURATION_RESTORED",
+      "label": "NVRAM data set to default",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 28,
+      "symbol": "MSG_ID_NVRAM_DEFECT",
+      "label": "Unsolved NVRAM fail",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 29,
+      "symbol": "MSG_ID_STEEP_SLOPE",
+      "label": "Too steep slope",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 30,
+      "symbol": "MSG_ID_BATTERY_FAIL",
+      "label": "Charging System Problem",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 31,
+      "symbol": "MSG_ID_STOP_BUTTON_FAIL",
+      "label": "Failed Start/Stop button",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 32,
+      "symbol": "MSG_ID_TILT_SENSOR",
+      "label": "Failed Tilt sensor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 33,
+      "symbol": "MSG_ID_MAX_ANGLE",
+      "label": "Max tilt angle reached",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 34,
+      "symbol": "MSG_ID_ANGLE_CUTTING_MEANS_OFF",
+      "label": "Cut means turn off in slope",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 35,
+      "symbol": "MSG_ID_R_WHEEL_OVERLOAD",
+      "label": "Right wheel overloaded",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 36,
+      "symbol": "MSG_ID_L_WHEEL_OVERLOAD",
+      "label": "Left wheel overloaded",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 37,
+      "symbol": "MSG_ID_CHARGER_DEFECT",
+      "label": "Too high charging current",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 38,
+      "symbol": "MSG_ID_SLAVE_MCU_LOST",
+      "label": "No connection with slave mcu",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 39,
+      "symbol": "MSG_ID_CUTTING_OVERLOAD",
+      "label": "Cutting means overloaded",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_RANGE",
+      "label": "Limited cutting height range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 41,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_DRIFT",
+      "label": "Cutting height drift",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 42,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_LIMITED",
+      "label": "Cutting height limited",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 43,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_DRIVE",
+      "label": "Cutting height drive system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 44,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_CURRENT",
+      "label": "High cutting height current",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 45,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_DIRECTION",
+      "label": "Running in opposite direction",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 46,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_BLOCKED",
+      "label": "Cutting height blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 47,
+      "symbol": "MSG_ID_CUTTING_HEIGHT_PROBLEM",
+      "label": "Undefined cut height problem",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 48,
+      "symbol": "MSG_ID_MOWER_TO_CS_COM",
+      "label": "Problems when com with cs",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 49,
+      "symbol": "MSG_ID_ULTRASONIC_ERROR",
+      "label": "Error reported from US",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 50,
+      "symbol": "MSG_ID_GUIDE1_NOT_PRESENT",
+      "label": "Guide 1 not present in system",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 51,
+      "symbol": "MSG_ID_GUIDE2_NOT_PRESENT",
+      "label": "Guide 2 not present in system",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 52,
+      "symbol": "MSG_ID_GUIDE3_NOT_PRESENT",
+      "label": "Guide 3 not present in system",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 53,
+      "symbol": "MSG_ID_GPS_ERROR",
+      "label": "Problem with GPS map signal",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 54,
+      "symbol": "MSG_ID_WEAK_GPS_SIGNAL",
+      "label": "Weak GPS map signal",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 55,
+      "symbol": "MSG_ID_FOLLOW_BOUNDARY_AROUND",
+      "label": "Follow boundary around detect",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 56,
+      "symbol": "MSG_ID_GUIDE_CALIBRATION_OK",
+      "label": "Guide calibration success",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 57,
+      "symbol": "MSG_ID_GUIDE_CALIBRATION_FAILED",
+      "label": "Guide calibration failed",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 58,
+      "symbol": "MSG_ID_BAT_TYPE_SENSOR_FAILED_A",
+      "label": "Bat type sensor NOK for bat A",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 59,
+      "symbol": "MSG_ID_BAT_TYPE_SENSOR_FAILED_B",
+      "label": "Bat type sensor NOK for bat B",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 60,
+      "symbol": "MSG_ID_BAT_TEMP_SENSOR_FAILED_A",
+      "label": "Bat temp sensor NOK for bat A",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 61,
+      "symbol": "MSG_ID_BAT_TEMP_SENSOR_FAILED_B",
+      "label": "Bat temp sensor NOK for bat B",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 62,
+      "symbol": "MSG_ID_HIGH_LOW_BAT_TEMP_A",
+      "label": "Too high/low temp for bat A",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 63,
+      "symbol": "MSG_ID_HIGH_LOW_BAT_TEMP_B",
+      "label": "Too high/low temp for bat B",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 64,
+      "symbol": "MSG_ID_TOO_LOW_VOLTAGE_BAT_A",
+      "label": "Too low voltage for bat A",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 65,
+      "symbol": "MSG_ID_TOO_LOW_VOLTAGE_BAT_B",
+      "label": "Too low voltage for bat B",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 66,
+      "symbol": "MSG_ID_NO_VALID_BATTERY",
+      "label": "No valid battery found",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 67,
+      "symbol": "MSG_ID_TOO_MANY_BATTERIES",
+      "label": "Too many batteries",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 68,
+      "symbol": "MSG_ID_FEW_BATTERIES",
+      "label": "Few batteries for this device",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 69,
+      "symbol": "MSG_ID_ALARM_MAIN_SWITCH",
+      "label": "Alarm Main switch to off",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 70,
+      "symbol": "MSG_ID_ALARM_STOP_BUTTON",
+      "label": "Alarm Stop button pressed",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 71,
+      "symbol": "MSG_ID_ALARM_LIFTED",
+      "label": "Alarm Lifted",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 72,
+      "symbol": "MSG_ID_ALARM_UPSIDE_DOWN",
+      "label": "Alarm Upside down",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 73,
+      "symbol": "MSG_ID_ALARM_MOTION",
+      "label": "Alarm Motion of mower",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 74,
+      "symbol": "MSG_ID_ALARM_GEOFENCE",
+      "label": "Alarm Outside geofence",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 75,
+      "symbol": "MSG_ID_CS_COM_OK",
+      "label": "CS communication OK",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 76,
+      "symbol": "MSG_ID_CS_COM_FAILED",
+      "label": "CS communication failed",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 77,
+      "symbol": "MSG_ID_COM_BOARD_NOT_AVAILABLE",
+      "label": "Com board not available",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 78,
+      "symbol": "MSG_ID_SLIPPED",
+      "label": "Slipped",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 79,
+      "symbol": "MSG_ID_INVALID_BATTERY_COMBINATION",
+      "label": "Invalid battery combination for this device",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 80,
+      "symbol": "MSG_ID_IMBALANCED_CUTTING_DISK",
+      "label": "Imbalanced Cutting Disk Detected",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 81,
+      "symbol": "MSG_ID_SAFETY_FUNCTION_FAULTY",
+      "label": "Safety Function Faulty",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 82,
+      "symbol": "MSG_ID_RR_WHEEL_BLOCKED",
+      "label": "Rear right wheel motor blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 83,
+      "symbol": "MSG_ID_RL_WHEEL_BLOCKED",
+      "label": "Rear left wheel motor blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 84,
+      "symbol": "MSG_ID_RR_WHEEL_DRIVE",
+      "label": "Rear right wheel drive system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 85,
+      "symbol": "MSG_ID_RL_WHEEL_DRIVE",
+      "label": "Rear left wheel drive system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 86,
+      "symbol": "MSG_ID_REAR_RIGHT_WHEEL_OVERLOADED",
+      "label": "Rear right wheel overloaded",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 87,
+      "symbol": "MSG_ID_REAR_LEFT_WHEEL_OVERLOADED",
+      "label": "Rear left wheel overloaded",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 88,
+      "symbol": "MSG_ID_ANGULAR_SENSOR_DEFECT",
+      "label": "Invalid values from the angular sensor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 89,
+      "symbol": "MSG_ID_INVALID_SYSTEM_CONF",
+      "label": "Invalid setup of nodes in the system",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 90,
+      "symbol": "MSG_ID_NO_POWER_IN_CS",
+      "label": "No power in Charging Station",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 91,
+      "symbol": "MSG_ID_SWITCH_CORD_SENSOR_DEFECT",
+      "label": "Invalid values from the switch cord sensor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 92,
+      "symbol": "MSG_ID_MAP_NOT_VALID",
+      "label": "Programmed working area (site map) does not exit or is not valid",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 93,
+      "symbol": "MSG_ID_NO_POSITION",
+      "label": "Hi-resolution positioning system has no valid position",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 94,
+      "symbol": "MSG_ID_NO_RS_COMMUNICATION",
+      "label": "Reference station communication disturbed",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 95,
+      "symbol": "MSG_ID_FOLDING_SENSOR_ACTIVATED",
+      "label": "Cutting deck folding mechanism is not locked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 96,
+      "symbol": "MSG_ID_RIGHT_BRUSH_MOTOR_OVERLOADED",
+      "label": "Too high current on right wheel brush motor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 97,
+      "symbol": "MSG_ID_LEFT_BRUSH_MOTOR_OVERLOADED",
+      "label": "Too high current on left wheel brush motor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 98,
+      "symbol": "MSG_ID_ULTRASONIC_SENSOR_1_DEFECT",
+      "label": "No communication, error or test fail on ultrasonic sensor 1",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 99,
+      "symbol": "MSG_ID_ULTRASONIC_SENSOR_2_DEFECT",
+      "label": "No communication, error or test fail on ultrasonic sensor 2",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 100,
+      "symbol": "MSG_ID_ULTRASONIC_SENSOR_3_DEFECT",
+      "label": "No communication, error or test fail on ultrasonic sensor 3",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 101,
+      "symbol": "MSG_ID_ULTRASONIC_SENSOR_4_DEFECT",
+      "label": "No communication, error or test fail on ultrasonic sensor 4",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 102,
+      "symbol": "MSG_ID_CUTTING_DRIVE_MOTOR_1_DEFECT",
+      "label": "Cutting motor 1 has fault in drive electronics or motor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 103,
+      "symbol": "MSG_ID_CUTTING_DRIVE_MOTOR_2_DEFECT",
+      "label": "Cutting motor 2 has fault in drive electronics or motor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 104,
+      "symbol": "MSG_ID_CUTTING_DRIVE_MOTOR_3_DEFECT",
+      "label": "Cutting motor 3 has fault in drive electronics or motor",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 105,
+      "symbol": "MSG_ID_LIFT_SENSOR_DEFECT",
+      "label": "One of the lift sensors are defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 106,
+      "symbol": "MSG_ID_COLLISION_SENSOR_DEFECT",
+      "label": "One of the collision sensors are defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 107,
+      "symbol": "MSG_ID_DOCKING_SENSOR_DEFECT",
+      "label": "Docking sensor is defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 108,
+      "symbol": "MSG_ID_FOLDING_CUTTING_DECK_SENSOR_DEFECT",
+      "label": "The sensor checking locked position of cutting deck release lever is defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 109,
+      "symbol": "MSG_ID_LOOP_SENSOR_DEFECT",
+      "label": "One or more loop sensors are defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 110,
+      "symbol": "MSG_ID_COLLISION_SENSOR_ERROR",
+      "label": "Mower is jammed or collision sensor is defect",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 111,
+      "symbol": "MSG_ID_NO_CONFIRMED_POSITION",
+      "label": "Hi-resolution positioning system has no confirmed position",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 112,
+      "symbol": "MSG_ID_MAJOR_CUTTING_DISK_IMBALANCE",
+      "label": "Major imbalance in cutting disk",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 113,
+      "symbol": "MSG_ID_COMPLEX_WORKING_AREA",
+      "label": "Working area contains too many waypoints",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 114,
+      "symbol": "MSG_ID_TOO_HIGH_DISCHARGE_CURRENT",
+      "label": "The discharge current from the battery is too high",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 115,
+      "symbol": "MSG_ID_TOO_HIGH_INTERNAL_CURRENT",
+      "label": "The current between parts in the mower is too high",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 116,
+      "symbol": "MSG_ID_HIGH_CHARGING_POWER_LOSS",
+      "label": "The power loss from the PSU to the battery is too high. Checked during charging",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 117,
+      "symbol": "MSG_ID_HIGH_INTERNAL_POWER_LOSS",
+      "label": "The power loss P = I*( U1 - U2 ) between two boards in the mower is too high",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 118,
+      "symbol": "MSG_ID_CHARGING_SYSTEM_DEFECT",
+      "label": "Charging System Problem",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 119,
+      "symbol": "MSG_ID_MOBILE_LOOP_DEFECT",
+      "label": "Mobile Loop fault detected",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 120,
+      "symbol": "MSG_ID_INTERNAL_VOLTAGE_ERROR",
+      "label": "Voltage tolerance error detected",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 121,
+      "symbol": "MSG_ID_HIGH_INTERNAL_TEMPERATURE",
+      "label": "Temperature out of range detected",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 123,
+      "symbol": "MSG_ID_DESTINATION_NOT_REACHABLE",
+      "label": "Error, mower failed to reach destination",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 124,
+      "symbol": "MSG_ID_DESTINATION_NOT_REACHABLE_WARNING",
+      "label": "Warning, Mower failed to reach destination",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 125,
+      "symbol": "MSG_ID_BATTERY_NEEDS_REPLACEMENT_WARNING",
+      "label": "Warning, Battery needs replacement",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 126,
+      "symbol": "MSG_ID_BATTERY_NEAR_END_OF_LIFE",
+      "label": "Battery is near end of life",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 127,
+      "symbol": "MSG_ID_BATTERY_FET_ERROR",
+      "label": "BMS FET error",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 128,
+      "symbol": "MSG_ID_MULTIPLE_REFERENCE_STATIONS",
+      "label": "Multiple Reference stations seen",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 129,
+      "symbol": "MSG_ID_EDGEMOTOR_BLOCKED",
+      "label": "Edge motor blocked",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 130,
+      "symbol": "MSG_ID_EDGEMOTOR_IMBALANCED",
+      "label": "Edge motor imbalanced",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 131,
+      "symbol": "MSG_ID_LIFTED_IN_LINK_ARM",
+      "label": "Lifted in link arm",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 132,
+      "symbol": "MSG_ID_EPOS_ACCESSORY_MISSING",
+      "label": "EPOS accessory is missing",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 133,
+      "symbol": "MSG_ID_BLUETOOTH_COM_WITH_CS_FAILED",
+      "label": "Bluetooth communication with CS failed",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 134,
+      "symbol": "MSG_ID_INVALID_SW_CONFIGURATION",
+      "label": "Invalid SW configuration",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 135,
+      "symbol": "MSG_ID_RADAR_ERROR",
+      "label": "Error reported from Radar",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 136,
+      "symbol": "MSG_ID_WORK_AREA_TAMPERED",
+      "label": "The reference station and/or charging station has been moved",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 141,
+      "symbol": "MSG_ID_LOST_WHEEL_BRUSH",
+      "label": "One of the Wheel brushes lost connection",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 142,
+      "symbol": "MSG_ID_SELF_DIAGNOSTIC_ERROR",
+      "label": "Self-diagnostic error detected, e.g. some sensor malfunctioned",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": true,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 143,
+      "symbol": "MSG_ID_ACCESSORY_POWER_ANOMALY",
+      "label": "One of e-fuses triggered fault flag, e.g. overcurrent, under- or overvoltage",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 144,
+      "symbol": "MSG_ID_LOOP_WIRE_BROKEN",
+      "label": "Loop wire broken",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 145,
+      "symbol": "MSG_ID_NO_CORRECTION_DATA",
+      "label": "No correction data available",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 148,
+      "symbol": "MSG_ID_CHASSIS_COLLISION",
+      "label": "Chassis collision",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 149,
+      "symbol": "MSG_ID_VISION_MALFUNCTION",
+      "label": "Camera view is limited (dirt on lens, wet, vision malfunction)",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 151,
+      "symbol": "MSG_ID_VISION_POOR_PERFORMANCE",
+      "label": "Poor vision performance",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 152,
+      "symbol": "MSG_ID_VISION_SYSTEM_ERROR",
+      "label": "Vision system error",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 153,
+      "symbol": "MSG_ID_CHARGING_ABORTED",
+      "label": "Charging aborted",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 154,
+      "symbol": "MSG_ID_WATER_HOSE_IN_WORKING_AREA",
+      "label": "Water hose found in working area",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 155,
+      "symbol": "MSG_ID_UNM_PIN_CODE_CHANGED",
+      "label": "PIN code changed",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 156,
+      "symbol": "MSG_ID_UNM_WIFI_SETTING_CHANGED",
+      "label": "WiFi Setting e.g SSID added/changed/deleted",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 157,
+      "symbol": "MSG_ID_UNM_BLE_SETTING_CHANGED",
+      "label": "Bluetooth paired device/ device name added/changed/deleted",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 158,
+      "symbol": "MSG_ID_UNM_CELLULAR_SETTING_CHANGED",
+      "label": "Cellular setting e.g modem on/off added/deleted/changed",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 159,
+      "symbol": "MSG_ID_UNM_INSTALLATION_POSITION_CHANGED",
+      "label": "Mower installation position changed",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 160,
+      "symbol": "MSG_ID_UNM_FIRMWARE_UPDATED",
+      "label": "Firmware has been updated",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 161,
+      "symbol": "MSG_ID_NO_CS_SIGNAL",
+      "label": "No charging station signal",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 162,
+      "symbol": "MSG_ID_VISION_WET_GLASS",
+      "label": "Wet camera glass",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 163,
+      "symbol": "MSG_ID_VISION_BLEMISHED_GLASS",
+      "label": "Blemished camera glass",
+      "explicit_native_policy": true,
+      "fatal_with_override_off": false,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 20001,
+      "symbol": "MSG_ID_RS_TEMPERATURE_OOR",
+      "label": "Temperature outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 20002,
+      "symbol": "MSG_ID_RS_HARDWARE_ERROR",
+      "label": "Hardware error",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 20003,
+      "symbol": "MSG_ID_RS_SKY_PARTIALY_OBSCURED",
+      "label": "Sky view partially obscured",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 20004,
+      "symbol": "MSG_ID_RS_NO_SATELITES_DETECTED",
+      "label": "No satellites detected",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40001,
+      "symbol": "MSG_ID_CS_EXTERNAL_TEMPERATURE_OOR",
+      "label": "Temperature outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40002,
+      "symbol": "MSG_ID_CS_HARDWARE_ERROR",
+      "label": "Hardware error",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40003,
+      "symbol": "MSG_ID_CS_OUTPUT_CURRENT_OOR",
+      "label": "Charging current outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40004,
+      "symbol": "MSG_ID_CS_A_CURRENT_OOR",
+      "label": "Current in boundary loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40005,
+      "symbol": "MSG_ID_CS_G1_CURRENT_OOR",
+      "label": "Current in guide 1 loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40006,
+      "symbol": "MSG_ID_CS_G2_CURRENT_OOR",
+      "label": "Current in guide 2 loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40007,
+      "symbol": "MSG_ID_CS_G3_CURRENT_OOR",
+      "label": "Current in guide 3 loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40008,
+      "symbol": "MSG_ID_CS_N_CURRENT_OOR",
+      "label": "Current in near field loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40009,
+      "symbol": "MSG_ID_CS_F_CURRENT_OOR",
+      "label": "Current in far field loop outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    },
+    {
+      "code": 40010,
+      "symbol": "MSG_ID_CS_INPUT_VOLTAGE_OOR",
+      "label": "Input voltage outside operating range",
+      "explicit_native_policy": false,
+      "fatal_with_override_off": true,
+      "confirmable_with_override_off": false,
+      "recovery_decision": "Not selected; requires fault-clear conditions and applicable hardware."
+    }
+  ],
+  "limits": [
+    "No bug fix selected or installed.",
+    "No-message0 is a neutral entry, not a fault.",
+    "The shared enum includes informational and other-platform/accessory codes; not all are emitted on440iQ.",
+    "Unknown/untabled error fallback is fatal/not-confirmable with the override off, but only if actually raised as an application error.",
+    "Nonfatal/not-confirmable does not alone prove automatic recovery; HasLastErrorBeenResolved and safety checks govern it.",
+    "An active hazard or hardware defect is not removed by acknowledging its message."
+  ],
+  "generator_source_sha256": "459a2ed0f7e60866b3d07655bc95bf9e6c6ba32d5bece450b3b2869ed6fc6463"
+}

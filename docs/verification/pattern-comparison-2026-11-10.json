@@ -1,0 +1,185 @@
+{
+  "status": "CONTOUR_AND_STRIPE_COMPARISON_PC_VERIFIED",
+  "recorded_utc": "2026-11-10T15:49:33.940117+00:00",
+  "scope": "PC model of fitted routes and cutter swaths on shared allowed EPOS geometry.",
+  "source_sha256": {
+    "app/package.json": "2c5767ec571ce1902730e87f09c1d44353c1d006b8a52b78b3b1f4d1e3dbe78e",
+    "app/scripts/contour-preview-browser-smoke.js": "c04c9bc8d4a9e0643a4c885d1bf0d301e97cf6caa3b55e9100b71d461bbd5efb",
+    "app/src/ContourPreviewPanel.tsx": "6e7ab50a9d6388e25178ddbe249c5108107c8d5951bf611bdf9d3d2d4be0a8ab",
+    "app/src/SiteMapView.tsx": "73444ae36a0a8dd47cdd6927fc96f5ad217450312bc21a8576455d6157b93e4c",
+    "app/src/contourPreview.ts": "ec99e92c8335a59385dfc5b4214d1555708d24494777a2029b63ba7db87b0ff4",
+    "app/src/contourPreviewWorker.ts": "2cae42ad4f76cf69c75c16a37d99e11880772d85a5e0db4aa26495cdeecbd59c",
+    "app/src/contourRuns.ts": "93bb3168c38b91b76f566781ed6ae54726fef71df687eba27874bd175b5e144f",
+    "app/src/patternComparison.ts": "5204598a4892b69ee56686c71303a946ca063b6143af1ed735ed0ccae9de2250",
+    "app/src/routeClearance.ts": "4d7228614f1ad7063c722a9550691f63b563081632d21a1706dcac8d9a03d21c",
+    "app/src/routeMotion.ts": "91400a8fbfa47c24de86db7b6f454aa984b05387a4a29339c2f841729fb7ed8f",
+    "app/src/stripePreview.ts": "be933429ad56f943abafef1c0cc3b2cae70d83ccf3129b95a5fcaf82c19fd0a0",
+    "app/src/site-map.css": "224785b6eaeae6b762d72f2ad80cabfcc59e8ba70faa2a0d02ed31fd4925050a",
+    "app/src/workAreaGeometry.ts": "3a1bb274f0b9d91f4430864d7ac243a55c53da46ea0afb9ac8946ce5fd13ddb0",
+    "app/tests/contourPreview.test.ts": "1bd21f9499eb2df7235a07fa63edcba8ad081cf28fae375a351d763c9029840d",
+    "app/tests/patternComparison.test.ts": "c49ad5c8dddd9ab983fe4c3585dc8b1b8dc77eb677d19777d3fafd9c49009454"
+  },
+  "production_worker_sha256": "cf493e479488675207149f3df3e23fd5cd20b73d2a918e65b3eb004aec356480",
+  "checks": {
+    "initial_focused_tests_reproduced_missing_comparison": true,
+    "comparison_tests_passed": 8,
+    "frontend_tests_passed": 65,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "single_stripe_and_closed_loop_swaths_checked_against_analytic_areas": true,
+    "unfitted_loops_and_unplanned_run_connections_reported": true,
+    "inset_headland_turn_avoids_exclusion_between_clear_endpoints": true,
+    "non_cardinal_bearing_and_calculation_limit_checked": true
+  },
+  "fixture": {
+    "map_size_mm": [
+      12000,
+      6500
+    ],
+    "inset_mm": 600,
+    "spacing_mm": 700,
+    "target_m2": 78,
+    "contours": {
+      "passes": 4,
+      "runs": 1,
+      "links": 3,
+      "cut_m2": 22.19,
+      "repeat_m2": 0,
+      "travel_m": 97.5
+    },
+    "stripes": {
+      "passes": 8,
+      "runs": 2,
+      "links": 6,
+      "cut_m2": 19.63,
+      "repeat_m2": 0,
+      "travel_m": 93.5
+    }
+  },
+  "saved_geometry": {
+    "inset_mm": 500,
+    "spacing_mm": 200,
+    "contour_levels": [
+      1,
+      4
+    ],
+    "maximum_independent_sample_spacing_mm": 100,
+    "total_sample_count": 234003,
+    "clearance_violations_in_sampled_checks": 0,
+    "work_areas": [
+      {
+        "work_area": 1,
+        "modeled_target_m2": 1151.73,
+        "elapsed_ms": 237,
+        "outside_contour_levels": 115,
+        "unfitted_contour_loops": 9,
+        "unfitted_stripe_spans": 0,
+        "contours": {
+          "passes": 35,
+          "runs": 22,
+          "links": 13,
+          "cut_m2": 100.65,
+          "repeat_m2": 13.51,
+          "travel_m": 486.5,
+          "sample_count": 8033,
+          "minimum_clearance_mm": 491
+        },
+        "stripes": {
+          "passes": 438,
+          "runs": 71,
+          "links": 367,
+          "cut_m2": 813.25,
+          "repeat_m2": 140.87,
+          "travel_m": 4355,
+          "sample_count": 44720,
+          "minimum_clearance_mm": 453
+        }
+      },
+      {
+        "work_area": 2,
+        "modeled_target_m2": 3854.77,
+        "elapsed_ms": 814,
+        "outside_contour_levels": 325,
+        "unfitted_contour_loops": 40,
+        "unfitted_stripe_spans": 0,
+        "contours": {
+          "passes": 109,
+          "runs": 72,
+          "links": 37,
+          "cut_m2": 290.66,
+          "repeat_m2": 35.34,
+          "travel_m": 1389,
+          "sample_count": 23769,
+          "minimum_clearance_mm": 490
+        },
+        "stripes": {
+          "passes": 1662,
+          "runs": 276,
+          "links": 1386,
+          "cut_m2": 2824.08,
+          "repeat_m2": 502.75,
+          "travel_m": 15293.6,
+          "sample_count": 157422,
+          "minimum_clearance_mm": 453
+        }
+      },
+      {
+        "work_area": 3,
+        "modeled_target_m2": 4.1,
+        "elapsed_ms": 1,
+        "outside_contour_levels": 0,
+        "unfitted_contour_loops": 2,
+        "unfitted_stripe_spans": 0,
+        "contours": {
+          "passes": 0,
+          "runs": 0,
+          "links": 0,
+          "cut_m2": 0,
+          "repeat_m2": 0,
+          "travel_m": 0,
+          "sample_count": 0,
+          "minimum_clearance_mm": null
+        },
+        "stripes": {
+          "passes": 7,
+          "runs": 7,
+          "links": 0,
+          "cut_m2": 1.3,
+          "repeat_m2": 0.16,
+          "travel_m": 4.8,
+          "sample_count": 59,
+          "minimum_clearance_mm": 453
+        }
+      }
+    ]
+  },
+  "shared_model": {
+    "centered_cutter_width_mm": 240,
+    "minimum_turn_radius_mm": 400,
+    "footprint_clearance_mm": 450,
+    "stripe_bearing_degrees_from_north": 90,
+    "swath_scope": "Fitted cutting passes, excluding links and missing moves between runs.",
+    "travel_scope": "Fitted passes and links, excluding travel between runs and docking."
+  },
+  "isolated_edge_browser_fixture": {
+    "staleMapBlocked": true,
+    "workerRendered": true,
+    "areaChangeCleared": true,
+    "roundedRunsRendered": true,
+    "levelWindowApplied": true,
+    "inputChangeCleared": true,
+    "insufficientClearanceHidden": true,
+    "comparisonAndScopeVisible": true,
+    "swathOverlaySwitches": true,
+    "bearingChangeClearsAndRebuilds": true,
+    "mobileOverflow": false,
+    "clearWorks": true,
+    "mowerRequests": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "physical_turn_cutting_or_return_to_charge_verified": false
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": "C1_TARGET_AND_CAUSAL_STARTUP_VERIFIED_OWN_STAGE_RETIRED",
+  "mower_contacted": true,
+  "client_date": "2026-11-19",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "current_image_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "full_before_blocks": 128,
+  "full_followup_target_blocks": 128,
+  "full_fresh_retirement_target_blocks": 128,
+  "signed_source_files": [
+    {
+      "name": "cxu-f5e7c0843826a73f.bin",
+      "bytes": 266240,
+      "sha256": "89c01920abd0ef82d11ce7a42f7b2400cbd3b9fa4502c2ce30612ece5caed6a6"
+    },
+    {
+      "name": "cxu-f5e7c0843826a73f.sig",
+      "bytes": 256,
+      "sha256": "b728ed9161ff0baca37abaa2becd570af0d06f165c2e0b6d6dd5ff69f3329008"
+    }
+  ],
+  "stage_acknowledged": true,
+  "stage_commands": 1,
+  "restart_commands": 1,
+  "firmware_activation_retries": 0,
+  "pin_requests": 0,
+  "pico_connected": false,
+  "motion_requests": 0,
+  "startup_classification": {
+    "kind": "CONFIGURATION_CYCLE_THEN_LOGGED_STANDBY_AND_MAIN_START",
+    "main_starts": 3,
+    "configuration_cycle": {
+      "kind": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+      "main_starts": 2,
+      "native_call": "SystemSettingsCore state5->0 calls0x0803EC44 withr0=3 at0x080530D0",
+      "evidence": [
+        {
+          "file": "LogMultiFile/debug_97878.log.gzip",
+          "line_number": 4,
+          "line": "2026-11-19T09:25:38.067/5/D/InstallerResult.c/109/^1^0^1784372651"
+        },
+        {
+          "file": "LogMultiFile/debug_97879.log.gzip",
+          "line_number": 225,
+          "line": "2026-11-19T09:25:46.403/1015/D/SystemSettingsCore.c/949/^5",
+          "event": "auto_config"
+        },
+        {
+          "file": "LogMultiFile/debug_97880.log.gzip",
+          "line_number": 199,
+          "line": "2026-11-19T09:25:57.545/1295/D/SystemSettingsCore.c/941/^",
+          "event": "config_cycle_request"
+        },
+        {
+          "file": "LogMultiFile/debug_97880.log.gzip",
+          "line_number": 200,
+          "line": "2026-11-19T09:25:57.545/1296/D/SystemPowerAMG4.c/461/^",
+          "event": "power_cycle_request"
+        },
+        {
+          "file": "LogMultiFile/debug_97880.log.gzip",
+          "line_number": 201,
+          "line": "2026-11-19T09:25:57.545/1297/D/SystemSettingsCore.c/949/^0",
+          "event": "config_idle"
+        },
+        {
+          "file": "LogMultiFile/debug_97880.log.gzip",
+          "line_number": 204,
+          "line": "2026-11-19T09:25:57.546/1300/D/SystemPowerAMG4.c/1054/^5",
+          "event": "prepare_shutdown"
+        },
+        {
+          "file": "LogMultiFile/debug_97880.log.gzip",
+          "line_number": 215,
+          "line": "2026-11-19T09:25:58.405/1311/D/SystemPowerAMG4.c/1378/^4",
+          "event": "shutdown_countdown"
+        },
+        {
+          "file": "LogMultiFile/debug_97882.log.gzip",
+          "line_number": 4,
+          "line": "2000-01-01T00:00:00.353/5/D/InstallerResult.c/109/^1^0^1784372651"
+        }
+      ]
+    },
+    "standby_evidence": [
+      {
+        "file": "LogMultiFile/debug_97885.log.gzip",
+        "line_number": 31,
+        "line": "2026-11-19T09:29:29.145/1410/D/SystemPowerAMG4.c/1054/^4"
+      },
+      {
+        "file": "LogMultiFile/debug_97885.log.gzip",
+        "line_number": 162,
+        "line": "2026-11-19T09:29:33.115/1548/D/SystemPowerAMG4.c/1335/^1"
+      },
+      {
+        "file": "LogMultiFile/debug_97886.log.gzip",
+        "line_number": 4,
+        "line": "2026-11-19T09:29:41.078/5/D/InstallerResult.c/109/^1^0^1784372651"
+      }
+    ],
+    "limits": "Standby followed by Main startup is observed; the external wake trigger and reset-source register are not established."
+  },
+  "stable_current_version_checks": 12,
+  "stage_retirement_acknowledged": true,
+  "retirement_rpc_result": 0,
+  "retirement_reply_bytes": 0,
+  "final_login_level": "00",
+  "public_close_role_verified": "00",
+  "attempts_before": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "attempts_after": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "native_pin_required_after": false,
+  "original_failed_result_preserved": true,
+  "original_logging_disable_acknowledged": false,
+  "offline_install_checks": 72,
+  "offline_review_checks": 11,
+  "private_witness_sha256": {
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/result.json": "6e940fcfbdd8e4544206a630aa0b36829cda897ed0c06001fd2877b31c7941b5",
+    "firmware-research/private/post-cleanup-radio-install-20261119/followup/result.json": "53e3c1964dc999ba736aecba34a789a6a9ff797b07ccac76538ed6a2e8511a54",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/causal-review-plan.json": "63fbb42f51c902daf0270a19eb8653fbd5d38476fb02c4c3bda1b52d7a2abaed",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/causal-review-result.json": "b2d73130d41b868b640498ac3431d199bbac503b966880b8ee310673baa1f7aa",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/causal-acceptance.json": "8a46c3b302aa89fcb6e504035c813ea2c484ccc07116c71131f11adb61729a5b",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/causal-retirement-attempt.json": "96fa3a4ebf5cb8368d5dce18e536f4a7442f000198c21c2bc2a3a060669dcb04",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/stage-retirement-attempt.json": "44e348d8ca57fea767fa3ed321b95c3a801072328b15e40129b9bd2f80910985",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/retirement-authentication-attempt.json": "2b53a8c6a5db24aa211c9663bb47a7521259a1f3c8e615a5c4133da6640f2068",
+    "firmware-research/private/post-cleanup-radio-install-20261119/diagnostic-20261119T141350005907Z/causal-review-checks.json": "e8c5ae3655663a68e54b162eeb6173097e5ee49081eb99413911297daabfc24d",
+    "firmware-research/private/post-cleanup-radio-install-20261119/plan.json": "d6c83e457d1e3ae8ed586f1abfc4014e226ed79bd8e7b716cdfe6d432d4addd3"
+  },
+  "limits": "Original early observation disconnected and remains failed. Its current follow-up is independently stable and matches the entire C1 target. The unchanged preexisting strict standby review recognizes a complete native config power cycle, subsequent logged standby and last Main start. External wake trigger/reset-source register and the original logging-disable acknowledgement are unknown. Fresh full C1 verification and one owned retirement/public logout passed in a separate immutable review. No PIN/Pico or activation replay was used. Dedicated Wi-Fi transport and continuous telemetry remain unqualified."
+}

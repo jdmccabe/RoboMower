@@ -1,0 +1,70 @@
+{
+  "status": "DEAD_RECKONING_REPLAY_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T15:14:42.581588+00:00",
+  "source_sha256": {
+    "app/src/routeClearance.ts": "4d7228614f1ad7063c722a9550691f63b563081632d21a1706dcac8d9a03d21c",
+    "app/src/detourPreview.ts": "f3d540b8e07198c353d43406c378916cbb3736cc8b60f598ff3c9e69f7e31115",
+    "app/src/deadReckoningReplay.ts": "eb52c1c937c288aa777e28d478be9c320fc76fe6c77527151e264261d2d64d9f",
+    "app/src/deadReckoningWorker.ts": "07d0c4fcc6282ee5c5df1c6b5056390e8ae2098da80983588045260108039920",
+    "app/src/DeadReckoningPanel.tsx": "3b62ffb6ddd6021f1921f5081815c6620bf9e194afa391bb67ff08ac1aa9c196",
+    "app/src/SiteMapView.tsx": "87a3359cd889233e6fabf709af63b02577e8794d93dbae6742a9ddf945d5f5d8",
+    "app/src/site-map.css": "8da8ab81561d3b40ed4ca515e795d94a43a92f333119206b27c250aac342db8e",
+    "app/tests/deadReckoningReplay.test.ts": "34c9ddb2529a92eff5c9b512fccab15e2fe2044f4c30138d6cc0f3c58a72e59e",
+    "app/package.json": "13c77abc2ec8891a30fad503f2b721e5322a19b0862d756e7c67dafe8c66e9b2"
+  },
+  "checks": {
+    "initial_focused_test_result": "ERR_MODULE_NOT_FOUND before the replay engine was added",
+    "focused_replay_tests_passed": 7,
+    "frontend_tests_passed": 50,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "synthetic_motion_fixture": {
+    "work_area_size_mm": [
+      12000,
+      10000
+    ],
+    "requested_duration_ms": 6000,
+    "sample_interval_ms": 100,
+    "wheel_speed_mm_per_s": [
+      400,
+      400
+    ],
+    "open_space": {
+      "accepted_ms": 6000,
+      "travel_mm": 2400,
+      "position_error_mm_rounded": 1179,
+      "reason": "trace_complete"
+    },
+    "near_work_boundary": {
+      "accepted_ms": 2300,
+      "travel_mm": 920,
+      "position_error_mm_rounded": 274,
+      "reason": "work_area_clearance"
+    },
+    "smaller_assumed_clear_radius": {
+      "accepted_ms": 1000,
+      "travel_mm": 400,
+      "position_error_mm_rounded": 106,
+      "reason": "clearance_unknown"
+    }
+  },
+  "browser_loopback_fixture": {
+    "bundled_replay_worker_with_registered_fixture_map": true,
+    "open_space_boundary_and_assumed_clearance_horizons_passed": true,
+    "curved_wheel_trace_and_stopping_overlay_passed": true,
+    "input_start_and_map_changes_invalidate_previous_result": true,
+    "map_reregistration_passed": true,
+    "390_px_phone_layout_and_touch_selection_passed": true,
+    "slope_detour_browser_regression_passed": true,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "replay_profile": "Synthetic footprint, wheel track, braking and motion error assumptions",
+    "recorded_motion_timing_and_heading_qualified": false,
+    "terrain_correction_and_physical_drift_verified": false,
+    "onboard_navigation_verified": false
+  }
+}

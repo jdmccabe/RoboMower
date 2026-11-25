@@ -1,0 +1,89 @@
+{
+  "schema": "robomower-owner-cycle-preparation-v1",
+  "date": "2026-11-21",
+  "status": "OWNER_POWER_CYCLE_PREPARED_PUBLIC_PREFLIGHT_VERIFIED",
+  "hardware_contacted": true,
+  "live_cycle_sent_by_preflight": false,
+  "owner_pin_submitted_by_preflight": false,
+  "image_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+  "public_preflight": {
+    "blocks_verified": 128,
+    "before": {
+      "battery": 62,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "fresh_before_login": {
+      "battery": 62,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "link_close_verified": true
+  },
+  "authorization": {
+    "route": "Normal owner PIN over Bluetooth; Operator level1 only",
+    "vendor_credentials": false,
+    "permission_changes": false,
+    "operation": [
+      5130,
+      8
+    ],
+    "argument_hex": "03",
+    "argument_unit": "Not declared in metadata; matches pinned native callers"
+  },
+  "offline_checks": {
+    "offline-checks.txt": {
+      "tests": 10,
+      "sha256": "42594a2c5ff52ec6889f712dd8541ee5c7dabd588cdd29771c1e80d797e217be"
+    },
+    "form-checks-v2.txt": {
+      "tests": 4,
+      "sha256": "2634c1bc4065d3dfbabd025462d1105ab584560534c56c101b04ced4873ca860"
+    },
+    "postcheck-checks.txt": {
+      "tests": 3,
+      "sha256": "16875caefcaa04638f906c0c137c6d4e486b55e8d6aae9f6eb9038c067fd419f"
+    }
+  },
+  "form": "One-use masked loopback form; PIN delivered over stdin only, never saved; live preflight repeated at submission.",
+  "limits": [
+    "PowerCycle acknowledgement is not restart acceptance.",
+    "No live owner PowerCycle or signed installer activation is qualified by this preparation.",
+    "Public follow-up can only read status/image and bounded saved logs; it cannot replay controls.",
+    "Last owned installer was retired; no new SPI stage-header read was made here.",
+    "All five full onboard logging and Wi-Fi/app delivery criteria remain UNPASSED."
+  ],
+  "source_sha256": {
+    "owner_power_cycle.py": "a3bd1b0793b335102dc59b1c5ccd834a21c1e9ffc6a753b2c6ec5b61a650708d",
+    "test_owner_power_cycle.py": "72b7ff4c8ba1640bc2d43cb771e779a5d9808f2795bcbbe7c6eb928b4d8f0f13",
+    "owner_power_cycle_form.py": "3239107105a0a27a038005e4d6762f332d4f0bcd0e5d4ed3bf0140c91a84c6e6",
+    "test_owner_power_cycle_form.py": "825373466d22b26e4e7f0b9207f1c0fa09b9a59a32f984b953885f5e60e9ba65",
+    "owner_power_cycle_postcheck.py": "33a84e872f2ea6bf3f7d76a19378de049d3f06dff479babea24465b02a3ee658",
+    "test_owner_power_cycle_postcheck.py": "20220da8f1ada7184aa7c8bbeee25899dbaac0305a045dd971ccc5f9b3957c0b"
+  },
+  "private_evidence_sha256": {
+    "private/owner-power-cycle-20261121/qualification.json": "83feafa8de6a3c08ea0ec851c97b463963caece0312c9dcafef73c9111c8f26b",
+    "private/owner-power-cycle-20261121/public-preflight/result.json": "0853772d8f2726d1ddfc0e8ffec6b3e700f39aac568fa787510a176f45f7205e",
+    "private/owner-power-cycle-20261121/form-01/target.json": "e7e66b9cbbcc61da4d7855b58ba784646396e9b8e976677031c03e18ed7106b8",
+    "private/owner-power-cycle-20261121/form-01/form-qualification.json": "4fe5dcf18be1952c74ad39e6076f0824c961a23966eadc12cc99ba10e0638db3",
+    "private/owner-power-cycle-20261121/form-checks.txt": "9814bffd38ec335ebde7bd1102a4cc14970a7603e9a7e2a230ced3bf3b378ffa"
+  }
+}

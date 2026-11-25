@@ -1,0 +1,73 @@
+{
+  "status": "PUBLIC_PACKAGE_READ_VERIFIED_INTERMITTENT_REPLY_DELAY_UNRESOLVED",
+  "mower_contacted": true,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "pin_requests": 0,
+  "authentication_requests": 0,
+  "motion_requests": 0,
+  "remove_commands": 0,
+  "late_read": {
+    "operation": [
+      4826,
+      4
+    ],
+    "transaction": 28,
+    "expected_offset": 1280,
+    "expected_reply_bytes": 128,
+    "complete_valid_response_found": true,
+    "same_channel_and_transaction": true,
+    "payload_matches_exact_source": true,
+    "inter_notification_gap_seconds": 14.690195,
+    "host_deadline_seconds": 10,
+    "read_was_not_retried": true,
+    "close_acknowledged": true
+  },
+  "separate_complete_public_read": {
+    "bytes": 266240,
+    "sha256": "89c01920abd0ef82d11ce7a42f7b2400cbd3b9fa4502c2ce30612ece5caed6a6",
+    "chunk_bytes": 512,
+    "storage_deadline_seconds": 60,
+    "read_requests": 520,
+    "eof_checked": true,
+    "file_close_acknowledged": true,
+    "public_role_after": 0,
+    "max_completed_request_seconds": 0.956477
+  },
+  "next_install_stop": {
+    "stage_sent": false,
+    "restart_sent": false,
+    "authentication_sent": false,
+    "before_image_blocks": 0,
+    "failed_operation": [
+      4826,
+      13
+    ],
+    "old_listing_wait_seconds": 10,
+    "public_logout_role_verified": true,
+    "offline_checks": 69
+  },
+  "fresh_storage": {
+    "total": 14246193,
+    "used": 10128846,
+    "blocks": 448,
+    "freeBlocks": 4,
+    "pageAlloc": 19978,
+    "pageDelete": 7960,
+    "retval": 0
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/cached-radio-read-128-20261119/result.json": "130f1657fd8b3debce5428e291b3143acaffb2d72c026b91e4cdea6424bc8b30",
+    "firmware-research/private/cached-radio-read-128-20261119/transport.json": "754b76b4027f1d284bd61fffcc117789188843c9baa16bffea877fe206198150",
+    "firmware-research/private/cached-radio-read-128-20261119/read.py": "c26f0b9ca10e21da7768307926826405f5b6d125b47df9ee46c7d89df77a3558",
+    "firmware-research/private/cached-radio-read-wait60-20261119/result.json": "04ea7b3c8c475ecaa5a94638f5492ecc78d87bf21b343c3f03f0074ea60379f9",
+    "firmware-research/private/cached-radio-read-wait60-20261119/read.py": "7ad7ea2e15318c2a18d5b22dbca8501ca54e44880b4b543f4e99ba088c2aa500",
+    "firmware-research/private/cached-radio-read-wait60-20261119/cached-package.bin": "89c01920abd0ef82d11ce7a42f7b2400cbd3b9fa4502c2ce30612ece5caed6a6",
+    "firmware-research/private/cached-radio-wait-install-20261119/plan.json": "39bc9f391ea5e99bb32e31579ca05843b1df08e5c3952b115278770e8dd0742e",
+    "firmware-research/private/cached-radio-wait-install-20261119/source-bound-checks.json": "9f67d4a3cb3acbfe2b03914d6877c0d17cd7a76d38358156cdd3860a89c7f67a",
+    "firmware-research/private/cached-radio-wait-install-20261119/diagnostic-driver-attempt.json": "577bca2337bf6f0276eeb5a1152aa9776dd5189c44b62278d3eab0783f7c4e4a",
+    "firmware-research/private/cached-radio-wait-install-20261119/diagnostic-20261119T135110124351Z/result.json": "57cf77ebf54044b365f30e7b860f1df0817e9647f24f57e79e7e26125db85f01",
+    "firmware-research/private/storage-delay-investigation-20261119/volume-and-logs-v2/result.json": "dea5987d2e61c95e2f026f948a3a926f7d5ed376d294b4c54137eb933345215b"
+  },
+  "limits": "Reply delay cause is unproved. The14.69s gap is between notifications, not a separately measured request start. The successful full read never needed more than one second for a response, so it does not itself exercise a late live reply within the60s bound. The subsequent installer stopped on an unchanged10s listing deadline, before auth/staging. All failed claims are preserved. No radio/Wi-Fi capability or firmware installation is credited. Current storage has only4 free blocks; a separate exact signed-cache cleanup is being verified."
+}

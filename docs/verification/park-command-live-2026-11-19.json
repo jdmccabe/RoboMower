@@ -1,0 +1,331 @@
+{
+  "status": "PARK_ACCEPTED_NATIVE_STOP_BLOCKS_WHEELS_ARRIVAL_NOT_VERIFIED",
+  "local_date": "2026-11-19",
+  "command": "ParkUntilFurtherNotice",
+  "command_transmissions": 1,
+  "http_status": 202,
+  "cloud_reports": [
+    {
+      "observed_at": "2026-11-20T02:34:50.807666+00:00",
+      "source_timestamp": 1795142090374,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "IN_OPERATION",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:35:01.436282+00:00",
+      "source_timestamp": 1795142101092,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:35:11.799056+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:35:22.499387+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:35:33.101888+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:35:43.703672+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:03.808877+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:14.349340+00:00",
+      "source_timestamp": 1795142102123,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:24.922378+00:00",
+      "source_timestamp": 1795142184272,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:35.522387+00:00",
+      "source_timestamp": 1795142195359,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:46.066835+00:00",
+      "source_timestamp": 1795142195359,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    },
+    {
+      "observed_at": "2026-11-20T02:36:56.658525+00:00",
+      "source_timestamp": 1795142195359,
+      "connected": true,
+      "battery_percent": 25,
+      "status": {
+        "state": "STOPPED",
+        "activity": "NOT_APPLICABLE",
+        "mode": "HOME",
+        "inactive_reason": "NONE",
+        "error_code": 0,
+        "error_confirmable": false,
+        "work_area_id": null
+      }
+    }
+  ],
+  "native_identity_version": "40.16_Main-App-P21NA_112.3",
+  "native_getters": 26,
+  "native_state": {
+    "MowerApp.GetMode": {
+      "modeOfOperation": 2
+    },
+    "MowerApp.GetState": {
+      "mowerState": 2
+    },
+    "MowerApp.GetActivity": {
+      "mowerActivity": 0
+    },
+    "MowerApp.GetError": {
+      "errorCode": 0
+    },
+    "MowerApp.IsErrorConfirmable": {
+      "confirmable": false
+    },
+    "MowerApp.IsWaitingForStartTrigger": {
+      "isWaiting": false
+    },
+    "MowerApp.GetInactiveReason": {
+      "inactiveReason": 0
+    },
+    "Driver.GetDriverOwner": {
+      "owner": 0
+    },
+    "Planner.GetRestrictionReason": {
+      "restrictionReason": 0
+    },
+    "Hmi.GetInternalState": {
+      "internalState": 5
+    },
+    "Hmi.GetActiveView": {
+      "activeView": 551
+    },
+    "StopButton.IsActivated": {
+      "isActivated": true
+    },
+    "StopButton.IsDeactivationBlocked": {
+      "isDeactivationBlocked": true
+    },
+    "SafetySupervisor.GetSafeGates": {
+      "wheelsOkToStart": false,
+      "bladeOkToStart": false,
+      "heightOkToStart": false,
+      "chargerOkToCharge": true
+    },
+    "SafetySupervisor.GetWheelGateStatus": {
+      "pinCodeNeeded": false,
+      "stopButtonActive": true,
+      "onOffSwitchInactive": false,
+      "memoryFailure": false,
+      "powerModeLedFailure": false,
+      "twoSeparateActionsNeeded": false,
+      "noLoopSignal": false,
+      "outsideBoundary": false,
+      "tiltSensorFailure": false,
+      "upsideDown": false,
+      "isCharging": false,
+      "collisionSensorFailure": false,
+      "isSpeedAboveLimit": false,
+      "childFootWheelBlocked": false
+    },
+    "SafetySupervisor.GetBladeGateStatus": {
+      "pinCodeNeeded": false,
+      "stopButtonActive": true,
+      "onOffSwitchInactive": false,
+      "memoryFailure": false,
+      "powerModeLedFailure": false,
+      "twoSeparateActionsNeeded": false,
+      "noLoopSignal": false,
+      "outsideBoundary": false,
+      "tiltSensorFailure": false,
+      "upsideDown": false,
+      "isCharging": false,
+      "lifted": false,
+      "tilted": false,
+      "collision": false,
+      "childfoot": false,
+      "needWarningSound": true,
+      "collisionSensorFailure": false,
+      "standStillTimedOut": true
+    },
+    "SafetySupervisor.GetHeightGateStatus": {
+      "pinCodeNeeded": false,
+      "stopButtonActive": true,
+      "onOffSwitchInactive": false,
+      "memoryFailure": false,
+      "powerModeLedFailure": false,
+      "isCharging": false,
+      "collisionSensorFailure": false
+    },
+    "SafetySupervisor.GetWheelTwoSeparateActionsStatus": {
+      "active": false,
+      "lift10s": false,
+      "upsideDown": false
+    },
+    "SafetySupervisor.GetBladeTwoSeparateActionsStatus": {
+      "active": false,
+      "lift10s": false,
+      "tilt10s": false,
+      "collision10s": false,
+      "upsideDown": false
+    },
+    "Authentication.IsTrustedToEnterSafetyPin": {
+      "trusted": false
+    },
+    "Authentication.IsLocalOperatorLoggedIn": {
+      "localOperatorLoggedIn": false
+    },
+    "TheftProtection.GetStopProtectionEnabled": {
+      "StopProtectionEnabled": false
+    },
+    "SystemPower.GetPowerMode": {
+      "mode": 1
+    },
+    "Battery.GetBatteryLevel": {
+      "batteryLevel": 21
+    },
+    "SystemIntegrity.GetError": {
+      "errCode": 0
+    },
+    "SystemIntegrity.GetNumberOfActiveErrors": {
+      "errors": 0
+    }
+  },
+  "physical_stop_input_read": false,
+  "firmware_actions": 0,
+  "pin_requests": 0,
+  "fault_clear_requests": 0,
+  "latch_reset_requests": 0,
+  "safety_override_requests": 0,
+  "companion_service_started": false,
+  "charging_verified": false,
+  "private_witness_sha256": {
+    "connect/private/diagnostics/park-return-20261120T023447737217Z/result.json": "cc92cd7fdd57ba5440e32c329ea847028980770ec12a33e2cb9cdb99fdc5eb18",
+    "connect/private/diagnostics/park-return-20261120T023447737217Z/command-attempt.json": "fd26723f6445e61daa54b3c070977809bc08ab8821eaee450e085eb8728d392f",
+    "connect/private/diagnostics/park-return-20261120T023447737217Z/native-start-requirements.json": "3bc27bc9ba90ddd4ad250655c8773accecb4eec91ce77c110c172ba6638cc00d"
+  },
+  "limits": "Park selected Home mode, then current cloud reports stayed Stopped. Native wheel gate names active STOP; HMI reports PIN entry while Require PIN and pinCodeNeeded are false. No physical STOP input measurement or latch reset was performed. Cloud battery25percent differs from fresh native21percent.",
+  "next_action": "Owner local Park/STOP release or manual placement on the charging station; no repeated command. Onboard-logging goal remains pending recharge and diagnostics."
+}

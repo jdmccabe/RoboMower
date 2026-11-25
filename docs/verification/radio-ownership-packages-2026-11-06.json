@@ -1,0 +1,62 @@
+{
+  "status": "SIGNED_READ_ONLY_RADIO_OWNERSHIP_PAIR_READY",
+  "physical_trial_run": false,
+  "scope": "Read native task queues and UART4 state before a radio takeover. The radio probe is a later gated step.",
+  "diagnostic_sha256": "30ed0f648513716f743e6a5cc3bbc83c237fddf199ba1e03a9b0cf4dc8024b3c",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "sectors": [
+    5,
+    23
+  ],
+  "minimum_battery_percent": 25,
+  "plan_sha256": "7cd0cfdaa8b578c5bcc7beca48593c87a8d7de0404e10122019d7ef3b0bb2592",
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-36b66cd6ea2d8da5.bin",
+      "bytes": 266240,
+      "sha256": "b71baf11d14f6817a6135e3012da3bec3fa7d4d4f83906d84a75b9cd91124204",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "30ed0f648513716f743e6a5cc3bbc83c237fddf199ba1e03a9b0cf4dc8024b3c",
+      "signature_bytes": 256,
+      "signature_sha256": "d247c693b68709566a6798f7206e6895b72a2fb83aeab2f6afbff09c3057bca5",
+      "signature_verified_locally": true
+    },
+    "restore": {
+      "filename": "cxu-69b13d055b02f984.bin",
+      "bytes": 266240,
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "before_sha256": "30ed0f648513716f743e6a5cc3bbc83c237fddf199ba1e03a9b0cf4dc8024b3c",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "signature_bytes": 256,
+      "signature_sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+      "signature_verified_locally": true
+    }
+  },
+  "proof_sha256": {
+    "native-v1.txt": "92e98c6697d5082c05a9afc8dbf1a9b2b0e9a1267871e58cd2b9026383ee42bd",
+    "host-v2.txt": "2b8d8b387a60cc1b8e0f38bcce193e8b001bc2a85c07a2e5c45c1509fbba0834",
+    "packages/manifest.json": "a1cfc453afa80d72fc557ffd35be91e63f5169bfa3ebfdb271ca2d6908f46a7c",
+    "recovery/result.json": "0e2b37dd49b2d74939cbf3002ef001cc4e1ff8f92443775f15ca145bc930f21b",
+    "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+    "recovery/openocd.log": "de498fd100dc87fb3307c1ece22dab1303e5cbf659746a6181d03e42e51f8e7d"
+  },
+  "prior_restore_sha256": "33dd780de14a3c87e7fed7fa46210f9bd98957dddfda3863a1efa94a5a2c33d9",
+  "verification": {
+    "native_policy_snapshot_and_workers": 15,
+    "host_and_native_loader": 8,
+    "recovery_fault_cases": 15,
+    "read_only_snapshot_bytes": 136,
+    "service_read_operation": [
+      4512,
+      2
+    ],
+    "reserved_index": "0x524d5501",
+    "native_scheduler_and_peripherals": "modeled for offline verification",
+    "live_task_queue_mapping": "pending owner-confirmed stopped-state test"
+  },
+  "limits": [
+    "Task ownership and radio readiness require the live snapshot",
+    "No ROM request has been sent to the physical radio",
+    "Dedicated Wi-Fi upload and logging while mowing remain unqualified"
+  ]
+}

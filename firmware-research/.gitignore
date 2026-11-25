@@ -1,0 +1,8 @@
+downloads/
+extracted/
+private/
+tools/
+analysis/*.cs
+analysis/*types.txt
+analysis/android-update-methods.json
+__pycache__/

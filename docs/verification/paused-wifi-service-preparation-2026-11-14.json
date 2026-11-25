@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-11-14T14:38:39.104546+00:00",
+  "status": "PAUSED_AWARE_FIXED_WIFI_PAIR_NATIVE_RECOVERY_OFFLINE_CHECKED_LIVE_UNRUN",
+  "mower_contacted": false,
+  "packages_signed": false,
+  "firmware_installed": false,
+  "source_sha256": {
+    "firmware-research/prepare_stock_wifi_service.py": "8b7272bd05d816d9d85cc68334037b8b78259a8eba373477f7c570d9fbe31031",
+    "firmware-research/prepare_stock_wifi_service_workers.py": "4e300ee07dcf8f0566d501a4b21a2e0dca3d3a761d0d89e14ab8004abf74eed6",
+    "firmware-research/stock_wifi_service_recovery.py": "20de41b138089c281252a35fa0d93e2af479d53e59ae98c2457299e8061254d2",
+    "firmware-research/test_stock_wifi_service.py": "d38221c755f9b031a9d506e7ccf40b6845f6883afeb74a818a7079410002c62d",
+    "firmware-research/test_stock_wifi_service_workers.py": "73ff7046bf410f7cf4d7b724eb1a3ececc47e06b051bfcf573a2dac5025c41f4",
+    "firmware-research/test_stock_wifi_service_loader.py": "d60b842b2e58694a2a9d592406602d9d39822a4bda381353309682347b46eb0e",
+    "firmware-research/prepare_collector_diagnostics.py": "d9146ab9ca4fdf94c2585bbcad16830367b812a0904ef5c8a30b66637b1e2b33",
+    "firmware-research/prepare_collector_read_workers.py": "be20e6e45762520426550bf42386b2dc0214c0c1433fd530888e2ab447983c79",
+    "firmware-research/prepare_ram_flash_worker.py": "2ceb135418b4bbd76ee1bf0b88d7207bbe47ad40ce00a440c76a849d2e7709fb",
+    "firmware-research/test_collector_diagnostics.py": "42e318653168d2fd147f5f3a85baeecbf403fa8915220515bc2e71b3fc4b2bee",
+    "firmware-research/test_collector_read_workers.py": "e224cdcb82598230a7f086eef67bf369832419d67aff918b819d7301c1252884",
+    "firmware-research/test_ram_flash_worker.py": "1910024b47acbd394ca496597bf1293482c11790f8d3de9ca4c2fdad60527cc5",
+    "firmware-research/test_native_staged_loader.py": "1124069a9c8a47fdf82373a47c850275bae09ab9b9824b51255e2d8cf0834523",
+    "firmware-research/collector_read_recovery.py": "22c01ae0086888eaf60ce6a2064ee75ee4299701003f2d104d7a24f282371cbb",
+    "firmware-research/440iq_private_lan_tls.S": "e4f93ff0788bf8238fc45bcc3aac729ecd35102dbfc211a1c58c5066736b98ad",
+    "firmware-research/verified_worker_recovery.tcl": "834bb2046123a138ee0a8cb1364f8696b5d74e58633f2c8304c5de5eba7a51ce",
+    "firmware-research/test_verified_worker_recovery.tcl": "bd74ee7c89396eb353501a9a39f0fe6f7956c1f3b10b7cbedc85b6e5c95d2fd6",
+    "firmware-research/test_440iq_first_write.tcl": "d050c880af976269e31eb878f7d5d425d0340cbc8a6471fb4f83e4c4b12de092",
+    "firmware-research/440iq_owner_auth.tcl": "7b9653766879e9bd612c99171cb2f98f09b09cde9b5bdc6cd1cfdda02f57bfe8",
+    "firmware-research/440iq_first_write_test.tcl": "94eac0829d1bba84d60668ff1e56ebcf7611c2ffc3e46d2de931dc89b93f371f",
+    "firmware-research/prepare_paused_wifi_service.py": "9589a10c5f0a7e7c472d21793c5a436398fead82c6d4d97267081e3cb8f52e4e",
+    "firmware-research/prepare_paused_wifi_service_workers.py": "e931f4987d087f41219a1ce7e8e1527140c83a864092edcf9f8a5032f2dfcddb",
+    "firmware-research/test_paused_wifi_service.py": "f2f58d5c7650d0b2c6b53580bb71170a6355a96ccb7ed41111dcc92a0c0d3557",
+    "firmware-research/test_paused_wifi_service_workers.py": "7463abaaa49cb83a83cbe816322c78f45aacf73bbe848ed55b915e60610019f0",
+    "firmware-research/test_paused_wifi_service_loader.py": "8cd3fe0644f32ba9d304c73654f483f019ba54a52fee834370303651028be822",
+    "firmware-research/paused_wifi_service_recovery.py": "fc08710fedf2e25d696585dbc611045741e62a824f941c0ca39bef7c94547c31"
+  },
+  "candidate_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "native_states": [
+    2,
+    5
+  ],
+  "driver_owner": 0,
+  "verification": {
+    "native_tests": 23,
+    "recovery_cases": 15,
+    "native_log": "firmware-research/private/paused-wifi-service-20261114/native-checks.txt",
+    "native_log_sha256": "ac72ab3d4c271ac2f1f2da9e3dbe85999b18adc651bf60ef2a14e96800663725",
+    "recovery_result": "firmware-research/private/paused-wifi-service-20261114/recovery/result.json",
+    "recovery_result_sha256": "a0ac42b221a159fb4a1aae6347f8d2fde49d55d371a7c53b136919058823b4de"
+  },
+  "packages": {
+    "diagnostic": {
+      "payload_filename": "cxu-f91dbebf3e7f6333.bin",
+      "sha256": "6f13706f963793a93b47d5cee354c12d1f6d75bfc34d176b3bb2ed30a18d0100",
+      "expected_before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "target_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff"
+    },
+    "restore": {
+      "payload_filename": "cxu-12abfae10bc18073.bin",
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "expected_before_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+      "target_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45"
+    }
+  },
+  "accepted_behavior": [
+    "New native guard permits only Stopped2 or Paused5, with driver0 and all existing native power/error/FOTA/battery/private-LAN gates.",
+    "All256 native state values tested; all other native access-table decisions over six roles remain unchanged.",
+    "Both exact workers executed in the unchanged flash-MMIO fixture; both entered via the archived loader.",
+    "Original source, signed artifacts and claims remain separate and unmodified."
+  ],
+  "limits": [
+    "Offline CPU/MMIO/controller checks are not a mower install or cold-power-loss qualification.",
+    "Known final-SPI-read stale-padding loader behavior remains; whole file/EOF, worker CRC and full image checks remain required.",
+    "New host admission and actual owner connection/install require separate evidence."
+  ]
+}

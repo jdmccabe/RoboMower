@@ -1,0 +1,123 @@
+{
+  "status": "GRASS_CORRIDOR_FORWARD_FIT_PC_VERIFIED",
+  "scope": "Check a forward pass through the selected proposed grass work area at the chosen footprint clearance and turn radius.",
+  "parent_commit": "317484ac40edf85ec9a882c0d05bc2bc85e98d90",
+  "checks": {
+    "prechange_frontend_corridor_forward_cases_failed": 3,
+    "prechange_browser_turn_control_missing": true,
+    "focused_corridor_tests_passed": 9,
+    "frontend_tests_passed": 107,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "backend_tree_matches_tested_commit": "19d3781",
+    "backend_tests_passed_at_tested_commit": 206,
+    "backend_tests_rerun": false,
+    "straight_flat_ends_both_inset": true,
+    "rounded_bend_entire_pass_clearance_checked": true,
+    "short_narrow_tight_turn_boundary_and_conflict_states_distinct": true,
+    "confirmed_boundary_export_matches_pre_fit_schema_and_geometry": true,
+    "draft_and_fit_bound_to_exact_map_registration_read": true
+  },
+  "geometry_fixture": {
+    "straight_section_mm": 6000,
+    "end_inset_mm": 453,
+    "straight_fit_mm": 5094,
+    "signed_coordinate_bend_turns": 1,
+    "diagonal_probe": {
+      "status": "fitted",
+      "length_mm": 10274.842991474301,
+      "inset_mm": 453,
+      "world_points": 2
+    }
+  },
+  "isolated_browser": {
+    "scope": "Local lawn map and registration fixtures through the production bundle.",
+    "widths": [
+      390,
+      1440
+    ],
+    "phone_fitted_bend_visually_checked": true,
+    "grass_corridor_forward_fit": {
+      "staleRegistrationBlocked": true,
+      "flatEndsInset": true,
+      "confirmedDraftDownloads": true,
+      "inputChangeClearsFit": true,
+      "narrowFitWithheld": true,
+      "roundedBendDrawn": true,
+      "boundaryClearanceReported": true,
+      "conflictBlocksFitAndExport": true,
+      "sameMapRegistrationChangeClearsDraft": true,
+      "phoneOverflow": false,
+      "fixturePositionReads": 1,
+      "apiWrites": 0
+    },
+    "original_contour_workflow": {
+      "staleMapBlocked": true,
+      "workerRendered": true,
+      "areaChangeCleared": true,
+      "roundedRunsRendered": true,
+      "levelWindowApplied": true,
+      "inputChangeCleared": true,
+      "insufficientClearanceHidden": true,
+      "comparisonAndScopeVisible": true,
+      "swathOverlaySwitches": true,
+      "bearingChangeClearsAndRebuilds": true,
+      "mobileOverflow": false,
+      "clearWorks": true,
+      "mowerRequests": 0
+    },
+    "map_locations_regression": {
+      "scope": "synthetic browser; no Bluetooth or mower actions",
+      "primaryMarkers": 3,
+      "zeroCoordinateReference": true,
+      "svgProjectionMatches": true,
+      "projectionAfterZoomAndResize": true,
+      "optionalCloudGPS": true,
+      "manualReadOnce": true,
+      "failedLiveReadPaused": true,
+      "previousMarkersRetained": true,
+      "timestampedGPSFallback": true,
+      "accuracyCircle": true,
+      "optionalLastRTK": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    }
+  },
+  "saved_owner_archive_read_only": {
+    "observation_store_present": true,
+    "mower_scope_present": true,
+    "saved_native_captures": 0,
+    "pending_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "entire_corridor_cut_coverage_qualified": false,
+    "travel_to_and_from_corridor_qualified": false,
+    "field_turn_response_qualified": false,
+    "physical_mowing_on_path_verified": false
+  },
+  "recorded_utc": "2026-11-10T20:28:56.478661+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "b7a3fb3d36976dc9f42eb37e65af9b79fa784c8476e8f51d66cb473cea587ead",
+    "app/scripts/grass-corridor-browser-smoke.js": "0dff8469bbc194ce3e4e0c51a4ae3285d524e2a7fa05272e08b08e1a0c064fc3",
+    "app/src/GrassCorridorPanel.tsx": "27e9e51b9b3bdbf913ee8e20a1adbc60a0894031a00689e62be561b4253be0df",
+    "app/src/SiteMapView.tsx": "d8a5883386d7525e86f604f6a2693b20d8686c8e08296adbcda784af63c71971",
+    "app/src/grassCorridor.ts": "46a5b8822d1226a81b1677c1f536f7d2aca4804b2671cbccada3c8a4fb7ca57b",
+    "app/src/site-map.css": "4503069bb76c4065eabdee8ff75b6b1c70a2ec9e6ff7e94036f8d7d9ae29de9f",
+    "app/tests/grassCorridor.test.ts": "541a10f5f4e8a60ec2d12584af664e503cb751c4c7cc6db0abd8eab9d4f15454",
+    "docs/440IQ_APP_FEATURES.md": "d396b38ae24e9ae0e365c51b9a55afc6f7f34dcafd6f6272e9bf88651930ff93",
+    "docs/440IQ_FEATURE_ROADMAP.md": "aa31b0730697477010f6421aedfa008be07f91e4542c5787f3b8b09fdd489526"
+  },
+  "isolated_build_index_sha256": "f254df240a42ac3a0f7c16a85d61f8b2737aba006221ba4d9cd55cb54bb0d53a",
+  "isolated_build_asset_sha256": {
+    "index-CjNvrspw.js": "2cf07dfd7f0b49b865b6f2cb0b63961621c1fca3459d872a1727669ece50e8c4",
+    "index-C7Wg60z2.css": "eee375c5c2e31cab72fe03d9ff25b7fc1d9296260c75dedf0f25b5080c6dd982",
+    "GrassCorridorPanel-D1MLKq21.js": "2e7336f3fa786b42b4534e49d398c8d7455bace5603d53d9ce9e7c412cb36c27",
+    "grassCorridorWorker-DxXUAMvO.js": "805f158a5e24386bec9cd16bc69ffc9e359398149e82b25d407c645ee1f052a2",
+    "ContourPreviewPanel-CNkuacMm.js": "1eff64d0101941fae0c6bca700073c2c8e8bdf938def7ef1df79ebb8738b538b"
+  }
+}

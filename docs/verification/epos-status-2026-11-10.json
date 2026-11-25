@@ -1,0 +1,157 @@
+{
+  "status": "EPOS_STATUS_READ_VIEW_PC_VERIFIED",
+  "scope": "Read-only EPOS correction-link and position-fix status for the selected mower. Cached reads on PC and paired phone, one explicit nearby capture on PC.",
+  "parent_commit": "199b447e8f06d9349b9ab3289516d69cf50ffb3f",
+  "checks": {
+    "baseline_backend_fails_for_missing_status_route_and_report": true,
+    "baseline_browser_lacks_epos_panel_on_working_connections_screen": true,
+    "focused_backend_tests": 16,
+    "full_backend_tests": 274,
+    "frontend_tests": 129,
+    "lint_passed": true,
+    "production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "feature_counts": {
+      "ready": 62,
+      "planned": 13,
+      "research": 33,
+      "total": 108
+    },
+    "nearby_read_reuses_verified_getters_and_identity": true,
+    "status_read_works_before_map_download": true,
+    "cache_read_does_not_contact_mower": true,
+    "missing_values_distinct_from_false_and_zero": true,
+    "cloud_connection_distinct_from_service_health": true,
+    "receiver_fix_time_separate_from_capture_time": true,
+    "clock_mismatch_detected": true,
+    "oldest_sample_freshness_seconds": 90,
+    "failed_capture_retains_last_accepted_status": true,
+    "legacy_map_cache_supported": true,
+    "phone_get_allowed_and_nearby_post_denied": true,
+    "owner_observation_database_unchanged": true,
+    "owner_capture_and_registered_map_cache_unchanged_in_replay": true
+  },
+  "archived_owner_replay": [
+    {
+      "scope": "Archived owner observation replayed in isolated cache",
+      "archive_sha256": "d18162069d188121ad8415cbbcf9a0ebd90513f4ea9fcd9508654244b1fd4673",
+      "registered_cache_sha256": "8a26a8753fc18feefa9bb55bdcf72320294cac214daba7c5d6edeccc3c93b613",
+      "version": "40.16_Main-App-P21NA_112.3",
+      "read_at": "2026-11-03T15:12:27.588756+00:00",
+      "freshness": "stale",
+      "reference_available": true,
+      "reference_signal_percent": 75,
+      "cloud_service_enabled": false,
+      "rtk_solution": "float"
+    }
+  ],
+  "isolated_browser": {
+    "widths_css_px": [
+      1440,
+      390
+    ],
+    "phone_panel_screenshot_reviewed": true,
+    "results": {
+      "epos-status": {
+        "scope": "Isolated browser with simulated status reads",
+        "staleLabel": true,
+        "cloudServiceFaultVisible": true,
+        "referenceSignalVisible": true,
+        "activeSourceNotInferred": true,
+        "explicitReads": 2,
+        "failedReadRetainedStatus": true,
+        "cachedReadExpiresWithoutPolling": true,
+        "phoneCachedOnly": true,
+        "mobileOverflow": false
+      },
+      "connection": {
+        "scope": "synthetic browser",
+        "failedAttemptVisible": true,
+        "successVisible": true,
+        "currentConnectionChanged": true,
+        "savedLoginVisible": true,
+        "secretClearedAfterSuccess": true,
+        "noAutomaticRetry": true,
+        "mobileOverflow": false
+      },
+      "map-locations": {
+        "scope": "synthetic browser; no Bluetooth or mower actions",
+        "primaryMarkers": 3,
+        "zeroCoordinateReference": true,
+        "svgProjectionMatches": true,
+        "projectionAfterZoomAndResize": true,
+        "optionalCloudGPS": true,
+        "manualReadOnce": true,
+        "failedLiveReadPaused": true,
+        "previousMarkersRetained": true,
+        "timestampedGPSFallback": true,
+        "accuracyCircle": true,
+        "optionalLastRTK": true,
+        "phoneOverflow": false,
+        "pageErrors": []
+      }
+    }
+  },
+  "sources": {
+    "public_api": "https://docs.developer.husqvarnagroup.cloud/automower-connect-api/swagger.yml",
+    "public_api_sha256": "401ad1a3cefadadf934403d349388e3e0b5c7283e132eb5bbb9594ff0cf28043",
+    "vendor_epos_guide": "https://www.husqvarna.com/uk/support/why-does-automower-keep-stopping-epos-wire-free-signal-issues-ka-70353/",
+    "nearby_schema": "firmware-research/map_location_schema.json",
+    "nearby_schema_sha256": "2b1833e1233fd169557300adeb817fc6b998313a359958eae3252cd3f5e9ddf7"
+  },
+  "limits": {
+    "owner_mower_contacted": false,
+    "owner_cloud_requests": 0,
+    "owner_service_started": false,
+    "actual_android_tested": false,
+    "live_epos_capture_through_new_route": false,
+    "active_correction_source_reported": false,
+    "source_configuration_implemented": false
+  },
+  "isolated_build_index_sha256": "8f8d2f152e0d0ad65ef07829b6e981293c5ebf11e4d7a8a9ac56b0fb98b07b88",
+  "isolated_build_asset_sha256": {
+    "AutomationActivity-Ba4qA5P_.js": "ad7b59314388002f51d9fe67c1f7acb26678148db9e84578ee9bc88212caaee8",
+    "ContourPreviewPanel-BM1QmDVh.js": "1fb4d046a4c230f1df79502e3a568d507b35f525103fa91185236c22ca86cdd0",
+    "contourPreviewWorker-D23d_S55.js": "1776fdec1c031bd43496dc96692314d09ab9d9851a4c8785af1dbfc358977fe9",
+    "Core-KCV_Yje5.js": "7d2ca3a7ea1a570c020159766beb3c98e91010bab161077ec33a21743446aa1d",
+    "coverageComparisonWorker-But9TmGd.js": "9f56a1f6d5784732610769e5be70e6f996a6475fc92e28b0709c2314c5c19be3",
+    "CuttingCoverageComparison-CuykJH5b.js": "cbd813e34323738a23d328bfe479711f58f427b01a52f726f643e366969896e8",
+    "DeadReckoningPanel-Dtdsb1ze.js": "56148a5df323e5a76e7e743618de4b96cb82a7bd33ff54f8386e158e12131fa8",
+    "deadReckoningWorker-hhCQpmBX.js": "c18cbf2068f4dcc03ecd5a1a65c56df28820f817473d7ca5a7b086c953fd24e8",
+    "DetourPreviewPanel-OEVQcHh2.js": "922d9a6876afa4573e004a49a92f5d1dee5475d06f43e52b55a2d2ab37cdfff9",
+    "detourPreviewWorker-C2vRbtCV.js": "589355101f0377253b415fa3267f095fc89ee4241c2cba8e4acc48f018a76043",
+    "GrassCorridorPanel-CK7gxmxq.js": "d2903b48280fb8b6ea89aa8e3237b267dcc4c5ec790945b7d49fee99f3c00de5",
+    "grassCorridorWorker-ByMpKEjV.js": "6fa8eaff928c69522de9322671b899b195e0e85534230daab79c919735f496cd",
+    "GrowthSchedule-Cd1_OQ2x.js": "c2c4f2061d205dab3392465d10815b3719821d312d212fc7b88c18941e64bcc1",
+    "index-Cix1NIXs.js": "f2bf5424eb8e8003a402e43447d33d13671293160409095822bf20dbeb4f009e",
+    "index-Dp3D2-ox.css": "fb3e5ff812580fc00f6cb0e02c3c2be633a0377d4e080a08519dcbf13dda93a0",
+    "jsx-runtime-DyZJNswf.js": "006c8c36904a2f42ac8e86d3e56badc6473450e8a3988d87f12c632a6487218b",
+    "MowingProfiles-DiQSuIi_.js": "a071d489c85f6887e9289da0218ebc5adb03adb859fc0260d904235a0bd7f1c2",
+    "MowingTimeSuggestion-DoWdnN7o.js": "3e532fa5586b619db29f0080ce4d6aa6b3b276e0fe5219e65b84a1a04badd015",
+    "PhoneAccessPanel-CIhoZy23.js": "007a14a308bd8ab2a7573b928bba6cae45df6d0fe269fc436ec61623889c0963",
+    "RecoveryDryRun-C3pbh-ZA.js": "86c82b34ef03ed5182a9efb72dd793088c471a6120a57f8483c1fbde67bf5c3b",
+    "RecoveryReference-JvDyRkgO.js": "944eb9194685532635028d87bc85ad7fdb41f32ee9ae22144d047ecedcdfc38f",
+    "ResumeApproachPanel-ox1QdEut.js": "652831e4a133e6ea4969dc08825447ea0ae7cbe5491cff3b9c976fccd2ca8c6f",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f",
+    "TelemetryHistory-BHZnlCNi.js": "c62aeb2d96052c3dcf0215171471ef11414bdb149a894cbdc09f7c57bee3929a",
+    "TelemetryHistory-DdmTHruw.css": "8b7b0fc9325ad0d2cd700ad5be6e7b076b315c2e1998c41ddaeece327e65a5cb",
+    "WeatherRulesPanel-DhMjf4IJ.js": "37ad038f86da26efca26f577746e5ee03576965c8591be605422c6d68c1d3a60"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "5e9ef840ef2df3ee76680e10771a4dba4cb073449eaa0ff3051372dcb6b4a935",
+    "app/scripts/connection-browser-smoke.js": "c3e550146dde3cc439100834cf4dfc35cf42bd396885cfdad3df4e19349811ce",
+    "app/scripts/epos-status-browser-smoke.js": "d84059c1046877971fe17c621a7ef22e6e999328016e5f7fa35d440f34428d98",
+    "app/server/main.py": "b266a1b7fe769aaeceaef179581813b27cfc80aa2b5de604ca64f05b5b14e014",
+    "app/server/map_locations.py": "55091c1b648dfa14c47358ed9c3d6c511ac3ce067781d35c78f69f2ef66d8f4f",
+    "app/server/phone_access.py": "c859639f3d04f86a684452c47da9d16e72ddc6f70a5acff2b391efb97d7dad4c",
+    "app/server/service.py": "7bd3dcb1ae8a178a40465aedbdc596a43c6198049795cb5f09142d1d6670dddc",
+    "app/server/test_epos_status.py": "1a9d5616077f7314e091fe771ed83ad22de805526dde5b4a51ae774cc8bf0e0a",
+    "app/server/test_phone_access.py": "180e96b6d76201f3ff157bbc51942c5b69d8f2ac67329b01b33ccc23aa97374c",
+    "app/src/ConnectionsView.tsx": "5c04f345e9965381edba7806c2944a08f4341abef955c1cf95f65183df5d3a03",
+    "app/src/EposStatusPanel.tsx": "d3a55d592b94afac7d6aeb79bc1922ec4edb247e5d5494bb4c850c10ed8314f7",
+    "app/src/api.ts": "1eb15ba6e7445a8e887ff589741502c17b18e1ea6735da3dc2bbaa3efefa2c01",
+    "app/src/editors.css": "debc1c539f797ee704759081a49aab76a8abe4b34b7d25f41fba4cc5d4b31afc",
+    "docs/440IQ_APP_FEATURES.md": "cd7db40720537226ed9b8521c3e3ad6aa359a1dde5a9863c16585f5ef4ea416e",
+    "docs/440IQ_MAP_LOCATION_READ.md": "44f6245e752baeacd9dfb293953397e0af2ff25af5d4c8439d8b14e948b477e3"
+  }
+}

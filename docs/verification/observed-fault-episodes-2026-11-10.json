@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-10T17:52:37.190898+00:00",
+  "scope": "PC-only observed cloud fault episodes and qualified stationary cells. Isolated recorder/API/browser fixtures and read-only owner archive inspection.",
+  "parent_commit": "e7cad00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "94730cda6d8a7422a3a1c78cb2506d630dedaf559ed7f9ccaba8cae4ec027a1c",
+    "app/scripts/fault-map-browser-smoke.js": "b36eb4e1547d1a74d5f8fb8bc2ca3d46ea1a16bd1ff96776a2dde62f831f3fa0",
+    "app/server/activity.py": "9964718ae465b04434a88f5bbbd4ee52d115262bb72856da3a639d0ea91ce503",
+    "app/server/fault_episode_map.py": "cef5d297de8db8c7eb23870bdedf6844560ee321429a13f298793b5a1dec051f",
+    "app/server/main.py": "62887500a1114972b3b72f604f5435a58348fff42e4bae9b84828fac6231ae1c",
+    "app/server/service.py": "71cb6e0f7feb1a3d900e546d6f79d92ce053bb058967adb299dbaf772ccea602",
+    "app/server/test_activity.py": "191c38c5cbf8ca26c155ae5f945a344b77060bad11cc0481271ce8d7daa24184",
+    "app/server/test_fault_episode_map.py": "1ee39677d079b5081a03d214469c93f1adbe7c13eb856ba3922ce446ebf762ba",
+    "app/server/test_native_telemetry_service.py": "63627425cbf766eaf43211f6518f9d6cd2320bde128d5614eedd051fb2f9e456",
+    "app/src/Activity.tsx": "3f25e4cb4657582efefb954106d984026a248037b9a1b631e2a139621bc356ab",
+    "app/src/FaultEpisodeMap.tsx": "72c102d1371e0904412c0628b0f02ec735c13b25422367717a309e17190bb086",
+    "app/src/SiteMapView.tsx": "60f8bf415015310b6e27227f9683718b5bcd54948346a1d4d07e1cc08ae952a3",
+    "app/src/useFaultEpisodeMap.ts": "d5511de36de8810eb0d0fca1af848e5631e48558fdd1c8a9a39d1b99937300bd",
+    "docs/440IQ_APP_FEATURES.md": "a6c054e6e428db22df9223ab27032587d68a2a0c4af92a3722fd3d97f639d876",
+    "docs/440IQ_FEATURE_ROADMAP.md": "9d301eece13edd3061ad14b49f188f21ceb621465c6698ad9471373b0702976b",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "7f90e962a19feb13e10712ac5deec06fce8e8a6049da1a9fcff827d0480a675d"
+  },
+  "isolated_browser_bundle_sha256": "2621e1434466438616e4000992df3482ea5b3aadeab835e82b8e41bea374094b",
+  "checks": {
+    "prechange_episode_recording_and_projection_absent": true,
+    "focused_backend_tests_passed": 23,
+    "backend_tests_passed": 192,
+    "frontend_tests_passed": 83,
+    "frontend_lint_passed": true,
+    "isolated_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "duplicate_reports_do_not_extend_the_span": true,
+    "episode_survives_recorder_reopen": true,
+    "fresh_clear_and_replacement_separate": true,
+    "interruption_does_not_recount_held_error": true,
+    "collision_sensor_faults_excluded": true,
+    "stationary_pair_required_inside_observed_span": true,
+    "cell_edges_conflicts_and_wrong_map_leave_episode_unplaced": true,
+    "map_api_is_selected_mower_and_map_bound": true
+  },
+  "browser": {
+    "synthetic_widths": [
+      1440,
+      390
+    ],
+    "unlocated_episode_visible": true,
+    "separate_type_and_date_filters": true,
+    "density_counts_episodes_once": true,
+    "stale_registration_hides_episode_cells": true,
+    "history_displays_span_and_outcome": true,
+    "existing_message_map_and_detour_regression_passed": true,
+    "mower_commands": 0,
+    "phone_overflow": false,
+    "phone_layout_visually_checked": true
+  },
+  "owner_archive": {
+    "read_only": true,
+    "saved_map_status": "ready",
+    "observed_fault_episodes": 0,
+    "saved_messages": 50,
+    "separate_position_fix_reports": 10,
+    "separate_trapped_reports": 0,
+    "separate_collision_reports": 0,
+    "accepted_native_captures": 0
+  },
+  "remaining_qualification": {
+    "verified_radar_avoidance_source": false,
+    "physical_impact_locations": false,
+    "continuous_field_exposure": false,
+    "onboard_route_execution": false
+  },
+  "live": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false
+  }
+}

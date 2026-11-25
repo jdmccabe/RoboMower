@@ -1,0 +1,94 @@
+{
+  "status": "OWNER_OPERATOR_TRANSPORT_OFFLINE_AND_PUBLIC_READINESS_VERIFIED_LOGIN_PENDING",
+  "scope": "Normal owner-PIN transport and local form prepared. Physical qualification covers public identity/level/counter reads only; actual login and operator setting writes are unrun.",
+  "checks": {
+    "isolated_tests_passed": 13,
+    "initial_missing_module_regression_recorded": true,
+    "exact_metadata_signatures_checked": true,
+    "four_digit_ascii_pin_only": true,
+    "one_login_and_logout_guard": true,
+    "fresh_identity_level_and_counter_guard": true,
+    "current_transaction_id_used_for_secret_frame": true,
+    "prior_transaction_reply_ignored": true,
+    "pin_frame_redacted": true,
+    "received_chunks_not_retained": true,
+    "normal_exchange_rejects_pin_frame": true,
+    "service_advanced_settings_motion_and_update_requests_refused": true,
+    "zero_counter_refuses_pin": true,
+    "logout_after_rejection_or_unexpected_role_tested": true,
+    "public_preflight_no_pin_or_logout": true,
+    "masked_loopback_form_one_use_host_token_body_checks_tested": true,
+    "pin_not_in_form_state": true,
+    "cli_default_offline": true,
+    "pin_in_argv_environment_or_file": false,
+    "automatic_pin_retries": 0,
+    "owner_app_service_started": false,
+    "owner_login_physically_qualified": false
+  },
+  "limits": [
+    "Owner login/logout still requires PIN entry and remains unrun.",
+    "No operator-only setting control is implemented or qualified by this preparation.",
+    "The counter is a dated observation and will be reread before login.",
+    "No app/backend behavioral source changed from accepted build 502fb25.",
+    "Continuous onboard logging, radio receive qualification and original Start lockup remain unresolved."
+  ],
+  "owner_public_preflight": {
+    "scope": "One public identity, login-level and attempt-counter read; no PIN, authentication or setting change.",
+    "started_at": "2026-11-11T04:57:47.837303+00:00",
+    "status": "PUBLIC_OWNER_OPERATOR_READINESS_VERIFIED",
+    "identity_verified": true,
+    "main_version": "40.16_Main-App-P21NA_112.3",
+    "initial_login_level": 0,
+    "remaining_owner_pin_attempts": 5,
+    "ready_for_one_owner_pin": true,
+    "pin_submitted": false,
+    "authentication_requests": 0,
+    "setting_requests": 0,
+    "requests": [
+      {
+        "operation": [
+          96,
+          0
+        ],
+        "transaction_id": 1
+      },
+      {
+        "operation": [
+          4698,
+          10
+        ],
+        "transaction_id": 2
+      },
+      {
+        "operation": [
+          4664,
+          0
+        ],
+        "transaction_id": 3
+      },
+      {
+        "operation": [
+          4664,
+          22
+        ],
+        "transaction_id": 4
+      }
+    ],
+    "raw_capture_sha256": "e627963a4f12e8d5b31eee02b40f22197947ac3198a6bcc8d36c53ea29eb5079",
+    "reader_sha256": "dc75c2b9e82533912993cd3c96a4b96f82834434e2109dee5539af1fc720897c",
+    "session_sha256": "ba64c9897c0d01889f54ec59f20306467f3ffa7bd9a955bd4bf10606e723f84e",
+    "captured_at": "2026-11-11T04:57:48.089424+00:00",
+    "finished_at": "2026-11-11T04:57:55.803371+00:00",
+    "observation_database_unchanged": true
+  },
+  "parent_commit": "502fb250186705c0aa0bd4ef3b1e6e848ed9093c",
+  "source_sha256": {
+    "firmware-research/owner_operator_session.py": "ba64c9897c0d01889f54ec59f20306467f3ffa7bd9a955bd4bf10606e723f84e",
+    "firmware-research/owner_operator_schema.json": "f2ab6be22b5bf5006f59c46c656e244cc839ee0f3e6031f5dc646f17c94bbcd5",
+    "firmware-research/check_owner_operator.py": "dc75c2b9e82533912993cd3c96a4b96f82834434e2109dee5539af1fc720897c",
+    "firmware-research/owner_operator_pin_form.py": "477fb6b78af02273d5c8647bf09e077e586f680d69f03335e4a957c130d48030",
+    "firmware-research/test_owner_operator_session.py": "e557f11bf41667787b5bc9c5e121c49e2e5a0cc7e1c06d0d80dc592cad7528c6",
+    "firmware-research/test_owner_operator_form.py": "606fba882a987f9aed0e86946b380b429abc2a0afc1763d693a5f99e0f69e27d",
+    "docs/440IQ_NATIVE_SETTINGS.md": "c90295e1aa4502d406d96db4ff0e36f41e865b7675d620873c70b09632b9b7ca"
+  }
+}

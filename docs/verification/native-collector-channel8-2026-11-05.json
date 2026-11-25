@@ -1,0 +1,130 @@
+{
+  "status": "OFFLINE_CHANNEL8_EXACT_CACHE_ROLLBACK_AND_FILE_BINDING_VERIFIED",
+  "client_local_date": "2026-11-05",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "last_physical_evidence": "native-collector-live-2026-11-05.json",
+  "evidence": {
+    "native_fixture_sha256": "37b48641cecc5b329a96504db5f7489de13e76698fbf7a52d61ebb72f687f55d",
+    "fixture_checks_passed": 4,
+    "passing_log_sha256": "62abf8ccf7a8aec6b363cec600ceee5f1bf7117f8f06e38aa5d015b98ba3d10f",
+    "initial_failed_restore_log_sha256": "28b95a4a418f57438c61500010d302e74ea0060934e554efd4cef4e0f22f47da",
+    "initial_failed_fixture_source_sha256": "ca3346e4324115ad966e973110658fcf6684c1ff2b62cfa2259ed1cd66cf461d",
+    "prepared_manifest_sha256": "63e1b4cf039dbfca98991c0ca1d3e8bd22bfe229897cc55fb69eed58f142ed42",
+    "native_windows": {
+      "stock_set_wrapper": {
+        "address": "0x8198b08",
+        "length": 136,
+        "sha256": "7e4eee2a856831ccf306e82fd62d4f47fb663eafffbef19a8af15a125e8bcaa2"
+      },
+      "stock_clear_body": {
+        "address": "0x80b69f4",
+        "length": 90,
+        "sha256": "c9b2d46bc115b8557c94c7a576fa8bdb7fc0aea326b73ac8e7fb7ecb4559a9a4"
+      },
+      "full_save_loop": {
+        "address": "0x80b6eec",
+        "length": 136,
+        "sha256": "b4da2e4c576adf1d9aa64322f4e3a1e5e79c055654c6147c4e805a4e1f221047"
+      },
+      "load_saved_records": {
+        "address": "0x80b6e08",
+        "length": 228,
+        "sha256": "0ccd3b224cc55af2aff4e003dd1aa08b5d12c0ee94921deda076b6b3af3b9f9a"
+      },
+      "cache_read_wrapper": {
+        "address": "0x8037fb0",
+        "length": 28,
+        "sha256": "19245d44cd32fad2ef64a5a19d2f58a71f15785f1fe5947d7197a26166fe774e"
+      },
+      "cache_write": {
+        "address": "0x8037fcc",
+        "length": 216,
+        "sha256": "9260450bd0306e39c0acc0092836bcbabd016643cd45f1ef1aa03b6a867ffd7f"
+      },
+      "settings_save_notification": {
+        "address": "0x80388cc",
+        "length": 40,
+        "sha256": "2fd1dd586ac1085467667d3e49ffded19189c97cbefa350b9fdd32d9be93f8ee"
+      },
+      "command_file_check": {
+        "address": "0x80b70fc",
+        "length": 196,
+        "sha256": "97e29a99afc1d4f91b0e6da07b419d1027fe943b1d41f1be45c38a9027c8a7ea"
+      }
+    }
+  },
+  "stock_rpc_observation": {
+    "setup_operation": [
+      5412,
+      8
+    ],
+    "clear_operation": [
+      5612,
+      7
+    ],
+    "records_submitted_per_operation": 12,
+    "fixture_records_different_after_clear": [
+      8,
+      10,
+      11
+    ],
+    "selected_used_after_clear": false,
+    "selected_profile_path_after_clear": true,
+    "reserved_record_values": "Synthetic nonzero canaries. Actual device contents were not read."
+  },
+  "single_record_result": {
+    "group": 658,
+    "offset": 680,
+    "length": 84,
+    "native_cache_read_and_write": true,
+    "other_cache_bytes_unchanged": true,
+    "validity_bitmap_unchanged": true,
+    "full_exact_rollback": true,
+    "invalid_snapshot_refused": true,
+    "other_runtime_channel_contexts_matched": 9,
+    "saves_issued_by_loader_with_complete_settings": 0
+  },
+  "profile": {
+    "channel": 8,
+    "config_path": "Configs/RoboMowerProbe.jbor",
+    "config_sha256": "969fe614bf28871206299955990856c8aa8fedc4b724713ba4fc7456e23e9254",
+    "config_bytes": 885,
+    "settings_sha256": "4370f1311e3b68a2e46db3e9d4c06d893db0acdc2eb5bb9a5c84e1399fb1e2cd",
+    "repeat_interval_ms": 5000,
+    "requested_cycles": 12,
+    "maximum_log_files": 1,
+    "auto_start": false,
+    "remove_oldest": false,
+    "commands": [
+      "LocalPosition.GetCoordinate2D",
+      "LocalPosition.GetCoordinateZ",
+      "LocalPosition.GetHeading",
+      "SafetySupervisor.IsPositionTrusted",
+      "Orientation.GetOrientation",
+      "Orientation.GetSlope",
+      "MowerApp.GetState",
+      "MowerApp.GetActivity"
+    ],
+    "source_captures": {
+      "mower-position.jbor": "6439094e428984206923e7eb8fc0b8734dcc461e17bf2787d5321d64305147a3",
+      "mower-state.jbor": "f7084af6339ad2128e830960e7233260599853eaead76aea683df2d01c69b11d"
+    },
+    "builder_sha256": "452d5a538f7020e5df451b60f2d4b42b13fa647d614611e3d319e25e50bbe248",
+    "file_check": {
+      "present_nonempty_result": 0,
+      "missing_or_empty_result": 3,
+      "internal_signature_flag_in_fixture": true
+    }
+  },
+  "limits": {
+    "fixture_boundaries": "Synthetic cache, channel contexts and file stats. Scheduler, locking, save notification, and compiler memory helpers are modeled.",
+    "mower_connections": 0,
+    "physical_settings_writes": 0,
+    "command_file_parsed_by_mower": false,
+    "physical_acquisition_run": false,
+    "durable_storage_and_rollback_verified": false,
+    "wifi_upload_qualified": false
+  },
+  "next_gate": "Qualify restricted service access, complete valid preimage and persistent record verification after restart. Verify file parser, finite acquisition and owned cleanup before normal mowing."
+}

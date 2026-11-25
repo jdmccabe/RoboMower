@@ -1,0 +1,107 @@
+{
+  "status": "CONTOUR_FORWARD_ROUTES_PC_PREVIEW_VERIFIED",
+  "recorded_utc": "2026-11-10T15:34:59.826224+00:00",
+  "scope": "Bounded PC route preview against registered saved geometry. Mower behavior needs separate field verification.",
+  "source_sha256": {
+    "app/src/ContourPreviewPanel.tsx": "571eeba8c365e58ef9f02235a743d54ae9cb66867e07c1dd89d44a957d134b09",
+    "app/src/contourPreview.ts": "f5383f7b59370a9e674e566f54f82875a73579f5c04b5daaf012d029f6f5bbdc",
+    "app/src/contourRuns.ts": "d9db4dbf0e057c814d7f5bb2e7f498644492b21a5bbf461c373b87a9f80649f7",
+    "app/src/contourPreviewWorker.ts": "2cae42ad4f76cf69c75c16a37d99e11880772d85a5e0db4aa26495cdeecbd59c",
+    "app/src/SiteMapView.tsx": "87a3359cd889233e6fabf709af63b02577e8794d93dbae6742a9ddf945d5f5d8",
+    "app/src/routeClearance.ts": "4d7228614f1ad7063c722a9550691f63b563081632d21a1706dcac8d9a03d21c",
+    "app/src/workAreaGeometry.ts": "3a1bb274f0b9d91f4430864d7ac243a55c53da46ea0afb9ac8946ce5fd13ddb0",
+    "app/src/site-map.css": "1006a40480dc51300bbd4cecb14ce173f640b544f89a0307eeb26e636e81eefc",
+    "app/tests/contourPreview.test.ts": "2f31f0878f073e229a4feafd2da980325400642bac1d6c00a2465cd088fc1658",
+    "app/scripts/contour-preview-browser-smoke.js": "3f4d1568dbf162e14394b4bc05b9630b9e70e92dc074fee1210749c017a93e39"
+  },
+  "production_worker_sha256": "3241287fa079d2fdbf5258ec3c139902bdba3026a803435a3a353f9a9111dd5b",
+  "clipper2_ts_version": "2.0.1-18",
+  "checks": {
+    "initial_focused_failures_confirmed_missing_route_and_level_selection": true,
+    "distant_group_budget_regression_failed_before_pair_filter": true,
+    "complete_laps_and_tangent_forward_links": true,
+    "rotated_edges": true,
+    "stays_separate_when_the_link_crosses_a_stay_out": true,
+    "unfitted_turns_keep_closed_loop_preview": true,
+    "distant_group_regression_passed": true,
+    "contour_tests_passed": 11,
+    "frontend_tests_passed": 57,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true
+  },
+  "saved_geometry": {
+    "inset_mm": 500,
+    "spacing_mm": 200,
+    "minimum_turn_radius_mm": 400,
+    "clearance_mm": 450,
+    "first_level": 1,
+    "last_level": 4,
+    "maximum_independent_sample_spacing_mm": 25,
+    "clearance_violations_in_sampled_checks": 0,
+    "work_areas": [
+      {
+        "work_area": 1,
+        "all_closed_loops": 159,
+        "rounded_passes": 35,
+        "forward_runs": 22,
+        "links": 13,
+        "unfitted_loops": 9,
+        "segments": 2175,
+        "checked_samples": 22740,
+        "minimum_sampled_clearance_mm": 490,
+        "limited": false
+      },
+      {
+        "work_area": 2,
+        "all_closed_loops": 474,
+        "rounded_passes": 109,
+        "forward_runs": 72,
+        "links": 37,
+        "unfitted_loops": 40,
+        "segments": 6769,
+        "checked_samples": 65783,
+        "minimum_sampled_clearance_mm": 490,
+        "limited": false
+      },
+      {
+        "work_area": 3,
+        "all_closed_loops": 2,
+        "rounded_passes": 0,
+        "forward_runs": 0,
+        "links": 0,
+        "unfitted_loops": 2,
+        "segments": 0,
+        "checked_samples": 0,
+        "minimum_sampled_clearance_mm": null,
+        "limited": false
+      }
+    ]
+  },
+  "isolated_edge_browser_fixture": {
+    "staleMapBlocked": true,
+    "workerRendered": true,
+    "areaChangeCleared": true,
+    "roundedRunsRendered": true,
+    "levelWindowApplied": true,
+    "inputChangeCleared": true,
+    "insufficientClearanceHidden": true,
+    "mobileOverflow": false,
+    "clearWorks": true,
+    "mowerRequests": 0
+  },
+  "recorded_motion_audit": {
+    "accepted_native_sensor_captures": 0,
+    "saved_collector_entries": 1,
+    "saved_tilt_and_clock_samples": 5,
+    "paired_wheel_speeds_in_saved_collector_entry": false,
+    "onboard_receiver_database_present": false,
+    "recorded_motion_qualified": false
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false,
+    "route_settings": "Footprint clearance and minimum turn radius are assumptions for this preview.",
+    "physical_cutting_coverage_turns_or_return_to_charge_verified": false
+  }
+}

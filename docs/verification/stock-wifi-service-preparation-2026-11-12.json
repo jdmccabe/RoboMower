@@ -1,0 +1,141 @@
+{
+  "date_utc": "2026-11-13T02:50:33.446278+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "201b561fd9094d71901c10a6bafb505cc39fbd09",
+  "status": "GUARDED_SERVICE_WIFI_CANDIDATE_AND_MATCHED_RECOVERY_OFFLINE_CHECKED_UNSIGNED_NOT_INSTALLED",
+  "mower_contacted": false,
+  "firmware_installed": false,
+  "network_connection_tested": false,
+  "app_service_started": false,
+  "purpose": "Permit only an originally denied Service2 Fota.CheckForUpdate request with strict stopped-state and private-LAN gates; no PIN argument, role mutation or new autonomous uploader.",
+  "images": {
+    "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "candidate_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+    "bytes": 2097152,
+    "sectors": [
+      5,
+      23
+    ]
+  },
+  "packages": {
+    "diagnostic": {
+      "filename": "cxu-e4c0c962251d9814.bin",
+      "sha256": "309b7cbd1b476c66c518cc17df7e65cd3eb7d5c9ae004047eb7bcd45e78d423b",
+      "bytes": 266240,
+      "expected_before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "target_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+      "signed": false
+    },
+    "restore": {
+      "filename": "cxu-1d87761c0b4277ce.bin",
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "bytes": 266240,
+      "expected_before_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+      "target_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "signed": false
+    }
+  },
+  "source_sha256": {
+    "firmware-research/prepare_stock_wifi_service.py": "8b7272bd05d816d9d85cc68334037b8b78259a8eba373477f7c570d9fbe31031",
+    "firmware-research/prepare_stock_wifi_service_workers.py": "4e300ee07dcf8f0566d501a4b21a2e0dca3d3a761d0d89e14ab8004abf74eed6",
+    "firmware-research/stock_wifi_service_recovery.py": "20de41b138089c281252a35fa0d93e2af479d53e59ae98c2457299e8061254d2",
+    "firmware-research/test_stock_wifi_service.py": "d38221c755f9b031a9d506e7ccf40b6845f6883afeb74a818a7079410002c62d",
+    "firmware-research/test_stock_wifi_service_workers.py": "73ff7046bf410f7cf4d7b724eb1a3ececc47e06b051bfcf573a2dac5025c41f4",
+    "firmware-research/test_stock_wifi_service_loader.py": "d60b842b2e58694a2a9d592406602d9d39822a4bda381353309682347b46eb0e",
+    "firmware-research/prepare_collector_diagnostics.py": "d9146ab9ca4fdf94c2585bbcad16830367b812a0904ef5c8a30b66637b1e2b33",
+    "firmware-research/prepare_collector_read_workers.py": "be20e6e45762520426550bf42386b2dc0214c0c1433fd530888e2ab447983c79",
+    "firmware-research/prepare_ram_flash_worker.py": "2ceb135418b4bbd76ee1bf0b88d7207bbe47ad40ce00a440c76a849d2e7709fb",
+    "firmware-research/test_collector_diagnostics.py": "42e318653168d2fd147f5f3a85baeecbf403fa8915220515bc2e71b3fc4b2bee",
+    "firmware-research/test_collector_read_workers.py": "e224cdcb82598230a7f086eef67bf369832419d67aff918b819d7301c1252884",
+    "firmware-research/test_ram_flash_worker.py": "1910024b47acbd394ca496597bf1293482c11790f8d3de9ca4c2fdad60527cc5",
+    "firmware-research/test_native_staged_loader.py": "1124069a9c8a47fdf82373a47c850275bae09ab9b9824b51255e2d8cf0834523",
+    "firmware-research/collector_read_recovery.py": "22c01ae0086888eaf60ce6a2064ee75ee4299701003f2d104d7a24f282371cbb",
+    "firmware-research/440iq_private_lan_tls.S": "e4f93ff0788bf8238fc45bcc3aac729ecd35102dbfc211a1c58c5066736b98ad",
+    "firmware-research/verified_worker_recovery.tcl": "834bb2046123a138ee0a8cb1364f8696b5d74e58633f2c8304c5de5eba7a51ce",
+    "firmware-research/test_verified_worker_recovery.tcl": "bd74ee7c89396eb353501a9a39f0fe6f7956c1f3b10b7cbedc85b6e5c95d2fd6",
+    "firmware-research/test_440iq_first_write.tcl": "d050c880af976269e31eb878f7d5d425d0340cbc8a6471fb4f83e4c4b12de092",
+    "firmware-research/440iq_owner_auth.tcl": "7b9653766879e9bd612c99171cb2f98f09b09cde9b5bdc6cd1cfdda02f57bfe8",
+    "firmware-research/440iq_first_write_test.tcl": "94eac0829d1bba84d60668ff1e56ebcf7611c2ffc3e46d2de931dc89b93f371f"
+  },
+  "acceptance": {
+    "native_policy_runs_first": true,
+    "overrides_only_result5_for_service2_operation5296_8_without_arguments": true,
+    "native_access_records": 1541,
+    "roles_compared": 6,
+    "other_access_decisions_compared": 9245,
+    "strict_parameter_read_success_and_exact_boolean_values": true,
+    "native_stopped_error_driver_power_fota_gates": true,
+    "battery_inclusive_25_through_100": true,
+    "canonical_rfc1918_host_zero_padding_port_1024_through_65535": true,
+    "existing_lan_parser_source_reused_unchanged": true,
+    "original_fota_handler_unchanged": true,
+    "only_fixed_sectors_changed": true,
+    "original_bootloader_unchanged": true,
+    "frame_stack_and_saved_register_checks": true
+  },
+  "verification": {
+    "logs": {
+      "policy": {
+        "tests": 9,
+        "path": "firmware-research/private/stock-wifi-request-20261113/service-request-candidate-tests-v2.txt",
+        "sha256": "ef39980b08b34422d8a4d6142902cae75cc0f5e2303fc0266c0bc50d9f8bf638"
+      },
+      "worker": {
+        "tests": 8,
+        "path": "firmware-research/private/stock-wifi-service-20261113/worker-native-tests.txt",
+        "sha256": "a8342c57d0a9b568494945f9909bf2476c5a4c4e4b41309be88a68c09f3281ad"
+      },
+      "loader": {
+        "tests": 3,
+        "path": "firmware-research/private/stock-wifi-service-20261113/loader-native-tests-v3.txt",
+        "sha256": "c9d772527223ca1640a92fe738480c96c360c832acd41d1241fe8331fd771063"
+      }
+    },
+    "recovery_cases": 15,
+    "recovery_result_path": "firmware-research/private/stock-wifi-service-20261113/recovery/result.json",
+    "recovery_result_sha256": "e24256cc1fc4aa163ebc06c490cdc52de31a0eee7b447e6c6f147c24bdf4572b",
+    "fixtures_and_sources_rechecked": true,
+    "scope": "Actual native access policy, guard and payload/loader instructions with synthetic getter replies, RAM, SDRAM, SPI, MMIO and mocked OpenOCD recovery; no real device or full RTOS."
+  },
+  "native_loader_limit": {
+    "failed_final_spi_read_can_reuse_previous_buffer": true,
+    "matching_stale_case_loaded_exact_payload": true,
+    "mismatched_stale_bytes_rejected": true,
+    "buffer_address": "0x200178ac",
+    "source_completion_not_proven_by_loader_entry": true,
+    "required_checks": [
+      "Full source bytes and EOF before stage.",
+      "Worker CRC gates before flash erase.",
+      "Complete expected image verification after install."
+    ]
+  },
+  "retained_failures": [
+    {
+      "path": "firmware-research/private/stock-wifi-request-20261113/service-request-red.txt",
+      "reason": "Expected existing Service refusal.",
+      "sha256": "75a52f2a44c02b76bda7ead1c50e962adf4cd8a8bdaa713c8b5aea364ef03980"
+    },
+    {
+      "path": "firmware-research/private/stock-wifi-request-20261113/service-request-candidate-tests.txt",
+      "reason": "Test assumed fallback overrides an explicit denial; native discriminator corrected the expectation. Candidate instructions unchanged.",
+      "sha256": "db527ca8b435516d15522401f8b20d3ae35e6d109a0da6a64e603fd0813caf2f"
+    },
+    {
+      "path": "firmware-research/private/stock-wifi-service-20261113/loader-native-tests.txt",
+      "reason": "A truncated final read may reuse matching buffer data; preserve the native limit rather than claim universal read-error rejection.",
+      "sha256": "e6e596c3075b34f5e6236774466fdd8008415132ef68751a502aa428ddc7d5f9"
+    },
+    {
+      "path": "firmware-research/private/stock-wifi-service-20261113/loader-native-tests-v2.txt",
+      "reason": "Fault injection assumed a CCM buffer. The archived literal identifies SRAM0x200178ac; final fixture targets that exact address.",
+      "sha256": "50c78016a200532ebd7a8359383966a4289e8300a33a55d7f053c55b36df77b1"
+    }
+  ],
+  "remaining": [
+    "Prepare and test the one-shot live host workflow; sign only the exact qualified pair.",
+    "Fresh nearby owner readiness and exact native identity/version/state/image checks.",
+    "Observed Service-only outbound connection, cleanup and exact firmware restoration.",
+    "Scheduled onboard collection plus authenticated data-only export outside Bluetooth range.",
+    "Field terrain/cutting/navigation qualification; no new mowing capability is claimed."
+  ]
+}

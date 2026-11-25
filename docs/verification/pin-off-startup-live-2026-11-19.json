@@ -1,0 +1,143 @@
+{
+  "status": "PIN_OFF_NORMAL_STARTUP_AND_EXACT_BASELINE_VERIFIED",
+  "mower_contacted": true,
+  "client_date": "2026-11-19",
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "restart_commands": 1,
+  "firmware_actions": 0,
+  "pin_requests": 0,
+  "settings_writes": 0,
+  "motion_requests": 0,
+  "before_blocks": 128,
+  "after_blocks": 128,
+  "pin_off_persisted": true,
+  "startup_classification": {
+    "kind": "SINGLE_MAIN_START",
+    "evidence": [
+      {
+        "file": "LogMultiFile/debug_97848.log.gzip",
+        "line_number": 4,
+        "line": "2026-11-19T08:38:12.111/5/D/InstallerResult.c/109/^1^0^1784372651"
+      }
+    ]
+  },
+  "stable_version_checks": 12,
+  "native_before": {
+    "Battery.GetBatteryLevel": 59,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": false,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "native_after": {
+    "Battery.GetBatteryLevel": 58,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": false,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "attempts_before": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "attempts_after": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "logs": [
+    {
+      "name": "LogMultiFile/debug_97847.log.gzip",
+      "bytes": 3075,
+      "sha256": "0e6ba730d1d0d83768a56549317acd0b8cf8151f6f5b9dc2ff5b7bc83ff20b59"
+    },
+    {
+      "name": "LogMultiFile/debug_97848.log.gzip",
+      "bytes": 3930,
+      "sha256": "0e679a405d488b414aac3370d2d5600529cf9f6210f75602a1f257b55e454850"
+    },
+    {
+      "name": "LogMultiFile/debug_97849.log.gzip",
+      "bytes": 4176,
+      "sha256": "bc7adbbb33bf48939e93cd5d052e78ad5bf760d07ff77e3fbfc68aea695770e5"
+    }
+  ],
+  "logging_disable_acknowledged": true,
+  "fresh_physical_attempts": 1,
+  "enable_after_restart_ms": 11844.451,
+  "link_cleanup_verified": true,
+  "offline_checks": 68,
+  "source_sha256": {
+    "ble_files.py": "eb3bef7965ac2e453394e133c6b4f0f0e0a836e5cc646dc97a30dc6bc1fb789b",
+    "ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_mow_start.py": "6bf02ed7d9f635a635bfdeea6ec52f64efa2f70b690486173092360be8baeaed",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "early_restart_logging.py": "0827e1600b2054097c0762d532c9b0421a9b4ebccb681713214db0f521769896",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "inert_handoff_host.py": "da2ddfc25e5dbd47465d16659389a0dced92af07372518b0d4f4ace5cb37ee77",
+    "no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "ordinary_restart_control.py": "ef1eeee32a3813b2d3b4d88a7958b7e38c12e2e4343f9f40e2a8e8bfa1728ad4",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "physical_restart_control.py": "fd80872553c0330a5181e0fc87e79d005ae2838c7c9c0b1579f3579caf5f38a2",
+    "pin_off_recorded_restart.py": "3dfd8a81da8cfe837074bacdbcac46513ba9da6e6c840fe816c76ec4c88377ca",
+    "pin_off_restart_control.py": "fc3c09ef51c669f3323043c8730350dcf6dc30a4f921c4012bbeb8eb3190a628",
+    "ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "record_json.py": "36f9985661060a9ec2a08878ed78186f2378314c15d7b4fd1123ae5be610536e",
+    "service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "service_login_diagnostic.py": "f1c44abcde53570b834223439de55609abfcf289a2d0726223a814ac605192f0",
+    "startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "test_early_restart_logging.py": "c355f524281bc1aa263b020b2fa83a00c49611f0bc96223f75bc3bb903fe6cdc",
+    "test_ordinary_restart_control.py": "eff40d5d7333ac717cca0abd69584096c0b04242792394c1eae0461010e07dfc",
+    "test_physical_restart_control.py": "a892f8b887c35e8c419c95b166bb74606ef9f10e350de8be183e1588f88c487c",
+    "test_pin_off_restart_control.py": "932aa5b433da48d65d5d79bc2d3a61bd6bb84f9769e4f6dd9bc7347d0bab3df1",
+    "test_record_json.py": "4f7a9a22e944571c0adf9a3fb3a20d761f8e32e173e42049f3fe7d3fd5875a88",
+    "test_service_login_diagnostic.py": "0177996596a97e90f36e7dd821fbb1ae0cca74c1e572733037ca985f23469409",
+    "trace_auth_challenge.py": "e2c13d4a8a95baebd3e2e61d67508dbbdbc84612323ac374c87805ba54d6dca7",
+    "wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/pin-off-recorded-restart-20261119/plan.json": "1841adb11bb31681665cb46cd866886794d522a5108ff2f37378150df3393366",
+    "firmware-research/private/pin-off-recorded-restart-20261119/source-bound-checks.json": "b007ad06398a899535496e8091e015a6d83dc52575fb4bf2eef433b695e0037b",
+    "firmware-research/private/pin-off-recorded-restart-20261119/authentication-attempt.json": "ad5c4f38f5abf0029ca270e1fef314c12e9c049cf414b83d4cf0f324d4174de2",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-attempt.json": "a5f98e5ebcdd554c1b6ed07227c33bc9edb01516e19792b8079d9e14cd3b3bef",
+    "firmware-research/private/pin-off-recorded-restart-20261119/observation-attempt.json": "df07eb8bc09e8a4b6fc19abb68e81a5956bf79c7b0aa3f57af4577516ebb792d",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/result.json": "cae33bc982edda650a8157ef12a0d5eeaf247db58120a3ef1fb2ffbaa38332f3",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/files-before.json": "82e876aada86f43ea77c3b302f7c40abe5c8bfe66d13a28625fc1403d30a1cba",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/files-after.json": "2d9ffd59d954a9993d48cade8457ab96ab8e4bf72d54137cf738de9074db63d1",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/live-messages.json": "b8868eb6821e1a3a4f7d02f5d15d40aabfe943c8a0f37a5469a8342611b0855c",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/live-frames.bin": "b39103684b225ceee9fb34152846dc930edf0cbcd3ff172957db73fb0c134970",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/LogMultiFile__debug_97847.log.gzip": "0e6ba730d1d0d83768a56549317acd0b8cf8151f6f5b9dc2ff5b7bc83ff20b59",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/LogMultiFile__debug_97848.log.gzip": "0e679a405d488b414aac3370d2d5600529cf9f6210f75602a1f257b55e454850",
+    "firmware-research/private/pin-off-recorded-restart-20261119/restart-20261119T132723833821Z/LogMultiFile__debug_97849.log.gzip": "bc7adbbb33bf48939e93cd5d052e78ad5bf760d07ff77e3fbfc68aea695770e5"
+  },
+  "limits": "Normal baseline startup only. The earlier recording remains failed after a local PermissionError. Its delayed read-only follow-up verified PIN-off and image, but spans standby/wake and has an unaccepted two-start window. This new current observation has separate claims and a reader-tolerant local recorder; only local JSON replacement may retry. Firmware install and Wi-Fi upload remain unrun in this cycle."
+}

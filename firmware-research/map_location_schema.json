@@ -1,0 +1,654 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "methods": [
+    {
+      "operation": [
+        4692,
+        19
+      ],
+      "name": "ChargingStation.GetTowerPosition",
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4692,
+        20
+      ],
+      "name": "ChargingStation.GetDockingEntryPosition",
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4692,
+        23
+      ],
+      "name": "ChargingStation.GetInstallationState",
+      "outputs": [
+        [
+          "installationState",
+          "uint32",
+          4,
+          "",
+          {
+            "0": "ICHARGINGSTATION_INSTALLATION_STATE_IDLE",
+            "1": "ICHARGINGSTATION_INSTALLATION_STATE_IN_OPERATION"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5242,
+        8
+      ],
+      "name": "LocalPosition.IsReady",
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5242,
+        9
+      ],
+      "name": "LocalPosition.IsReliable",
+      "outputs": [
+        [
+          "isReliable",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5242,
+        0
+      ],
+      "name": "LocalPosition.GetCoordinate2D",
+      "outputs": [
+        [
+          "x",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "y",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "accuracy",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5242,
+        11
+      ],
+      "name": "LocalPosition.GetOrigin",
+      "outputs": [
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5242,
+        16
+      ],
+      "name": "LocalPosition.GetOriginAltitude",
+      "outputs": [
+        [
+          "altitude",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5650,
+        5
+      ],
+      "name": "ReferenceStation.GetCurrentPosition",
+      "outputs": [
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "altitude",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5650,
+        6
+      ],
+      "name": "ReferenceStation.GetInstalledPosition",
+      "outputs": [
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "altitude",
+          "sint32",
+          4,
+          "mm",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5264,
+        0
+      ],
+      "name": "Position.GetPosition",
+      "outputs": [
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ]
+      ]
+    }
+  ],
+  "quality_methods": [
+    {
+      "operation": [
+        6778,
+        4
+      ],
+      "name": "EposService.GetEnabled",
+      "outputs": [
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6778,
+        6
+      ],
+      "name": "EposService.GetState",
+      "outputs": [
+        [
+          "state",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IEPOSSERVICE_STATE_DISABLED",
+            "1": "IEPOSSERVICE_STATE_INACTIVE",
+            "2": "IEPOSSERVICE_STATE_WANTS_CORRECTION_DATA",
+            "3": "IEPOSSERVICE_STATE_WANTS_ASSIST_DATA"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6778,
+        7
+      ],
+      "name": "EposService.GetServiceStatus",
+      "outputs": [
+        [
+          "status",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IEPOSSERVICE_SERVICESTATUS_UNKNOWN",
+            "1": "IEPOSSERVICE_SERVICESTATUS_OK",
+            "2": "IEPOSSERVICE_SERVICESTATUS_IPR_INVALID",
+            "3": "IEPOSSERVICE_SERVICESTATUS_NO_SUBSCRIPTION",
+            "4": "IEPOSSERVICE_SERVICESTATUS_NO_POSITION",
+            "5": "IEPOSSERVICE_SERVICESTATUS_NO_CONNECTION_TO_DATA_PROVIDER",
+            "6": "IEPOSSERVICE_SERVICESTATUS_UNABLE_TO_CALCULATE_TILE_NODE",
+            "7": "IEPOSSERVICE_SERVICESTATUS_REFERENCE_STATION_NOT_CONNECTED"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6778,
+        11
+      ],
+      "name": "EposService.GetSignalQuality",
+      "outputs": [
+        [
+          "signalQuality",
+          "uint8",
+          1,
+          "%",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6778,
+        19
+      ],
+      "name": "EposService.GetConnectionStatus",
+      "outputs": [
+        [
+          "connectionStatus",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IEPOSSERVICE_CONNECTION_STATUS_NOT_CONNECTED",
+            "1": "IEPOSSERVICE_CONNECTION_STATUS_NO_COMMUNICATION_CHANNEL",
+            "2": "IEPOSSERVICE_CONNECTION_STATUS_CONNECTING",
+            "3": "IEPOSSERVICE_CONNECTION_STATUS_CONNECTED"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4950,
+        1
+      ],
+      "name": "Gnss.GetGpsFix",
+      "outputs": [
+        [
+          "gpsFix",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IGNSS_GPSFIX_NO_FIX",
+            "1": "IGNSS_GPSFIX_DEAD_REACKONING",
+            "2": "IGNSS_GPSFIX_2D_FIX",
+            "3": "IGNSS_GPSFIX_3D_FIX",
+            "4": "IGNSS_GPSFIX_GPS_DEAD_REACKONING",
+            "5": "IGNSS_GPSFIX_TIME_ONLY"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4950,
+        3
+      ],
+      "name": "Gnss.GetStatus",
+      "outputs": [
+        [
+          "status",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IGNSS_STATE_STARTUP",
+            "1": "IGNSS_STATE_OK",
+            "2": "IGNSS_STATE_HALTED",
+            "3": "IGNSS_STATE_ERROR",
+            "4": "IGNSS_STATE_SUSPENDED",
+            "5": "IGNSS_STATE_RESET",
+            "6": "IGNSS_STATE_IDLE"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4950,
+        8
+      ],
+      "name": "Gnss.GetNumSatUsed",
+      "outputs": [
+        [
+          "numSatUsed",
+          "uint8",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4950,
+        10
+      ],
+      "name": "Gnss.IsReady",
+      "outputs": [
+        [
+          "isReady",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5336,
+        3
+      ],
+      "name": "GnssRtk.GetRtkSolution",
+      "outputs": [
+        [
+          "solution",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IGNSSRTK_NO_FIX",
+            "1": "IGNSSRTK_FLOAT",
+            "2": "IGNSSRTK_FIX"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5336,
+        9
+      ],
+      "name": "GnssRtk.GetNumSatUsed",
+      "outputs": [
+        [
+          "numSatUsed",
+          "uint8",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5650,
+        4
+      ],
+      "name": "ReferenceStation.GetSignalQuality",
+      "outputs": [
+        [
+          "signalQuality",
+          "uint8",
+          1,
+          "%",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5650,
+        15
+      ],
+      "name": "ReferenceStation.GetAvailable",
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        5650,
+        17
+      ],
+      "name": "ReferenceStation.GetCorrectionDataChannel",
+      "outputs": [
+        [
+          "channel",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IREFERENCESTATION_CHANNEL_RTCM_OVER_RADIO868",
+            "1": "IREFERENCESTATION_CHANNEL_RTCM_OVER_ROBOTICS_PROTOCOL"
+          }
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6170,
+        1
+      ],
+      "name": "Epos.GetAvailable",
+      "outputs": [
+        [
+          "available",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        6170,
+        2
+      ],
+      "name": "Epos.GetEnabled",
+      "outputs": [
+        [
+          "enabled",
+          "bool",
+          1,
+          "",
+          {}
+        ]
+      ]
+    },
+    {
+      "operation": [
+        4950,
+        16
+      ],
+      "name": "Gnss.GetPvtData",
+      "outputs": [
+        [
+          "gpsFix",
+          "uint8",
+          1,
+          "",
+          {
+            "0": "IGNSS_GPSFIX_NO_FIX",
+            "1": "IGNSS_GPSFIX_DEAD_REACKONING",
+            "2": "IGNSS_GPSFIX_2D_FIX",
+            "3": "IGNSS_GPSFIX_3D_FIX",
+            "4": "IGNSS_GPSFIX_GPS_DEAD_REACKONING",
+            "5": "IGNSS_GPSFIX_TIME_ONLY"
+          }
+        ],
+        [
+          "iTow",
+          "uint32",
+          4,
+          "ms",
+          {}
+        ],
+        [
+          "unixTime",
+          "uint32",
+          4,
+          "s",
+          {}
+        ],
+        [
+          "longitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "latitude",
+          "sint32",
+          4,
+          "0.1 micro degree",
+          {}
+        ],
+        [
+          "horizontal",
+          "uint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "vertical",
+          "uint32",
+          4,
+          "mm",
+          {}
+        ],
+        [
+          "speed",
+          "sint32",
+          4,
+          "mm/s",
+          {}
+        ],
+        [
+          "speedAccuracyEstimate",
+          "uint32",
+          4,
+          "mm/s",
+          {}
+        ],
+        [
+          "headingOfMotion",
+          "sint32",
+          4,
+          "10 micro degree",
+          {}
+        ],
+        [
+          "headingAcc",
+          "uint32",
+          4,
+          "10 micro degree",
+          {}
+        ],
+        [
+          "numSatUsed",
+          "uint8",
+          1,
+          "",
+          {}
+        ]
+      ]
+    }
+  ]
+}

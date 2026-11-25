@@ -1,0 +1,38 @@
+import {useCallback, useEffect, useRef, useState} from 'react'
+import {api} from './api'
+
+export function useNativeMapLayer<View extends {mower_id:string;map_sha256:string}, References extends object>(
+  endpoint:string,mowerId:string,mapSha:string,enabled:boolean,captureCount:number,positionReadAt:string|null,query='',initiallyShown=true,
+) {
+  const [data,setData] = useState<View|null>(null)
+  const [error,setError] = useState('')
+  const [busy,setBusy] = useState(false)
+  const [showCells,setShowCells] = useState(initiallyShown)
+  const request = useRef({version:0})
+  const read = useCallback(async (references?:References) => {
+    const state = request.current
+    const version = ++state.version
+    setBusy(true);setError('')
+    const target = {expected_mower_id:mowerId,expected_map_sha256:mapSha}
+    try {
+      const params = new URLSearchParams(query)
+      for (const [name,value] of Object.entries(target)) params.set(name,value)
+      const result = references ? await api<View>(`${endpoint}/calibration`,{...target,...references}) :
+        await api<View>(`${endpoint}?${params}`)
+      if (result.mower_id!==mowerId || result.map_sha256!==mapSha) throw new Error('The selected mower or map changed.')
+      if (state.version===version) setData(result)
+    } catch (e) {
+      if (state.version===version) {
+        if (!references) setData(null)
+        setError(e instanceof Error ? e.message : 'The saved map layer is unavailable.')
+      }
+    } finally {if (state.version===version) setBusy(false)}
+  },[endpoint,mowerId,mapSha,query])
+  useEffect(() => {
+    if (!enabled) return
+    const state = request.current
+    const timer = setTimeout(() => void read(),0)
+    return () => {clearTimeout(timer);state.version++}
+  },[enabled,read,captureCount,positionReadAt])
+  return {data,error,busy,read,showCells,setShowCells}
+}

@@ -1,0 +1,65 @@
+{
+  "status": "CORRECTED_NATIVE_AUTO_FOTA_PAIR_OFFLINE_QUALIFIED_AND_SIGNED_NOT_UPLOADED",
+  "date": "2026-11-14",
+  "mower_contacted": false,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "diagnostic_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "sectors": [
+    5,
+    23
+  ],
+  "policy_checks": {
+    "count": 13,
+    "reuse_basis": "Unchanged policy bytes, production/test/dependency hashes and captured13 native checks. New worker/loader and recovery checks are mandatory below.",
+    "source_record": "docs/verification/fota-cache-read-live-2026-11-14.json",
+    "source_record_sha256": "7441a1c213898a47cdf93534c1761cd02854aa8a5e582a300979550b74b9d98a",
+    "check_sha256": "d998b80b3bb62971a548e93a4e37bb7eecea0295949a3b6459153cde55d1a853"
+  },
+  "new_checks": {
+    "worker_and_archived_loader": 11,
+    "simulated_recovery": 15,
+    "cold_power_loss_qualified": false
+  },
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-f5e7c0843826a73f.bin",
+      "payload_sha256": "89c01920abd0ef82d11ce7a42f7b2400cbd3b9fa4502c2ce30612ece5caed6a6",
+      "signature_sha256": "b728ed9161ff0baca37abaa2becd570af0d06f165c2e0b6d6dd5ff69f3329008",
+      "bytes": 266240,
+      "signature_bytes": 256,
+      "signature_verified": true,
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc"
+    },
+    "restore": {
+      "name": "cxu-fc6d965737359c87.bin",
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "signature_sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+      "bytes": 266240,
+      "signature_bytes": 256,
+      "signature_verified": true,
+      "before_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45"
+    }
+  },
+  "source_sha256": {
+    "firmware-research/native_autofota_workers.py": "b9c25b50ce83ef987cf869c2fa60f7a0a123de204fc70eb20183363e91210b18",
+    "firmware-research/test_native_autofota_workers.py": "c519e98678a1c99df76b6da978308c929887de33bce2d1c476a60a88564869e7",
+    "firmware-research/prepare_native_autofota_guard.py": "cdfcc964cc7c8467f609a31dda7879d36b838abca3f3e12b8b9a40eb9c8de1f3",
+    "firmware-research/test_native_autofota_guard.py": "d622f2d960ab22f7535931c5fcfaaa0c5d8e7196b3575ae3afa7b62f48f7779c",
+    "firmware-research/prepare_stock_wifi_service_workers.py": "4e300ee07dcf8f0566d501a4b21a2e0dca3d3a761d0d89e14ab8004abf74eed6",
+    "firmware-research/prepare_collector_read_workers.py": "be20e6e45762520426550bf42386b2dc0214c0c1433fd530888e2ab447983c79",
+    "firmware-research/test_collector_read_workers.py": "e224cdcb82598230a7f086eef67bf369832419d67aff918b819d7301c1252884",
+    "firmware-research/test_stock_wifi_service_loader.py": "d60b842b2e58694a2a9d592406602d9d39822a4bda381353309682347b46eb0e"
+  },
+  "private_proof_sha256": {
+    "firmware-research/private/native-autofota-service-20261114/offline-qualification.json": "5c792385fd371884cec46618e11297aaed1c41ee5b5f868095971d16006f2f70",
+    "firmware-research/private/native-autofota-service-20261114/worker-loader-checks.txt": "43f2ef262c69310d9e88b012dcbcb4e0fc7717a602fadd11ceb56bffa29d2877",
+    "firmware-research/private/native-autofota-service-20261114/recovery/result.json": "98de98786c529b46117b57fec3341a639b3a3f04b0047f198c8e73e105c8c048",
+    "firmware-research/private/native-autofota-service-20261114/recovery/preparation.json": "d85132f7575053df22bb5195b00d8f02dc9422016f6f459e08a166a638fa728d",
+    "firmware-research/private/native-autofota-service-20261114/recovery/openocd.log": "fddf22917bc83f21e320aaf67a12533ae8f638b41db2a6abd7753fbf8124d01e",
+    "firmware-research/private/native-autofota-service-20261114/signatures.json": "c45c1dc9f4c2d62689c7c1023dbc13f1b924ea4638a068f90d35bd89291edede"
+  },
+  "owner_device_state": "Last verified image7b8 remains startup-unaccepted with an owned pending installer. This step did not access or change it.",
+  "limits": "No new host admission, transfer, activation, callback or field test. The correction starts only from0ec baseline; exact baseline recovery and startup review must precede installation."
+}

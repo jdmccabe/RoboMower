@@ -1,0 +1,90 @@
+{
+  "status": "AUTHENTICATED_SAVED_BATCH_ARM_AND_LOOPBACK_TLS_VERIFIED",
+  "scope": "Standalone Cortex-M4 execution and host TLS on loopback. Live mower and LAN integration are unrun.",
+  "build": {
+    "manifest_sha256": "e413e456b10fea6aa78e080443c6a125843ee2ffb99b5cf6b045d31c4f5da236",
+    "arm_flash_bytes": 3892,
+    "compiled_blob_sha256": "0077f86d66c43cbb324199a432e345d6b66bd420f44116f542143d8d7dcfa60a",
+    "source_sha256": {
+      "logger.h": "8a408f96d29963867dc76367157da2de08bff2491c5bb2db117fdc80f011b078",
+      "logger.c": "82244607dad7200b2a35c1d16c8db7dff9dfb3c87a8b20be5fe26a8bc68f67f1",
+      "journal.h": "9e7126e8314f70ea1c4c5cdbff7f6a3892ab5c40de3c3cf0db8866b88d08e5fc",
+      "journal.c": "c960df937e47ebcf6cf94c7608fef1980912fee3d3a9936c0a69187354c00810",
+      "upload.h": "25fb80b6ebff94294fd0375cdfdc8ef06011f73ab1885735cebf58721cf1ae0b",
+      "upload.c": "2bd1f8039a723965095ce719689b354f4729ecdc7ae2e7c405b9d2627254f7b3",
+      "sha256.c": "ff158a576e1d858e81ea1ad1a19070077bdda2bb9b629a25e1edebada76a1689",
+      "test_logger.c": "7744a959de50bbe51cf35f87bf5b4de365069727af43fdbc27d462756cdbd664",
+      "test_journal.c": "e61475f3328d65bfc2c05844e6ecf3500a88b27537017d289423745264c47a87",
+      "build_checks.py": "8290dfce504d85db1cb39276905c2dc9d1bafe6511f02e40cf1a0888a80c4e09",
+      "onboard_protocol.py": "fdccd76767b4113b1da5b94c9d6d7d0d39728ab16104e18b1b29081c75084e32",
+      "check_arm.py": "ae464de72931b37ddf377ce7b281d454b4cbc4880e633c25c19c2cc0f341c812",
+      "check_upload.py": "8a68de87f5e07d7f52761392225ee8d952874e797c96f4b33da7a6b7b6959b59"
+    }
+  },
+  "upload": {
+    "result_sha256": "d2834bc0c96c6ef459cce5bc293236f3af2327ef62f7c788755fb37cb4282d40",
+    "arm_calls": 43,
+    "stack_bytes": 496,
+    "pending_state_bytes": 164,
+    "maximum_packet_bytes": 12432,
+    "exact_python_packet_and_ack": true,
+    "invalid_ack_rejected": true,
+    "lost_ack_and_pc_restart_verified": true,
+    "wrong_tls_pin_rejected": true,
+    "same_port_restart_verified": true,
+    "replayed_records": 8,
+    "duplicate_inserts": 0
+  },
+  "regressions": {
+    "ring_and_segment_report_sha256": "e9f368b771f206dd88a47b338d81c73e3d15b631e90e50d7ed8cfcfac4142cab",
+    "arm_queue_cases": 600,
+    "existing_protocol_journal_and_receiver_tests": 19
+  },
+  "rejected_native_crypto": {
+    "sha256": "edaab11ea90b042385330055ec2c73733aac8b6e368564ce37d79cb3674c7230",
+    "status": "REJECTED_NATIVE_SHA_SHARED_CRC_ACCESS",
+    "attempted_software_entry": "0x0802cf4e",
+    "first_mmio_write_address": "0x40023008",
+    "native_write_instruction": "0x0802cd16",
+    "attempted_source_sha256": "353a0be522ebc78fb73160aa5b69074872b54c7520d0d5baaa013ed21597c654",
+    "reason": "Isolated firmware execution reached the shared CRC peripheral. The uploader uses portable software instead."
+  },
+  "sha256_upstream": {
+    "project": "Intel TinyCrypt",
+    "version": "v0.2.8",
+    "file": "lib/source/sha256.c",
+    "sha256": "a8ad4bb2c09e31e4ab86c1b4f8fa073937a42e2694afb4dde6cb1b3c7a4b5ffd"
+  },
+  "native_dependencies": [
+    "Dedicated Wi-Fi route and TLS peer pinning",
+    "Scheduled journal and safe flash retirement",
+    "Device provisioning and live tests"
+  ],
+  "pc_host": {
+    "status": "CONFIGURED_WINDOWS_RECEIVER_LOOPBACK_VERIFIED",
+    "encrypted_profile": true,
+    "actual_pinned_tls": true,
+    "arm_generated_records": 8,
+    "authenticated_arm_ack": true,
+    "readonly_pc_view": true,
+    "other_mower_records": 0,
+    "scope": "Temporary loopback fixture, no live LAN listener or mower connection.",
+    "result_sha256": "d47796cc01b602e46764b8635e2d7c8d246cb8ff2863f7ea9e463f62bd044da5",
+    "full_backend_tests": 141,
+    "frontend_tests": 17,
+    "frontend_build": true,
+    "frontend_lint": true,
+    "source_sha256": {
+      "app/server/credentials.py": "533ccbb62fcee1308d87f7975c925eca59d09178e4f1fd6d7b273cbd56c63d1c",
+      "app/server/main.py": "46a6a1b34306cc278d502bc0ef43919d2562636e337e210691627f665e327acb",
+      "app/server/onboard_host.py": "384d0f9094b70bd3d0ba45fd24f0309c012a6aa3260f124bd8cbda71a0722a18",
+      "app/server/onboard_receiver.py": "20178d13148e1245d4d1b79f68a3645a3d3a29332b785441db83336d09dd3606",
+      "app/server/onboard_store.py": "10672acdc91a9f52202e46a3844eef39ad7f19b97b7949a2361c7e4df34b7b36",
+      "app/server/service.py": "e60449ddaec6178e2d44602eeedbe855139e2cc5140f96e7229a23c1f4a49957",
+      "app/server/test_onboard_host.py": "9203111c78ec47252f23cfd0759c24597c29e962ba79318183e917883c7d254d",
+      "app/server/test_native_telemetry_service.py": "1011ec53da04a077ff3e293552dff50338a16e1037f62f1ace592f4a6ac97e37",
+      "app/src/NativeSensorPanel.tsx": "ca08ca86c0ed70ad655ca81c9cd003d337e296ba833c27632af2f8fec4d3ede2",
+      "app/src/nativeTelemetry.ts": "3864b77fa5db1e727ded9115ce2ce3c4024badfa57f9cb515ce13f9b05470326"
+    }
+  }
+}

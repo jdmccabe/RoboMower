@@ -1,0 +1,67 @@
+{
+  "date_utc": "2026-11-14T15:34:46.566818+00:00",
+  "status": "PAUSED_WIFI_IDENTITY_DISCOVERY_LAUNCHER_LOOPBACK_CHECKED_LIVE_UNRUN",
+  "mower_contacted_by_tests": false,
+  "real_firewall_created": false,
+  "private_key_read_by_tests": false,
+  "firmware_actions": 0,
+  "required_image_sha256": "59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff",
+  "source_sha256": {
+    "firmware-research/paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "firmware-research/paused_wifi_identity_observer.py": "4063e96e075e6986ef4d6440a94ff0952c60339b73c99ad18a29ed21e2660599",
+    "firmware-research/paused_wifi_service_probe.py": "519240391ce530b6535c102d9ca14ba9d43b522bd60203a63cc61df2077d7c40",
+    "firmware-research/test_paused_wifi_connection.py": "be9c69db7e30deb834bcecca5ef14e56f6580c18d8a5360cb9c4152b48601900",
+    "firmware-research/test_paused_wifi_identity_observer.py": "5a87ec87a26fdf6648f2964f77d02fe1ba30c7d4752e860550168c218e50f499",
+    "firmware-research/test_paused_wifi_service_probe.py": "468bd2bde04764cf0f76c676e543f34da70257fb3a59922dfd3615a1dacb050e",
+    "firmware-research/stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "firmware-research/stock_wifi_version_observer.py": "4cd8c46e912e3daaa5cd83c15f6d63123a27546fa9f246ef37da32caf7b3e70e",
+    "firmware-research/stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "firmware-research/test_stock_wifi_service_connection.py": "0bc99e34039b5f807f0d3bd29bd7adc329b8b145fff655d45e40cf1fd5f93d58",
+    "firmware-research/test_stock_wifi_service_probe.py": "73f94a444bcc00317e7478785b83c18d5c8443311ed310674217be7b56a06a0c",
+    "firmware-research/wifi_saved_collector_log.py": "f009e67072f2ffd47256d94536f7639a026c95b571e8de64ad4da8b45acae890",
+    "firmware-research/wifi_file_probe.py": "bb426707815205cfbc7cdaa08ef15a6e1f9b1a48ae4a3b819696c08eb97edeac",
+    "firmware-research/wifi_link_probe.py": "f58b0e12e20f1ac8949a4d9db667e303e63c1885aa7430a91e1885565f11b200",
+    "firmware-research/wifi_transport_capture.py": "72700c6066ea5aa48707da7d9fa187b1e05c69bb6124bf79a552a5348bdf91ee",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "firmware-research/ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "firmware-research/capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "firmware-research/allow_wifi_transport.ps1": "0a4cb4e05e13a5cbc5c3ad896ecb3b9a9536c1fc6e7e143d8c12eb5faee3e808",
+    "app/server/native_lease.py": "039262c0d9da8e724a2d07dbac27ef735a1c5954776cd2e79730e6efe84399c8",
+    "app/server/store.py": "9aabfd25e84dd61b4c7a9ad0ab52bacab783a1fb7c0e41d6e202518297ff3dc8"
+  },
+  "verification": {
+    "tests": 30,
+    "log": "firmware-research/private/paused-wifi-service-20261114/identity-probe-checks-final.txt",
+    "log_sha256": "5b11e4b1673e9e73378d99521a8ffbb9d2991e7dcbeb81812818879b49df9a88",
+    "owner_database_unchanged": true,
+    "scope": "Mocked BLE/client/key/firewall and real localhost TIF version/serial exchange, including complete launcher with all384 fingerprints."
+  },
+  "accepted_behavior": [
+    "Native state2 or5, driver0, exact candidate image and all other native gates.",
+    "Runtime sender remains limited to public version96/0 and serial4698/10 on TCP; no authentication, file, firmware or motion operations.",
+    "Only one accepted client in the sealed private subnet, matching Main version and exact serial; reject other peers/identities.",
+    "Receive64KiB/20frames, transmit512bytes/5frames, one serial request,30-second listener and bounded stop.",
+    "Shared native lease, immutable network/source plan, exclusive fsynced attempt, one redirect/check and original endpoint/logout cleanup.",
+    "Existing scoped firewall helper uses its LocalSubnet mode when client_ip is omitted; bind/port/fixed Python remain scoped and receiver checks the sealed CIDR. Actual firewall execution unrun.",
+    "Full launcher performs all three128-block checks; new isolated class has finite600-RPC cap, with all per-operation one-shot limits preserved."
+  ],
+  "budget_defect": {
+    "old_limit": 450,
+    "confirmed_failure_rpc": 451,
+    "new_limit": 600,
+    "failed_log": "firmware-research/private/paused-wifi-service-20261114/full-launch-budget-red-diagnostic.txt",
+    "failed_log_sha256": "ae7d6f6bcfb1b2639c1b368eddea72d422bed124233d75f0e18c18eb597176e8",
+    "before_source": "firmware-research/private/paused-wifi-service-20261114/connection-before-launch-budget.py",
+    "before_source_sha256": "d8ec3d8b8f92629928de24b1207b55731ee495a7e011c79dce140cff3e02bcfc",
+    "first_diagnostic_log": "firmware-research/private/paused-wifi-service-20261114/full-launch-budget-red.txt",
+    "first_diagnostic_log_sha256": "f3a374ca66ffcef827ab3bc2d1c9b42cb1d85800d46f01832d2c886ee7bc0eee",
+    "first_diagnostic_limit": "Outer uncertainty message initially hid the budget reason; added record diagnostics exposed it.",
+    "scope": "Changed only the new isolated PC class; frozen historical source/artifacts unchanged. Checks were retained rather than reduced."
+  },
+  "remaining": [
+    "Real source/network seal, actual file delivery/install and owner LAN identity exchange.",
+    "Windows administrator approval/removal must be verified; no real firewall is established by fixtures.",
+    "Public serial/version checking is not mutual TCP authentication and establishes no continuous authenticated log upload."
+  ]
+}

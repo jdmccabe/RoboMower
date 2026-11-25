@@ -1,0 +1,251 @@
+{
+  "status": "SIXTEEN_OBSOLETE_SIGNED_CACHE_FILES_REMOVED_AND_ABSENCE_VERIFIED",
+  "client_date": "2026-11-19",
+  "mower_contacted": true,
+  "baseline_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "baseline_blocks_before_removal": 128,
+  "signed_packages": 8,
+  "removed_files": 16,
+  "archived_raw_bytes": 2131968,
+  "used_bytes_recovered": 2153736,
+  "all_remote_hashes_matched": true,
+  "all_removal_acknowledgements": true,
+  "fresh_root_entries": 484,
+  "removed_files_absent": true,
+  "protected_current_files_present": true,
+  "protected_files": [
+    "cxu-bf74fa531cf04c04.bin",
+    "cxu-bf74fa531cf04c04.sig",
+    "cxu-dd753bdd36455597.bin",
+    "cxu-dd753bdd36455597.sig",
+    "cxu-f5e7c0843826a73f.bin",
+    "cxu-f5e7c0843826a73f.sig",
+    "cxu-fc6d965737359c87.bin",
+    "cxu-fc6d965737359c87.sig"
+  ],
+  "storage_before_removal": {
+    "total": 14246193,
+    "used": 10143549,
+    "blocks": 448,
+    "freeBlocks": 5,
+    "pageAlloc": 20007,
+    "pageDelete": 7862,
+    "retval": 0
+  },
+  "storage_immediate_after": {
+    "total": 14246193,
+    "used": 7989813,
+    "blocks": 448,
+    "freeBlocks": 6,
+    "pageAlloc": 15759,
+    "pageDelete": 12055,
+    "retval": 0
+  },
+  "storage_independent_after": {
+    "total": 14246193,
+    "used": 7989813,
+    "blocks": 448,
+    "freeBlocks": 10,
+    "pageAlloc": 15759,
+    "pageDelete": 11786,
+    "retval": 0
+  },
+  "native_before": {
+    "Battery.GetBatteryLevel": 54,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": false,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "native_after": {
+    "Battery.GetBatteryLevel": 53,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 1,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": false,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "authentication_requests": 0,
+  "pin_requests": 0,
+  "settings_writes": 0,
+  "motion_requests": 0,
+  "format_commands": 0,
+  "manual_gc_commands": 0,
+  "offline_checks": 15,
+  "source_sha256": {
+    "ble_files.py": "eb3bef7965ac2e453394e133c6b4f0f0e0a836e5cc646dc97a30dc6bc1fb789b",
+    "ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "capture_mow_start.py": "6bf02ed7d9f635a635bfdeea6ec52f64efa2f70b690486173092360be8baeaed",
+    "capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "capture_protocol_logging.py": "7164592d79b043488019f00f81f140ca46bf5a31c0005ddf2d29b7f558d3d54a",
+    "cleanup_owner_packages.py": "3f19b1429e1acf729e9b665e36f758e269151324c201212dcb13a8a284671670",
+    "early_protocol_logging.py": "f2a8f0051280af3b4395afa09790a28ddc0cba95f012c5dc9231579fd37cfba6",
+    "early_restart_logging.py": "0827e1600b2054097c0762d532c9b0421a9b4ebccb681713214db0f521769896",
+    "firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "inert_handoff_host.py": "da2ddfc25e5dbd47465d16659389a0dced92af07372518b0d4f4ace5cb37ee77",
+    "no_keypad_install.py": "f187508b81cbfa2901a3935759aeab38943278ba468816459fee70a4350180c4",
+    "owner_cache_cleanup.py": "5f36c12581706428ce50e9002a6dfab53fa379e490154f38441c7b339b5967b9",
+    "paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "record_json.py": "36f9985661060a9ec2a08878ed78186f2378314c15d7b4fd1123ae5be610536e",
+    "service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "service_login_diagnostic.py": "f1c44abcde53570b834223439de55609abfcf289a2d0726223a814ac605192f0",
+    "startup_config_cycle.py": "6c2e89100b63dcb07cf31b0716fe79780cebe79ff889b32a55c832cdee556ae5",
+    "startup_no_pico.py": "65415378af3ef177bf6741afdb61d411873f9eb8542857d2b57da9e56cabeaf1",
+    "stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "stock_wifi_service_install.py": "a22ce6b2d540ec73e010924b0a8a6dc6d16b8e2734363b578fa22e0bea719032",
+    "stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "test_cleanup_owner_packages.py": "996ceb39a2e94f68fcd274ab562879cb4294752b1d46231d578486f5ada7c343",
+    "test_early_restart_logging.py": "c355f524281bc1aa263b020b2fa83a00c49611f0bc96223f75bc3bb903fe6cdc",
+    "test_owner_cache_cleanup.py": "3f674dc973d4de825ce08753f208f7fd21ddca61fc254f49d76b40386987bf8f",
+    "test_record_json.py": "4f7a9a22e944571c0adf9a3fb3a20d761f8e32e173e42049f3fe7d3fd5875a88",
+    "test_service_login_diagnostic.py": "0177996596a97e90f36e7dd821fbb1ae0cca74c1e572733037ca985f23469409",
+    "trace_auth_challenge.py": "e2c13d4a8a95baebd3e2e61d67508dbbdbc84612323ac374c87805ba54d6dca7",
+    "wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9"
+  },
+  "removed_entries": [
+    {
+      "name": "cxu-0b005250a517f0a0.bin",
+      "bytes": 266240,
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+    },
+    {
+      "name": "cxu-0b005250a517f0a0.sig",
+      "bytes": 256,
+      "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+    },
+    {
+      "name": "cxu-289fe276b07295ec.bin",
+      "bytes": 266240,
+      "sha256": "22645cd9899149da957366c3310aceed6a5a764548413e6258e7d75466f9f745"
+    },
+    {
+      "name": "cxu-289fe276b07295ec.sig",
+      "bytes": 256,
+      "sha256": "f944473b83cf011297f5f25daedde66960acacd7266d37a46796fd8f0caec156"
+    },
+    {
+      "name": "cxu-36b66cd6ea2d8da5.bin",
+      "bytes": 266240,
+      "sha256": "b71baf11d14f6817a6135e3012da3bec3fa7d4d4f83906d84a75b9cd91124204"
+    },
+    {
+      "name": "cxu-36b66cd6ea2d8da5.sig",
+      "bytes": 256,
+      "sha256": "d247c693b68709566a6798f7206e6895b72a2fb83aeab2f6afbff09c3057bca5"
+    },
+    {
+      "name": "cxu-393f877cca84ab8f.bin",
+      "bytes": 266240,
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+    },
+    {
+      "name": "cxu-393f877cca84ab8f.sig",
+      "bytes": 256,
+      "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+    },
+    {
+      "name": "cxu-4a22ff393eca81a2.bin",
+      "bytes": 266240,
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+    },
+    {
+      "name": "cxu-4a22ff393eca81a2.sig",
+      "bytes": 256,
+      "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+    },
+    {
+      "name": "cxu-50f28a9ae093c5e5.bin",
+      "bytes": 266240,
+      "sha256": "1d881aeb0e907ad6120973196238b3ec828d3245bdf328e4316157375f1f6a7b"
+    },
+    {
+      "name": "cxu-50f28a9ae093c5e5.sig",
+      "bytes": 256,
+      "sha256": "ff01c5a4c3c98ea4484321ca2a197dcda65c30471b2d169a7415c17709795801"
+    },
+    {
+      "name": "cxu-5289173a6c851c5b.bin",
+      "bytes": 266240,
+      "sha256": "518d820e5e20b33ba68e1280057643d0918e268eeb4860e89ff7d5c9d4d295cb"
+    },
+    {
+      "name": "cxu-5289173a6c851c5b.sig",
+      "bytes": 256,
+      "sha256": "99156447f9620483936bf9ae64793c02ed72767cd851bb0276cb5c2da2c912bd"
+    },
+    {
+      "name": "cxu-5e3e38fc6e314f97.bin",
+      "bytes": 266240,
+      "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+    },
+    {
+      "name": "cxu-5e3e38fc6e314f97.sig",
+      "bytes": 256,
+      "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+    }
+  ],
+  "private_witness_sha256": {
+    "firmware-research/private/owner-cache-headroom-20261119/plan.json": "31cc32321d1403ae757df3b1a202a1021457729528b8597dff241f17199c5f61",
+    "firmware-research/private/owner-cache-headroom-20261119/local-backups.json": "a85f96cf05c1bc1241d020e05420020bfd0dfaf35c14d7efdeea4aa023553c27",
+    "firmware-research/private/owner-cache-headroom-20261119/source-bound-checks.json": "ea61d93be11758a01dabbee570845f857b3f69ccdbbd4fc5508b71227968a1bf",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-20261119T140630874603Z/result.json": "effb5beb067c0f81f947d48757ed0770118cee4badf8ab87ad69b949e1b27b28",
+    "firmware-research/private/owner-cache-headroom-20261119/absence-and-capacity-v2/result.json": "8b8aead1189686b37df91338b0259fd5833c3f5fb12b11cc8274c17f7d687721",
+    "firmware-research/private/owner-cache-headroom-20261119/absence-and-capacity-v2/files.json": "6d11435014a1de64f30fcb3002bbd0845f48dbc44ebfd98b24f060eaf8fef2b5",
+    "firmware-research/private/owner-cache-headroom-20261119/verify_absence_v2.py": "a22d0d448f398091e90e52a58fa512a490b77b09c45272089810846c9b9f3bef",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-0b005250a517f0a0.bin": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-0b005250a517f0a0.bin.json": "c7d1c88f2c16fb2a795887128d71392e01e17723bdce7763df68c6c7ae391286",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-0b005250a517f0a0.sig": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-0b005250a517f0a0.sig.json": "53a48cc70980b5da2db38cf14085b14f54a79161565aa9fbae25468fd566438e",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-289fe276b07295ec.bin": "22645cd9899149da957366c3310aceed6a5a764548413e6258e7d75466f9f745",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-289fe276b07295ec.bin.json": "45b36d5326d4ae4fe5b5b4f4968715e5bb5849eb04de29cfbc04cefa09c07879",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-289fe276b07295ec.sig": "f944473b83cf011297f5f25daedde66960acacd7266d37a46796fd8f0caec156",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-289fe276b07295ec.sig.json": "b3df740294ac97690fdce8e081fda2bdc81d8909244cda43ee01a6a29e97be04",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-36b66cd6ea2d8da5.bin": "b71baf11d14f6817a6135e3012da3bec3fa7d4d4f83906d84a75b9cd91124204",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-36b66cd6ea2d8da5.bin.json": "8a35179d067b1efbf0b149168514916639db1f29963aa03042512693c224fd0e",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-36b66cd6ea2d8da5.sig": "d247c693b68709566a6798f7206e6895b72a2fb83aeab2f6afbff09c3057bca5",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-36b66cd6ea2d8da5.sig.json": "ee37278e3527182c7ec87d60da000c2eac706f0e04e99934f3aeddd2972aec45",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-393f877cca84ab8f.bin": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-393f877cca84ab8f.bin.json": "815936039f00e505d049b3696a160dc6c413aaa4409703eb6d2b443c12583b09",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-393f877cca84ab8f.sig": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-393f877cca84ab8f.sig.json": "c6253bf6cb0af8ac616ba1657dabda3ab1656fbdafe33c5af8441557d0da599b",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-4a22ff393eca81a2.bin": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-4a22ff393eca81a2.bin.json": "eedc332bc0f010d5a7b4848f5498870d6f15635ddc8fe266e4fd6306d2d811d0",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-4a22ff393eca81a2.sig": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-4a22ff393eca81a2.sig.json": "3eeb7ae692562ca206e5f36f69f7a01bccf2c54d8f435c6736479f3e2a6443e4",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-50f28a9ae093c5e5.bin": "1d881aeb0e907ad6120973196238b3ec828d3245bdf328e4316157375f1f6a7b",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-50f28a9ae093c5e5.bin.json": "43d4cf28f0bea4ac25bc4450e8cb1693bc89848548b331fd51882b2f93c83b24",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-50f28a9ae093c5e5.sig": "ff01c5a4c3c98ea4484321ca2a197dcda65c30471b2d169a7415c17709795801",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-50f28a9ae093c5e5.sig.json": "5651173685e51ffb1cbb84383d63349359e023812e51c3770aac331a00eed79e",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-5289173a6c851c5b.bin": "518d820e5e20b33ba68e1280057643d0918e268eeb4860e89ff7d5c9d4d295cb",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-5289173a6c851c5b.bin.json": "e76646c62fc94f9c18fce0294a7cc8d011092771d1b48c47ef8bc1495b1babdd",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-5289173a6c851c5b.sig": "99156447f9620483936bf9ae64793c02ed72767cd851bb0276cb5c2da2c912bd",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-5289173a6c851c5b.sig.json": "7ecd62d1c7c899a67513ffb8ac65d6b685be05dc42fbba9655d9ab586e9d8059",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-5e3e38fc6e314f97.bin": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-5e3e38fc6e314f97.bin.json": "e79582e10c2df06853e243a4cdc954313e14e0c86f010fced4d2a141f0a975c8",
+    "firmware-research/private/owner-cache-headroom-20261119/backups/cxu-5e3e38fc6e314f97.sig": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5",
+    "firmware-research/private/owner-cache-headroom-20261119/remove-cxu-5e3e38fc6e314f97.sig.json": "0ddd739f13fef10ec7de822c9e060cb8cb40a26b557f48d911437a41a3e24ec6"
+  },
+  "limits": "Only fixed signed obsolete owner-uploaded test package/signature files were removed, after archive/signature and fresh native SHA256 checks. Root inventory confirms all16 absent and all8 current accepted/C1 source files present. Maps/settings/vendor files were outside the removal allowlist. These are cache/storage results, not proof of a new firmware installation, automatic GC timing, reliable continuous logging or Wi-Fi upload. Ten erased free blocks are an observation, not a qualified future transfer threshold."
+}

@@ -1,0 +1,46 @@
+{
+  "status": "SAVED_WIFI_COLLECTOR_HISTORY_VERIFIED_OFFLINE",
+  "recorded_utc": "2026-11-10T12:59:09.718848+00:00",
+  "prior_two_file_verification": "docs/verification/native-collector-split-2026-11-05.json",
+  "prior_two_file_verification_sha256": "e165d60f3ed9454ad02e42c1280af3ad8a01c46521ff6afcb683010d9acbfbb0",
+  "wifi_archive": {
+    "file_sha256": "832a38f9bb4d9743284dd60300455f540f7c44e0ec35a3c5452343ecd2d5062d",
+    "transfer_receipt_sha256": "26fb9d05cc83fa06bca5a642cfbf576d697b5ec4f4352b9ad82ea9d33096751f",
+    "bytes": 325,
+    "samples": 5,
+    "native_clock_span_ms": 20063,
+    "largest_native_interval_ms": 5016,
+    "native_sequence_counter_present": false,
+    "matches_prior_post_restore_readback": true,
+    "owner_pc_database_reopened": true,
+    "repeated_import_preserved_one_record": true
+  },
+  "second_segment_offline_decode": {
+    "file_sha256": "52dda609b3d08385db2ccf9f94c4b10fb20e5e75c2ea1d87dea974806e03b43c",
+    "samples": 19,
+    "native_clock_span_ms": 90281,
+    "largest_native_interval_ms": 5020,
+    "native_sequence_counter_present": false
+  },
+  "software_checks": {
+    "decoder_and_import_tests": 13,
+    "backend_tests": 146,
+    "frontend_tests": 21,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "browser": {
+      "saved_file_rows_rendered": 5,
+      "terrain_desktop": true,
+      "cutting_coverage_phone_width": true,
+      "archive_visible_with_unavailable_map": true,
+      "local_fixture_gets_only": true
+    }
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_app_service_restarted": false,
+    "epos_placement_qualified": false,
+    "calibrated_terrain_qualified": false,
+    "continuous_wifi_upload_qualified": false
+  }
+}

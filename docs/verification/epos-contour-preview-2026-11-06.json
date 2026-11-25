@@ -1,0 +1,27 @@
+{
+  "status": "PC_CONTOUR_PREVIEW_VERIFIED_ON_SAVED_EPOS_MAP",
+  "scope": "Saved geometry and browser presentation. Physical turn, transition, cutting and routing tests are unrun.",
+  "clipper2_ts_version": "2.0.1-18",
+  "production_app_sha256": "2894a7b5c9d4a8477743b5d01968a604b5c5ff0f43b8ef55af40ca98cd542cad",
+  "production_worker_sha256": "8f0ce900d6182d7727dcbdb09b2652d21c8f18a0a7f61e6e0e1cdf1f4a2a6f4e",
+  "saved_geometry": {
+    "work_areas": 3,
+    "inset_mm": 500,
+    "spacing_mm": 200,
+    "edges_checked": 85456,
+    "vertices_outside_work_area": 0,
+    "vertices_inside_exclusions": 0,
+    "proper_boundary_crossings": 0,
+    "truncated_areas": 0
+  },
+  "browser_checks": {
+    "actual_saved_map_renders_preview": true,
+    "fixture_stale_registration_blocks_preview": true,
+    "fixture_switch_area_and_clear": true,
+    "phone_width_layout": true,
+    "mower_commands": 0,
+    "map_and_location_regressions_passed": true
+  },
+  "frontend_tests": 21,
+  "frontend_build_and_lint": true
+}

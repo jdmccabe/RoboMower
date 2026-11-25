@@ -1,0 +1,79 @@
+{
+  "status": "NATIVE_LOGS_PARTIALLY_CAPTURED_TLS_ON_BLOCKER_OBSERVED",
+  "local_date": "2026-11-20",
+  "hardware_contacted": true,
+  "current_image_sha256": "0cf514d6935cbb88ed67fc2c59278beca41eb122d4a2b30c45b1de2c322fa8b1",
+  "verified_flash_blocks": 128,
+  "remote_pause": {
+    "status": "NATIVE_PAUSE_CONFIRMED_PAUSED",
+    "operation": [
+      4586,
+      5
+    ],
+    "result": 0,
+    "post_snapshots": 3,
+    "state_after": 5,
+    "driver_after": 0,
+    "final_login_level": "00",
+    "physical_stop_required": false
+  },
+  "collector": {
+    "state": 7,
+    "error": 0,
+    "cycles": 29,
+    "successful_commands": 420
+  },
+  "network": {
+    "backend_state": 1,
+    "network_ready": true,
+    "wifi_socket_state": 0,
+    "cellular_socket_state": 0,
+    "wifi_tls_enabled": true
+  },
+  "finding": "The installed connection helper refuses a socket with TLS enabled. The live socket1 TLS getter is true, so this blocks its connection path. Other conditions still need live transport verification.",
+  "saved_files": [
+    {
+      "bytes": 504,
+      "sha256": "ce1974756a05e20291072fa7f3fb3c07f82b57e34b1a7240b220f4e9899ba37a",
+      "summary": {
+        "samples": 11,
+        "complete_samples": 11,
+        "continuity_verified": true,
+        "minimum_raw_ms_step": 5030,
+        "maximum_raw_ms_step": 5044,
+        "absolute_time_qualified": false,
+        "field_mowing_verified": false,
+        "terrain_qualified": false,
+        "cutting_credit": false
+      }
+    },
+    {
+      "bytes": 494,
+      "sha256": "4d7eb1a5d045189576448c850c82e5a2a5435cb85651427f4f90d862f734c82c",
+      "summary": {
+        "samples": 11,
+        "complete_samples": 11,
+        "continuity_verified": true,
+        "minimum_raw_ms_step": 5029,
+        "maximum_raw_ms_step": 5033,
+        "absolute_time_qualified": false,
+        "field_mowing_verified": false,
+        "terrain_qualified": false,
+        "cutting_credit": false
+      }
+    }
+  ],
+  "complete_saved_samples": 22,
+  "result_limitation": "The reader stopped during the third file final listing check because an unexpected/repeated path was returned. That third file is not accepted. Trace metadata overflowed; full capture/retention/cross-boot continuity are not qualified. Two earlier files passed byte-for-byte double reads, stable listings and complete decoding.",
+  "public_logout_verified": true,
+  "logical_close_verified": true,
+  "firmware_writes": 0,
+  "pin_requests": 0,
+  "movement_start_commands": 0,
+  "all_five_full_criteria_passed": false,
+  "private_receipt_sha256": {
+    "firmware-research/private/logging-network-owner-20261119/pair-v2/paused-state-20261120/result.json": "3ddfa44af92df852eea5710ce30c535671445ed27c1d23086ee84d53bc47f1eb",
+    "firmware-research/private/logging-network-owner-20261119/pair-v2/remote-pause-20261120/attempt.json": "75603c3cbc4d45a189e3a110941e29ea84c53e320d4faf86f55614a24776a088"
+  },
+  "next": "A separate bounded diagnostic will temporarily change only socket1 TLS, test the installed owner connection, then restore TLS/profile/settings. It is not an authenticated production upload qualification."
+}

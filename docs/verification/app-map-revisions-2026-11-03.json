@@ -1,0 +1,64 @@
+{
+  "local_date": "2026-11-03",
+  "status": "SAVED_MAP_COMPARISON_VERIFIED",
+  "scope": "Retained owner export comparison and synthetic changed-export tests; no installation edits.",
+  "checks": {
+    "backend_suite": 78,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "actual_owner": {
+      "scope": "actual retained owner map; self-comparison only",
+      "distinctRetainedExports": 1,
+      "unchanged": 117,
+      "exportPoints": 990,
+      "mainMapUnchanged": true,
+      "forbiddenMowerOrRadioAttempts": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "synthetic_browser": {
+      "scope": "synthetic saved maps; no cloud download or mower command",
+      "lazyLoad": true,
+      "changesVisible": true,
+      "unchangedFilter": true,
+      "unverifiedFrameExplicit": true,
+      "targetBound": true,
+      "failedCompareRetainsPrevious": true,
+      "mainMapUnchanged": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "existing_map_and_location_browser": "passed"
+  },
+  "identity_policy": [
+    "Unique original source IDs, then unique kind/shape/name, then canonical exact geometry.",
+    "Export ordering, polygon start/direction/closing vertex and line reversal do not create edits.",
+    "Duplicate multiplicity preserved; unidentified changed geometry remains removed/added."
+  ],
+  "limits": [
+    "Only newest 50 retained downloads and 32MiB history read budget; truncation explicit.",
+    "Different export coordinate frames are not aligned or migrated.",
+    "No route validity, coverage impact, map editing or restore capability.",
+    "Owner acceptance is an actual self-comparison of117 objects/990points; deliberately changed owner map remains unrun."
+  ],
+  "evidence": {
+    "desktop_screenshot": "app/test-results/owner-map-comparison-20261103.png (ignored)",
+    "tests": [
+      "app/server/test_map_revisions.py",
+      "app/server/test_activity_service.py",
+      "app/scripts/map-revisions-browser-smoke.js"
+    ]
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "5431317e43c0a95912111a6149348bc27e58a62fa75b0a030420acf367216231",
+    "app/scripts/map-revisions-browser-smoke.js": "f393b47c1de32d76bddceed46592058d1150e292e1c9c3a5601a9e3b393fbb1d",
+    "app/server/main.py": "8f14f60b08fb3354a80166ddc18d9263bbd64aadd7de1fcb31ee0f65460fbc6d",
+    "app/server/map_revisions.py": "9e4da015bfb04ee8a5bc48b450b5c15aff823643f6be3e2eedd2c76f8eb37f44",
+    "app/server/service.py": "f2838083cbe8e962bdadc4d503c8a82dc667406b561019cc31848781dad7ac85",
+    "app/server/test_activity_service.py": "4b311bcbf832547c515d822dcda94f2a20f6fbc8924237bd5781776e36ed5121",
+    "app/server/test_map_revisions.py": "6988ebcbc8a06393630e9cd69b2c7ef89e793641c5aa88dc68a8981d991dd0f4",
+    "app/src/MapRevisions.tsx": "62de6ef46d423457714fa4e7712bc7ad5a8ffe5062b825b883126cab4b2a4d54",
+    "app/src/RoboApp.tsx": "5473d1fabcec8983c7a3741c223244a1fbc9738b7b4e019e8426a5613e2ec1b3",
+    "app/src/map-revisions.css": "174f083855f1328d951ee6e029d3c081a612afc5856ab4d3dc6d97e302899d31"
+  }
+}

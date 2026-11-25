@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-25",
+  "status": "DIAGNOSTIC_IMAGE_AND_STABILITY_VERIFIED_RESTORE_PENDING",
+  "diagnostic_sha256": "f8175b004728099c568946322110149f432416ebe417c6bd2968822c65e24968",
+  "baseline_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "release_sha256": "ae9c6634ca8b0814e5c9bdeef44488ed4ab9d2377656db8093b86b6d9cc26cde",
+  "initial_transaction": {
+    "retained_files": [
+      "cxu-b02c43fd088db45b.bin",
+      "cxu-b02c43fd088db45b.sig"
+    ],
+    "pre_stage_blocks": 128,
+    "stage_acknowledged": true,
+    "before_blocks": 128,
+    "created_files": [
+      "cxu-c9ee6e60a4c63eb4.bin",
+      "cxu-c9ee6e60a4c63eb4.sig"
+    ],
+    "cycle_acknowledged": true,
+    "initial_observation_error": "TimeoutError",
+    "all_four_files_byte_verified": true
+  },
+  "separate_observation": {
+    "retirement_acknowledged": true,
+    "stable_checks": 12,
+    "state": {
+      "battery": 81,
+      "state": 5,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "post_link_close_verified": true,
+    "after_blocks": 128,
+    "exact_image_and_stable_minute_verified": true
+  },
+  "pc_receiver": {
+    "files": 0,
+    "connections": 3,
+    "expected_diagnostic_image_rejection": true,
+    "last_failure_hash_replies": 123,
+    "last_failure_phase": "image_verification",
+    "rejected_peers": 0,
+    "completed_connections": 0
+  },
+  "closed_log_captures": [
+    {
+      "count": 16,
+      "retry_markers": 0
+    },
+    {
+      "count": 4,
+      "retry_markers": 0
+    }
+  ],
+  "restore_completed": false,
+  "owner_screen_acceptance": "Pending",
+  "all_five_field_criteria_passed": false,
+  "limits": "Separate observation after a failed initial BLE connection. No activation replay. Retirement ACK is not independent external-header readback. Wi-Fi hash replies are not authenticated log delivery. Active log remains unobserved."
+}

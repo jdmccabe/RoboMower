@@ -1,0 +1,140 @@
+{
+  "local_date": "2026-11-03",
+  "status": "OWNER_NEARBY_MAP_POSITIONS_READ_REGISTERED_AND_RENDERED",
+  "scope": "Read-only nearby location/quality getters and registered overlays on the actual owner EPOS export. No PIN, Pico, settings, fault clear, firmware or motion command.",
+  "firmware": "40.16_Main-App-P21NA_112.3",
+  "protocol": {
+    "identity": "Exact serial and Main version before getters",
+    "installation_location_getters": 11,
+    "quality_getters": 17,
+    "public_zero_input_only": true,
+    "capture_timeout_seconds": 50,
+    "retry": false,
+    "schema": "firmware-research/map_location_schema.json",
+    "original_metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6"
+  },
+  "registration": {
+    "frame": "Native east/north millimetres; north increases downward in preserved SVG",
+    "dock_endpoint_error_mm": 0,
+    "native_global_discrepancy_mm": 5.416025408757403,
+    "initial_reliable_position_estimate_mm": 31,
+    "installed_reference_equals_origin": true,
+    "zero_local_reference_marker_accepted": true,
+    "independent_survey": false
+  },
+  "source_quality": {
+    "initial": "Local ready and reliable; all 11 installation/location getters succeeded.",
+    "later": "Precise RTK became unreliable. Receiver timestamped GPS used with its horizontal estimate; old reliable RTK retained separately.",
+    "owner_context": "Mower near a house wall with reflected signals, as reported by owner; RF cause not independently diagnosed.",
+    "gps_packet_time_gate_seconds": 30,
+    "current_position_freshness_seconds": 90,
+    "live_delay_after_completed_read_seconds": 30,
+    "live_off_by_default": true,
+    "live_pauses_on_failure": true,
+    "cloud_individual_fix_time_and_accuracy": "not supplied"
+  },
+  "checks": {
+    "actual_browser": {
+      "scope": "actual owner data and public Bluetooth reads; no mower commands",
+      "primaryMarkers": 3,
+      "exportObjects": 117,
+      "exportPoints": 990,
+      "baseMapCoordinatesUnchanged": true,
+      "projectionErrorPx": 0.01359368654447538,
+      "manualRead": true,
+      "liveSamples": 2,
+      "scheduledLiveRead": true,
+      "liveStoppedAfterCheck": true,
+      "mowerSource": "nearby_gps",
+      "mowerAccuracy_mm": 1070,
+      "fixTimeKnown": true,
+      "freshPosition": true,
+      "rtkSolution": "float",
+      "dockEndpointError_mm": 0,
+      "initialNativeGlobalError_mm": 5.416025408757403,
+      "phoneOverflow": false,
+      "pageErrors": [],
+      "forbiddenCommandAttempts": 0,
+      "actualAppCommandCount": 0,
+      "readAt": "2026-11-03T15:12:27.588756+00:00",
+      "mapSha256": "266ba0cda5c8202cbbd63e3dc76303b4fe3f40e0d0d6e571bb47e6cf7c5b1fb3"
+    },
+    "backend_tests": {
+      "passed": 58,
+      "scope": "Synthetic backend/parser/cache/HTTP and existing app regression tests; fixed location/service tests included."
+    },
+    "cloud_client_tests": {
+      "passed": 9,
+      "scope": "Synthetic cloud transport"
+    },
+    "frontend_contract_tests": {
+      "passed": 9
+    },
+    "public_reader_tests": {
+      "passed": 4,
+      "original_metadata_comparison": "All 28 location and quality declarations matched exact-version original."
+    },
+    "synthetic_browser": {
+      "passed": 7,
+      "scope": "Connection, commands, details, editors, local data, map geometry and map locations. No actual commands.",
+      "gps_fallback": true,
+      "failed_live_read_paused": true,
+      "previous_markers_retained": true,
+      "zero_coordinate_reference": true,
+      "projection_after_zoom_and_resize": true,
+      "mobile_overflow": false
+    },
+    "production_build": "passed; final catalogue included",
+    "lint": "passed",
+    "feature_document": "generated catalogue matches; all 30 local links in the five changed documents resolve"
+  },
+  "limits": [
+    "Qualified on this owner device and exact version, not across stock devices or other versions.",
+    "Station markers are installed metadata, not live tracks.",
+    "Reported horizontal accuracy is the receiver estimate, not surveyed error or a confidence guarantee.",
+    "Nearby Bluetooth requires the mower awake and within PC range; this is not whole-lawn telemetry.",
+    "Cloud GPS has no per-fix timestamp or accuracy; its optional marker may describe a different time.",
+    "Phone-size viewport emulation passed; actual Android service access remains untested.",
+    "Map editing, coverage, terrain, recovery policies and firmware installation scope remain unchanged."
+  ],
+  "evidence": {
+    "raw_captures": "app/private/locations/ (ignored; exact locations and identifiers excluded)",
+    "registered_cache": "app/private/locations/registered/ (ignored)",
+    "private_config": "app/private/ble-locations.json (ignored)",
+    "desktop_screenshot": "app/test-results/owner-map-locations-desktop.png (ignored)",
+    "phone_screenshot": "app/test-results/owner-map-locations-phone.png (ignored)",
+    "backend": "app/server/test_map_locations.py; app/server/test_map_location_service.py",
+    "viewer": "app/scripts/map-locations-browser-smoke.js",
+    "reader": "firmware-research/test_capture_map_locations.py"
+  },
+  "runtime": {
+    "python": "3.14",
+    "bleak": "3.0.2",
+    "browser": "installed Chrome through isolated Playwright context"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "70e344da076a57228e71b4db75b78ef39b75fcea21b0b77dd2ecdb2d010b2134",
+    "app/scripts/feature-docs.py": "3d50b71b616224ceda2f16efd0888d390df69410b664657480d9db23021ae908",
+    "app/scripts/map-browser-smoke.js": "b20d477d167382298a1eb552faa6d1cc0d9fe5fc307c5e3f174fcd614a96bfd7",
+    "app/scripts/map-locations-browser-smoke.js": "52f94d17107c89be62b96dee3b5a8df7007a2de371139765e8c746c081285664",
+    "app/server/main.py": "f60f7163546ef03b5eaba10cb64f3e6414e45fc3a017d251635c404cb0836987",
+    "app/server/map_locations.py": "28a0eb87954c360bb9d919a0fb282fc27dd8f81077b6fb3e336110bb77c88cb8",
+    "app/server/service.py": "b4a26a5ca6bb8d79295076c4962c8ed1f6ec6fe1acb12842eaec88c7fbe4266d",
+    "app/server/test_map_location_service.py": "415e86ad2cabcda7c8030ad6e96a47b907fe9c5c63abd51cfb55ad1819e4d345",
+    "app/server/test_map_locations.py": "87c66a4d363045bf90b4d89df70ad0ff6671ca961dac10f9b5bb136f93323f81",
+    "app/src/ConnectionsView.tsx": "b8feb5906121bc0e5e1dc2bca443d7a4db23c5782985bdea6c0c862910452f93",
+    "app/src/MapLocations.tsx": "d7d8bdaf416b95c1df623a118d952a926c8ad44d2a55054ca6e61ffbb5c2ac11",
+    "app/src/RoboApp.tsx": "694d69d261474566ab0f9d66d500a85d924f909ba80d6c2acc4a92b368e18c7b",
+    "app/src/SiteMapView.tsx": "eb3717ec4cb15858f4ab0a17bab5a773cc93a4882e93c123363b1f4e7bcc8c90",
+    "app/src/api.ts": "9dc4c9b6837b7a76a8fbe60dad49f06dedb420185990910a6b5bb05c3e3d8b82",
+    "app/src/locationTypes.ts": "7b28c4f34c9af73fcc5c583dffae9710efd99a80d147ac1622a7fd2e65fed5c5",
+    "app/src/mapGeometry.ts": "cb33355ac9e4977cb1ffce2583da83a9da5ab9dfbd22450c42633a6d2e4a7a30",
+    "app/src/site-map.css": "5910bdc4770152daefc4cc337b804d6c3da1e9025521e6f439a833305adab70a",
+    "app/src/types.ts": "087eddf12528fb45496b77972b3211cbfde04b9ff963fcfac745794b93a6d70e",
+    "app/src/useMapLocations.ts": "280cbf1deb3733f50ed2f6fadb28804ee4c40a6a914c0272eb20ef79836c4213",
+    "app/tests/mapGeometry.test.ts": "0ead221f20a959c3a7dd93caa2a778244bc7fe888129867715603bf49e26334e",
+    "firmware-research/capture_map_locations.py": "aa03db07bab5c9d0fe136286cc3a7959fae070a1024c862dfeb41e7b8f057528",
+    "firmware-research/map_location_schema.json": "2b1833e1233fd169557300adeb817fc6b998313a359958eae3252cd3f5e9ddf7",
+    "firmware-research/test_capture_map_locations.py": "41d45d331931b68d98fa3fa3687b3a75fe2481796139537b2de2f19f49f17ed6"
+  }
+}

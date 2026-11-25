@@ -1,0 +1,327 @@
+{
+  "status": "SIGNED_FIXED_CHANNEL8_DURABILITY_TRIAL_OFFLINE_QUALIFIED",
+  "client_local_date": "2026-11-05",
+  "plan_sha256": "bedd4b8173b1b600a25b4a59eaa493fe7ca6bdc0ffa6a74435eace2e16ad1ad4",
+  "prior_verified_restore_sha256": "55ebf4e4de27941bc186dafde49b6929de84e7f5e5c8dc98700254001cf514fb",
+  "cached_snapshot_sha256": "555387c08b476b613262d080d9c25218a1bfda124d15de11ba41b47ea722dfc1",
+  "owner_cache_fixture_sha256": "a45cf034b98ae0961040a5e50b20a12969d328e377b514ba4e63ea6527a427a4",
+  "offline_proof_sha256": {
+    "native.txt": "958174be6a7abace1bfbed4302d650486a65faae736944585666bfea4ae52f3e",
+    "transaction-host.txt": "aa2072ad68b29783b463e93b6057d89e9a98b91080b54c21d173971369b6be98",
+    "recovery/result.json": "fbc46c6d5b2b418eeeac31ff7acbec1648d9bfffee0a718d2d9ed9292265de99",
+    "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+    "recovery/openocd.log": "831a9a72851950219691e1639f38103b93751473412a8ae6e8a55c3faad6ad54",
+    "packages/manifest.json": "84f3ce8c86bd24c51b6197902c286fce0ef2d39ff0d74e5ccc9dcf49910737bd"
+  },
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-5289173a6c851c5b.bin",
+      "bytes": 266240,
+      "payload_sha256": "518d820e5e20b33ba68e1280057643d0918e268eeb4860e89ff7d5c9d4d295cb",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "1407805cd8e2cec7deb141f5e90c7740e051c5715932775f75f75ad8d88435b7",
+      "owner_signature_verified_locally": true
+    },
+    "restore": {
+      "name": "cxu-5e3e38fc6e314f97.bin",
+      "bytes": 266240,
+      "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+      "before_sha256": "1407805cd8e2cec7deb141f5e90c7740e051c5715932775f75f75ad8d88435b7",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "owner_signature_verified_locally": true
+    }
+  },
+  "scope": {
+    "record_count": 12,
+    "settings_group": 658,
+    "channel8_offset": 680,
+    "channel8_bytes": 84,
+    "settings_operation": [
+      4804,
+      3
+    ],
+    "owner_battery_floor_percent": 25,
+    "authenticated_service_level": 2,
+    "ordinary_restarts_for_apply_and_rollback": 2,
+    "command_file_must_be_absent": true,
+    "acquisition_permissions_changed": false
+  },
+  "offline": {
+    "native_mutex_and_route": 8,
+    "flash_worker": 8,
+    "recovery": 15,
+    "transaction_host": 6
+  },
+  "physical": {
+    "trial_started": false,
+    "record_writes": 0,
+    "durability_verified": false
+  },
+  "limits": "The native cache and transport checks are offline. The physical save, reboot, rollback and final restore are pending.",
+  "first_live": {
+    "status": "FIRST_RECORD_APPLY_STOPPED_ORIGINAL_FIELDS_VERIFIED_FIRMWARE_RESTORED",
+    "upload": {
+      "result_sha256": "5b5d33a643dba013b4fad8212ef3f3ab7e3f6ce9be49be243dcaec1d690f28e1",
+      "files_verified": 4,
+      "bytes_verified": 532992,
+      "signed_source_files_retained": true
+    },
+    "diagnostic": {
+      "result_sha256": "4f90a33b072306d08956e19785666acd1acf5ff7e4838355fb27ef758546efcb",
+      "image_after_sha256": "1407805cd8e2cec7deb141f5e90c7740e051c5715932775f75f75ad8d88435b7",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "own_stage_retired": true,
+      "native_state": 2,
+      "active_error": 0,
+      "battery_at_stage_percent": 69,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE"
+    },
+    "write_attempt": {
+      "before_records_matching": 12,
+      "commands_transmitted": 1,
+      "acknowledged": false,
+      "restart_sent": false,
+      "raw_response_retained": false,
+      "error": "Native mutation refused or malformed"
+    },
+    "recovery": {
+      "ordinary_restarts": 1,
+      "rollback_write_sent": false,
+      "prior_fields_matched_after_restart": 12,
+      "observed_changed_padding_offsets": [
+        1,
+        2,
+        3
+      ],
+      "channel8_unused": true,
+      "observation_slices": 72,
+      "review_sha256": "df7c7fddccc83eeb2d5dc6d9adac778f55b769eb9b7b3f6efcf7e00264df89db",
+      "witness_sha256": {
+        "apply": "1e211c41946d390c824e02200febe29479529c1a5d98a191b900bfd8e8550f78",
+        "rollback": "3df0c5b6c1a474e58046d99962ac8e249bb3065047efd91c0995c1890e4e066c",
+        "capture": "d2c993b49a6016036ac9f25a12fc25132e0baf5a3301b3343cab87943fc529bc",
+        "padding": "f07b3c32eb89979309cf77b2ab1ab53f5ebbbb1d1413463960feb5076ec7242d"
+      }
+    },
+    "cache_extent": {
+      "result_sha256": "7b20d366b5a6233082f078e5b0de141c130df676a32e685680a33b776eebb365",
+      "original_guard_bytes": 17302,
+      "actual_native_bytes": 17449,
+      "allocator_padding_bytes": 147
+    },
+    "restore": {
+      "result_sha256": "d221523377688185bb084186ddaab628ce1f5ee52142de618fcd9a2503447d20",
+      "image_after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "own_stage_retired": true,
+      "native_state": 2,
+      "active_error": 0,
+      "battery_at_stage_percent": 67,
+      "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE"
+    },
+    "limits": {
+      "physical_apply_qualified": false,
+      "acquisition_commands": 0,
+      "wifi_upload_qualified": false
+    }
+  },
+  "corrected_preparation": {
+    "status": "SIGNED_CORRECTED_DURABILITY_TRIAL_OFFLINE_QUALIFIED",
+    "plan_sha256": "0e745c0c5f19075e041c78cc24a2c873dc2201bbe551fc2550a9c6482f5e3cf1",
+    "prior_restore_sha256": "d221523377688185bb084186ddaab628ce1f5ee52142de618fcd9a2503447d20",
+    "prior_padding_recovery_sha256": "df7c7fddccc83eeb2d5dc6d9adac778f55b769eb9b7b3f6efcf7e00264df89db",
+    "proof_sha256": {
+      "native.txt": "8a75a7a283d6c7cc4645fe501b0b60e80028eed38a036fc70f0ed22569577152",
+      "transaction-host.txt": "685b975776796650b8e172def150d89a250ed6fd92bd0faa48ddd7030b30ee71",
+      "recovery/result.json": "93896120d62f65267ae2f0bf87da7b3b430c5f45ebdd7220bbbe91f5a4646f76",
+      "recovery/preparation.json": "667bf3f50207e9c11d04dc00549d0ca6764715dc30d5ce6a0e2d3d368a623868",
+      "recovery/openocd.log": "910a5dc7529fdc096bfc4c4607adbb5a320dfcae2195cf556dba297eef5d0cf0",
+      "packages/manifest.json": "82938ac8a57e2c8fd6586a82e775c5354c0aac353bcb4e4bd8f6fd513112d293",
+      "corrected-host.txt": "9bd4fbc35a808cd1193d6c616d5cafe38061db62a2d188a91010acf4bdd99d1b"
+    },
+    "cache_extent_bytes": 17449,
+    "preserved_padding_offsets": [
+      1,
+      2,
+      3
+    ],
+    "response_evidence": [
+      "result",
+      "body_bytes",
+      "body_sha256"
+    ],
+    "packages": {
+      "diagnostic": {
+        "name": "cxu-3a19b0eb9fb93d5e.bin",
+        "bytes": 266240,
+        "payload_sha256": "4349f90b123640c376b2ba74ab76ea5aea29479a420cc72a4229c47d0dcabdac",
+        "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "after_sha256": "05e3c096845a882ae920b1e63abdd1531071fdbfb78fa4e6a44f92820fcb3865",
+        "owner_signature_verified_locally": true
+      },
+      "restore": {
+        "name": "cxu-9a8b42c38b4a8a05.bin",
+        "bytes": 266240,
+        "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+        "before_sha256": "05e3c096845a882ae920b1e63abdd1531071fdbfb78fa4e6a44f92820fcb3865",
+        "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "owner_signature_verified_locally": true
+      }
+    },
+    "offline": {
+      "native_and_worker": 16,
+      "recovery": 15,
+      "host": 9
+    },
+    "physical_trial_started": false
+  },
+  "corrected_live": {
+    "status": "APPLY_AND_ROLLBACK_FIELDS_PERSISTED_BASELINE_RESTORED",
+    "wake": {
+      "result_sha256": "c53ab6014c8b04cfe28addf12ef73293fd55e63a895e2aa449a98904c8274f7b",
+      "keepawake_acknowledged": true,
+      "native_state": 2,
+      "battery_percent": 67
+    },
+    "apply": {
+      "result_sha256": "4d577d81e41dd5b23d847372f70fb4fad0837222e0f0885d2d55845dfbb9051a",
+      "native_response": {
+        "result": 0,
+        "body_bytes": 0,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordinary_restarts": 1,
+      "cache_records_matched": 12,
+      "cache_padding_preserved": true,
+      "host_stopped_on_trailing_byte": true
+    },
+    "observation": {
+      "result_sha256": "08b0482a7c9cef66494f9a27b825059d53f309961f20a52d63be9db1ec3e531d",
+      "settings_slices": 72,
+      "fields_matched": 12,
+      "active_firmware_sha256": "05e3c096845a882ae920b1e63abdd1531071fdbfb78fa4e6a44f92820fcb3865",
+      "firmware_blocks": 128,
+      "channel8_idle": true,
+      "channel8_used": true,
+      "autostart": false,
+      "changed_offset_in_slot8": [
+        83
+      ],
+      "native_trailing_proof_sha256": "66b09d013fbd94a7d0272f398568f58ba78fd363361efb85c240c2ff9410d057"
+    },
+    "recovery_preparation": {
+      "plan_sha256": "c9e5285d292b8c56f6c89a7b707f2e7143f92f61ab8f2227f4454dfe9615c62b",
+      "padding_offsets": [
+        1,
+        2,
+        3,
+        83
+      ],
+      "scope": "One verified rollback from active test image, then exact baseline firmware restore.",
+      "offline": {
+        "native_and_worker": 16,
+        "recovery": 15,
+        "host": 9
+      },
+      "packages": {
+        "diagnostic": {
+          "name": "cxu-cb74adb22633e8b3.bin",
+          "payload_sha256": "5720be8a021c2df8c491671038d3dc6ff4e22df4ced391c024578dfe41f1a16e",
+          "before_sha256": "05e3c096845a882ae920b1e63abdd1531071fdbfb78fa4e6a44f92820fcb3865",
+          "after_sha256": "d4ce8f4c3f43c5cea21d8baddef032a044fd022f6cc31fd8aec112483279a3cf",
+          "owner_signature_verified_locally": true
+        },
+        "restore": {
+          "name": "cxu-e1fca3aad259424d.bin",
+          "payload_sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb",
+          "before_sha256": "d4ce8f4c3f43c5cea21d8baddef032a044fd022f6cc31fd8aec112483279a3cf",
+          "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+          "owner_signature_verified_locally": true
+        }
+      }
+    },
+    "recovery_live": {
+      "uploads": {
+        "corrected": {
+          "result_sha256": "8ef71dc425d592ecfbc16d054558f53fe877f1cadff2e95821bb9447c77da683",
+          "transport": "Bluetooth",
+          "files_verified": 4,
+          "bytes_verified": 532992
+        },
+        "recovery": {
+          "result_sha256": "a8f1984413414a5989865b035f7f96cc4fb063db0ae6d877dc09e593f948cfc0",
+          "transport": "Bluetooth",
+          "files_verified": 4,
+          "bytes_verified": 532992
+        }
+      },
+      "diagnostic": {
+        "result_sha256": "3080b44405931650fc07cb3dffbf16533786529d13473fb431c1e5dceec1df57",
+        "image_before_sha256": "05e3c096845a882ae920b1e63abdd1531071fdbfb78fa4e6a44f92820fcb3865",
+        "image_after_sha256": "d4ce8f4c3f43c5cea21d8baddef032a044fd022f6cc31fd8aec112483279a3cf",
+        "before_blocks": 128,
+        "after_blocks": 128,
+        "stage_commands": 1,
+        "restart_commands": 1,
+        "stage_retirement_commands": 1,
+        "own_stage_retired": true,
+        "stable_version_checks": 12,
+        "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+        "notification_disconnect_during_restart": true,
+        "battery_at_stage_percent": 63,
+        "final_login_level": 0
+      },
+      "rollback": {
+        "result_sha256": "017350d1d179aa618b3df1dd0d5bb167e4c19a37216731efb5f528c386dbd12d",
+        "native_response": {
+          "result": 0,
+          "body_bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ordinary_restarts": 1,
+        "stable_version_checks": 12,
+        "before_blocks": 128,
+        "after_blocks": 128,
+        "cache_records_matched": 12,
+        "durable_records_matched": 12,
+        "cache_padding_preserved": [
+          1,
+          2,
+          3,
+          83
+        ],
+        "channel8_unused": true,
+        "channel8_idle": true,
+        "final_login_level": 0
+      },
+      "restore": {
+        "result_sha256": "a3055557ec05a9105af77f2efb9e5519dedcfc8d1db18307b9dad95cd373e582",
+        "image_before_sha256": "d4ce8f4c3f43c5cea21d8baddef032a044fd022f6cc31fd8aec112483279a3cf",
+        "image_after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "before_blocks": 128,
+        "after_blocks": 128,
+        "stage_commands": 1,
+        "restart_commands": 1,
+        "stage_retirement_commands": 1,
+        "own_stage_retired": true,
+        "stable_version_checks": 12,
+        "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+        "notification_disconnect_during_restart": false,
+        "battery_at_stage_percent": 62,
+        "final_login_level": 0
+      },
+      "limits": {
+        "operator_pin_requests": 0,
+        "pico_disconnected": true,
+        "command_file_written": false,
+        "acquisition_commands": 0,
+        "retained_source_files": 8,
+        "retained_source_bytes": 1065984,
+        "owner_screen_check": false,
+        "wifi_upload_qualified": false
+      }
+    }
+  }
+}

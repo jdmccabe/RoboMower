@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-11-10T17:36:19.304256+00:00",
+  "scope": "Selected-mower saved measurement charts, isolated model/API/browser tests and read-only owner archive replay.",
+  "parent_commit": "8aaadf7",
+  "source_sha256": {
+    "app/feature-catalogue.json": "3dda29806b0ab0f13a32f93afda2b61b74a5e4b86a24b41e9cb9f08658a223f6",
+    "app/package.json": "61a7cbe371e8730ce4019836a126b73227f8afd0d9e35076f8006ccd04bf2315",
+    "app/scripts/telemetry-history-browser-smoke.js": "fa8827253cdd5a30fbf286d09ee5f396adee3c907712ba7fdb5e19fb2d0ea211",
+    "app/server/main.py": "521a01f5dcddaf3018dbbcb5cba0023cac6dc436e532bd7a8c5ef7e94b590797",
+    "app/server/service.py": "fbbf6787f0e44b0e5c56f6b7b2de286f583a4c58eb2833907070ea6d2d179802",
+    "app/server/telemetry_history.py": "75a00c2b55295b6a9ea149de47c0f69027e9041b7a24b57eb1e29e5ba016ccac",
+    "app/server/test_telemetry_history.py": "662667fb290baa9b4fc61b8133b67f2b1ab6b240f1c6983fee96cfd54a5f3fb6",
+    "app/src/RoboApp.tsx": "5ba517bb33e36dbf22c7d626979f9eac1c77305d33ba6eb1526cc95299848efa",
+    "app/src/TelemetryHistory.tsx": "abf47867dcacb62531088938b42d5f083a836071fcca7c0af8a1458a19f786b9",
+    "app/src/telemetry.css": "309a62cf6ffee3cf766e191e29ba23ec12145a4285607e53c14c62c8968d1eae",
+    "app/src/telemetryChart.ts": "f06e4d97a099b1cc2f30a71e551a121eadb2f4326e97ee88bc4ffc912990ac96",
+    "app/tests/telemetryChart.test.ts": "2cc5fc3ee98e428bd6c33bdf1b054cf28b8df237e999de2e8e2ac790982f95b4",
+    "docs/440IQ_APP_FEATURES.md": "6a9e7c2c413aa500a28e27cf81ca512c7167d0d13a7261684d8f4f70b0dc38bd",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "f78ebe21e2c6f32519249a6655b59c8bee85c58c1d622e992904e00017009f54"
+  },
+  "isolated_chart_assets_sha256": {
+    "TelemetryHistory-BmD9bTU4.css": "8b64d9bed634181f9b07f00b4b41489a64ae0909107efe8c27830eba1c1f8bc5",
+    "TelemetryHistory-FSvhxEkr.js": "a3e621aa126a482051d0a708e2bb5638da103c2c6beaf3277bd6deea20f3c818"
+  },
+  "checks": {
+    "prechange_chart_route_and_model_missing": true,
+    "backend_tests_passed": 186,
+    "frontend_tests_passed": 83,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "feature_document_matches_catalogue": true,
+    "catalogue_feature_count": 108,
+    "scope_selected_mower_and_source": true,
+    "zero_and_missing_values_distinct": true,
+    "stale_or_repeated_status_stays_isolated": true,
+    "nearby_getters_use_separate_receipts": true,
+    "captures_and_clock_resets_stay_separate": true,
+    "collector_file_selection_serial_bound": true,
+    "plot_projection_excludes_coordinates": true
+  },
+  "browser": {
+    "synthetic_widths": [
+      1440,
+      390
+    ],
+    "keyboard_reading_inspection": true,
+    "mobile_controls_stacked": true,
+    "mobile_overflow": false,
+    "demo_separated": true,
+    "api_writes": 0
+  },
+  "owner_archive": {
+    "read_only": true,
+    "cloud_battery": {
+      "clock": "pc_receipt",
+      "readings": 1,
+      "value_percent": 37,
+      "quality": "recorded"
+    },
+    "collector": {
+      "verified_files": 1,
+      "clock": "native_elapsed",
+      "roll_readings": 5,
+      "pitch_readings": 5,
+      "reported_slope_readings": 5,
+      "elapsed_ms": 20063,
+      "sequence_counter_present": false,
+      "connected_spans": 0
+    },
+    "nearby_captures": 0,
+    "phone_size_browser_replay_passed": true,
+    "phone_size_visual_check_passed": true
+  },
+  "remaining_qualification": {
+    "satellite_signal_quality_available": false,
+    "raw_onboard_channel_validity_mapping_verified": false,
+    "continuous_live_telemetry_verified": false
+  },
+  "live": {
+    "mower_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_restarted": false,
+    "owner_frontend_build_replaced": false
+  }
+}

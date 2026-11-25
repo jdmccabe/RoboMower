@@ -1,0 +1,264 @@
+{
+  "status": "TWELVE_COMPLETE_STATIONARY_SAMPLES_VERIFIED_AND_BASELINE_RESTORED",
+  "client_local_date": "2026-11-05",
+  "plan_sha256": "cbfde3dfb0639c76b0a29eed0c4958aaa771c52aea9d3ac4b4cfbb632f70a7e8",
+  "prior_restore_sha256": "a3055557ec05a9105af77f2efb9e5519dedcfc8d1db18307b9dad95cd373e582",
+  "offline": {
+    "native_and_flash_model": 10,
+    "native_recovery": 15,
+    "host_and_native_bootloader": 6,
+    "proof_sha256": {
+      "native.txt": "400245e0709c288e063f89850226e4ebab0b80a6c438711fcdd6491a9069c667",
+      "host.txt": "bcb6e4318c39e9bfe0237f5f03b84481df589a039a69e4ab09666ea77d2894fc",
+      "recovery/result.json": "05dffb5f6a555da75c92d679a509cfb40c41014f466a9a983cddfe798e384ce8",
+      "packages/manifest.json": "7ee9be883a5adb32cc922b4b4bf52a91a22f8cb42740dc3d0fe4f40f968ada8a"
+    }
+  },
+  "profile": {
+    "sha256": "af738d512dcce78686b0c9b4642c1bbc95d330a3d5a4a47d9da86ad94d342cac",
+    "bytes": 885,
+    "native_input_mode": "memory",
+    "channel": 8,
+    "interval_ms": 5000,
+    "cycles": 12,
+    "commands": 8,
+    "log_files": 1,
+    "autostart": false,
+    "remove_oldest": false
+  },
+  "sectors": [
+    5,
+    7,
+    23
+  ],
+  "sector23_windows": [
+    [
+      61440,
+      8192
+    ],
+    [
+      130816,
+      256
+    ]
+  ],
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-3e906c259b50a90e.bin",
+      "bytes": 274688,
+      "payload_sha256": "9e7964e9d0327a00afae41533f977f2a7eb83dcaef667fcab5314b40e574b0b5",
+      "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "after_sha256": "dd903149a6a2b224ffa136bfe5df94d358aadaaa8dced367b5ad264e875e7c73",
+      "owner_signature_verified_locally": true
+    },
+    "restore": {
+      "name": "cxu-f0d60cbd9a6ca45d.bin",
+      "bytes": 274688,
+      "payload_sha256": "792d5795bdf6bf075c172477070eea37380d8aad2e0cfeaa0969841f8f08a8ad",
+      "before_sha256": "dd903149a6a2b224ffa136bfe5df94d358aadaaa8dced367b5ad264e875e7c73",
+      "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "owner_signature_verified_locally": true
+    }
+  },
+  "preflight_observation": {
+    "sha256": "c6a499094e26d6a26d88d3e2d6f107b04095b02a9a732cf0301afa81116cdde6",
+    "transport": "Bluetooth",
+    "battery_percent": 61,
+    "stopped_state": 2,
+    "physical_stop_active": true,
+    "pico_usb_absent": true
+  },
+  "live": {
+    "status": "FIRST_RECORDING_ELEVEN_OF_TWELVE_COMPLETE",
+    "upload": {
+      "result_sha256": "639bd058205a1b3619581b263e87c34ab2fffab5aa61f8c25f0f84239d2b922f",
+      "files_verified": 4,
+      "bytes_verified": 549888
+    },
+    "diagnostic": {
+      "result_sha256": "eaa0de04c28362148eef996980067f7e35c6bc00b559a9efbdb5a075f7af5560",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "image_after_sha256": "dd903149a6a2b224ffa136bfe5df94d358aadaaa8dced367b5ad264e875e7c73",
+      "stable_version_checks": 12,
+      "battery_at_stage_percent": 59
+    },
+    "apply": {
+      "result_sha256": "3435b32a254ee57767834e19d013fb15d86f1555aed5e89ce17afd2c02c05d7c",
+      "original_fields": false,
+      "record_fields_verified": 12,
+      "ordinary_restarts": 1,
+      "final_login_level": 0
+    },
+    "acquisition": {
+      "result_sha256": "caccd4ab71669e37d2cb580be0a2a795d29bbb6d808f7cc216eeec951e84a318",
+      "start_commands": 1,
+      "stop_commands": 0,
+      "final_state": 0,
+      "final_error": 0,
+      "final_native_ticks": 12,
+      "final_successful_reads": 88,
+      "first_active_tick_reads": 0,
+      "owned_marker_removed": true,
+      "path_error": "RuntimeError: Unexpected collector output path"
+    },
+    "rollback": {
+      "result_sha256": "dd5ef8b322cdbcb62dd7be8966a68641acafbe9669532918bfae930eba4adfed",
+      "original_fields": true,
+      "record_fields_verified": 12,
+      "ordinary_restarts": 1,
+      "final_login_level": 0
+    },
+    "restore": {
+      "result_sha256": "3355f57605b6c803ec79d1808091c0f20fa71f5a50b93c715f9fb7713ffdce61",
+      "before_blocks": 128,
+      "after_blocks": 128,
+      "stage_retired": true,
+      "image_after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+      "stable_version_checks": 12,
+      "battery_at_stage_percent": 57
+    },
+    "read_only_copy": {
+      "result_sha256": "5b12907ddb5ff1e046099d8b983d48f49b7b1faee2ceed92333ddfc4e5d08988",
+      "original_decoder_error": "ValueError: Invalid record clock/counter fields.",
+      "filename": "GenericDataCollector/Channel8/Configs/RoboMowerProbe_1.cbor.gzip",
+      "bytes": 394,
+      "samples": 11,
+      "responses_per_sample": 8,
+      "stopped_samples": 11,
+      "raw_ms_span": 50155,
+      "minimum_raw_ms_step": 5015,
+      "maximum_raw_ms_step": 5016,
+      "native_sequence_counter_present": false,
+      "sha256": "137f08ad7c3d862468667c808f0be3bd6f72e4642d8486fabf98f332b43faeff"
+    },
+    "twelve_sample_gate_passed": false,
+    "operator_pin_requests": 0,
+    "pico_disconnected": true,
+    "wifi_upload_qualified": false
+  },
+  "corrected": {
+    "status": "TWELVE_COMPLETE_STATIONARY_SAMPLES_VERIFIED_AND_BASELINE_RESTORED",
+    "plan_sha256": "2ad1bd007206507270279c514384c9de3c3fd227b46295be29e166f9c9535e66",
+    "prior_restore_sha256": "3355f57605b6c803ec79d1808091c0f20fa71f5a50b93c715f9fb7713ffdce61",
+    "native_repeat_cycles": 13,
+    "required_samples": 12,
+    "owned_log_prefix": "GenericDataCollector/Channel8/Configs/RoboMowerProbe12_",
+    "expected_layout": [
+      "st",
+      "ms",
+      "rsp"
+    ],
+    "original_log_preserved": true,
+    "offline": {
+      "native_and_flash_model": 10,
+      "native_recovery": 15,
+      "host_and_native_bootloader": 6,
+      "single_chain_log_regressions": 2,
+      "proof_sha256": {
+        "native.txt": "08fdee37976267636e08b04a7c216c7ddcb9c57ed234d2806759e8bfddc2f502",
+        "host.txt": "d510cf9c4557403b3d6d3e6e7e84fdac8a731815d854a55ea4f10c1b67698d38",
+        "recovery/result.json": "2cf993ce45bd5da9068f936da90eb1256a7d1bd0b70b6b18027801026a8d99a4",
+        "packages/manifest.json": "8a30b64853600db952b54aedc8f6cf10953ccc95865778d566eb7a2c2acb7f12"
+      }
+    },
+    "packages": {
+      "diagnostic": {
+        "name": "cxu-500fc670a144a31f.bin",
+        "bytes": 274688,
+        "payload_sha256": "9eec03d76d9a84d1053bc1795a6865f4acbb0829b4747bbd88459acf3abae86f",
+        "before_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "after_sha256": "23d9041d751f55ec02353672f85ef5b2f884e15439e15ba1dc30f48262b1f069",
+        "owner_signature_verified_locally": true
+      },
+      "restore": {
+        "name": "cxu-da333bed6924a693.bin",
+        "bytes": 274688,
+        "payload_sha256": "792d5795bdf6bf075c172477070eea37380d8aad2e0cfeaa0969841f8f08a8ad",
+        "before_sha256": "23d9041d751f55ec02353672f85ef5b2f884e15439e15ba1dc30f48262b1f069",
+        "after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "owner_signature_verified_locally": true
+      }
+    },
+    "preflight": {
+      "result_sha256": "6dce24013b7d8f56ab20c75fb1bbec67fb74d494b314381157bcebb7bcc67911",
+      "battery_percent": 57,
+      "physical_stop_active": true,
+      "transport": "Bluetooth"
+    },
+    "live": {
+      "upload": {
+        "result_sha256": "6a8e3aee15c7970cba49af35a241983dc8c050c485d595d72859921f025f5e65",
+        "files_verified": 4,
+        "bytes_verified": 549888
+      },
+      "diagnostic": {
+        "result_sha256": "f6c5c60ca2f4d9c32279a2a9b685d35f809cdacaa6b442fb1bfafb4dd05491c1",
+        "before_blocks": 128,
+        "after_blocks": 128,
+        "stage_retired": true,
+        "image_after_sha256": "23d9041d751f55ec02353672f85ef5b2f884e15439e15ba1dc30f48262b1f069",
+        "stable_version_checks": 12,
+        "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+        "battery_at_stage_percent": 56
+      },
+      "apply": {
+        "result_sha256": "4e07ed1833ead9a232dfa4bbc55647a74337f268d81dd1433891151873fa0406",
+        "record_fields_verified": 12,
+        "channel8_used": true,
+        "ordinary_restarts": 1,
+        "final_login_level": 0
+      },
+      "acquisition": {
+        "result_sha256": "2372138456e57d7ab7099e66548837f0c4a454e6d77fdfea1f7b5a5403855d2a",
+        "start_commands": 1,
+        "stop_commands": 0,
+        "native_ticks": 13,
+        "successful_reads": 96,
+        "final_state": 0,
+        "final_error": 0,
+        "marker_removed": true,
+        "log": {
+          "filename": "GenericDataCollector/Channel8/Configs/RoboMowerProbe12_1.cbor.gzip",
+          "bytes": 417,
+          "samples": 12,
+          "responses_per_sample": 8,
+          "stopped_samples": 12,
+          "raw_ms_span": 55174,
+          "minimum_raw_ms_step": 5015,
+          "maximum_raw_ms_step": 5017,
+          "native_sequence_counter_present": false,
+          "sha256": "ced0327b01b5bd2d70e401c3a09e29ae1bda28ceb66a3210ae2b6a564ba676da"
+        }
+      },
+      "rollback": {
+        "result_sha256": "32d5d49734c5900f525a0e004787a9e8f5e585b34ebdd4b5b2fb0d8cad2a9dd4",
+        "record_fields_verified": 12,
+        "channel8_used": false,
+        "ordinary_restarts": 1,
+        "final_login_level": 0
+      },
+      "restore": {
+        "result_sha256": "f0fe0f6c562dfe8ecbc0840b133f8cb3c646bd67039e86c4bc75c1f29aa7bbae",
+        "before_blocks": 128,
+        "after_blocks": 128,
+        "stage_retired": true,
+        "image_after_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+        "stable_version_checks": 12,
+        "startup_classification": "AUTO_CONFIG_THREE_SECOND_POWER_CYCLE",
+        "battery_at_stage_percent": 54
+      },
+      "first_log_still_listed": true,
+      "operator_pin_requests": 0,
+      "post_restore_file": {
+        "result_sha256": "123b4896cdbb4f58ce31eeb74e4f7e4ee0c65418306ff574d653fe926dc84897",
+        "sha256": "ced0327b01b5bd2d70e401c3a09e29ae1bda28ceb66a3210ae2b6a564ba676da",
+        "bytes": 417,
+        "exact_match": true
+      },
+      "pico_disconnected": true,
+      "continuous_logging_qualified": false,
+      "wifi_upload_qualified": false
+    }
+  }
+}

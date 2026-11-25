@@ -1,0 +1,71 @@
+{
+  "local_date": "2026-11-03",
+  "status": "SCOPED_HISTORY_PRIVACY_VERIFIED",
+  "scope": "Previewed, confirmed, source-bound observation/event history changes; no background cleanup and no owner history applied.",
+  "checks": {
+    "backend_suite": 92,
+    "frontend_contracts": 13,
+    "synthetic_browser_suites": 12,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "owner_preview": {
+      "scope": "actual owner history; preview and cancel only",
+      "previewedRecords": 1,
+      "selectedWorkspaceMatched": true,
+      "confirmationRequired": true,
+      "previewCancelled": true,
+      "originalHistoryByteIdentical": true,
+      "applyOrMowerRequests": 0,
+      "commandCountUnchanged": true,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "synthetic_privacy": {
+      "scope": "synthetic history only; no owner deletion",
+      "previewBeforeApply": true,
+      "explicitConfirmation": true,
+      "targetAndFingerprintBound": true,
+      "failedApplyNeedsNewPreview": true,
+      "noAutomaticRetry": true,
+      "positionRedactionKeepsObservations": true,
+      "mowerCommands": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "command_nonce_and_event_cursor_preserved": "passed in temporary SQLite database",
+    "source_and_age_isolation": "passed",
+    "stale_preview_transaction_rollback": "passed"
+  },
+  "limits": [
+    "Only recorded observation coordinate arrays, recorded observations or event/alert history can change.",
+    "Current cache, maps, nearby locations, notes, message cache, private reports, exports and command ledger remain.",
+    "Batches<=10000 records and32MiB; another batch needs a new preview and confirmation.",
+    "Logical changes, not secure erasure or guaranteed SQLite file shrinkage.",
+    "No automatic retention schedule, cloud read, native RPC or mower command."
+  ],
+  "regressions": {
+    "stale_confirmed_preview": "Browser test failed when a failed apply left a confirmed preview active. Fixed to invalidate it; test passed.",
+    "duplicate_backup_label": "Full browser run stopped when the new privacy backup link duplicated an existing selector. The new action now says Backup before cleanup; local-data/map/privacy suites were rerun and passed.",
+    "reuse_basis": "Only the backup link label changed after accepted owner preview and earlier browser passes; SQL/action behavior unchanged. Final build/lint and affected regression suites passed."
+  },
+  "evidence": {
+    "tests": [
+      "app/server/test_history_privacy.py",
+      "app/server/test_activity_service.py",
+      "app/scripts/privacy-browser-smoke.js"
+    ],
+    "red_log": "app/private/feature-work-20261103/privacy-stale-preview-red.txt (ignored)"
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "0542ab964e652b8c5e7a0322885dc546572e23865d7288121ac5ba57fa4a78db",
+    "app/scripts/privacy-browser-smoke.js": "3ceb77396826c7bdb3bbba69b1ea126990b0b452b1ace1999160d0e330937633",
+    "app/server/history_privacy.py": "4c2c64af8019a115bcc885637dc23f0e2c8bd9fa437f0b834cc38255db3e62ba",
+    "app/server/main.py": "5687e875c27d316888416c074c39bd3b58d11dbfa9140fcd35c37ab2d41d4147",
+    "app/server/service.py": "728c490fb518f2d13db62534801f047a1bcbf5abf5daf1582e9ec2746907234e",
+    "app/server/test_activity_service.py": "d8de283277d7046350117b07e5c555423d6bedad9f45945b7ef33f03d1362992",
+    "app/server/test_history_privacy.py": "a1693654c3e8fd24a103de710db802662a7a2d2a898b28c57b877d2ab1a05160",
+    "app/src/HistoryPrivacy.tsx": "79e37a34cc1cbcb972f7b1444910bd74ad63891b7c90af00b00f4763eecc74fc",
+    "app/src/RoboApp.tsx": "b5a919b059f823802bedabb11c71f3fdf75f729c15a198bf152343874b9fbeee",
+    "app/src/history-privacy.css": "da993e0756dff2f7a04ab00e1c67cba73b02c97c8d01b56275993b762b02ccca"
+  }
+}

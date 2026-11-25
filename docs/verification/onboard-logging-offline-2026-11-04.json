@@ -1,0 +1,422 @@
+{
+  "local_date": "2026-11-04",
+  "generated_at": "2026-11-04T06:33:28.901806+00:00",
+  "status": "ONBOARD_COMPONENTS_CHECKED_NATIVE_INTEGRATION_UNQUALIFIED",
+  "scope": "Portable ring/segment components, authenticated receiver, power-cut recovery reference and pinned native ABI research. No installed logger or app integration.",
+  "source_sha256": {
+    "app/server/onboard_journal.py": "06e6c0ed0a61ae8a82f1e5812fa090f60e305a29979fbe30fb95834acfe4b0d8",
+    "app/server/onboard_protocol.py": "fdccd76767b4113b1da5b94c9d6d7d0d39728ab16104e18b1b29081c75084e32",
+    "app/server/onboard_receiver.py": "f1a06948ded46d0f0f2179f0a5381b0e8579d34c3fe4930bd2014c66bca40949",
+    "app/server/onboard_store.py": "86817362179f9cb44ab37fafc66549450744a86140d12c66df52d61c45805bb6",
+    "app/server/test_onboard_journal.py": "61c72549099af91e7bc8e240fb22d78993057691293ae2c905183ec072389545",
+    "app/server/test_onboard_protocol.py": "9311f43ebb8938e8aff610874b9b48f0c8c8d6a1ef235fa1cbd99e60e02f237f",
+    "app/server/test_onboard_upload.py": "c9fc1fff5342e2bad7c844478860735e846a63bedd1724cee5d33ed5b78cd83f",
+    "firmware-research/onboard_logger/build_checks.py": "a3e7fc624ddb62febbd14707f81b2ddbe992ba427f3edce1ed2ea196bfc438a7",
+    "firmware-research/onboard_logger/check_arm.py": "506f5e04b29d95b8ef2acecb24a1d39ce132b805ffa93f873b1a74a1f20f086a",
+    "firmware-research/onboard_logger/inspect_bindings.py": "87e7e55d531b15420364ae414356ecb2b4e4dec13ec6e1ee002dd89027ffbabb",
+    "firmware-research/onboard_logger/journal.c": "c960df937e47ebcf6cf94c7608fef1980912fee3d3a9936c0a69187354c00810",
+    "firmware-research/onboard_logger/journal.h": "9e7126e8314f70ea1c4c5cdbff7f6a3892ab5c40de3c3cf0db8866b88d08e5fc",
+    "firmware-research/onboard_logger/logger.c": "82244607dad7200b2a35c1d16c8db7dff9dfb3c87a8b20be5fe26a8bc68f67f1",
+    "firmware-research/onboard_logger/logger.h": "8a408f96d29963867dc76367157da2de08bff2491c5bb2db117fdc80f011b078",
+    "firmware-research/onboard_logger/test_journal.c": "e61475f3328d65bfc2c05844e6ecf3500a88b27537017d289423745264c47a87",
+    "firmware-research/onboard_logger/test_logger.c": "7744a959de50bbe51cf35f87bf5b4de365069727af43fdbc27d462756cdbd664"
+  },
+  "python_checks": {
+    "tests": 19,
+    "status": "PASSED",
+    "log": "firmware-research/private/onboard-logging-20261103/python-final-checks-20261104.txt",
+    "log_sha256": "71b12eaf56c9285e9acbccb0363eb41ab9fd1bac187348fc206ca744cdb50ac4",
+    "journal_fixture_records": 8,
+    "all_byte_cutoffs_tried": 913,
+    "tls_worker_check": "Context stub verifies worker placement, not TLS interoperability."
+  },
+  "host_and_target": {
+    "status": "PORTABLE_LOGGER_CORE_HOST_CHECKED_ARM_BUILT_NOT_INSTALLED",
+    "host_result": "RML_CORE_CHECKS_PASSED record=96 state=80 retained_golden_seq=8",
+    "journal_result": "RML_JOURNAL_CHECKS_PASSED header=96 footer=48 scan=120",
+    "host_compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "target_compiler": "arm-none-eabi-gcc (15:10.3-2021.07-4) 10.3.1 20210621 (release)",
+    "arm_flash_bytes": 1602,
+    "arm_sections": {
+      ".text": 1592,
+      ".rodata": 10,
+      ".persistent": 2,
+      ".noinit": 0,
+      ".comment": 51,
+      ".ARM.attributes": 46
+    },
+    "model_link_address": "0x081e0000; standalone test location, no image is patched",
+    "source_sha256": {
+      "logger.h": "8a408f96d29963867dc76367157da2de08bff2491c5bb2db117fdc80f011b078",
+      "logger.c": "82244607dad7200b2a35c1d16c8db7dff9dfb3c87a8b20be5fe26a8bc68f67f1",
+      "journal.h": "9e7126e8314f70ea1c4c5cdbff7f6a3892ab5c40de3c3cf0db8866b88d08e5fc",
+      "journal.c": "c960df937e47ebcf6cf94c7608fef1980912fee3d3a9936c0a69187354c00810",
+      "test_logger.c": "7744a959de50bbe51cf35f87bf5b4de365069727af43fdbc27d462756cdbd664",
+      "test_journal.c": "e61475f3328d65bfc2c05844e6ecf3500a88b27537017d289423745264c47a87",
+      "build_checks.py": "a3e7fc624ddb62febbd14707f81b2ddbe992ba427f3edce1ed2ea196bfc438a7",
+      "onboard_protocol.py": "fdccd76767b4113b1da5b94c9d6d7d0d39728ab16104e18b1b29081c75084e32"
+    },
+    "limits": "RAM ring and segment format/scanner only. Native scheduler/sensor/storage/network and durable-file bindings absent; not a working mower logger."
+  },
+  "arm_component_campaign": {
+    "status": "STANDALONE_ARM_CORE_CHECKED_NOT_DEVICE_QUALIFIED",
+    "operations": 600,
+    "arm_calls": 618,
+    "arm_ring_state_bytes": 72,
+    "arm_segment_scan_bytes": 120,
+    "observed_stack_bytes": 124,
+    "ring_slots_used_in_model": 7,
+    "cross_language_record_and_segment_match": true,
+    "code_sha256": "26aede7d5694b419d670c27864947ce0e76a4a85567a7d3729e3e5eb2f4c90df",
+    "checker_sha256": "506f5e04b29d95b8ef2acecb24a1d39ce132b805ffa93f873b1a74a1f20f086a",
+    "emulator_isolation": "Fresh Cortex-M4 instance per function call; test RAM retained. The earlier reused-instance campaign is failed/unresolved.",
+    "limits": "Only the standalone C code runs. No native mower code, scheduler, file system, TLS, sockets, peripherals or physical mower is exercised."
+  },
+  "native_binding_inspection": {
+    "status": "PINNED_NATIVE_ABI_RESEARCH_NOT_INSTALLABLE",
+    "image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+    "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+    "inspector_sha256": "87e7e55d531b15420364ae414356ecb2b4e4dec13ec6e1ee002dd89027ffbabb",
+    "methods": {
+      "LocalPosition.GetCoordinate": {
+        "operation": [
+          5242,
+          5
+        ],
+        "dispatch_record": "0x8021b20",
+        "handler": "0x8183492",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "4eb7a0ad8e7cb1f679a1e438fefdb8560309ff90d0e3ea4eacf178aff45d5265",
+        "direct_calls_in_prefix": [
+          "#0x8020268",
+          "#0x80858c6",
+          "#0x80858f4",
+          "#0x8085922"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "Orientation.GetOrientation": {
+        "operation": [
+          4958,
+          5
+        ],
+        "dispatch_record": "0x80233a4",
+        "handler": "0x8186ec2",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "0b014d31af512f4e475c51c909a59bb706eefe460f731657f658547519799870",
+        "direct_calls_in_prefix": [
+          "#0x8020268",
+          "#0x80b35fe",
+          "#0x80b35a8",
+          "#0x80b35c8"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "FileSystem.Open": {
+        "operation": [
+          4826,
+          2
+        ],
+        "dispatch_record": "0x8024e98",
+        "handler": "0x81725e6",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "7604ddae03a17e2829f2f47a44d488021e18bcedc2c0b2fc0bdcfb79181d0122",
+        "direct_calls_in_prefix": [
+          "#0x80537a0",
+          "#0x8172fda"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "FileSystem.Close": {
+        "operation": [
+          4826,
+          3
+        ],
+        "dispatch_record": "0x8024ea4",
+        "handler": "0x817267a",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "2d8dfaa4aa6fb290596138cbbc80197d6f558c0069d5d315f9a442187afafc55",
+        "direct_calls_in_prefix": [
+          "#0x8051c48",
+          "#0x803918c"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "FileSystem.Read": {
+        "operation": [
+          4826,
+          4
+        ],
+        "dispatch_record": "0x8024eb0",
+        "handler": "0x817268a",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "b6b49c069e3fb5342bcc0c516e71895d0e261f569b499d91a374906d49111dac",
+        "direct_calls_in_prefix": [
+          "#0x803918c",
+          "#0x803fa7c"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "FileSystem.Write": {
+        "operation": [
+          4826,
+          5
+        ],
+        "dispatch_record": "0x8024ebc",
+        "handler": "0x8172718",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "b48d2145cdef68c9378b2d5d636a3ad9327104e570c0e614b30ed8bbb1ca7052",
+        "direct_calls_in_prefix": [
+          "#0x8051cce"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICAITON_LEVEL_NONE",
+          "IAUTHENTICATION_LEVEL_OPERATOR",
+          "IAUTHENTICATION_LEVEL_SERVICE",
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "Network.ConnectToHost": {
+        "operation": [
+          5092,
+          1
+        ],
+        "dispatch_record": "0x80289fc",
+        "handler": "0x8195c2a",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "0c88eede7e23fe3cb27d85036e2831762409fee8bf68c7a34ab53aa360cd5854",
+        "direct_calls_in_prefix": [
+          "#0x808734a",
+          "#0x808730c",
+          "#0x8087368"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "Network.GetNumberOfSockets": {
+        "operation": [
+          5188,
+          0
+        ],
+        "dispatch_record": "0x8028abc",
+        "handler": "0x81ae5a4",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "1f158ff22781726b9cbc3f4a30d9fce7437ec28ae17ef00bf7666d6d7140b0a6",
+        "direct_calls_in_prefix": [],
+        "metadata_login_levels": [
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "Scheduler.GetTaskInformation": {
+        "operation": [
+          4512,
+          2
+        ],
+        "dispatch_record": "0x802ac94",
+        "handler": "0x819d3da",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "89a20eaf89f6edbb4c45ab09e68ab1842e280dfe4574a59b284cc7d147b06618",
+        "direct_calls_in_prefix": [
+          "#0x8036af6",
+          "#0x80423dc"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      },
+      "Scheduler.GetHeapStats": {
+        "operation": [
+          4512,
+          9
+        ],
+        "dispatch_record": "0x802ace8",
+        "handler": "0x819d530",
+        "handler_prefix_bytes": 72,
+        "handler_prefix_sha256": "f1d805fa57e548ac3fbf470054050f7bdc242867cdb85c16c755e4a484d81ef9",
+        "direct_calls_in_prefix": [
+          "#0x8036c38",
+          "#0x803e9b0"
+        ],
+        "metadata_login_levels": [
+          "IAUTHENTICATION_LEVEL_ADVANCED"
+        ],
+        "qualification": "Dispatch/address evidence only; not permission, safe task context or complete callable ABI."
+      }
+    },
+    "native_execution": {
+      "heap_adapter_cases": 3,
+      "socket_lookup_cases": 13,
+      "socket_count_handler_cases": 1,
+      "configured_heap_bytes": 83968,
+      "heap_stats_global": "0x20009698",
+      "runtime_free_heap": "NOT_READ",
+      "proxy_context_base": "0xc06e1000",
+      "proxy_context_bytes": 220,
+      "proxy_lookup": {
+        "0": "0xc06e1008",
+        "1": "0xc06e10e4",
+        "2": "0xc06e11c0",
+        "3": "0xc06e1378",
+        "4": "0xc06e1454",
+        "5": "0xc06e1530",
+        "6": "0xc06e129c",
+        "7": "0xc06e160c",
+        "8": "0x0",
+        "9": "0x0",
+        "10": "0x0",
+        "11": "0x0",
+        "4294967295": "0x0"
+      },
+      "generic_socket_count_reply": 11,
+      "socket_enum": {
+        "0": "INETWORK_SOCKET_AMC_BACKEND_OVER_WIFI",
+        "1": "INETWORK_SOCKET_ROBOTICS_BACKEND_OVER_WIFI",
+        "2": "INETWORK_SOCKET_INTERNAL_BACKEND_OVER_WIFI",
+        "3": "INETWORK_SOCKET_AMC_BACKEND_OVER_CELLULAR",
+        "4": "INETWORK_SOCKET_ROBOTICS_BACKEND_OVER_CELLULAR",
+        "5": "INETWORK_SOCKET_INTERNAL_BACKEND_OVER_CELLULAR",
+        "6": "INETWORK_SOCKET_ERIC_BACKEND_OVER_WIFI",
+        "7": "INETWORK_SOCKET_ERIC_BACKEND_OVER_CELLULAR"
+      },
+      "interpretation": "The generic query replies 11, but this proxy resolves only 0..7. IDs 8..10 are not proven spare Wi-Fi sockets. All eight named IDs have vendor roles.",
+      "fixture": "Fresh Cortex-M4 emulator per case; exact image; synthetic heap counters and isolated output/stack RAM. No scheduler, file system, transport or physical mower is running."
+    },
+    "flash": {
+      "app_end": "0x81af80e",
+      "erased_bytes_before_footer": 329458,
+      "qualification": "Unused flash, not proof of free RAM or a safe install hook."
+    },
+    "candidate_native_calls": {
+      "heap_stats": "0x08036c38(total_u32*, free_u32*, minimum_u32*) -> bool; isolated ABI checked",
+      "file_open": "0x08051c36; wrapper supplies volume, handle out, path, flags, source ID and line; full ABI/context unqualified",
+      "file_close": "0x08051c48(handle); transitive SPIFFS flush/durability and blocking behavior unqualified",
+      "file_write": "0x08051cce -> 0x08052934; durability, lock ordering, worst-case latency and write wear unqualified",
+      "network_connect": "0x0808730c(socket, host, port); native proxy, not a standalone telemetry client",
+      "network_callback": "0x0808734a(socket, callback); writes existing context callback; replacing it could disrupt the vendor backend"
+    },
+    "unmet_conditions": [
+      "Safe low-priority scheduled task hook and full calling convention.",
+      "Fresh runtime heap/stack headroom; explicit RAM reservation and CPU budget.",
+      "Native file flush/close durability, reserved capacity and wear budget.",
+      "Socket ownership, callback multiplexing and reconnect lifecycle without disrupting vendor services.",
+      "Authenticated client implementation with server pinning, bounded timeouts and boot/session identity.",
+      "Reviewed matched patch/restore and stopped-state device qualification before mowing trials."
+    ],
+    "hardware_actions": "NONE; no Bluetooth, Wi-Fi, host configuration, image patch, upload, activation or movement."
+  },
+  "evidence": {
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/manifest.json": "1fadbd0a56f4d9d2a0ac537ccfed8abf66e15306b51c3cd919adda99e6bd5c36",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/host-checks.log": "aabc5a9cbb0cf2b19a10eca3f8658182e249e1a3e03ad55782c27bbccba14769",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/host-journal.log": "b0f5638323ca25f61a1f61d3dc4f514d37123c1be4c6e0ea172883ab344ad2a1",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/core-flash.bin": "26aede7d5694b419d670c27864947ce0e76a4a85567a7d3729e3e5eb2f4c90df",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/golden-record.bin": "aed765a3398a6fa112fb77cb86c8a53e5258e56810bac94cd318d98e3ed4c4e4",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/golden-segment.bin": "04cf3e8982b67d9d0f10ab8885f76d4b9f97b5d6fea6a408d367a933161d74bf",
+    "firmware-research/private/onboard-logging-20261103/build-20261104T061814667441Z/arm-check-20261104T061823298094Z.json": "754056cf9a7561ee1f23aa88dcc1cce70f4fbc9ab29db5972c184f5dcdb1fe0a",
+    "firmware-research/private/onboard-logging-20261103/native-bindings-20261104.json": "3e39c7312374e8194b0d5bc1e5714ad061c788f1b0cfcd616a55cec231e7dfcb"
+  },
+  "fail_first_observations": [
+    {
+      "case": "corrupt ring head",
+      "before": "Host assertion failed",
+      "after": "Rejects out-of-range head before access; host checks passed."
+    },
+    {
+      "case": "duplicate upload headers",
+      "before": "21 batch provenance rows for only 3 records",
+      "after": "Only batches that add records get provenance rows."
+    },
+    {
+      "case": "nonzero unregistered frame ID",
+      "before": "Reported 0 unmapped records",
+      "after": "All records remain unmapped; missing frame IDs counted separately."
+    },
+    {
+      "case": "TLS handshake on listener",
+      "before": "Context wrapper called during server construction",
+      "after": "Context wrapper runs on a bounded worker after accept."
+    }
+  ],
+  "failed_or_limited_experiments": [
+    {
+      "mode": "reused ARM emulator",
+      "status": "FAILED_UNRESOLVED",
+      "evidence": "build-20261104T061144169520Z/arm-check-20261104T061253940141Z.json",
+      "note": "Return-value instruction was skipped in the recorded trace. No credit for this mode."
+    },
+    {
+      "mode": "text-only journal fixture",
+      "status": "FIXTURE_INVALID",
+      "note": "Omitted .rodata containing journal magic strings. Fixed fixture includes .text and .rodata; its distinct run passed."
+    },
+    {
+      "mode": "cache-invalidation experiment",
+      "status": "DID_NOT_COMPLETE",
+      "note": "No completed evidence from this experiment; replaced with fresh emulator instances, no source firmware change."
+    }
+  ],
+  "qualification": {
+    "installed_on_mower": false,
+    "native_durable_file_writer": false,
+    "native_task_and_sensor_bindings": false,
+    "native_authenticated_upload_client": false,
+    "app_receiver_integration": false,
+    "native_tls_interoperability": false,
+    "physical_power_loss": false,
+    "normal_mowing_telemetry": false,
+    "terrain": false,
+    "cutting_coverage": false
+  },
+  "hardware_actions": {
+    "bluetooth_connections": 0,
+    "mower_network_configuration_changes": 0,
+    "firmware_uploads_or_installs": 0,
+    "restarts": 0,
+    "movement_commands": 0,
+    "lan_listeners_started": 0,
+    "synthetic_loopback_listeners": "temporary test-only"
+  },
+  "next_dependency": [
+    "Safe low-priority scheduled task hook and full calling convention.",
+    "Fresh runtime heap/stack headroom; explicit RAM reservation and CPU budget.",
+    "Native file flush/close durability, reserved capacity and wear budget.",
+    "Socket ownership, callback multiplexing and reconnect lifecycle without disrupting vendor services.",
+    "Authenticated client implementation with server pinning, bounded timeouts and boot/session identity.",
+    "Reviewed matched patch/restore and stopped-state device qualification before mowing trials."
+  ],
+  "owner_action_now": null
+}

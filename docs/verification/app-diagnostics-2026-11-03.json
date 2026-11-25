@@ -1,0 +1,106 @@
+{
+  "local_date": "2026-11-03",
+  "status": "DIAGNOSTIC_CAPTURE_EXPORT_AND_BROWSER_REPLAY_VERIFIED",
+  "scope": "Read-only cloud status/message capture, private report, allowlisted export and isolated browser-file replay.",
+  "checks": {
+    "backend_suite": 87,
+    "frontend_contracts": 13,
+    "synthetic_browser_suites": 11,
+    "production_build": "passed",
+    "lint": "passed without warnings",
+    "owner_capture": {
+      "privateReportCount": 1,
+      "cloudObservationCount": 1,
+      "privateReportMatchesStoredObservation": true,
+      "messagesFresh": true,
+      "messagesCount": 50,
+      "nativeLogsCaptured": false,
+      "commandCount": 0
+    },
+    "owner_replay": {
+      "scope": "already-saved owner cloud report and browser-local replay; no repeated capture",
+      "snapshotPreserved": true,
+      "redactedFieldsVerified": true,
+      "fileIntegrityAcceptedByBrowser": true,
+      "replayedObservations": 1,
+      "exportedMessages": 50,
+      "accountUnchanged": true,
+      "recorderUnchanged": true,
+      "recordingCountUnchangedDuringReplay": true,
+      "mowerCommandCountUnchanged": true,
+      "forbiddenMowerOrRadioAttempts": 0,
+      "pageErrors": [],
+      "phoneOverflow": false
+    },
+    "synthetic_replay": {
+      "scope": "synthetic capture and browser-local file replay",
+      "captureOnce": true,
+      "partialCaptureExplicit": true,
+      "exportTargetBound": true,
+      "fileIntegrityChecked": true,
+      "stepping": true,
+      "observationGapExplicit": true,
+      "badImportRetainsReplay": true,
+      "clearReplay": true,
+      "mowerCommands": 0,
+      "phoneOverflow": false,
+      "pageErrors": []
+    },
+    "existing_screens": "All11 synthetic browser suites passed."
+  },
+  "redaction": {
+    "policy": "Strict field allowlist; no copied arbitrary/free-text fields.",
+    "excluded": [
+      "credentials",
+      "serial/Bluetooth/cloud IDs",
+      "mower/area names",
+      "coordinates/map geometry",
+      "command parameters/messages",
+      "ground/maintenance notes"
+    ],
+    "retained": [
+      "observation UTC time",
+      "unconverted vendor clocks",
+      "fault/state/confirmability",
+      "battery",
+      "anonymous area progress",
+      "bounded event fields and app command outcomes"
+    ]
+  },
+  "limits": [
+    "Capture reads cloud status/messages once, no motion/reset/acknowledgement/Bluetooth or continuous-recorder change.",
+    "Native logs and hardware start gates are not captured; this does not diagnose or fix the intermittent Start defect.",
+    "Current cached snapshot and up to500 observations,200 events,100 commands,100 messages; explicit truncation flags.",
+    "Envelope<=4MiB, payload<=2MiB; SHA256 checks exact payload string integrity, not producer identity.",
+    "Private capture report<=8MiB may contain precise owner data and remains ignored/local.",
+    "Replay files stay in the browser and do not become a live workspace or database import."
+  ],
+  "tooling_note": "First actual capture succeeded before a VM dynamic-import limitation prevented its test-side private-file write. The saved report was verified against SQLite and downloaded with the existing Python HTTP tooling; export/replay were rechecked without repeating the cloud capture.",
+  "evidence": {
+    "private_report": "app/private/diagnostics/ (ignored)",
+    "redacted_owner_file": "app/private/feature-work-20261103/owner-redacted-diagnostic.json (ignored)",
+    "tests": [
+      "app/server/test_diagnostics.py",
+      "app/server/test_activity_service.py",
+      "app/tests/diagnosticReplay.test.ts",
+      "app/scripts/diagnostics-browser-smoke.js"
+    ]
+  },
+  "source_sha256": {
+    "app/feature-catalogue.json": "27a839e74c262275ee7e4dbb0a7d62b7dd2d6ca671cda72cc134ed087cf73990",
+    "app/package.json": "0e897f82623710534cfa7ad881f963bfb9a239a8894d07c0cd873a0d85306539",
+    "app/scripts/diagnostics-browser-smoke.js": "2f8b3fcfe6f0a87f7f904314f72a2947e3cb4872d3237306f08a456c419c4c18",
+    "app/server/diagnostics.py": "8be0df09be0f10fe5b589c936fd751fff94a392567d0751355d7fb607c53e353",
+    "app/server/main.py": "c334d3698d4feffd62e56f3b73fcbfac360e585270b1921cceaee61ffe552b04",
+    "app/server/service.py": "d18b91a23b8799525a858c2f3ddc40a94c1e54ab4b6b0018a4c63fd5e43ee530",
+    "app/server/test_activity_service.py": "27ea57a62d5950b7ddcd346d0ea2ee5b3470e5264b2283aff6e24903c625f044",
+    "app/server/test_diagnostics.py": "84c5d14575668e4db4f925acb86a5ee6de7a887bfd3a0efffe073600d6a56733",
+    "app/src/Diagnostics.tsx": "5125803e540c6d10fb82cce4637d9254aa6a1addc2353e39e28a082bbd38d552",
+    "app/src/LocalData.tsx": "0b1eb975a68c97c52f2c10e66371faaa585400c3654c09bdfa94e103f96f3b71",
+    "app/src/RoboApp.tsx": "4375d46b73caa5d6078228d1e1eff08298a8094207e63d2c6a2bc4605a3ccdeb",
+    "app/src/api.ts": "4cc86cbee19c976fcc7ad7b4f39c9241ceeaac8f7b37c16c42b1e967b23a81f2",
+    "app/src/diagnosticReplay.ts": "9337ec3d1c479638adf6e4293efee98526eb77add9d16f5e8e92293ca3af1633",
+    "app/src/diagnostics.css": "047ce1c50e704ba76171b64a1dc76c32ad600c8095a7f4b112440df9c60a09e9",
+    "app/tests/diagnosticReplay.test.ts": "f1de085c5d37d7efb6ed742da978a62d7a1503cfd77ff9445d7d5b0e77e3ae1c"
+  }
+}

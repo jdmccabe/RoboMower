@@ -1,0 +1,124 @@
+{
+  "status": "RESUME_START_RANKING_PC_VERIFIED",
+  "scope": "Compare fitted contour and stripe run and pass entries by early overlap with older recorded ground.",
+  "parent_commit": "19d3781d2b79dad90a290d3ca29385b80bfeb211",
+  "checks": {
+    "prechange_frontend_start_ranking_cases_failed": 2,
+    "prechange_browser_alternative_start_control_missing": true,
+    "prewrap_phone_columns_required_scroll": true,
+    "focused_frontend_tests_passed": 27,
+    "frontend_tests_passed": 97,
+    "frontend_lint_passed": true,
+    "isolated_production_build_passed": true,
+    "catalogue_feature_count": 108,
+    "feature_document_matches_catalogue": true,
+    "backend_tree_matches_parent": true,
+    "backend_tests_passed_at_parent": 206,
+    "backend_tests_rerun": false,
+    "stable_scan_order_keeps_earlier_tie": true,
+    "cap_reports_checked_and_available_starts": true,
+    "baseline_scores_and_fitted_routes_preserved": true
+  },
+  "geometry_fixture": {
+    "travel_limit_mm": 2000,
+    "contour_older_before_mm2": 2500,
+    "contour_older_ranked_mm2": 5000,
+    "contour_ranked_run_pass": [
+      1,
+      2
+    ],
+    "stripe_older_before_mm2": 0,
+    "stripe_older_ranked_mm2": 2500,
+    "stripe_ranked_run_pass": [
+      2,
+      1
+    ],
+    "bounded_scan_checked_available": [
+      12,
+      13
+    ]
+  },
+  "larger_local_geometry_fixture": {
+    "saved_tiles": 2400,
+    "elapsed_ms": 60,
+    "contour_candidates": [
+      12,
+      12
+    ],
+    "stripe_candidates": [
+      12,
+      39
+    ]
+  },
+  "isolated_browser": {
+    "scope": "Saved coverage fixture on an edited EPOS map and original contour workflow regression.",
+    "widths": [
+      390,
+      1440
+    ],
+    "phone_table_visually_checked": true,
+    "resume_comparison": {
+      "staleRegistrationBlocked": true,
+      "editedAreaBound": true,
+      "earlyCutOverlap": true,
+      "swathOverlaySwitches": true,
+      "alternativeRunAndPassScored": true,
+      "startMarkerAndSwathSwitch": true,
+      "fullRoutePreserved": true,
+      "phoneColumnsFit": true,
+      "distanceChangeRebuilds": true,
+      "coverageRefreshInvalidates": true,
+      "phoneOverflow": false,
+      "coverageReads": 4,
+      "apiWrites": 0
+    },
+    "original_contour_workflow": {
+      "staleMapBlocked": true,
+      "workerRendered": true,
+      "areaChangeCleared": true,
+      "roundedRunsRendered": true,
+      "levelWindowApplied": true,
+      "inputChangeCleared": true,
+      "insufficientClearanceHidden": true,
+      "comparisonAndScopeVisible": true,
+      "swathOverlaySwitches": true,
+      "bearingChangeClearsAndRebuilds": true,
+      "mobileOverflow": false,
+      "clearWorks": true,
+      "mowerRequests": 0
+    }
+  },
+  "saved_owner_archive_read_only": {
+    "observation_store_present": true,
+    "mower_scope_present": true,
+    "saved_native_captures": 0,
+    "pending_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "cloud_requests": 0,
+    "owner_service_started_during_qualification": false,
+    "actual_cutting_or_resume_order_verified": false,
+    "approach_travel_included": false
+  },
+  "recorded_utc": "2026-11-10T19:49:33.181506+00:00",
+  "source_sha256": {
+    "app/feature-catalogue.json": "cb35adbc5fd31c37949c30ca314b2c48a6634b5b4548146b7eab8afa92964e25",
+    "app/scripts/resume-pattern-browser-smoke.js": "04e1c2c5dc8846bbb98805fab771544da382786738237b5ed294c4954caa359f",
+    "app/src/ContourPreviewPanel.tsx": "fd0ebc99a95b63dce02f072f7afe712d49154cf834933faf3b7818302ab3aff7",
+    "app/src/patternComparison.ts": "c8d2a46b2089320a351dc000b405c6c736c3312195e1956296740026c855d4c9",
+    "app/src/site-map.css": "51391124e6636c7625fc39f915a1f9949402bf4c7b4854c481c859a889da378b",
+    "app/tests/patternComparison.test.ts": "33717c6976be503f6b5f93dbe459117430b46b81fcdfe2cfbf0f466a1a130ad2",
+    "docs/440IQ_APP_FEATURES.md": "fb8f1e5371c640f146192ffe44020ad76840152c59e451a4fef40fe1f5ae83a2",
+    "docs/440IQ_FEATURE_ROADMAP.md": "76ddcd83e4933b21d201cf00c67bfe4e3314e8924704b6c90301808a8a48c34d",
+    "docs/440IQ_NATIVE_TELEMETRY.md": "92d641ecfc4f746a5b4a6829611ff582e5619eca23453d3c94ad9a7cc5f5b4c1"
+  },
+  "isolated_build_index_sha256": "1735c0f24d827ce42cfc15a5a753a5744ba34adf5cdf3fa766365645f1afde2a",
+  "isolated_build_asset_sha256": {
+    "index-DClJYB7g.js": "d137383a7558066574df1c3304d1b23ff932eba863ff0e86526c2eb1abdea708",
+    "index-CewnOGJf.css": "6319533121c1387b479e365b1c7dc3e85294401fe05e2a786ea4e83a687b1d96",
+    "ContourPreviewPanel-DyPSTIJK.js": "ba70600878f532c2dd0443f215362968cd539339aebd3cf77188811ce9261961",
+    "contourPreviewWorker-CR1Cc0GL.js": "9f364ec0178a1da166dfa7b0e567df7fa6080d91d1939bba2ec0d4a8ddae6978",
+    "resumePriorityWorker-cv3ug-71.js": "271cdb0531cce460dd999955381b99380581933c6c11488ad0b90f6cbab3749f"
+  }
+}

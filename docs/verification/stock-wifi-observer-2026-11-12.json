@@ -1,0 +1,67 @@
+{
+  "date_utc": "2026-11-13T03:27:48.463556+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "8ca605a404ddac9b186fc0024876fd0487470e93",
+  "status": "BOUND_TRANSACTION_AND_VERSION_OBSERVER_LOOPBACK_CHECKED_OWNER_LIVE_UNRUN",
+  "mower_contacted": false,
+  "lan_endpoint_contacted": false,
+  "firmware_installed": false,
+  "signing_key_read": false,
+  "owner_database_opened": false,
+  "app_service_started": false,
+  "scope": "Fake framed BLE peer and real localhost TCP. Fixture alone substitutes loopback validation and maps the simulated RFC1918 destination; not an owner-mower/LAN trial.",
+  "candidate_sha256": "35b0e7e08f3239ea411d6244addf29cb46d3aa1311fc5f342e2e05517abbc506",
+  "source_sha256": {
+    "firmware-research/stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "firmware-research/test_stock_wifi_service_connection.py": "0bc99e34039b5f807f0d3bd29bd7adc329b8b145fff655d45e40cf1fd5f93d58",
+    "firmware-research/stock_wifi_version_observer.py": "4cd8c46e912e3daaa5cd83c15f6d63123a27546fa9f246ef37da32caf7b3e70e",
+    "firmware-research/test_stock_wifi_version_observer.py": "447668962d1da2294e85c19e22781ecfb9636f00f22f40829d89773cdd38ed1e",
+    "firmware-research/wifi_link_probe.py": "f58b0e12e20f1ac8949a4d9db667e303e63c1885aa7430a91e1885565f11b200",
+    "firmware-research/wifi_transport_capture.py": "72700c6066ea5aa48707da7d9fa187b1e05c69bb6124bf79a552a5348bdf91ee",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/capture_firmware_preflight.py": "054e09ffbfecb757f03e275122feaaeb7e246cfe34489c3ea3b79c09795f2f05",
+    "firmware-research/firmware_preflight_schema.json": "267f7981f2ee9eb56e514210b4cd5a914cdd69cbc87dd6d8fdc4e8ac64aa4ed4",
+    "firmware-research/ble_tls_trust_test.py": "4f698e50e8c2bfb35c72bf0347e90d2751a17ac2da8c2f2354629138e60267f0",
+    "firmware-research/ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "firmware-research/ram_flash_host.py": "77d2e354e42edf38c8648dee545a6897beedc88d0a95436cfe800579f48d09d7",
+    "firmware-research/wireless_verifier_host.py": "f33a23980a8b8590b25313edb8230ea262c3fd72c05e94c462bff050b6660bd9",
+    "firmware-research/prepare_stock_wifi_service.py": "8b7272bd05d816d9d85cc68334037b8b78259a8eba373477f7c570d9fbe31031",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff"
+  },
+  "verification": {
+    "tests": 14,
+    "transaction_tests": 9,
+    "observer_tests": 5,
+    "coupled_real_tcp_test": true,
+    "socket_connect_restricted_to_loopback": true,
+    "log": "firmware-research/private/stock-wifi-service-20261113/service-observer-integration-final.txt",
+    "log_sha256": "e4117bc8038588387942f211d5507dc82ab652814ee1d002110e0121250fc068"
+  },
+  "accepted_behavior": [
+    "No socket at construction; explicit single startup and preservation of prior evidence.",
+    "Production canonical RFC1918 addresses and high-port validation; private output containment.",
+    "Observer destination must equal prepared mower endpoint before any mower request.",
+    "Existing version-only handshake and single expected peer; no file/auth/update RPC on TCP.",
+    "Wrong peer/version rejected; owned listener closes and cannot accept a later connection.",
+    "Bounded server/result/close and explicit uncertain cleanup if a thread remains alive.",
+    "Coupled fake-BLE/real-local-TCP transaction restores endpoint, logs out and checks128 before/after image fingerprints.",
+    "Cancellation regression and no-replay behavior remain passing."
+  ],
+  "supersedes_for_current_source": {
+    "path": "docs/verification/stock-wifi-service-transaction-2026-11-12.json",
+    "sha256": "37d8ddb61addb28b7dc959270ece5193940582919cc8b70ad0943f2a5649e03e",
+    "reason": "Added destination binding and real observer; earlier eight-test source evidence remains historical."
+  },
+  "candidate_preparation_reuse": {
+    "path": "docs/verification/stock-wifi-service-preparation-2026-11-12.json",
+    "sha256": "2ade1b751354415f58351f150c5f7c1281d7a269b76cdc2535634231ee1914e3",
+    "basis": "Every frozen preparation source hash was rechecked; candidate, worker, loader and recovery inputs are unchanged."
+  },
+  "limits": [
+    "No live launcher, native lease integration or Windows firewall action was exercised.",
+    "The fake peer provides all identity/state/authentication/fingerprint replies.",
+    "The version-only TCP peer is IP-filtered; no mutual TCP authentication is established.",
+    "Signing, delivery, installation, owner-mower connection, continuous logging and data-only export remain unrun."
+  ]
+}

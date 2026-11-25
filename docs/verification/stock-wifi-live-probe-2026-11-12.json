@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-11-13T03:53:09.740521+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "ddc4ed857ca700ce3d0bfd5879679c5c6d19a5ae",
+  "status": "LEASED_SERVICE_VERSION_PROBE_LAUNCHER_FIXTURE_CHECKED_LIVE_UNRUN",
+  "mower_contacted": false,
+  "real_powershell_started": false,
+  "actual_firewall_rule_created": false,
+  "firmware_installed": false,
+  "signing_key_read": false,
+  "production_plan_created": false,
+  "app_service_started": false,
+  "source_sha256": {
+    "firmware-research/stock_wifi_service_probe.py": "9b5ba3cde41b4a87e62d84e509479e0bc755d8734d6a64b8d999535d9b4169e5",
+    "firmware-research/test_stock_wifi_service_probe.py": "73f94a444bcc00317e7478785b83c18d5c8443311ed310674217be7b56a06a0c",
+    "firmware-research/stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "firmware-research/stock_wifi_version_observer.py": "4cd8c46e912e3daaa5cd83c15f6d63123a27546fa9f246ef37da32caf7b3e70e",
+    "firmware-research/allow_wifi_transport.ps1": "0a4cb4e05e13a5cbc5c3ad896ecb3b9a9536c1fc6e7e143d8c12eb5faee3e808",
+    "app/server/native_lease.py": "039262c0d9da8e724a2d07dbac27ef735a1c5954776cd2e79730e6efe84399c8",
+    "app/server/store.py": "9aabfd25e84dd61b4c7a9ad0ab52bacab783a1fb7c0e41d6e202518297ff3dc8",
+    "firmware-research/ble_service_read.py": "d0488aa3a32f748e1bf9d6bc56734e9787a3e2655df0f83e8baa02c6f1622150",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf"
+  },
+  "verification": {
+    "tests": 24,
+    "launcher_tests": 10,
+    "protocol_tests": 9,
+    "observer_tests": 5,
+    "log": "firmware-research/private/stock-wifi-service-20261113/probe-launcher-tests-final.txt",
+    "log_sha256": "20c3e90a2366fb05819f8a6107410020b42fdba3ee544573c2e9e8e98ce5d5b8",
+    "owner_database_sha256_unchanged": true,
+    "scope": "Fixture SQLite database, mocked BLE/client/PowerShell, fake framed peer and localhost TCP only.",
+    "real_default_cli_checked_no_action": true,
+    "real_source_proof_gates_checked_without_saving_plan": true
+  },
+  "accepted_behavior": [
+    "Offline default; readiness flags required before a live branch.",
+    "Fixed canonical RFC1918 addresses, distinct PC/mower IPs and high port.",
+    "Exclusive network plan and digest sidecar; network overrides rejected.",
+    "Source/network seal rechecked after shared native ownership and before claiming an attempt.",
+    "Read-only legacy job schema; reserved/running/uncertain jobs block; no Store instance or migrations.",
+    "Exclusive flushed/fsynced attempt claim; existing attempt cannot be replayed.",
+    "Exact guarded image preflight precedes firewall approval, service-key loading or transaction.",
+    "Transaction independently refreshes native gates after firewall preparation.",
+    "Existing scoped firewall helper launched hidden; stop-file/removal receipt required.",
+    "Cancellation/failure closes the link and firewall path; uncertain cleanup remains explicit.",
+    "No PIN, signing, file delivery, staging, reboot, firmware-install or motion entrypoint."
+  ],
+  "prior_observer_qualification": {
+    "path": "docs/verification/stock-wifi-observer-2026-11-12.json",
+    "sha256": "54702488dca05a6100cb9b9996a768750c26994181b47dc04650c5206e94258c",
+    "reuse_basis": "All frozen observer/protocol input hashes rechecked; combined suite rerun."
+  },
+  "fixture_correction": {
+    "path": "firmware-research/private/stock-wifi-service-20261113/probe-fixture-before-db-close.py",
+    "sha256": "6fcb0ef17eed93e54b7a5cc70e1f6a973649acb51d13b00af460d595e767c054",
+    "scope": "Initial fixture cleanup held its own SQLite connection open on Windows. Fixture connections now close explicitly; no owner database action occurred."
+  },
+  "remaining": [
+    "Prepare/seal the matched candidate installation workflow; current candidate is unsigned and uninstalled.",
+    "Restore mower visibility and verify current identity/state/image through a fresh authorized read.",
+    "Only then choose fresh LAN addresses, prepare the real network plan and qualify the live probe.",
+    "No actual Windows firewall, Bluetooth, owner-mower LAN connection or continuous onboard upload is proven."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "date_utc": "2026-11-13T04:17:54.367978+00:00",
+  "local_date": "2026-11-12",
+  "parent_commit": "f06b2ab3a1ef2cad6a8774c7146409e06df51068",
+  "status": "EXACT_GUARDED_SERVICE_PAIR_LOCALLY_SIGNED_VERIFIED_NOT_UPLOADED",
+  "mower_contacted_by_signing": false,
+  "packages_uploaded": false,
+  "installer_staged": false,
+  "firmware_installed": false,
+  "app_service_started": false,
+  "algorithm": "RSA2048-PKCS1v15-SHA256",
+  "private_firmware_and_keys_in_git": false,
+  "installation_plan_sha256": "10ca7bb4d6aca63ce9094bad90970fcc505a13ac8b1a15f561949d7c2cea4d60",
+  "adapter_qualification": {
+    "path": "docs/verification/stock-wifi-install-adapter-2026-11-12.json",
+    "sha256": "5734577f96b80fa8997796d043c01fab722ba09cab3bbb47c2267c326f71c5f3"
+  },
+  "signatures": {
+    "diagnostic": {
+      "cxu-e4c0c962251d9814.bin": {
+        "bytes": 266240,
+        "sha256": "309b7cbd1b476c66c518cc17df7e65cd3eb7d5c9ae004047eb7bcd45e78d423b"
+      },
+      "cxu-e4c0c962251d9814.sig": {
+        "bytes": 256,
+        "sha256": "fd7cb5eabc5ec14835722b0a0ecc827289a3f9f9e69b7376d1ae57d0afe68b9e"
+      }
+    },
+    "restore": {
+      "cxu-1d87761c0b4277ce.bin": {
+        "bytes": 266240,
+        "sha256": "9816d3946af63899a8a8ec39f1a244345a8d2505ae589ea25054e1ccb4196abb"
+      },
+      "cxu-1d87761c0b4277ce.sig": {
+        "bytes": 256,
+        "sha256": "8e4ce08b2a66449b15e2eb3fc35dc981ce0f41e73942ce8e4b5c5acc5e36dad5"
+      }
+    }
+  },
+  "verification": {
+    "source_plan_revalidated_before_and_after_signing": true,
+    "both_signatures_reverified_against_installed_owner_public_identity": true,
+    "no_upload_or_execution_claim": true,
+    "log": "firmware-research/private/stock-wifi-service-20261113/install-adapter-signing-validation.txt",
+    "log_sha256": "5265491e727abedb21251a5792c0cfa59816b0751da738d258f5d2d2b8e63f87"
+  },
+  "latest_known_address_preflight": {
+    "capture": "app/private/firmware-preflight/captures/firmware_preflight-20261113T041534359859Z.json",
+    "capture_sha256": "0c15b9f44d6d5c8456dbc6d4656d4574a5bcf2c5677ebf816c510a2df3a06635",
+    "result": "Connection timed out before identity or any mower RPC. Current hardware readiness remains unknown."
+  },
+  "remaining": "Fresh leased identity/state/image check, fixed delivery/installation, observed Service connection, then exact restore. No current live capability credit."
+}

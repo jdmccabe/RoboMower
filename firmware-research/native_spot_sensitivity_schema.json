@@ -1,0 +1,61 @@
+{
+  "version": "40.16_Main-App-P21NA_112.3",
+  "metadata_sha256": "02854e2f6a71734f86e19d0a6849434e6bc3e3fe7ef35f8717ed7166df9753b6",
+  "read_schema_sha256": "b405bceaa00fef64bff26ff2db6d40fc9d5228eb4be62ca4c35de8c51424504b",
+  "setting": "spot_cutting_sensitivity",
+  "method": {
+    "key": "setter",
+    "name": "SpotCutting.SetSensitivity",
+    "operation": [
+      4710,
+      4
+    ],
+    "arguments_hex": "",
+    "inputs": [
+      [
+        "sensitivity",
+        "uint8",
+        1,
+        "",
+        {
+          "0": "ISPOTCUTTING_SENSITIVITY_VERY_LOW",
+          "1": "ISPOTCUTTING_SENSITIVITY_LOW",
+          "2": "ISPOTCUTTING_SENSITIVITY_MEDIUM",
+          "3": "ISPOTCUTTING_SENSITIVITY_HIGH",
+          "4": "ISPOTCUTTING_SENSITIVITY_VERY_HIGH"
+        }
+      ]
+    ],
+    "outputs": []
+  },
+  "context_method": {
+    "key": "state",
+    "name": "MowerApp.GetState",
+    "operation": [
+      4586,
+      2
+    ],
+    "arguments_hex": "",
+    "inputs": [],
+    "outputs": [
+      [
+        "mowerState",
+        "uint8",
+        1,
+        "",
+        {
+          "0": "IMOWERAPP_STATE_OFF",
+          "1": "IMOWERAPP_STATE_WAIT_FOR_SAFETYPIN",
+          "2": "IMOWERAPP_STATE_STOPPED",
+          "3": "IMOWERAPP_STATE_FATAL_ERROR",
+          "4": "IMOWERAPP_STATE_PENDING_START",
+          "5": "IMOWERAPP_STATE_PAUSED",
+          "6": "IMOWERAPP_STATE_IN_OPERATION",
+          "7": "IMOWERAPP_STATE_RESTRICTED",
+          "8": "IMOWERAPP_STATE_ERROR"
+        }
+      ]
+    ]
+  },
+  "public_login_level": "IAUTHENTICAITON_LEVEL_NONE"
+}

@@ -1,0 +1,99 @@
+{
+  "status": "RETRY_TRACE_SIGNED_OFFLINE_QUALIFIED_AWAITING_OWNER_RECHARGE",
+  "date": "2026-11-24",
+  "physical_work": {
+    "public_connectivity_getters": 10,
+    "identity_version_checked": true,
+    "firmware_installed": false,
+    "owner_authentication_sent": false,
+    "controls_sent": false,
+    "security_settings_changed": false,
+    "wifi_connected": true,
+    "wifi_signal_dbm": -68,
+    "automower_connect_status": "IAUTOMOWERCONNECT_CONNECTION_STATUS_CONNECTED",
+    "latest_battery_percent": 18,
+    "latest_native_state": 8,
+    "latest_error": 93
+  },
+  "historical_saved_maintenance": {
+    "samples": 553,
+    "role": 3,
+    "collector_state": 6,
+    "flush_requested": 44,
+    "flush_api_accepted": 44,
+    "limits": "Earlier immutable backup, not a fresh live network-gate snapshot or delivery proof."
+  },
+  "diagnostic": {
+    "baseline_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+    "target_sha256": "f8175b004728099c568946322110149f432416ebe417c6bd2968822c65e24968",
+    "bytes": 852,
+    "signed_with_existing_owner_key": true,
+    "changed_sector": 23,
+    "sector5_identical": true,
+    "new_rpc_handlers": 0,
+    "encryption_added": false,
+    "connection_security_motion_logic_changed": false,
+    "forms_prepared_unopened": [
+      "diagnostic-01",
+      "restore-01"
+    ],
+    "trace": "Seven packed status words before/after each twelve-cycle retry; existing native debug log only.",
+    "limits": "No installation, startup, native log marker or live diagnostic connection acceptance yet."
+  },
+  "checks": {
+    "host_including_native_probe": 15,
+    "worker_loader_saved_delivery": 15,
+    "recovery_fault_cases": 15,
+    "one_use_loopback_forms": 3,
+    "offline_marker_decoder": 3,
+    "pc_receiver_loopback": 7,
+    "limits": "Mocks, emulated ARM/flash or loopback only; no mower feature acceptance.",
+    "initial_fixture_failure": "Old fixtures expected both sectors to differ. New fixture models equal sector5 bytes, retains all assertions and physical controller. Old failed artifacts preserved."
+  },
+  "deployed_pc": {
+    "peer_allowlist_unchanged": true,
+    "rejected_peer_count_available": true,
+    "rejected_addresses_saved": false,
+    "restarted_verified_owned_service": true,
+    "state": "waiting",
+    "current_session_connections": 0,
+    "current_session_rejected": 0,
+    "persisted_wifi_files": 3,
+    "persisted_wifi_samples": 36,
+    "limits": "Three historical files, two from November24 and one from November22. No new delivery in this session."
+  },
+  "conclusion": "Wi-Fi association works and saved maintenance executes. Current-image shim opens once under modeled free prerequisites. Actual reconnect blocker remains unknown; no speculative connection fix installed.",
+  "next": "Await owner recharge; fresh public identity/version/state/power/battery checks first. Install one fixed diagnostic only after ordinary owner preflight, collect retry reasons, then verify exact restore.",
+  "acceptance": {
+    "1": "UNPASSED",
+    "2": "UNPASSED",
+    "3": "UNPASSED",
+    "4": "UNPASSED",
+    "5": "UNPASSED"
+  },
+  "proof_sha256": {
+    "app/private/connectivity/captures/connectivity-20261124T212820768091Z.json": "18ecd58ce3dee11c683cead99f4526f19cd4eda169be0061fe3686cc344e20c7",
+    "firmware-research/private/restart-analysis-20261024/start-bench-20261124T214101533937Z/result.json": "f280a88a6eb5e85f2af86f4373a78763a0cd127704141a02b6fd82236947656e",
+    "firmware-research/private/owner-closed-logs-20261124/lockup-01/result.json": "93fab3aa47112327dcac94940482b2c490376464ef9d5561e06ac01fbf0a4b44",
+    "firmware-research/private/logging-network-trace-20261124/receiver-before-restart.json": "804d86048dc4d36ae0dc9061bd4775b8146b502b728d6aff5edf9f6549c5dd69",
+    "firmware-research/private/logging-network-trace-20261124/receiver-after-restart.json": "bc4965628a937142719a86ad409826270ba06af5873e7c76594641d6105e69e9",
+    "firmware-research/private/logging-network-trace-20261124/build-03/manifest.json": "403c819fc1d129f555a013c7a7edc0de92c6adf5ee613686efb3a60de8feacf2",
+    "firmware-research/private/logging-network-trace-20261124/pair-02/manifest.json": "cd373979620f769b840b1b8d5a0943dcd73c24fc68364fa653cf3d9d68d0cc39",
+    "firmware-research/private/logging-network-trace-20261124/host-checks-02/stderr.txt": "28cbfe16f2ad21d743e8e58f870a37ad910adb09ad4b63b39de4bb57d2d1e8c8",
+    "firmware-research/private/logging-network-trace-20261124/worker-checks-02.txt": "77c38d992bc152dff48bdeee0e5ae4786b44e5d7b28640a8617595c8bcc332d8",
+    "firmware-research/private/logging-network-trace-20261124/form-checks-01.txt": "9a47317d98d983c0144ee48dd2f7d4268c6fef61acef312ca2a0300d2d9e7f48",
+    "firmware-research/private/logging-network-trace-20261124/pc-receiver-checks-01.txt": "8fad29360fbaefab66b35a1b5f25d621a764c9668155743e3af1cfc36c536dee",
+    "firmware-research/private/logging-network-trace-20261124/recovery-01/result.json": "fbcee7070164ae558d2fd07eec85b173eee42ed7f8ef479d466b72076d7eea8a",
+    "firmware-research/private/logging-network-trace-20261124/recovery-02/preparation.json": "c4524cb67ecc9174d6e594fdd87dbdc8c6f57bdaea7cde6328f241fc240c30f3",
+    "firmware-research/private/logging-network-trace-20261124/recovery-02/result.json": "1d2593ae5cd1628d4154a285c14a358cafabdd7db11adcbd2687dd483c12bb61",
+    "firmware-research/private/logging-network-trace-20261124/installer-qualification.json": "1e386f3a569b44b7c6a152a5ca979932632f7d2379d6653383b2a391efd2a387",
+    "firmware-research/private/logging-network-trace-20261124/release.json": "ae9c6634ca8b0814e5c9bdeef44488ed4ab9d2377656db8093b86b6d9cc26cde",
+    "firmware-research/private/logging-network-trace-20261124/release-signatures.json": "977d66d60d00371e5f62980855bbe2d4ca302e6fb3726f7d27137a4a3d86c89a",
+    "firmware-research/private/logging-network-trace-20261124/forms/diagnostic-01/target.json": "59eb0d26471096be2a4f7d23737e5dc4b1cfb6cbee14005a77f537ce6f6701c0",
+    "firmware-research/private/logging-network-trace-20261124/forms/restore-01/target.json": "46dc6d4823e61702af5914c23f6ff1d5cd268962a85eff4057679d48f8fba05a",
+    "app/server/collector_runtime.py": "305faf38bd1ed31ca0d723642ba3b3b6f660c9381e2cb1608fa7fe699395a226",
+    "app/server/test_collector_listener.py": "a22bf62a7164a4ae044a38481d7dee90b83b272505b560df13b9fb4a542e306c",
+    "firmware-research/decode_logging_retry_probe.py": "55a1fe8672cfc428cf4cf4d9dc8913b9009b9a58d312832885c218f8038a88e2",
+    "firmware-research/test_decode_logging_retry_probe.py": "6767d0a8fd25ffea2b67b6263a2d42d8503fbab14229d3a3cacce6030f2b6edb"
+  }
+}

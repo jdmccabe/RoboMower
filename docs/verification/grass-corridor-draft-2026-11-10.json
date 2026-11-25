@@ -1,0 +1,46 @@
+{
+  "status": "GRASS_CORRIDOR_DRAFT_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T14:49:08.200253+00:00",
+  "source_sha256": {
+    "app/package.json": "b17ec945798b52828d98f34604c872d3620e31aa32d3830ebfe684255149235e",
+    "app/src/grassCorridor.ts": "27d1e6f14529a2cb7cff5e44f9365c8a53a941580ceac452219d20b84a9b2cc2",
+    "app/src/grassCorridorWorker.ts": "13db85f5d0835b1c7c56445195b9ae2c0b078b6828ce3de7baf3f1f81db95361",
+    "app/src/GrassCorridorPanel.tsx": "c8a5add4a5afb37d77a3dacdd1c992a01a07a07d18949f92da5a7754895b1675",
+    "app/src/RoboApp.tsx": "f91eeccb22a41e917d16d59afcf99f267beacf648e72d59fe3a1159403ed829b",
+    "app/src/SiteMapView.tsx": "440c66ba155a226529162361484bdd4aab826dcd6320253d643af98973c3a012",
+    "app/src/site-map.css": "d105843abf8c5fe7fe7d0cbb4de998e4c49aefada432065a146fb94ac7a0ae4e",
+    "app/tests/grassCorridor.test.ts": "0e2cc004b520e561819ea6f8cf87088d383a6fe1f2b68c85650903ecc7fc61e2",
+    "connect/reference/automower-openapi.yml": "e391b5e9513a61ef421b99da86e62f7dd6ae6b36c24902438d27ae12b4509060"
+  },
+  "operator_manual": "440 iQ manual 2455-003, April 2025, sections 3.8.2 and 3.9.8",
+  "planning_default_width_mm": 2000,
+  "checks": {
+    "initial_focused_tests_failed_before_module_existed": true,
+    "selected_distance_range_trims_before_buffering": true,
+    "stay_out_contact_and_station_or_ambiguous_boundary_conflicts": true,
+    "area_outside_existing_work_areas_measured": true,
+    "clockwise_boundary_and_map_registration_bound_export": true,
+    "focused_tests_passed": 6,
+    "frontend_tests_passed": 38,
+    "frontend_lint_passed": true,
+    "production_build_passed": true,
+    "lawn_planning_modules_loaded_separately": true
+  },
+  "browser_loopback_fixture": {
+    "real_local_api_and_bundled_worker": true,
+    "conflict_and_unconfirmed_grass_blocked_download": true,
+    "download_contents_and_map_hash_verified": true,
+    "map_edit_required_reregistration_and_recomputed_area": true,
+    "390_px_phone_layout_passed": true,
+    "contour_preview_regression_passed": true,
+    "mower_commands": 0
+  },
+  "owner_saved_map_geometry_checked_read_only": true,
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "actual_grass_extent_or_turn_clearance_verified": false,
+    "work_area_created_or_mowed": false,
+    "transport_path_blade_behavior_modified": false
+  }
+}

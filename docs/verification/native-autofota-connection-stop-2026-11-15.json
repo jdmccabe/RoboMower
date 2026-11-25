@@ -1,0 +1,83 @@
+{
+  "status": "C1_CONNECTION_STOPPED_BEFORE_REDIRECT_OR_WIFI_REQUEST_RECOVERY_PREPARED_NOT_EXECUTED",
+  "date": "2026-11-15",
+  "mower_contacted_for_connection_probe": true,
+  "current_last_verified_image_sha256": "c1a76b6e7f8c55b7542b2eb9c99e6808c2b27d9ccf7ae1db09c223c88fbd94bc",
+  "startup_accepted": false,
+  "installer_retired": false,
+  "probe_result": "SERVICE_VERSION_PROBE_FAILED_CLEAN",
+  "transaction_result": "SERVICE_WIFI_CONNECTION_FAILED_CLEAN",
+  "failure": "TimeoutError: ",
+  "failure_location": "Before listener start and before redirect/check. Individual authentication/host-read operation was not journaled; exact RPC unknown.",
+  "complete_current_image_checks_before_failure": 2,
+  "blocks_per_check": 128,
+  "post_failure_complete_image_check": false,
+  "redirect_claimed": false,
+  "check_claimed": false,
+  "endpoint_write_sent": false,
+  "endpoint_restoration_required": false,
+  "fresh_vendor_endpoint_read_verified": false,
+  "public_logout_verified": true,
+  "cleanup_errors": [],
+  "firmware_actions": 0,
+  "motion_requests": 0,
+  "operator_pin_requests_sent": 0,
+  "firewall_policy_changed": false,
+  "temporary_firewall_rule_created": false,
+  "wifi_identity_verified": false,
+  "authenticated_saved_log_upload_verified": false,
+  "native_preflight": {
+    "battery_first_percent": 41,
+    "battery_last_percent": 39,
+    "mower_state": 2,
+    "driver_owner": 0,
+    "active_error": 0,
+    "power_mode": 1
+  },
+  "read_only_followup": {
+    "wake_provider": {
+      "node_id": 40,
+      "module_id": 0,
+      "reason_specific_data": 0,
+      "raw_milliseconds": 5044,
+      "flags_cleared": false,
+      "actual_reset_cause": "unknown"
+    },
+    "original_five_log_files_unchanged_on_later_read": true,
+    "later_log_files": 16,
+    "later_standby_wakes_do_not_explain_original_extra_start": true,
+    "advanced_authentication_attempted": false,
+    "reset_history_logger_called": false
+  },
+  "recovery_preparation": {
+    "offline_checks": 16,
+    "hardware_contacted": false,
+    "executed": false,
+    "phases": [
+      "Fresh C1/signature/source checks; one owned invalidation recorded as recovery; public logout; complete unchanged C1 check.",
+      "Only after acknowledged invalidation: one exact baseline restore, original startup/image checks and owned-stage retirement."
+    ],
+    "minimum_battery_percent": 25,
+    "signed_source_read_chunk_bytes": 512,
+    "fresh_owner_screen_report_pending": true,
+    "authentication_progress": "Durable operation/byte-count/timing/exception metadata and remaining Service attempts only; no challenge, signature, PIN, private key or error text.",
+    "original_diagnostic_accepted": false
+  },
+  "source_sha256": {
+    "firmware-research/native_autofota_connection.py": "bb89fe7e52ff0bbee70876446fa2d897d4555d5703e259f81a06db26e54e9653",
+    "firmware-research/paused_wifi_service_connection.py": "bf4cc19c70acf8793394fd6ab1a1139674cbdcd6dc327ec3313411d72a4e6e1f",
+    "firmware-research/stock_wifi_service_connection.py": "dc4bac02040af6c6091f1fad49bcd4377e0c893a5b83d65580c702a325c3a7d4",
+    "firmware-research/service_auth_progress.py": "58e556c3d13b69bb0d9380d6c5383c282f9cd0986ffdfa454c1c6b0c5df18c21",
+    "firmware-research/native_autofota_recovery.py": "79185ca2605f306bdacb017e1f15400df857dc71862383b51656cbceaacc6814",
+    "firmware-research/test_native_autofota_recovery.py": "8ea02e2adf03e1f2be7811b5fed4dc5f1699d8ee6c687b729ce5b8098d7742f3",
+    "firmware-research/test_service_auth_progress.py": "a90a07f1eb22f79ab3b8cab480aa6c92cb78f9ddfa73754ee2d21d8a00bfb243"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/native-autofota-connection-20261114/service-version-20261115T054828353374Z/result.json": "84a24025e2badccaf68891513d05d7b83f9873ce1cdcf903da181ae65637543a",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/plan.json": "d252beaff751787c19f84c990aff51fb2817f683ab07fb33b1fd6a801a13a85f",
+    "firmware-research/private/native-autofota-service-20261114/explicit-baseline-recovery/checks.txt": "b35b8d685a5abb672f39d38285f6ea7765ace08674b2f782dfdc72283eb5d438",
+    "firmware-research/private/native-autofota-service-20261114/public-wakeup-20261115T051814408793Z.json": "d98852ca8b23ddccbee5136a8bdce1546cea43babc2b0b2584bdabacbafd100b",
+    "firmware-research/private/native-autofota-service-20261114/late-logs-20261115T052318796675Z/result.json": "b206b8c10ee24f5c6916cfe7e04bab89f01c94ef8882639ff7a34c108e555413"
+  },
+  "limits": "No Wi-Fi callback was requested or verified. Cleanup success is public logout/no endpoint mutation, not a full post-failure image proof. C1 startup and its owned stage remain unaccepted/pending. Recovery is offline-prepared and has not run. No continuous or mowing-time Wi-Fi upload is qualified."
+}

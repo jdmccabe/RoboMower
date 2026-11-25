@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-14T20:27:50.494536+00:00",
+  "status": "TRANSFER_FAILURE_HISTORY_SOFTWARE_AND_LOOPBACK_VERIFIED_OWNER_UNRUN",
+  "mower_contacted": false,
+  "windows_firewall_changed": false,
+  "verification": {
+    "transport_and_worker_tests": 18,
+    "journal_privacy_executor_and_api_tests": 25,
+    "focused_red_errors": 3,
+    "focused_green_tests": 3,
+    "frontend_build_passed": true,
+    "lint_passed": true,
+    "feature_catalogue": {
+      "screens": 12,
+      "features": 109
+    },
+    "browser": {
+      "scope": "Static app and simulated API only; no mower",
+      "explicitReview": true,
+      "privateLanScope": true,
+      "maskedPin": true,
+      "partialPinBlocked": true,
+      "threeConfirmations": true,
+      "duplicateStartBlocked": true,
+      "requestNotInstallation": true,
+      "cachedVsUploaded": true,
+      "phoneCachedOnly": true,
+      "failedWriteDetails": true,
+      "lostReplyUnknown": true,
+      "failedJobStillUnresolved": true,
+      "mobileOverflow": false
+    },
+    "nonlocal_preview_rejected_before_browser": true
+  },
+  "behavior": {
+    "native_storage_and_write_limits_retained": true,
+    "last_write_result_and_length_retained": true,
+    "lost_reply_remains_unknown": true,
+    "terminal_owned_listener_receipts_only": true,
+    "failed_receipt_survives_logout_and_cleanup": true,
+    "public_numeric_allowlist_no_paths_packets_pin_or_auth_material": true,
+    "failure_details_survive_journal_restart": true,
+    "saved_get_api_includes_filtered_details": true,
+    "unresolved_job_ownership_unchanged": true,
+    "no_automatic_retry_or_recovery_added": true,
+    "file_delivery_not_titled_as_installation": true
+  },
+  "source_sha256": {
+    "firmware-research/app_wifi_packages.py": "64ee1441284169c5395e7c73d64ab6e26bfea346bc41367e7c81511eed44be16",
+    "firmware-research/app_wifi_delivery_worker.py": "f16597631af27e8e51f9f4d4d758803a5800a030a5f4f5787d92ae20e730e420",
+    "firmware-research/test_app_wifi_packages.py": "d84977141df74faffb234ec048046c601beb402618cd350a1b284a16d223116d",
+    "firmware-research/test_app_wifi_delivery_worker.py": "a6f42175f533e858b19795b19c6055cb6dbf87073bf46367bd43091e183211d9",
+    "app/server/firmware_jobs.py": "f6ea001d16f66063ead8e6741694f6d17f14bc72d1f94da3871a749b19a71102",
+    "app/server/firmware_executor.py": "6ed09a39d8100803b04e86d463c9b5d0be9396ee2dfa68be2ff4fbb44262a1a3",
+    "app/server/transfer_diagnostics.py": "454ae0b86f8a8128d36111687873f9a334cbf2acddc063e5d433026b83931535",
+    "app/server/test_transfer_diagnostics.py": "9b7a5c5441995bca1f70dc069dfe75fff6dccfd72d00ed936a3838c237514505",
+    "app/server/test_firmware_delivery.py": "22754fc72172d4b4833445b3109227a716aede18334377f3efd170552aecd6f9",
+    "app/server/test_firmware_wifi_handoff.py": "8da5b6fde0d7c1803bf0d04b03107e2ffd0c4f54bf5dd38d363cd5407d290f23",
+    "app/src/FirmwareJobsPanel.tsx": "23f4a5c439e7be99f38b80fbbb9a9aa7c3b406b7a40c4826462a6aa94abbdf9c",
+    "app/src/FirmwareTransferDetails.tsx": "3b14c028c8c3d37a692c51e04e3dbf00abfb3494d694709cf84b8e4de376b32b",
+    "app/feature-catalogue.json": "f08a203f63fc42e4c6b065a8d3a2a85c7466bdb562c949ec632274fbf3eb8289",
+    "app/scripts/firmware-delivery-browser-smoke.js": "ac4e07cca025eb8cae7f15923c7c05bfe5ce5e319b51d6f0d09d5bc497a333cc",
+    "app/scripts/run-browser-check.mjs": "a84777d4ccf67c6428a998cf05fd4d265848fb6bbf86cdcf24bc2ff017539216"
+  },
+  "private_proof_sha256": {
+    "firmware-research/private/app-transfer-diagnostics-20261114/focused-red.txt": "b8c77eab460b0cfc4ae59172a319d7e0747276e84dbad741b7b4ea0825e58342",
+    "firmware-research/private/app-transfer-diagnostics-20261114/focused-green.txt": "49a58c14f1e0b305a1b07cf59ef7402c46916336755d748357105c44fcab3218",
+    "firmware-research/private/app-transfer-diagnostics-20261114/transport-worker-checks.txt": "2f1db2a77f6e4a1e30ca65a7f521beb7f44d794a4aea864fad85aba731aff8a2",
+    "firmware-research/private/app-transfer-diagnostics-20261114/app-journal-checks.txt": "97a009c83c98ba000e034433f0702340b7798800bf9788e70a0b861a61392e03",
+    "firmware-research/private/app-transfer-diagnostics-20261114/browser-check.txt": "568e2b44a1e0a7870e2028dca7a3504f5aabcb7eb7fea5875672dfa3b1e312e8",
+    "firmware-research/private/app-transfer-diagnostics-20261114/build.txt": "76cc935cf3359751e3a88f76a1037b97976d9c344cd0940d0cdc50f0e67683b0",
+    "firmware-research/private/app-transfer-diagnostics-20261114/lint.txt": "7bc45c0137d6a9df0c2ec972a2c8cd2527556fa077da0813219d8b34d13e7bb1",
+    "firmware-research/private/app-transfer-diagnostics-20261114/external-preview-rejected.txt": "a96e9b8743baa12444a6ae3d56fe4864c8777cca06af0e3d512d426a1dc0dc81",
+    "app/private/test-workspaces/firmware-transfer-failure-20261114.png": "0783f2c5374bc19d3127f9fba88c5e9543661eb26d50cc4beecca64f4eec06e6"
+  },
+  "limits": "No owner delivery test or real backend restart. Existing admission thresholds, firmware profiles and single-attempt gates are unchanged. This does not fix filesystem pressure or qualify pending post-stage recovery.",
+  "real_companion_backend_started": false
+}

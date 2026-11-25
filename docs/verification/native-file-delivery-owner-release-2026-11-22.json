@@ -1,0 +1,312 @@
+{
+  "status": "RELEASE_AND_PROVISIONING_RECORD_LIVE_STATUS_SUPERSEDED",
+  "date": "2026-11-22",
+  "hardware_contacted": true,
+  "hardware_scope": "Public BLE identity/state/image and four fixed signed package files; native Wi-Fi endpoint/header probes. No new firmware, settings or motion.",
+  "encryption_added": false,
+  "new_firmware_installed": false,
+  "receiver_plan_commissioned": true,
+  "receiver_started": false,
+  "firewall_created": true,
+  "baseline_sha256": "96456a9008ca0c3cd5671cec80e01f01df8e160c3ea88eb766f1e391f0b52a0c",
+  "target_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "sectors": [
+    5,
+    23
+  ],
+  "protocol": "Reserved virtual handle on public FileSystem.Read/Write; no real Settings permission change.",
+  "bridge": {
+    "bytes": 4302,
+    "sha256": "2e075c48d56fec37f397aa408550dae225f2f26e8137b1e5547b3ca64b0f7a23"
+  },
+  "offline_checks": {
+    "transfer": 8,
+    "installer": 8,
+    "form": 2,
+    "bundle": 2,
+    "native_sdk": 3,
+    "native_sdk_postsign_unrun": false,
+    "pc": 42,
+    "compiled_core_bridge_contract_and_link": 15,
+    "workers_and_loader": 15,
+    "recovery": 15,
+    "current_coherent_pc_flow_and_retained": 30,
+    "current_retained_form": 3
+  },
+  "signed_packages_native_sdk": {
+    "status": "PASS",
+    "tests": 1,
+    "actual_signed_packages": 2,
+    "scope": "Real SDK ASCII196 wrapper, native hashing/RSA, complete payload and header-last staging; storage/settings modeled."
+  },
+  "windows_receiver": {
+    "plan_saved": true,
+    "started": false,
+    "rule_created": true,
+    "preview": "PASS",
+    "socket_owner_executable": "C:/Python314/python.exe",
+    "launcher_is_not_socket_owner": true,
+    "temporary_rule_minutes": 120,
+    "scope": "Fixed mower IP, receiver IP/port and executable only.",
+    "rule_ready_at": "2026-11-22T15:20:19.8919082Z"
+  },
+  "pending": [
+    "Owner PIN submission in the local retained-installation form; no mower button/Pico required.",
+    "Install/read back and observe the target startup; verify native saved-file delivery on actual Wi-Fi.",
+    "Pass all five mowing/outage/persistence/app/normal-operation field criteria."
+  ],
+  "superseded_candidates": [
+    {
+      "pair": "pair-01",
+      "target": "ab12f10997064d58f98ab0b8a9621d5d49d1851907e40065fa509a98684b7faa",
+      "reason": "Settings.Get input-size and Advanced-only API mismatch."
+    },
+    {
+      "pair": "pair-02",
+      "target": "693332765426069d3980562a346d135e9c2e28bd8fbd4f9bf04e190ee15e9f9e",
+      "reason": "Advanced-only API incompatible with public data route."
+    }
+  ],
+  "limitations": [
+    "All five full acceptance criteria remain UNPASSED.",
+    "No physical native storage/radio, mowing, charging, outage or power-loss qualification.",
+    "Public image/stability and retirement ACK cannot independently prove SPI erase or absence of a brief extra reboot.",
+    "The previous unchanged UI smoke proof is reused only for unchanged frontend bytes."
+  ],
+  "source_sha256": {
+    "firmware-research/native_delivery_bundle.py": "a13c5d021227b73bf3a7d869acc6e21533a392cea7ac42ed631cd5c983cc25d4",
+    "firmware-research/native_delivery_install.py": "5a0c6dbf58b4f497fc75f25ea9f0c37b43bebac6ad19d5b5a289d18ce02e2594",
+    "firmware-research/native_delivery_form.py": "942d813dd478d082ae00d35e3bab6cca7fb64b93f98d8672a4c594c7fff18074",
+    "firmware-research/owner_package_transfer.py": "71161d4435f11bddbfc6ba6681e5cb4a7e5173a3365a9a67a70f4d59ea71cbf9",
+    "firmware-research/owner_operator_session.py": "ba64c9897c0d01889f54ec59f20306467f3ffa7bd9a955bd4bf10606e723f84e",
+    "firmware-research/owner_power_cycle.py": "a3bd1b0793b335102dc59b1c5ccd834a21c1e9ffc6a753b2c6ec5b61a650708d",
+    "firmware-research/ble_status.py": "2a9574d3a9f8cdff0418c2eef9291deceab439c5a4fef3fbb1a1443399c80dcf",
+    "firmware-research/capture_native_telemetry.py": "fb31b672bd3de12c0cdbb787eb30b32e9d2e5a95c2e90bf6937b817f41cf7cf0",
+    "firmware-research/capture_map_locations.py": "f787a50134d8bd49a1c011ffe27d0394d90918b997e58126e266dfcc65af1dff",
+    "firmware-research/owner_update_key.py": "1618fadfa409a9dde2c28aeb1c8d40634263321eceed6d942bc18d5bca32226b",
+    "firmware-research/local_pin_form.py": "d8b4b62d7fd7fc53dd16ed0a163e708de363b12e69f1a7701513e6e3336e868c",
+    "firmware-research/record_json.py": "36f9985661060a9ec2a08878ed78186f2378314c15d7b4fd1123ae5be610536e",
+    "firmware-research/decode_collector_capture.py": "4c055d7335b9f3ece3466aa81d65b6593281248670721f50625dcca2d60f4dc3",
+    "firmware-research/test_native_delivery_bundle.py": "b34f7bf635d265d082ffeee9c49629715d8c11b9501837ebdea36877b6a40372",
+    "firmware-research/test_native_delivery_install.py": "4bec1c6129591c4a5b4c7f9c834311f74366d7b139c4b81169263e8412a4a569",
+    "firmware-research/test_native_delivery_form.py": "4bcddc69e6d514d43173bbce04973dd987011b9d7d33976caef422925a60a6f4",
+    "firmware-research/test_native_delivery_staging.py": "b5c8a4003eb6cfcfe88aa072516cd3a28bdb99a71f91aa78314f8d2ed4910ec8",
+    "firmware-research/test_native_owner_staging.py": "8a68d1007d313d31f21f5c831818adfca98635a71a6c870e549c997b96573570",
+    "firmware-research/test_owner_file_verifier.py": "0a17587fbb26c4e3c07478aa09b284e9093fe1a2d0ceee05bdef474bde018c94",
+    "firmware-research/test_owner_installer_policy.py": "c15011288a004c8da5fbea7ee0c662bac93876d8f11fe2beaa25ba6279716560",
+    "firmware-research/test_owner_package_transfer.py": "2580f257ae9c3a1c32fc34138e483b27e5e22c0b97cf638beee1f7a371f82db7",
+    "firmware-research/onboard_logger/native_delivery_bridge.c": "b72d61245c563197d9983f118c8887463c175ee7206dac3dbd4824e16d9c8507",
+    "firmware-research/onboard_logger/native_delivery_bridge_vm.py": "82799af4c8dbac165450735ca35724414a16af35b779abce7327af26c0e9ca5c",
+    "firmware-research/prepare_native_delivery.py": "bac62d2f1a1fea48a9c460e9f88b30d039cfcdade45eaf79d7cbd22df249bd31",
+    "firmware-research/test_native_delivery_contract.py": "3bf6cf08d44ddd91fe67c73f7ec6709e4ffed301c87b9fb736522105f28f1460",
+    "firmware-research/test_native_delivery_workers.py": "9b1bc40c947ed80664a76f7726dc34a3e7c7f898e315aa0b14a4bf05ce21482c",
+    "app/server/collector_link.py": "1789d1c9a046feaa29856364a353911977494ff85f6b8b4bf7becd328c795309",
+    "app/server/collector_listener.py": "88fc9d1d949cddd4e4de36582d254ad05abb1e135995c546bfb1684376f46fc2",
+    "app/server/test_collector_link.py": "386609a35b80dc23131e5f9788dbaff1c8393e0b1b1ce4e76d822c02ddb740f1",
+    "app/server/test_collector_listener.py": "964290092d4d689a6437aed5ba481549d67a795a09d9653ecd3100d1d6b0d6e0",
+    "app/scripts/collector-firewall.ps1": "ecca530eb97eb83b618e2af07996d2c64b6662367db00caf34f7716ec8b495f8",
+    "firmware-research/native_delivery_inspect.py": "376de7674e492a0d3f39e67b8f5b0453a3b8130650e6156951c67567f7edaf61",
+    "firmware-research/test_native_delivery_inspect.py": "7b16c3f8cf65d7abf4e0f4338b1529e4bab45350caf4afb3463d6f2d9e393710",
+    "firmware-research/native_delivery_wifi_upload.py": "600130ecd79816ac398b1a769bce4525311ce8bfb83edd695f57d9ac696f3eea",
+    "firmware-research/test_native_delivery_wifi_upload.py": "cf8c43e0e846841c95a83c4c5e5d36017901ea82cba834882babd36d0181ce84",
+    "firmware-research/native_delivery_ble_complete.py": "4702963eb984d4491112e172d5f55b67d7c28039840c2a3ddcc640e90c804325",
+    "firmware-research/test_native_delivery_ble_complete.py": "8fb8d65d495a0455f13883ef025ba3f200ee0fd035097ebb5797cc56a95e8ac2",
+    "firmware-research/native_delivery_retained_install.py": "f1c6549bdea4c6214048256c87301e5e645362ed67eaa93495a2918d8fc0543b",
+    "firmware-research/test_native_delivery_retained_install.py": "c83c2fc4f4319cd392bebe26b953ad239ae33fc8c2d503eadfbddf167b583a76",
+    "firmware-research/native_delivery_retained_form.py": "07c3211adf69a171ff7d5020e7925dbc7177b82b063b9686ac88e6f179475511",
+    "firmware-research/test_native_delivery_retained_form.py": "f48da5daf45e4bd7651a29ce1fdc28d9422614833a5db7fdc48d1543e5a0b69e"
+  },
+  "proof_sha256": {
+    "bridge-build-06/compiled-tests-first.txt": "05065f4d15d75bebea9ad117f8f3f53bc0cd72f05a2ec40f42bd445f95ecbc9b",
+    "pair-03/worker-tests-01.txt": "838536acd65dc79e3c238668eb643a6b395a04d81fc1de10a7d6f7848587cd58",
+    "installer-tests-02.txt": "42fbd594c78df457ee0c492fbecfa8481ae28903a79d292ea970cdff7f881636",
+    "transfer-final-08-elevated-tests.txt": "0a1bb9285ff19c41fcad2dffc291576d34ea1b8bbabbce589e5938187b5c4d38",
+    "form-tests-01.txt": "258b3ef1155e0a834cea4aa59dc52dc25f81f61658adbfa2c0055eabd578eaea",
+    "bundle-release-tests.txt": "1416908c38b8d7412ddf9003983fd47313a92268f4c82a4e1677b44feb7cb75a",
+    "sdk-tests-01.txt": "5e3654cfb29de49453c36e32be2ec25ce1635e6cf81f262ad076bd747870085c",
+    "pc-release-42-tests.txt": "249184afa7b23fd26aa061cf6cd13661944c489e1c1d1c3974cef97e24cfe066",
+    "signed-sdk-tests-01.txt": "ae527f86c757d98813829ed4c9997f13c7611a6c3354e83bd384434d6fc04b85",
+    "signed-native-proof.json": "a485aef9932ac571d7fe33c4cd00b4ab8c09f9bfc02452fea17ca1b0b0f217c9",
+    "release.json": "e95fe9d9f490cd0c1affc7024dcc986c76919ac81a7ee6ddd4d624c3a8b25f38",
+    "release-signatures.json": "d6ac81c94f7e77312cddb7500ab28321e0eeeb97a14d403a768e9c93e5ca1e03"
+  },
+  "handoff": {
+    "source_commit": "e3bce36",
+    "pin_submitted_in_one_use_form": false,
+    "receiver_started": false,
+    "rule_automatically_expires_after_minutes": 120,
+    "outcome": "Signed files complete; retained-installation form waiting. No new activation/login helper running.",
+    "pin_form_result": "New source-bound form is awaiting owner input; previous forms remain retired."
+  },
+  "live_upload": {
+    "owner_login": "Normal Operator PIN accepted once",
+    "ble_result": "Timed out after136000 acknowledged bytes; file close/logout/link close confirmed; no stage or cycle.",
+    "retained_prefix_inspection": "136000-byte size and whole-file SHA matched; final readiness was Connecting, so original result remains stopped.",
+    "wifi_progress": "Explicit Main link verified all128 current-image blocks and appended52000 further acknowledged bytes. Last append and close remain uncertain.",
+    "wifi_latest": "Header-only live capture found an interleaved server-side BackendRegistration4098/0 request on the PC endpoint. PC returns unsupported failure, never vendor auth success/challenge. Refusal passed offline; next live callback timed out, so it remains unexercised.",
+    "original_close_uncertainty": "Do not guess/reuse the old handle. Re-stat/hash current bytes before further completion.",
+    "firmware_staged": false,
+    "restart_sent": false,
+    "settings_or_motion_sent": false,
+    "current_partial_uncertainty": "Resolved by fresh189000-byte Stat/SHA/Stat match before paced append. All4 complete files now read back through EOF; known handles closed."
+  },
+  "pc_protocol_correction": {
+    "result": "OFFLINE_PC_FLOW_AND_RETAINED30_PASSED_LIVE_WIFI_DELIVERY_UNQUALIFIED",
+    "pc_tests": 12,
+    "completion_tests": 5,
+    "main_link": "Explicit Main/type40 connection independent from accepted mower PC endpoint",
+    "interleaved_controls": "Per-endpoint protocol and packet-limit requests serviced during RPCs",
+    "close_success_value": 1,
+    "current_coherent_tests": 30,
+    "current_form_tests": 3,
+    "registration": "Honest result1/no-output refusal on separate PC endpoint; no added crypto, credential or fabricated authentication success."
+  },
+  "additional_proof_sha256": {
+    "inspection-tests-01.txt": "d6602c387c88d90beca549f0deee9e74eaa6ea611b86651bde1d6f38acb44eab",
+    "bidirectional-endpoint-pc-tests.txt": "0ae5e4a3be5602feb0851b42bb37f5fdb97787b5e4096f01b3562eb268d31626",
+    "wifi-bidirectional-tests.txt": "a5de6d949bd6095937b4853e82635bb365d9b47343fe838a0471071e8be97009",
+    "execution/session-01/result.json": "922e640bd62d11432b000076cdc7a63b9ce688d3e9db947461b3a6f988fe0226",
+    "inspection/prefix-01/result.json": "6fd8bd5db04554da7559b1a2d8b56eb39e957255b413a6d15d2f1c9618aa7e20",
+    "wifi-completion/session-01/result.json": "f91e075bd47870e9a650341df450b564cb0ca81f9d38f4ab5f9a7641ff54fa42",
+    "wifi-completion/session-02-after-ble-wake/result.json": "2215d6d3d29ed575d3ffd2d8ce9e301c2e7f091b00775e2f64952b51a65f9ec6",
+    "wifi-completion/session-03-active-main/result.json": "3981d56378710ec92dded6c19005b28291ea98ff6141fd21790c716a15ef5b74",
+    "wifi-completion/session-04-interleaved-main/result.json": "551940d6219b225ef4c229224641ced4079559a521e38365ef0f8953aa15150d",
+    "wifi-completion/session-05-endpoint-ack/result.json": "d840d7b52382479448a36e0aa09b5b4d4f29e39db7172023ffcd7a1db87daa75",
+    "bidirectional-arm-link-tests.txt": "d7b9f9a9eee343c87512971a53a52e4d25fe28525621552a145f520764fe068b",
+    "ble-completion/preflight-01/result.json": "6052e984c2ede37c64862425e43070d75e4e96ac8b64169bbb123bbf419813f8",
+    "ble-completion/session-01/result.json": "76195154d4e9b94653174ed40ed940f971aa7cd517133c40e728f11855d710cc",
+    "retained-execution/preflight-01/result.json": "743eda1f1613956d34c9ac5b5c3975bdd63ac0ba84f6b02f9a42754e528d9cca",
+    "pc-flow-qualification-01/result.json": "96cb2823304f5a1e6068234b8c866d866bae31783620096d6f989f145224acce",
+    "pc-flow-qualification-01/checks.txt": "21152ddead4cb82b6bc4f708245ec0b23e9c5039645bccd4f649dfe49ca7d007",
+    "wifi-completion/session-07-owner-awake/result.json": "07f4dfc18252f79086058383f1e580d5a85367124f426a31c38ed63954ca47fe",
+    "wifi-completion/session-08-header-probe/result.json": "2fe1345f26dcd97bb4f08e175a63f113afaf73b08e48c2d29bf13558900a938c",
+    "wifi-completion/session-09-registration-refusal-probe/result.json": "ba04133e8705b8b54559474ac8bf53c4d79be5bc7def07e9883a1e5e088e33d7"
+  },
+  "evidence_reuse": "Image/worker/signature/native SDK/RSA/recovery bytes and their sealed proofs are unchanged. Fresh30-check PC flow/retained run includes compiled ARM adapter interoperability. Final3 form checks cover actual Windows source/receipt binding. Live file completion and preflight establish provisioning only; all five field criteria remain UNPASSED.",
+  "live_readiness_previous": {
+    "status": "PUBLIC_OWNER_CYCLE_PREFLIGHT_VERIFIED_NOT_SENT",
+    "at": "2026-11-22T06:13:58.159938+00:00",
+    "state": {
+      "battery": 54,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "firmware_blocks": 128,
+    "pin_sent": false,
+    "firmware_or_settings_or_motion_sent": false,
+    "link_close_verified": true,
+    "manual_wake_or_stop_needed": false
+  },
+  "live_readiness": {
+    "status": "OWNER_LOGGING_PUBLIC_PREFLIGHT_VERIFIED_NOT_SENT",
+    "at": "2026-11-22T16:06:51.695103+00:00",
+    "state": {
+      "battery": 29,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "firmware_blocks": 128,
+    "pin_sent": false,
+    "firmware_or_settings_or_motion_sent": false,
+    "link_close_verified": true,
+    "manual_wake_or_stop_needed": false
+  },
+  "live_file_completion": {
+    "status": "SIGNED_LOGGING_AND_RESTORE_FILES_BLE_BYTE_VERIFIED_NOT_STAGED",
+    "at": "2026-11-22T16:06:13.202889+00:00",
+    "fresh_prefix": {
+      "bytes": 189000,
+      "created_raw": 0,
+      "modified_raw": 0,
+      "sha256": "3e3fe57ed9584169a838b5dddff41d3a8e74f977ceeac7101450c23220d52bfe"
+    },
+    "flow_control": {
+      "properties": [
+        "write-without-response"
+      ],
+      "response": false,
+      "fragment_bytes": 17,
+      "fragment_delay_seconds": 0.005
+    },
+    "files": [
+      {
+        "name": "cxu-6cf3ac34903ce58c.bin",
+        "bytes": 266240,
+        "sha256": "65cac17b4fe85bb4f8ee1b385a214b72c1287e687c34c1dddcd09348f5dd9516",
+        "written_bytes": 266240,
+        "readback_bytes": 266240,
+        "closed": true,
+        "verified": true
+      },
+      {
+        "name": "cxu-6cf3ac34903ce58c.sig",
+        "bytes": 256,
+        "sha256": "5dd19c49a1ce0554a8fc03f90e777b79d20928a68f80e8c478577ecd6447f569",
+        "written_bytes": 256,
+        "readback_bytes": 256,
+        "closed": true,
+        "verified": true
+      },
+      {
+        "name": "cxu-b1a42aeca3a74e3b.bin",
+        "bytes": 266240,
+        "sha256": "59534c212bd872703b8aaf277bb5f4eb0cd8c9480bb89a920643930466fafacc",
+        "written_bytes": 266240,
+        "readback_bytes": 266240,
+        "closed": true,
+        "verified": true
+      },
+      {
+        "name": "cxu-b1a42aeca3a74e3b.sig",
+        "bytes": 256,
+        "sha256": "afc96c0841625dd1d4db41d4e11228a2999b32d5cdf87df75b18406205463b5d",
+        "written_bytes": 256,
+        "readback_bytes": 256,
+        "closed": true,
+        "verified": true
+      }
+    ],
+    "known_open_files": 0,
+    "known_open_listings": 0,
+    "failed": false,
+    "uncertain_opens": [],
+    "uncertain_closes": [],
+    "after": {
+      "battery": 29,
+      "state": 2,
+      "error": 0,
+      "driver": 0,
+      "power": 1,
+      "fota": 1,
+      "connection": 0,
+      "auto_fota": 0,
+      "apply": 0,
+      "pin_required": 0,
+      "ready": 1,
+      "level": 0
+    },
+    "link_close_verified": true,
+    "pin_requests": 0,
+    "stage_requests": 0,
+    "cycle_requests": 0
+  },
+  "superseded_live_status": "native-file-delivery-live-2026-11-22.json"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "FIXED_NATIVE_LOG_DIAGNOSTICS_READ_NO_COUNTER_CLEAR_OR_LEVEL_CHANGE",
+  "date": "2026-11-15",
+  "mower_contacted": true,
+  "baseline_blocks": 128,
+  "image_sha256": "0ec500488b7d636d635343cae0c2ccfb9d771582010e3ca7a86fb71c8a28ba45",
+  "logging_level": 0,
+  "counters": {
+    "nIgnoredModuleNotEnabled": 723,
+    "nIgnoredTooLowLevel": 0,
+    "nIgnoredFormatFailed": 0,
+    "nIgnoredIncorrectSize": 0,
+    "nIgnoredBufferFull": 0,
+    "nOverwritten": 0,
+    "nSuccessful": 0,
+    "nSent": 0,
+    "logBufferUsed": 0,
+    "logBufferMaxUsed": 0
+  },
+  "rpc_count": 170,
+  "counter_clear_sent": false,
+  "logging_enable_sent": false,
+  "logging_level_change_sent": false,
+  "authentication": false,
+  "firmware_actions": 0,
+  "motion_requests": 0,
+  "cleanup_verified": true,
+  "offline_native_and_scope_checks": 5,
+  "native_evidence": "Archived getter, real native memcpy and level getter executed with synthetic external-RAM counters. No RTOS or physical device emulation. Counter bytes/canaries remained unchanged.",
+  "source_sha256": {
+    "read_native_logging.py": "974aac8b911e7b39e48c9c3e70f5fbc6a2b05a2f0945ed5e3e1cff52ce52679f",
+    "test_read_native_logging.py": "30848b1c98b7f607dbf0e1ec29bcf7bb005e0591ace34e44a6a9f7b9f6e18f98"
+  },
+  "private_witness_sha256": {
+    "firmware-research/private/native-logging-diagnostics-20261115/read-20261115T102819704805Z.json": "15c8fdb7c24c8770b9e738e8770923b769222b6d8103d77c4a211ed85d5e32fb",
+    "firmware-research/private/native-logging-diagnostics-20261115/checks-v2.txt": "2e9186166919f41e950adeee3db5adb01d36c7e1a8df1d2be7e0cbd9d749fe23"
+  },
+  "limits": "These are current protocol-logger counters. They neither identify a reset source nor establish completeness of past saved file logs. No firmware, restart, logging enable, counter clear or level change occurred. Continuous logging and Wi-Fi upload remain unqualified."
+}

@@ -1,0 +1,61 @@
+{
+  "status": "DIAGNOSTIC_CAPTURED_EXACT_TARGET_VERIFIED_AWAITING_BASELINE_RESTORE",
+  "hardware_contacted": true,
+  "diagnostic_image_sha256": "1b130be7feb9e3dab13b30ea179c58c604810400ababbf67c947477317daeea2",
+  "baseline_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "installation": {
+    "all_signed_files_verified": true,
+    "stage_acknowledged": true,
+    "restart_acknowledged": true,
+    "initial_observer": "link-open timed out before identity; no installation or restart replay"
+  },
+  "native_status": {
+    "magic": 827215186,
+    "version": 1,
+    "backend_state": 1,
+    "wifi_socket_state": 0,
+    "cellular_socket_state": 0,
+    "power_mode": 1,
+    "network_ready": 1,
+    "auto_fota": 0,
+    "wifi_socket_available": 1,
+    "tls_enabled": 0,
+    "logger_leases": 0,
+    "foreign_leases": 0,
+    "pc_target_matches": 0,
+    "callback_kind": 0,
+    "blockers": 0,
+    "external_available": 1,
+    "blocked_by": [],
+    "atomic_snapshot": false
+  },
+  "target_blocks_verified": 128,
+  "stable_minute_verified": true,
+  "installer_retired": true,
+  "after": {
+    "battery": 85,
+    "state": 2,
+    "error": 0,
+    "driver": 0,
+    "power": 1,
+    "fota": 1,
+    "connection": 0,
+    "auto_fota": 0,
+    "apply": 0,
+    "pin_required": 0,
+    "ready": 1,
+    "level": 0
+  },
+  "interpretation": "No reported prerequisite blocker at one instant; idle sockets, no leases, normal callback and PC target absent. Does not prove collector/tick execution or persistent network health. Trace maintenance scheduling and current collector profile/state next.",
+  "pin_requests": 1,
+  "settings_requests": 0,
+  "motion_requests": 0,
+  "encryption_added": false,
+  "field_criteria": "All five remain unpassed",
+  "restore": "One-use ordinary owner form open; not submitted at documentation time",
+  "proof_sha256": {
+    "execution/owner-off-install-20261123-01/result.json": "3e58551250ae080e1f1c8a25bc69b59f17002d8f3b75f4096a34aacc8952ec80",
+    "reads/owner-off-postinstall-20261123-01/result.json": "360fb6d7551bfe151cd48ecd3c4f0e53fe4ebf55c566545ca72b59962e1dc7ce",
+    "execution/owner-off-finalization-20261123-01/result.json": "1d5a86c1a582c65558795b08005b6efc2d1406214f8cb62aeeb13814f1c3d118"
+  }
+}

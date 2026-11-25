@@ -1,0 +1,59 @@
+{
+  "status": "SAMPLED_TRAVEL_COMPARISON_SOFTWARE_VERIFIED",
+  "recorded_utc": "2026-11-10T14:19:49.789136+00:00",
+  "source_sha256": {
+    "app/server/main.py": "916baa370130188af36095a8de02c190c7dde3e9c063e9749e8686ac35a0e417",
+    "app/server/satellite_search_map.py": "63efa896137a2d0dcf210ca516bf4527657442507038e1fd2cf68fe902a2ab6c",
+    "app/server/service.py": "3487a7506bf3fa4bc44ff044554da6096338fd97a0cc726a847708f48f910545",
+    "app/server/test_native_telemetry_service.py": "1b10096bc43709a00ff77b8204671a2cf46e0f24e52a54a4d439fe004def47dc",
+    "app/server/test_satellite_search_map.py": "a60fdf7c51295db83c5a531add78ebb7a584a0744ec91ed08ad5a081a8bdb345",
+    "app/src/SatelliteSearchMap.tsx": "4d3a4baa3feb9696ecb0765b8a4c3cdee1b79456bb7f0a0813481ccd00a88467",
+    "app/src/useNativeMapLayer.ts": "a232b58d32100bbe969ba39dfbe2306c43f7c357f8f0f3321943c641157e8e1c",
+    "app/src/useSatelliteSearchMap.ts": "4db4e1ff4f93f0d404acf09357d92a34c9e11de37f2b7a507ccec74f6aed4b96"
+  },
+  "cell_size_mm": 2000,
+  "maximum_read_pair_span_seconds": 2,
+  "speed_plausibility_limit_mm_s": 1500,
+  "checks": {
+    "initial_focused_tests_reproduced_missing_travel_metrics": true,
+    "estimated_minimum_distance_handles_uncertainty_and_possible_detours": true,
+    "cross_cell_movement_credited_only_in_endpoint_cells": true,
+    "duplicate_intervals_stopped_unreliable_ambiguous_and_implausible_pairs_excluded": true,
+    "no_travel_inferred_between_captures": true,
+    "only_episode_with_same_day_credited_prior_pair_supports_comparison": true,
+    "utc_range_validation_and_target_bound_local_api": true,
+    "backend_tests_passed": 169,
+    "frontend_tests_passed": 25,
+    "frontend_lint_passed": true,
+    "production_build_passed": true
+  },
+  "browser_loopback_fixture": {
+    "real_local_api": true,
+    "estimated_minimum_travel_mm_by_cell": [
+      276,
+      414
+    ],
+    "matched_searches_by_cell": [
+      1,
+      1
+    ],
+    "mapped_searches_by_cell": [
+      2,
+      1
+    ],
+    "comparison_normalized_by_correct_cell_distance": true,
+    "utc_filters_updated_both_counts_and_travel": true,
+    "same_origin_map_edit_preserved_eligible_travel_after_registration": true,
+    "simulated_truncated_episode_archive_withheld_rate": true,
+    "390_px_phone_layout_passed": true,
+    "satellite_search_and_coverage_preview_regressions_passed": true,
+    "mower_commands": 0
+  },
+  "limits": {
+    "hardware_contacted": false,
+    "owner_service_restarted": false,
+    "continuous_field_exposure_verified": false,
+    "physical_motion_or_position_error_calibrated": false,
+    "field_event_rates_or_routing_verified": false
+  }
+}

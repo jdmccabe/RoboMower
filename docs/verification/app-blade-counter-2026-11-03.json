@@ -1,0 +1,70 @@
+{
+  "local_date": "2026-11-03",
+  "status": "BLADE_COUNTER_CONTROL_IMPLEMENTED_OWNER_RESET_UNRUN",
+  "scope": "Fixed public-cloud reset through the existing guarded command ledger; no firmware/native motion change.",
+  "checks": {
+    "backend_suite": 106,
+    "frontend_contracts": 17,
+    "synthetic_browser_suites": 14,
+    "build": "passed",
+    "lint": "passed without warnings",
+    "feature_document": "catalogue matches 99 feature entries",
+    "synthetic_reset": {
+      "confirmation_required": true,
+      "cancel_sends_nothing": true,
+      "changed_counter_clears_confirmation": true,
+      "fresh_counter_check": true,
+      "exact_route_no_body": true,
+      "online_stopped_state_required": true,
+      "zero_and_unknown_disabled": true,
+      "newer_zero_report_required": true,
+      "read_only_verify": true,
+      "persistent_nonce": true,
+      "uncertain_not_retried": true,
+      "phone_overflow": false,
+      "page_errors": []
+    },
+    "owner_display": {
+      "scope": "actual cached owner display; all non-GET app requests blocked",
+      "counter_matches_source": true,
+      "reset_unrun": true,
+      "preview_opened": false,
+      "non_GET_requests": 0,
+      "counter_and_ledger_unchanged": true,
+      "recorder_off": true,
+      "phone_overflow": false,
+      "page_errors": []
+    }
+  },
+  "regressions": {
+    "initial_RED": "Existing implementation rejected ResetBladeCounter; three contract tests errored and newer-counter verification failed. Final six focused reset contracts passed.",
+    "fixture_correction": "The generic command fixture intentionally reports offline. The reset-specific fixture was changed to explicitly online; the production online-state guard was retained."
+  },
+  "limits": [
+    "Owner counter reset and actual mower support remain unqualified until a real blade-change reset is requested.",
+    "HTTP202 is acceptance; a newer cloud metadata timestamp and zero counter are required for readback verification.",
+    "Maintenance log is separate; no automatic service record or firmware update.",
+    "Continuous recording, Android installation, native sensors, route modification and physical execution of other new controls remain separately unqualified."
+  ],
+  "evidence": {
+    "RED_log": "app/private/feature-work-20261103/blade-counter-red.txt (ignored)",
+    "tests": [
+      "app/server/test_blade_counter.py",
+      "app/scripts/blade-counter-browser-smoke.js"
+    ],
+    "official_schema_url": "https://docs.developer.husqvarnagroup.cloud/automower-connect-api/swagger.yml",
+    "schema_sha256": "401ad1a3cefadadf934403d349388e3e0b5c7283e132eb5bbb9594ff0cf28043"
+  },
+  "source_sha256": {
+    "app/README.md": "640e2de35e7f71a2caa2587c4d6fbb6443a33bb670bb2b04d1ed5a03b6803d37",
+    "app/feature-catalogue.json": "a3ce955e53b7bcd370104388611827348695c7d026a33f7aa947f477d8fa5c4c",
+    "app/scripts/blade-counter-browser-smoke.js": "fd5cbdcf3f9fbe348cddd7e3e118a4315300dfb7427d55703552996e19dd8054",
+    "app/server/commands.py": "d8d78b5cd7462f3066c7049d0b18e78608af175692c0f2677fdefa4cb6608ed1",
+    "app/server/diagnostics.py": "25dac80e5aa069bd4feb0028943a74db95d30c7ce820146419986704cc8a8dd6",
+    "app/server/test_blade_counter.py": "c07644499873294641692b2853ff74e99e310688a7c8a237dcb5d1e43bd20c11",
+    "app/src/BladeCounter.tsx": "cac75ca2fbe57b334e13c88536b97fe9ed97e492d390db8190ba9027809293ae",
+    "app/src/CommandPanel.tsx": "8e069a5ddfe26f7852e07933d48b5cdcab4894226b726527b1a2a025c37b8008",
+    "app/src/RoboApp.tsx": "8cc277055eb243bf92f80c03278b16e00af8f4c56e9a06b717f508b4159d73b6",
+    "app/src/types.ts": "7295d5e1c48b4b6bc695004ce4c01b4ee39fec90950ca5b94f0212534f2a1e16"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "POST_CLEANUP_LOG_SAVE_UNRUN_NATIVE_STANDBY",
+  "date": "2026-11-18",
+  "mower_contacted": true,
+  "identity_verified": true,
+  "temporary_keepalive_acknowledged": true,
+  "native_state": {
+    "Battery.GetBatteryLevel": 79,
+    "MowerApp.GetState": 2,
+    "MowerApp.GetError": 0,
+    "Driver.GetDriverOwner": 0,
+    "SystemPower.GetPowerMode": 4,
+    "Fota.GetState": 1,
+    "Fota.GetConnectionStatus": 0,
+    "Fota.GetAutoFotaEnabled": false,
+    "Fota.GetApplyUpdateWhenSuitable": false,
+    "TheftProtection.GetStopProtectionEnabled": true,
+    "Authentication.IsLocalOperatorLoggedIn": false,
+    "Authentication.IsTrustedToEnterSafetyPin": false,
+    "Authentication.GetLoginLevel": 0
+  },
+  "new_save_claim_unused": true,
+  "post_cleanup_save_commands": 0,
+  "firmware_actions": 0,
+  "restart_commands": 0,
+  "pin_requests": 0,
+  "settings_writes": 0,
+  "remove_commands": 0,
+  "first_attachment": "Main link setup timed out with zero notifications before any SaveLog claim or command",
+  "readiness": "Fresh identity and keep-alive succeeded, but typed readiness rejected native Standby4. No state gate lowered.",
+  "owner_action": "Wake display with normal controls, leave mower stopped and any PIN prompt untouched. Do not restart or press Mow.",
+  "next": "Fresh Active1 check, then run still-unused post_cleanup_log_save.py. Old claims/results and startup classifications unchanged. No new firmware/radio install admitted.",
+  "private_witness_sha256": {
+    "firmware-research/private/native-log-save-after-cleanup-20261118/readiness-20261118T153042250306Z.json": "a793fb2a7b775f6b2ae5f284fbcd8a01f466dbbdfcd62f738a8e0f25d52ae381",
+    "firmware-research/private/native-log-save-after-cleanup-20261118/save-20261118T152736251220Z/result.json": "6e6d1adeaa11fffe08e2d4602059249c3c861f00195884b20310d69ac9a19ea0",
+    "firmware-research/private/native-log-save-after-cleanup-20261118/plan.json": "7ba3542996db4cebb509cf6568df3c8b48ee339eeea95d3624b5a2c20bce8788",
+    "firmware-research/private/native-log-save-after-cleanup-20261118/checks.txt": "6103c2d20e950df9f9fec4822cb52739c8168c43744b57c611607c7de7cb9d3b"
+  }
+}
