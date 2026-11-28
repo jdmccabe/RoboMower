@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-25",
+  "status": "CURRENT_SHARED_SOCKET_TLS_GUARD_OBSERVED_RESTORE_PENDING",
+  "public_capture": {
+    "physical_action_required": false,
+    "error": 0,
+    "driver": 0,
+    "state": 5,
+    "battery_percent": 78,
+    "power": 1
+  },
+  "markers": {
+    "tls_enabled": 1,
+    "count": 4,
+    "backend": 1,
+    "logger_leases": 0,
+    "blocker_mask": 512,
+    "atomic_snapshot": false,
+    "external_available": 1,
+    "cellular_socket": 0,
+    "foreign_leases": 0,
+    "phases": [
+      "before_retry",
+      "after_retry"
+    ],
+    "pc_target_matches": 0,
+    "network_ready": 1,
+    "cycles": [
+      12,
+      24
+    ],
+    "automatic_fota": 0,
+    "callback_kind": 0,
+    "wifi_socket": 0,
+    "wifi_available": 1
+  },
+  "offline": {
+    "limits": "Actual image helper/native lookup/lease/open staging with synthetic RAM and mocked I/O/timers/backend transition. TLS0 is a counterfactual fixture only, not a setting change or proposed security downgrade. Not a complete live root-cause or RTOS/transport qualification.",
+    "tls1_opened": false,
+    "actual_image_tls_operand": "D9",
+    "cases": 4,
+    "tls0_counterfactual_opened": true,
+    "guard_addresses": [
+      "0x081EA8C6",
+      "0x081EA9C8"
+    ],
+    "status": "OFFLINE_CURRENT_IMAGE_TLS_GUARD_REPRODUCED",
+    "hardware_contacted": false
+  },
+  "receiver": {
+    "files": 0,
+    "expected_diagnostic_image_rejection": true,
+    "completed_connections": 0,
+    "connections": 3
+  },
+  "live_tls_changes": 0,
+  "security_or_motion_changes": 0,
+  "restore_completed": false,
+  "all_five_field_criteria_passed": false,
+  "limits": "Current gate only; trigger and configuration-owner transition remain unknown. Other Wi-Fi roles are declared, not qualified unused sockets. No new credential path, permission bypass, TLS change, field completion or vendor vulnerability is established."
+}

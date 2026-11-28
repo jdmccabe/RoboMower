@@ -1,6 +1,139 @@
 # Onboard telemetry and Wi-Fi upload
 
-**Current November25 checkpoint — diagnostic verified, exact restore pending:**
+**Current November 28 checkpoint - diagnostic captured; baseline restore verified:**
+The workspace moved from the failed drive. All 23 C: recovery-backup files
+matched the moved copies, and the unchanged installer passed its offline audit.
+The exact suspended November 25 helper was identified by creation time and
+script, then terminated without resuming it. Its uncertain stage was not replayed.
+
+A public read reached the mower at 92%, native Stopped2/error0/driver0. Closed
+logs contained the new socket inventory. A complete public image check matched
+all 128 `fe4eebf9` diagnostic blocks. These observations show that the diagnostic
+ran between the interrupted attempt and this observation; they do not establish
+when it activated or confirm the old missing stage/restart acknowledgements.
+The first image preflight contacted no hardware: migrated ReadOnly attributes
+blocked the runtime lock. Clearing only that attribute on 193 private runtime
+files allowed the existing gate to work. The companion service was also still
+running with the missing old workspace as its working directory and returned
+HTTP 500 for the collector endpoint. Restarting this identified service from the
+moved workspace restored HTTP 200. No source or security rule was changed.
+
+Sixteen decoded markers cover all 8 socket roles before and after retry cycle 24:
+
+| Role | Available | Reported/raw socket state | Requested/reported TLS | Foreign leases |
+| --- | --- | --- | --- | --- |
+| AMC Wi-Fi | 1 | 2/2 | 1/1 | 1 |
+| Robotics Wi-Fi | 1 | 0/0 | 0/1 | 0 |
+| Internal Wi-Fi | 1 | 0/0 | 0/0 | 0 |
+| ERIC Wi-Fi | 1 | 0/0 | 0/0 | 0 |
+| All four cellular roles | 0 | 0/0 | 0/0 | AMC1; others0 |
+
+All snapshots had active power/network readiness and the default callback;
+none had a logger lease or PC target. They are non-atomic observations, not an
+exclusive-channel qualification. The Robotics reported TLS guard remains an
+observed blocker even though its requested byte is 0. Neither byte was changed.
+
+The apparently idle ERIC channel is used by EPOS: unchanged native
+`EposService.c` calls backend 3 with client 0x53D at `0x080A1C4E`, and releases it
+at `0x080A1C62`. It must not be treated as a spare telemetry channel. A pinned
+CPU fixture also verified 8 socket-to-backend lookups, 4 rejected IDs and 16 native
+client-admission cases using real descriptor tables and synthetic SDRAM. State
+dispatch/logging boundaries were mocked. These checks establish neither radio
+behavior nor exclusive ownership. The Internal role remains unqualified;
+An idle snapshot does not qualify a new management or data route.
+The next transport work must preserve AMC, FOTA, EPOS, native TLS and permissions,
+and qualify data-only ownership and contention handling before another install.
+
+The owner then submitted a fresh normal PIN for the exact restore. All four
+signed files and 128 fresh diagnostic blocks verified. Stage and one PowerCycle
+were acknowledged. The initial post-restart connection timed out before any
+image block; no activation was replayed. A separate public status/log read found
+Stopped2/error0/driver0 at90%. A separately claimed observation then matched all
+128 baseline `1ba82722` blocks, passed 12 checks over the normal stable minute,
+acknowledged owned-installer retirement, and closed its link. Final battery89%,
+state Stopped2/error0/driver0, PIN preference0. There is no independent raw SPI
+header readback, new field qualification, or owner screen acceptance yet.
+All five full logging/delivery criteria remain unpassed.
+
+[Live inventory, recovery and limits](verification/logging-socket-inventory-live-2026-11-28.json).
+
+**Earlier November25 checkpoint — exact baseline restored; inventory ready:**
+the ordinary owner restore read all four retained package files through EOF,
+matched128 fresh diagnostic blocks, staged once and acknowledged one restart.
+Its initial verification disconnected after7 blocks. No write/restart was
+replayed. A separate public read found Paused5/error0/driver0 at73%; a separately
+claimed observation then matched all128 `1ba82722` baseline blocks, passed12
+stable-minute checks, retired this restore's installer header and closed its
+link. The owner reports a responsive screen. Exact external-header contents
+were not independently read, and normal field operation is not newly qualified.
+
+After restore, the unchanged strict PC receiver accepted2 authenticated files
+containing23 complete samples. Both passed all128 expected baseline hashes and
+durable, duplicate-safe import/ACK. They belong to different boot identities:
+one contains cycles24–35, the other1–11. They cannot be combined into a continuous
+run. No further upload had arrived at the saved follow-up; all five complete
+field criteria remain unpassed.
+
+A batched **read-only network-slot inventory** is prepared, offline-qualified
+and owner-signed but uninstalled. Target `fe4eebf9` adds485 bytes and88 bytes of
+compiler-reported entry stack, plus existing native call frames. It logs all8
+declared Wi-Fi/cellular roles at collector cycles12,24,60 and multiples of120,
+before/after the unchanged existing retry. It observes availability, reported
+and raw state, requested/reported TLS, certificate validation, backend state,
+leases, callback class, port ID and whether the target matches the PC. It never
+labels an idle or unavailable role usable. Reported state can be zero for an
+unavailable role even when the stored state differs; both are preserved.
+
+The payload adds no RPC, task, mutable static storage, setter, encryption,
+connection logic or motion behavior. Only the existing trace shim/erased annex
+and footer differ; the5/23 worker skips unchanged sector5. The exact restore is
+the already retained `b02c43fd` pair.24 host/ARM/decoder/retained-transfer cases,
+15 worker/loader/data cases,3 loopback form cases and15 simulated recovery cases
+passed. Earlier compile timeouts, mismatched test expectations, incomplete
+package adapters and skipped-without-artifact worker runs remain preserved;
+the final worker run had no skipped cases. These are not RTOS/radio/field proofs.
+
+Fresh public preflight matched all128 baseline blocks at71%, Paused5/error0,
+driver0, active power, PIN preference0 and idle/disconnected FOTA. The separate
+public capacity check also matched128 baseline blocks and closed normally:
+volume0 reports14,246,193 total bytes,9,458,085 used and4 erased free blocks.
+No cleanup was needed. The one-use inventory PIN form is open, awaiting input;
+the exact restore form is prepared but unopened. No new inventory package had
+been uploaded, staged or activated at this checkpoint.
+
+**Earlier November25 observed TLS gate:**
+a fresh public capture reached the mower at78%, Paused5/error0/driver0, Active,
+without a keypad action or reset. Four newest closed logs completed. One file
+contains adjacent before/after retry markers for cycles12 and24. All four
+snapshots report backend1, both sockets0, active power, network ready, Wi-Fi
+available, automatic FOTA0, no logger/foreign leases, TLS1, non-PC target and
+default callback. The only reported blocker bit is512 (TLS enabled/unknown).
+External availability is1, a separate byte with a separate meaning.
+
+The actual current baseline and diagnostic helpers both load context+D9 at
+`0x081EA8C6` and `0x081EA9C8`; the archived C source still shows the earlier DB
+operand and must not be mistaken for the patched installed bytes. Four offline
+ARM cases on the exact two images reproduced no open/claim with the observed
+TLS1 state. The TLS0 counterfactual opened in the mocked fixture; no live TLS
+setting was changed, and disabling TLS is not the proposed fix. I/O, timers and
+backend transitions are mocked, so this is not transport/RTOS qualification.
+
+The PC still has only the three earlier diagnostic connections. These new
+snapshots establish a current admission blocker, not when/why the shared socket
+configuration changed or the cause of every earlier failed upload. Do not remove
+the guard, seize an active lease, alter the vendor endpoint or downgrade TLS.
+The firmware metadata defines four Wi-Fi socket roles, but neither metadata nor
+its static pointer table proves another role is unused or independently usable
+on this mower. Those Network getters require Advanced in native metadata; do not
+use borrowed vendor credentials or weaken RPC permissions to inspect them.
+Further work must qualify isolated logging ownership/configuration first.
+
+The exact restore form remains open and unused, awaiting the owner's fresh PIN
+and responsive-screen check. Restore baseline, verify it, then examine the newly
+closed logs and receiver behavior. All five full field criteria remain unpassed.
+[Observed gate and verification limits](verification/logging-retry-gate-live-2026-11-25.json).
+
+**Earlier November25 diagnostic installation:**
 the retained-restore host adapter passed17 in-memory/fake-BLE checks and3
 loopback form checks. Both existing restore files were independently confirmed
 by stable stat/SHA256 reads, with128 current-image fingerprints per connection.

@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-25",
+  "status": "BASELINE_RESTORED_INVENTORY_SIGNED_NOT_INSTALLED",
+  "baseline_restore": {
+    "sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+    "matched_blocks": 128,
+    "stability_checks": 12,
+    "retirement_acknowledged": true,
+    "public_link_closed": true,
+    "owner_screen": "Reported responsive",
+    "limits": "Initial observation disconnected after seven blocks. No activation replay. Separate complete observation; no independent external-header readback."
+  },
+  "delivery": {
+    "authenticated_wifi_files": 2,
+    "complete_samples": 23,
+    "distinct_boot_identities": true,
+    "continuous_run_qualified": false,
+    "new_mowing_trial": false
+  },
+  "inventory": {
+    "target_sha256": "fe4eebf989c242b05c7437eb5d19e784ed5885395b23cfac3ef315869f294d44",
+    "added_bytes": 485,
+    "compiler_entry_stack_bytes": 88,
+    "changed_flash_sectors": [
+      23
+    ],
+    "new_rpc_handlers": 0,
+    "new_tasks": 0,
+    "new_encryption": false,
+    "connection_logic_changed": false,
+    "security_settings_changed": false,
+    "signature_receipt_sha256": "2b31c622abfda5e1138954e422d164693d11e44e8b1e0cc84abcb76a6a821445"
+  },
+  "checks": {
+    "host_arm_decoder_and_transfer": 24,
+    "flash_loader_and_data": 15,
+    "one_use_forms": 3,
+    "simulated_recovery_cases": 15,
+    "skipped_worker_cases_in_final_run": 0,
+    "limits": "Synthetic RAM, mocked I/O/RTOS/MMIO, loopback and recovery fixtures do not qualify native radio or field operation."
+  },
+  "preflight": {
+    "matched_blocks": 128,
+    "battery_percent": 71,
+    "state": 5,
+    "error": 0,
+    "driver": 0
+  },
+  "capacity": {
+    "total": 14246193,
+    "used": 9458085,
+    "blocks": 448,
+    "free_blocks": 4,
+    "pages_allocated": 18655,
+    "pages_deleted": 9278,
+    "result": 0,
+    "matched_blocks": 128,
+    "public_link_closed": true,
+    "writes": 0
+  },
+  "release_sha256": "f7280e95a4ed2d65a63b6ffc437520eff162ee09fc1c6a99595dc57217c6a8aa",
+  "form": "Prepared and open; awaits fresh normal owner PIN",
+  "all_five_field_criteria_passed": false,
+  "next": "Read all slot roles without changing settings, then qualify truly isolated logger ownership. Idle/unavailable alone does not establish suitability."
+}

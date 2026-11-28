@@ -1,0 +1,62 @@
+{
+  "status": "LIVE_SOCKET_INVENTORY_AND_EXACT_BASELINE_RESTORE_VERIFIED_SCREEN_PENDING",
+  "date": "2026-11-28",
+  "hardware_contacted": true,
+  "encryption_added": false,
+  "security_settings_changed": false,
+  "motion_requests": 0,
+  "baseline_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "diagnostic_sha256": "fe4eebf989c242b05c7437eb5d19e784ed5885395b23cfac3ef315869f294d44",
+  "diagnostic_blocks": 128,
+  "markers": 16,
+  "cycles": [
+    24
+  ],
+  "phases": [
+    "before_retry",
+    "after_retry"
+  ],
+  "atomic_snapshot": false,
+  "conclusions": {
+    "robotics_reported_tls_blocks_logger": true,
+    "eric_is_epos_role_not_spare": true,
+    "internal_channel_qualified": false,
+    "continuous_logging_and_delivery_accepted": false
+  },
+  "native_epos_client": {
+    "backend": 3,
+    "client_id": 1341,
+    "source": "EposService.c",
+    "connect_call": "0x080A1C4E",
+    "disconnect_call": "0x080A1C62",
+    "inspected_code_unchanged_across_images": true
+  },
+  "offline_limits": "8 valid and4 invalid native role lookup cases;16 client-admission cases. Synthetic SDRAM and mocked state dispatcher/log boundary, no RTOS/radio qualification.",
+  "recovery": {
+    "old_uncertain_stage_replayed": false,
+    "restore_stage_acknowledged": true,
+    "restore_restart_acknowledged": true,
+    "initial_observation_timeout": true,
+    "separate_image_blocks": 128,
+    "stable_version_checks": 12,
+    "owned_retirement_acknowledged": true,
+    "post_link_close_verified": true,
+    "independent_spi_header_readback": false,
+    "owner_screen_accepted": false
+  },
+  "evidence_sha256": {
+    "original_attempt": "69ab8e58ac175415088d88f30079cc649c8b60d1e6a156a665a644a3530e1fc1",
+    "process_retirement": "aca1a05e08b520598b116f27249d98d181735fcc1d2a387aa6877ded5e0e7f80",
+    "local_permission_failure": "34c17f8bb7ee93ea4b8ed5a3ccf26ab05f91e8d524f4ffa17e4be05b686e63e6",
+    "full_diagnostic_preflight": "4f6f533c2b9f9445f1aba9ffac39cbc4caa7c7a31389e83d39638bf3c6f57308",
+    "socket_markers": "d04509b829dff4f5fef7ed096aede598c659958278dcd782e31f79f60f07b40f",
+    "native_role_fixture": "1b30b2b2d5adc5231690545609af68a2a3e0cd19a7718ec45a20410d10753222",
+    "restore_activation": "0f8ed740083c031c935b4230d328226ffa391f36e7a2d068363c83937b088ab4",
+    "restore_observation": "6bad6bf52bd741933b78f9d9f96d9b8ae7b95013d9244f1f18ad00cc097d3ab8"
+  },
+  "source_sha256": {
+    "firmware-research/onboard_logger/native_network_slots.c": "158e46bfbe6db3c862cf92e93537a630c8ef37a31d9999ad50a3752547ef9a81",
+    "firmware-research/decode_logging_socket_inventory.py": "afd7e8242fdbb8c064b731ffaa7a4cbf69c1c48e17cf618e1f05d519db090954"
+  },
+  "full_field_acceptance": "All five criteria remain unpassed; no new mowing/outage/delivery claim."
+}

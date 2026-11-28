@@ -29,3 +29,11 @@ JSON data parsed successfully (the TypeScript build checked its JSONC configs).
 All 39 selected backend tests passed: cloud commands, credential storage,
 companion service and security reports. They used fake clients and temporary
 data. No new hardware qualification is claimed for this redacted source snapshot.
+
+## November 28 source refresh
+
+Added the read-only socket-inventory source and documented its live observation,
+EPOS channel ownership finding, and verified exact baseline recovery after the
+workspace migration. The five full logging and delivery criteria remain unpassed.
+Private logs, firmware images, owner keys and original history remain excluded.
+No app source changed in this refresh; earlier app validation is historical.
