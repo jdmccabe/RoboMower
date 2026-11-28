@@ -49,7 +49,7 @@ from .message_archive import MessageArchive
 from .native_telemetry import NativeTelemetry,NativeTelemetryBridge
 from .onboard_frame import verified_frame
 from .onboard_host import DATABASE as ONBOARD_DATABASE
-from .collector_runtime import CollectorListener
+from .collector_delivery import CollectorListener
 from .onboard_store import OnboardStore
 from .fault_map import fault_map
 from .fault_episode_map import fault_episode_map

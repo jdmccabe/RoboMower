@@ -1,60 +1,56 @@
 # Onboard telemetry and Wi-Fi upload
 
-**November 28 continuation - direct upload components pass offline checks; not installed.**
-The owner confirms that the restored mower screen responds normally with no new
-errors. All five complete field acceptance criteria remain unpassed.
+**November 28 continuation - integrated socket ownership and PC delivery pass offline; mower installation pending.**
+The new compiled client reserves Internal socket2 before opening it, blocks
+competing backend admission and queued backend dispatch only while it owns that
+role, and yields to native clients. It waits for an acknowledged disconnect and
+an idle socket before restoring the prior volatile endpoint, callback and timer.
+Other backend roles, EPOS geometry, security settings and owner credentials are
+unchanged. No vendor registration emulation or shared Service credential is used.
 
-The old receiver opens short, one-file native RPC sessions while leaving the
-vendor registration request unanswered. Actual archived state-entry execution
-shows all four backend roles enter the same vendor registration routine. Simply
-changing backend roles cannot remove that dependency. The new data-only client
-uses HTTP POST `/upload/native-v1` with the existing RMCF authenticated file and
-RMCA durable acknowledgement. It does not implement vendor registration, use
-vendor credentials, add encryption, change TLS or expose management commands.
+A stopped timer can still have an already queued callback. Actual native timer
+execution confirmed this, so timer-stop alone is not treated as exclusive socket
+ownership. The new fixed image includes admission/event hooks and an in-flight
+receive guard. It uses the existing collector maintenance task; it creates no
+new RTOS task. File/HMAC work remains outside receive callbacks. The raw send
+front takes the encoder mutex with zero wait; lower-driver execution time,
+buffer lifetime and radio scheduling still require physical qualification.
 
-The compiled ARM client passes fragmented transfers, a complete 32 KiB saved
-file, invalid/stale acknowledgements, exact resend after a lost acknowledgement,
-retained files after a simulated five-minute PC outage, clock wrap, deadline,
-explicit stop and reconstructed MCU/PC state without duplicate samples. A real
-loopback PC HTTP receiver accepted its packets and committed the decoded history.
-These are component and synthetic outage results, not mower field acceptance.
+The compiled lifecycle and the real loopback PC HTTP/SQLite receiver passed a
+combined test with a five-minute simulated PC outage and a lost acknowledgment.
+Two saved files arrived as 24 unique samples; the exact retry was acknowledged
+without importing duplicate samples. After receiver restart, the actual PC app
+History and collector APIs returned both files without cloud or Bluetooth reads.
+The source filesystem, radio/driver, task scheduling and timer queue remain
+explicit mocks. These results do not establish field behavior.
 
-The native SDK raw encoder, local protocol selector and data dispatcher also
-execute correctly in isolated fixtures. New compiled wrappers refuse foreign or
-full protocol slots, foreign links and oversized sends; they preserve queue
-backpressure. A guarded receive peek checks ownership, physical source and size
-before the native whole-frame copy. An oversized owned frame is dropped without
-writing the output buffer. These primitives do not reserve or open a TCP socket.
+The new signed update and matching restore cover sectors7/23. Native worker
+fixtures verify programming, failure guards, exact restoration and entry
+trampolines. The recovery controller passes15 offline fault cases with OpenOCD
+`noinit` and synthetic target mocks. The older5/23 restore cannot remove sector7
+hooks and must never be substituted. The complete new recovery set is privately
+backed up with hash verification on two drives.
 
-The native HTTP endpoint's old three-second idle timeout was shorter than the
-roughly five-second collector maintenance period. It now allows fifteen seconds
-of idle time, with a separate 120-second absolute request deadline and the same
-four-worker bound. Real loopback uploads with a 5.1-second body gap pass; expired
-requests return no success acknowledgement or database import. Certificate-mode
-limits, authentication, strict gzip decoding, quotas and the sealed native RPC
-receiver remain unchanged. The new endpoint is not enabled on the owner PC yet.
+The app has a separate, explicitly commissioned data-only HTTP receiver, using
+the existing protected receiver profile and HMAC key. It rejects other peer
+addresses, authenticates complete files and acknowledges only durable commits.
+The endpoint is `/upload/native-v1`; its independent port does not replace the
+legacy native RPC receiver. Legacy receiver/image files remain intact. New
+progress counters expose connections, committed samples, duplicates and bounded
+failure reasons without exposing credentials or raw uploads. Upload HMAC proves
+the provisioned sender identity, not the running firmware image.
 
-**Next unmet condition: exclusive native socket ownership and scheduling.**
-Historical location data associates Internal socket2 with node51 `WifiBle`, raw
-port5. The live inventory found it idle without TLS; this does not establish an
-exclusive reservation. Native backend admission allows multiple clients, and a
-queued idle event can start its normal registration lifecycle. A future binding
-must block foreign adoption while it owns the slot, yield to legitimate users,
-preserve the normal callback/timer lifecycle and wait for close completion before
-releasing ownership. It must leave ERIC/backend3 (EPOS) and AMC alone. The ordinary native
-send path takes a mutex with an infinite wait argument. The revised compiled
-front uses the same size/reserve/serialize/release sequence with a zero-wait
-mutex acquisition. Busy returns backpressure; an uncertain partial reservation
-fails the stream instead of retrying a fragment. Its ordering matches the actual
-stock front in an isolated comparison. Encoder/reservation/physical serialization
-are explicit mocks in that comparison: lower-driver timing and buffer lifetime
-still need proof before the complete task/queue binding can be installed.
+The owner's real read-only Bluetooth preflight passed all128 firmware blocks,
+with86% battery, native Stopped and no driver ownership. The live PC receiver
+started and its app API reports waiting. Existing effective Windows Python TCP
+permission matched; no firewall policy was changed. No firmware, stage, restart,
+settings or motion request was sent by that preflight. A fresh one-use owner-PIN
+form is prepared for the installation; installation and radio acceptance remain
+pending. All five complete field criteria remain unpassed.
 
-No complete replacement image, signed install/restore pair, native socket
-reservation or live radio/RTOS qualification is claimed. No new mower operation
-was issued during this continuation. Existing recovery artifacts are preserved.
-[Offline component evidence and limits](verification/logging-http-offline-2026-11-28.json).
-
+[Protocol, lifecycle and commissioning](440IQ_NATIVE_HTTP_DELIVERY.md),
+[offline integration evidence](verification/logging-http-native-offline-2026-11-28.json),
+[earlier component evidence](verification/logging-http-offline-2026-11-28.json).
 
 **Current November 28 checkpoint - diagnostic captured; baseline restore verified:**
 The workspace moved from the failed drive. All 23 C: recovery-backup files
@@ -119,7 +115,7 @@ All five full logging/delivery criteria remain unpassed.
 
 [Live inventory, recovery and limits](verification/logging-socket-inventory-live-2026-11-28.json).
 
-**Earlier November25 checkpoint — exact baseline restored; inventory ready:**
+**Earlier November25 checkpoint â€” exact baseline restored; inventory ready:**
 the ordinary owner restore read all four retained package files through EOF,
 matched128 fresh diagnostic blocks, staged once and acknowledged one restart.
 Its initial verification disconnected after7 blocks. No write/restart was
@@ -132,7 +128,7 @@ were not independently read, and normal field operation is not newly qualified.
 After restore, the unchanged strict PC receiver accepted2 authenticated files
 containing23 complete samples. Both passed all128 expected baseline hashes and
 durable, duplicate-safe import/ACK. They belong to different boot identities:
-one contains cycles24–35, the other1–11. They cannot be combined into a continuous
+one contains cycles24â€“35, the other1â€“11. They cannot be combined into a continuous
 run. No further upload had arrived at the saved follow-up; all five complete
 field criteria remain unpassed.
 
@@ -251,7 +247,7 @@ All five field acceptance criteria remain unpassed; reconnect cause is unknown.
 
 **November24 background:** root cause of reconnect
 failure is still unproven. The ten public connectivity getters completed:
-Wi-Fi available/enabled/connected, signal−68dBm, Automower Connect connected.
+Wi-Fi available/enabled/connected, signalâˆ’68dBm, Automower Connect connected.
 These are association/status observations, not proof of a TCP upload path.
 Earlier passive PC checks found the expected receiver address/listener and a
 matching cached mower neighbor. No network or security setting was changed.
@@ -363,7 +359,7 @@ sent. Read-only public getters and files succeeded; firmware matched baseline
 
 The48-file backup now passed live:553 complete samples include290 consecutive
 In Operation samples across24min16s, with tilt, speed, position and blade
-feedback. A Lifted15 error then clears; three Pending Start4 → Stopped2
+feedback. A Lifted15 error then clears; three Pending Start4 â†’ Stopped2
 transitions follow without an active error. The present native state is
 Stopped, with STOP/two-action gates closed and the HMI in PIN entry despite
 Require PIN off. The cause is not proven. The saved report is in the app's
@@ -669,7 +665,7 @@ Latest [live result and limits](verification/native-file-delivery-live-2026-11-2
 ### Wi-Fi outage test: verify the control first
 
 Give the owner concrete menu steps whenever requesting a manual action. Husqvarna
-documents Bluetooth access to **More → Settings → Automower Connect**, then the
+documents Bluetooth access to **More â†’ Settings â†’ Automower Connect**, then the
 Wi-Fi section and network selection. The archived Android settings screen also
 shows a network-selection row. A Wi-Fi-only off switch has not been confirmed on
 the current phone. The separate Automower Connect master switch is a module
@@ -838,7 +834,7 @@ snapshots showed Paused/driver 0 and public logout. No physical STOP was needed.
 The separate paused-state read matched all 128 current-image blocks and observed
 an active collector with no error. Two saved files passed complete double reads
 and stable listings: 22 complete samples, with within-file intervals of
-5,029–5,044 ms. Their source boot identities differ; this is not a continuous
+5,029â€“5,044 ms. Their source boot identities differ; this is not a continuous
 field run. The reader stopped on a repeated path during the third final listing,
 and its trace-metadata limit was reached. The third file is not accepted.
 Public logout and close passed despite the partial result.
@@ -898,7 +894,7 @@ channel-8 cache update passed. An ordinary restart passed a stable minute and
 all 128 firmware fingerprints without PIN entry or Pico. All 12 persisted
 collector records then matched the intended fields. A 385-byte gzip file
 matched two readbacks and contained four complete samples of all 14 getters
-plus the maintenance receipt, 5,030–5,031 ms apart.
+plus the maintenance receipt, 5,030â€“5,031 ms apart.
 
 The receipt's cycle counter stayed zero although native debug reported four
 cycles. The helper reads the wrong context offset (`0xBF0`); the native total
@@ -1149,7 +1145,7 @@ frame. Records stay intact if registration becomes stale or the origin moves.
 [Frame verification](verification/onboard-frame-2026-11-06.json),
 [Bluetooth sensor reader](440IQ_NATIVE_TELEMETRY.md)
 
-In **History → Sensor and health charts**, choose **Onboard Wi-Fi uploads**
+In **History â†’ Sensor and health charts**, choose **Onboard Wi-Fi uploads**
 to inspect roll, pitch, reported slope and signed wheel speeds. The view lists
 up to 30 recent boot sessions and shows up to 512 records per boot. It plots
 elapsed time within the displayed window and uses record order when the clock
@@ -1223,10 +1219,10 @@ in isolated CPU fixtures. No scheduler or peripheral environment is emulated.
 | `Scheduler.GetHeapStats` wrapper `0x0819d530` calls `0x08036c38` with three u32 output pointers | Isolated ABI checked. A stopped, authenticated Bluetooth session measured **83,968 total bytes**, 744 free and 744 minimum ever free. |
 | Heap counters are read through global `0x20009698` | The scheduler count is separate from the external heap. The same [capacity trial](verification/native-collector-capacity-2026-11-05.json) measured 3,640,904 external heap bytes free and seven free command-file links. |
 | Application ends at `0x081af80e`; 329,458 bytes before the footer are erased | This is unused flash, not permission to reserve RAM or an installation hook. |
-| Network proxy lookup `0x08087ea8` resolves sockets 0–7 to 220-byte contexts starting at `0xc06e1008` | These contexts are in external-memory address space. Its capacity/free space is not established. |
+| Network proxy lookup `0x08087ea8` resolves sockets 0â€“7 to 220-byte contexts starting at `0xc06e1008` | These contexts are in external-memory address space. Its capacity/free space is not established. |
 | Generic `Network.GetNumberOfSockets` returns 11; this proxy rejects 8, 9 and 10 | The generic count does not establish three usable spare Wi-Fi sockets. All eight named IDs have vendor backend roles. |
 | `Network.ConnectToHost` wrapper registers a callback through `0x0808734a`, then calls `0x0808730c` | Blind reuse could overwrite an existing vendor callback. Socket ownership and multiplexing must be understood first. |
-| File open candidate `0x08051c36`, close `0x08051c48`, write `0x08051cce → 0x08052934` | Source paths and call sites establish candidates; full ABI, task/lock context, durable commit and worst-case blocking time remain unqualified. |
+| File open candidate `0x08051c36`, close `0x08051c48`, write `0x08051cce â†’ 0x08052934` | Source paths and call sites establish candidates; full ABI, task/lock context, durable commit and worst-case blocking time remain unqualified. |
 
 The native stack-size metadata uses **words**, not bytes. A scheduler task hook
 must preserve native priorities, lock ordering and watchdog service. A slow file
@@ -1320,7 +1316,7 @@ These measurements cover framing and hashing. A native task budget also needs
 the file and TLS paths. [Upload verification](verification/onboard-upload-arm-2026-11-06.json)
 
 The exact WifiBle metadata declares TCP auxiliary serial interface IDs 7 and 8.
-These are internal interface IDs. The Advanced `Tcp` controls `4584/0–2` expose
+These are internal interface IDs. The Advanced `Tcp` controls `4584/0â€“2` expose
 only global server enable, status and restart. The model's `Tcp.c` messages
 describe socket bind, listen and accept operations. Binding an authenticated
 data-only endpoint to one auxiliary interface requires the radio executable or
@@ -1398,7 +1394,7 @@ remain unverified.
 The signed ownership diagnostic and exact restore pair are prepared for a
 closed-case test. Each worker is 266,240 bytes and uses the qualified sector
 5/23 layout. The restore returns the complete Main image to the owner-enabled
-baseline hash `0ec50048…8ba45`. Both signatures were checked locally against the
+baseline hash `0ec50048â€¦8ba45`. Both signatures were checked locally against the
 installed owner public key.
 [Package and verification receipt](verification/radio-ownership-packages-2026-11-06.json)
 
@@ -1763,7 +1759,7 @@ owner-mower connection and matched firmware installation are still unrun.
 
 The [installation adapter](../firmware-research/stock_wifi_service_install.py)
 uses the existing sector 5/23 installer in isolated module namespaces. It
-admits only the `35b0e7…` guarded candidate and exact `0ec500…` baseline restore,
+admits only the `35b0e7â€¦` guarded candidate and exact `0ec500â€¦` baseline restore,
 with their new fixed worker filenames and hashes. Earlier installer claims,
 sealed modules and failed trials are preserved. The separate connection
 launcher cannot install this image.
@@ -1841,7 +1837,7 @@ and private-LAN checks. It preserves every other native access decision.
 The Stopped-only candidate and its signed files, plan and claims remain intact.
 The new complete candidate is
 `59177f1f40be077b3f8e6f000aac99b17d84b8ae73c61b2f67ebf95b9dd9c7ff`;
-its exact restore remains the `0ec500…` baseline.
+its exact restore remains the `0ec500â€¦` baseline.
 
 The Paused-aware candidate passed 12 native policy checks, including all 256
 state values and the complete six-role access table. Eight MMIO worker tests,
@@ -1880,7 +1876,7 @@ do not replay these commands or bypass their refusal of an existing claim.
 ### Paused-aware public identity probe
 
 The [matching probe](../firmware-research/paused_wifi_service_probe.py) now checks
-the `59177f1f…` image and accepts native state 2 or 5 with driver owner 0. It
+the `59177f1fâ€¦` image and accepts native state 2 or 5 with driver owner 0. It
 retains the other typed gates, source/network seal, shared lease, one-shot
 redirect/check and exact endpoint/logout cleanup. It cannot install firmware.
 
@@ -1931,7 +1927,7 @@ closed. The diagnostic and exact baseline restore each ran once with the Pico
 detached, no operator PIN request and no further owner button action. Both
 installations passed complete 128-block before/after fingerprints, native
 startup checks, owned installer-header retirement and logout to level 0.
-The final full image is the `0ec500…` owner baseline.
+The final full image is the `0ec500â€¦` owner baseline.
 
 The first diagnostic postcheck lost its connection during a full-filesystem
 listing. The existing filtered reader successfully read the logs instead.
@@ -1991,7 +1987,7 @@ the rule was removed, and no TCP identity exchange was verified. This request
 preceded the pending installer's retirement; it did not certify that postcheck.
 The subsequently claimed exact baseline restore passed128/128 before and after,
 the original countdown-observed startup classifier, retirement and logout.
-The final image is `0ec500…`. No physical STOP, PIN, Pico or motion was requested.
+The final image is `0ec500â€¦`. No physical STOP, PIN, Pico or motion was requested.
 
 Public FOTA Available/Enabled were true and AutoFota/ApplyWhenSuitable were false.
 Those values do not establish every native parameter-read return status used by
@@ -2094,8 +2090,8 @@ signatures verified. No hardware was accessed during this preparation.
 
 The [offline package tool](../firmware-research/native_autofota_workers.py) cannot
 upload or install. The new pair has no qualified host admission or physical
-connection result yet. It starts from`0ec500…`, so it cannot be applied to the
-current startup-unaccepted`7b8ebf…` diagnostic. Exact baseline recovery and
+connection result yet. It starts from`0ec500â€¦`, so it cannot be applied to the
+current startup-unaccepted`7b8ebfâ€¦` diagnostic. Exact baseline recovery and
 startup review remain pending; the source seal and signatures do not accept
 that earlier diagnostic.
 [Corrected pair preparation](verification/native-autofota-workers-2026-11-14.json)
@@ -2127,7 +2123,7 @@ for the next connection test, not a working continuous Wi-Fi service.
 
 ### Current diagnostic stop and recovery, November15
 
-The corrected `c1a76b…` diagnostic was activated once. Its complete image was
+The corrected `c1a76bâ€¦` diagnostic was activated once. Its complete image was
 verified independently, but its two initial Main starts again lack the ordered
 configuration-cycle request. **Startup is unaccepted and its owned installer
 remains pending.** Later reads found the five original log files unchanged;

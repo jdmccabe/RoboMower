@@ -1,0 +1,61 @@
+{
+  "status": "NATIVE_SOCKET_AND_PC_APP_INTEGRATION_OFFLINE_PASSED_LIVE_INSTALL_PENDING",
+  "date": "2026-11-28",
+  "hardware_contacted_for_qualification": false,
+  "encryption_added": false,
+  "security_settings_changed": false,
+  "field_criteria_passed": 0,
+  "compiled_bytes": 8792,
+  "compiled_sha256": "b6589e117765661c3ec17802991131e7c8a3e3c301aa5a0f061fdce40d4a8e96",
+  "sectors": [
+    7,
+    23
+  ],
+  "signed_pair": true,
+  "checks": {
+    "native_lifecycle": 19,
+    "worker_loader_trampolines": 11,
+    "pc_http_including_compiled_app": 11,
+    "owner_installer": 8,
+    "one_use_form": 3,
+    "recovery": 15,
+    "legacy_receiver_regressions": 34
+  },
+  "live_preflight": {
+    "hardware_contacted": true,
+    "read_only": true,
+    "matched_blocks": 128,
+    "battery_percent": 86,
+    "native_state": "Stopped",
+    "driver": 0,
+    "link_close_verified": true,
+    "firmware_requests": 0,
+    "settings_requests": 0,
+    "motion_requests": 0
+  },
+  "pc_receiver": {
+    "enabled": true,
+    "state": "waiting",
+    "firewall_policy_changed": false,
+    "existing_allowance_matches": true,
+    "image_attested": false
+  },
+  "limits": [
+    "No physical native HTTP radio or RTOS timing proof yet",
+    "Native source files, radio/driver, timer queue and scheduling are explicit mocks in compiled tests",
+    "No claimed 30-minute field logging or outage/restart acceptance",
+    "Matching new7/23 restore required; never substitute old5/23 recovery",
+    "Initial combined fixture used mismatched synthetic account identity; corrected test passes without changing production firmware",
+    "An earlier regression command referenced two nonexistent modules; the actual relevant34 tests pass"
+  ],
+  "proof_sha256": {
+    "native-tests-06.txt": "0b373e9481f14bdeaf37181e4ae7aa93183c8cfde3e580342ba913d3e44e0c11",
+    "worker-tests-01.txt": "ef6696f0f9e2d4be61fa56cfa78d6cb69a700b4d31feab584dde37682bd3654d",
+    "combined-tests-03.txt": "4937f577f14f6968c49aa0eefb112d0603a5cd92e9df62ee0500327a4e7cecd8",
+    "host-tests-01.txt": "39e6ce07340fb92c93ae82681885437e3241799a430547f1d59dc56647028198",
+    "form-tests-01.txt": "4e524283149a2e251a82446f5a60cad16d0f4db95c55b80eafab82ce13320f96",
+    "app-regressions-02.txt": "e7b4ff037c846ba5f2360d8240ed6133b8748936d8fbd2df2e49dfffe192f1d3"
+  },
+  "recovery_result_sha256": "dafd7a7be3133ca75c32d5300f07d9adb0611a2a3214a229df461f6612388312",
+  "release_sha256": "c8553d5a96b33109a08be2766444cf18778601492189d30a7f92b059cf90c061"
+}

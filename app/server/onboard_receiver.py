@@ -19,8 +19,17 @@ def receiver_address(bind):
     if address.version!=4 or not(address.is_loopback or any(address in ipaddress.ip_network(n) for n in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))):raise ValueError('Use loopback or an explicit private LAN IPv4 address.')
     return address
 
-def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,collector_profiles=None,native_cleartext=False):
+def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,collector_profiles=None,native_cleartext=False,native_peer=None,observe=None):
     address=receiver_address(bind)
+    if native_peer is not None:
+        peer_address=receiver_address(native_peer)
+        if not native_cleartext or str(peer_address)!=native_peer or peer_address.is_loopback!=address.is_loopback:
+            raise ValueError('Use one canonical native peer in the listener scope.')
+    if observe is not None and not callable(observe):raise ValueError('Invalid receiver observer.')
+    def emit(event,**values):
+        if observe is not None:
+            try:observe(dict(event=event,**values))
+            except Exception:pass  # Diagnostics never change durable ACK semantics.
     if native_cleartext and (tls_context is not None or collector_store is None or not collector_profiles):
         raise ValueError('The native transport needs a provisioned collector inbox and no added TLS layer.')
     if not address.is_loopback and tls_context is None and not native_cleartext:raise ValueError('TLS is required before enabling LAN uploads.')
@@ -61,35 +70,54 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
                     packet=bytes(packet)
                 else:packet=self.rfile.read(size)
                 if len(packet)!=size:self.answer(400);return
-                ack,_=(collector_store.accept(packet,collector_profiles) if native else store.accept(packet,profiles))
-            except AuthenticationError:self.answer(401,b'Upload rejected\n');return
-            except OnboardConflict:self.answer(409,b'Conflicting source data\n');return
-            except ProtocolError:self.answer(400,b'Invalid upload\n');return
-            except ValueError:self.answer(400,b'Invalid upload\n');return
-            except (socket.timeout,TimeoutError):self.answer(408);return
-            except (OnboardFull,OSError):self.answer(503,b'Upload not committed\n');return
-            except Exception:self.answer(503,b'Upload not committed\n');return
+                ack,result=(collector_store.accept(packet,collector_profiles) if native else store.accept(packet,profiles))
+                if native:emit('committed',**{key:result[key] for key in ('new_files','new_samples','duplicate_files')})
+            except AuthenticationError:emit('rejected',reason='authentication');self.answer(401,b'Upload rejected\n');return
+            except OnboardConflict:emit('rejected',reason='conflict');self.answer(409,b'Conflicting source data\n');return
+            except ProtocolError:emit('rejected',reason='protocol');self.answer(400,b'Invalid upload\n');return
+            except ValueError:emit('rejected',reason='protocol');self.answer(400,b'Invalid upload\n');return
+            except (socket.timeout,TimeoutError):emit('rejected',reason='timeout');self.answer(408);return
+            except (OnboardFull,OSError):emit('rejected',reason='storage');self.answer(503,b'Upload not committed\n');return
+            except Exception:emit('rejected',reason='storage');self.answer(503,b'Upload not committed\n');return
             self.answer(200,ack,content)
     class LimitedServer(ThreadingHTTPServer):
         daemon_threads=True
         request_queue_size=4
-        def __init__(self,*args):self.workers=threading.BoundedSemaphore(4);super().__init__(*args)
+        def __init__(self,*args):
+            self.workers=threading.BoundedSemaphore(4);self.active=set();self.active_lock=threading.Lock();super().__init__(*args)
         def process_request(self,request,address):
+            if native_peer is not None and address[0]!=native_peer:
+                emit('rejected_peer');self.shutdown_request(request);return
             if not self.workers.acquire(blocking=False):self.shutdown_request(request);return
+            with self.active_lock:self.active.add(request)
             try:super().process_request(request,address)
-            except BaseException:self.workers.release();raise
+            except BaseException:
+                with self.active_lock:self.active.discard(request)
+                self.workers.release();raise
+        def server_close(self):
+            # An explicit PC service stop must interrupt partial uploads too;
+            # otherwise daemon workers could keep their old listener alive.
+            with self.active_lock:active=list(self.active)
+            for connection in active:
+                try:connection.shutdown(socket.SHUT_RDWR)
+                except (OSError,ValueError,AttributeError):pass
+            super().server_close()
         def process_request_thread(self,request,address):
-            secured=request
+            secured=request;emit('started')
             try:
                 # Handshake belongs to a bounded worker, never the accept loop.
                 request.settimeout(3)
-                if tls_context:secured=tls_context.wrap_socket(request,server_side=True)
+                if tls_context:
+                    secured=tls_context.wrap_socket(request,server_side=True)
+                    with self.active_lock:self.active.discard(request);self.active.add(secured)
                 self.finish_request(secured,address)
             except Exception:
                 # Failed/closed/slow clients receive no success ACK. Do not
                 # print raw data, peer identifiers or authentication material.
                 pass
             finally:
-                self.shutdown_request(secured);self.workers.release()
+                self.shutdown_request(secured)
+                with self.active_lock:self.active.discard(request);self.active.discard(secured)
+                self.workers.release();emit('finished')
     result=LimitedServer((bind,port),Handler)
     return result
