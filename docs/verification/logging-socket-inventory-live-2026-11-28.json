@@ -1,5 +1,5 @@
 {
-  "status": "LIVE_SOCKET_INVENTORY_AND_EXACT_BASELINE_RESTORE_VERIFIED_SCREEN_PENDING",
+  "status": "LIVE_SOCKET_INVENTORY_AND_EXACT_BASELINE_RESTORE_VERIFIED_OWNER_SCREEN_ACCEPTED",
   "date": "2026-11-28",
   "hardware_contacted": true,
   "encryption_added": false,
@@ -42,7 +42,8 @@
     "owned_retirement_acknowledged": true,
     "post_link_close_verified": true,
     "independent_spi_header_readback": false,
-    "owner_screen_accepted": false
+    "owner_screen_accepted": true,
+    "owner_report": "Screen responds normally and shows no new errors."
   },
   "evidence_sha256": {
     "original_attempt": "69ab8e58ac175415088d88f30079cc649c8b60d1e6a156a665a644a3530e1fc1",

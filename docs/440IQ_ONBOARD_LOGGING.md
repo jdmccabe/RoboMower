@@ -1,5 +1,57 @@
 # Onboard telemetry and Wi-Fi upload
 
+**November 28 continuation - direct upload components pass offline checks; not installed.**
+The owner confirms that the restored mower screen responds normally with no new
+errors. All five complete field acceptance criteria remain unpassed.
+
+The old receiver opens short, one-file native RPC sessions while leaving the
+vendor registration request unanswered. Actual archived state-entry execution
+shows all four backend roles enter the same vendor registration routine. Simply
+changing backend roles cannot remove that dependency. The new data-only client
+uses HTTP POST `/upload/native-v1` with the existing RMCF authenticated file and
+RMCA durable acknowledgement. It does not implement vendor registration, use
+vendor credentials, add encryption, change TLS or expose management commands.
+
+The compiled ARM client passes fragmented transfers, a complete 32 KiB saved
+file, invalid/stale acknowledgements, exact resend after a lost acknowledgement,
+retained files after a simulated five-minute PC outage, clock wrap, deadline,
+explicit stop and reconstructed MCU/PC state without duplicate samples. A real
+loopback PC HTTP receiver accepted its packets and committed the decoded history.
+These are component and synthetic outage results, not mower field acceptance.
+
+The native SDK raw encoder, local protocol selector and data dispatcher also
+execute correctly in isolated fixtures. New compiled wrappers refuse foreign or
+full protocol slots, foreign links and oversized sends; they preserve queue
+backpressure. A guarded receive peek checks ownership, physical source and size
+before the native whole-frame copy. An oversized owned frame is dropped without
+writing the output buffer. These primitives do not reserve or open a TCP socket.
+
+The native HTTP endpoint's old three-second idle timeout was shorter than the
+roughly five-second collector maintenance period. It now allows fifteen seconds
+of idle time, with a separate 120-second absolute request deadline and the same
+four-worker bound. Real loopback uploads with a 5.1-second body gap pass; expired
+requests return no success acknowledgement or database import. Certificate-mode
+limits, authentication, strict gzip decoding, quotas and the sealed native RPC
+receiver remain unchanged. The new endpoint is not enabled on the owner PC yet.
+
+**Next unmet condition: exclusive native socket ownership and scheduling.**
+Historical location data associates Internal socket2 with node51 `WifiBle`, raw
+port5. The live inventory found it idle without TLS; this does not establish an
+exclusive reservation. Native backend admission allows multiple clients, and a
+queued idle event can start its normal registration lifecycle. A future binding
+must block foreign adoption while it owns the slot, yield to legitimate users,
+preserve the normal callback/timer lifecycle and wait for close completion before
+releasing ownership. It must leave ERIC/backend3 (EPOS) and AMC alone. The native
+send path also takes a mutex with an infinite native wait argument; queue
+acceptance alone does not qualify it as a nonblocking HTTP callback. Task/queue
+integration and buffer-copy lifetime need proof before installation.
+
+No complete replacement image, signed install/restore pair, native socket
+reservation or live radio/RTOS qualification is claimed. No new mower operation
+was issued during this continuation. Existing recovery artifacts are preserved.
+[Offline component evidence and limits](verification/logging-http-offline-2026-11-28.json).
+
+
 **Current November 28 checkpoint - diagnostic captured; baseline restore verified:**
 The workspace moved from the failed drive. All 23 C: recovery-backup files
 matched the moved copies, and the unchanged installer passed its offline audit.
@@ -52,7 +104,7 @@ Stopped2/error0/driver0 at90%. A separately claimed observation then matched all
 128 baseline `1ba82722` blocks, passed 12 checks over the normal stable minute,
 acknowledged owned-installer retirement, and closed its link. Final battery89%,
 state Stopped2/error0/driver0, PIN preference0. There is no independent raw SPI
-header readback, new field qualification, or owner screen acceptance yet.
+header readback or new field qualification. Owner screen acceptance is now recorded above.
 After restore, the strict PC receiver completed two authenticated uploads with
 24 complete saved samples: consecutive cycles828-851, the same native boot,
 115893ms total raw span and a5031ms step across the file boundary. The earlier

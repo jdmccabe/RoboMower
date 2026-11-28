@@ -37,3 +37,16 @@ EPOS channel ownership finding, and verified exact baseline recovery after the
 workspace migration. The five full logging and delivery criteria remain unpassed.
 Private logs, firmware images, owner keys and original history remain excluded.
 No app source changed in this refresh; earlier app validation is historical.
+
+## November 28 direct-upload components
+
+Added the uninstalled ARM HTTP file-delivery client and guarded native RAW SDK
+primitives, plus the PC native HTTP maintenance-cadence timeout fix. Existing
+file/ACK authentication remains in place; no encryption was added. Synthetic
+outage/restart and loopback results do not establish mower field acceptance.
+Exclusive native socket ownership, RTOS scheduling and an install/recovery pair
+are still required. See the current onboard logging checkpoint and evidence.
+
+Fresh sanitized source:11 receiver/history API checks passed using existing
+local app dependencies and temporary loopback data. ARM/native checks require
+undistributed private inputs and were not rerun in this public checkout.

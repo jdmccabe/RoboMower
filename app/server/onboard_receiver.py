@@ -3,11 +3,16 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import ipaddress
 import socket
 import threading
+import time
 from .onboard_protocol import MAX_PACKET,AuthenticationError,ProtocolError
 from .onboard_store import OnboardFull,OnboardConflict
 from .collector_protocol import MAX_PACKET as MAX_COLLECTOR_PACKET, MEDIA_TYPE as COLLECTOR_MEDIA_TYPE
 
 MEDIA_TYPE='application/vnd.robomower.onboard-v1'
+# Native maintenance runs about every five seconds. Bound both inactivity and
+# total request time so legitimate bursts work without unbounded slow workers.
+NATIVE_IDLE_SECONDS=15
+NATIVE_REQUEST_SECONDS=120
 
 def receiver_address(bind):
     address=ipaddress.ip_address(bind)
@@ -23,7 +28,8 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
     class Handler(BaseHTTPRequestHandler):
         protocol_version='HTTP/1.0'
         def setup(self):
-            self.request.settimeout(3);super().setup()
+            self.request_started=time.monotonic()
+            self.request.settimeout(NATIVE_IDLE_SECONDS if native_cleartext else 3);super().setup()
         def log_message(self,*args):pass
         def answer(self,status,body=b'',content='text/plain'):
             self.send_response(status);self.send_header('Content-Type',content);self.send_header('Content-Length',str(len(body)))
@@ -41,7 +47,19 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
             size=int(lengths[0])
             if not 0<size<=maximum:self.answer(413);return
             try:
-                packet=self.rfile.read(size)
+                if native_cleartext:
+                    packet=bytearray()
+                    while len(packet)<size:
+                        remaining=NATIVE_REQUEST_SECONDS-(time.monotonic()-self.request_started)
+                        if remaining<=0:raise TimeoutError('Native upload deadline reached')
+                        self.request.settimeout(min(NATIVE_IDLE_SECONDS,remaining))
+                        part=self.rfile.read1(min(4096,size-len(packet)))
+                        if not part:break
+                        packet.extend(part)
+                    if time.monotonic()-self.request_started>=NATIVE_REQUEST_SECONDS:
+                        raise TimeoutError('Native upload deadline reached')
+                    packet=bytes(packet)
+                else:packet=self.rfile.read(size)
                 if len(packet)!=size:self.answer(400);return
                 ack,_=(collector_store.accept(packet,collector_profiles) if native else store.accept(packet,profiles))
             except AuthenticationError:self.answer(401,b'Upload rejected\n');return

@@ -125,3 +125,33 @@ PowerShell processes; no owner-mower result is established:
 ```powershell
 .\tools\ble-venv\Scripts\python.exe -B -m unittest test_stock_wifi_service_probe test_stock_wifi_service_connection test_stock_wifi_version_observer -v
 ```
+
+
+## Direct native saved-file upload components (uninstalled)
+
+`http_delivery.c` implements a bounded data-only HTTP state machine over caller-
+owned nonblocking I/O. It reuses the native-file HMAC envelope and durable ACK.
+`http_raw_sdk.c` guards native raw-link protocol registration, local selection,
+copy bounds, queue acceptance and owned close dispatch. It does not open or
+reserve a native TCP socket, and its native send call still requires separate
+RTOS/mutex integration before it can meet the HTTP I/O contract.
+
+Build each separately in a fresh excluded directory using the existing ARM
+compiler. From the repository root (PowerShell):
+
+```powershell
+$taskCompiler = 'firmware-research/private/native-delivery-20261121/dependencies/arm-gnu-14.3/bin'
+& firmware-research/tools/ble-venv/Scripts/python.exe -B firmware-research/onboard_logger/build_http_delivery.py --output firmware-research/private/<new-http-build> --toolchain $taskCompiler
+& firmware-research/tools/ble-venv/Scripts/python.exe -B firmware-research/onboard_logger/build_http_raw_sdk.py --output firmware-research/private/<new-raw-build> --toolchain $taskCompiler
+$env:RML_HTTP_BUILD = (Resolve-Path 'firmware-research/private/<new-http-build>').Path
+$env:RML_RAW_SDK_BUILD = (Resolve-Path 'firmware-research/private/<new-raw-build>').Path
+& firmware-research/tools/ble-venv/Scripts/python.exe -B -m unittest discover -s firmware-research -p 'test_http*.py' -v
+```
+
+The client fixture executes actual ARM C against synthetic files and includes a
+real loopback PC HTTP/SQLite transfer. The SDK fixtures need the pinned private
+native images, execute selected native routines and explicitly mock their
+transport/list/scheduler boundaries. The public source does not include those
+vendor images, dependencies or an installer for these components. Native socket
+ownership, scheduling, complete image/recovery qualification and the five field
+acceptance criteria remain unrun. See the current logging checkpoint for limits.

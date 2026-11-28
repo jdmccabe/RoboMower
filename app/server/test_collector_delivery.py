@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -144,6 +145,38 @@ class CollectorDeliveryTests(unittest.TestCase):
             finally:listener.shutdown();listener.server_close();worker.join(3)
         self.assertEqual(CollectorStore(self.path,readonly=True).boot_window(MID,SERIAL)[0][0]['samples'],12)
 
+    def test_native_http_accepts_maintenance_sized_gaps_between_body_bursts(self):
+        packet=self.packet()
+        listener=server('127.0.0.1',0,OnboardStore(self.path),{DEVICE:DeviceProfile(MID,KEY)},
+            collector_store=self.store,collector_profiles=self.profiles,native_cleartext=True)
+        worker=threading.Thread(target=listener.serve_forever,daemon=True);worker.start()
+        connection=HTTPConnection('127.0.0.1',listener.server_port,timeout=20)
+        try:
+            connection.putrequest('POST','/upload/native-v1')
+            connection.putheader('Content-Type',MEDIA_TYPE);connection.putheader('Content-Length',len(packet))
+            connection.endheaders();connection.send(packet[:20])
+            time.sleep(5.1)  # Real wall time, longer than the old three-second idle limit.
+            connection.send(packet[20:])
+            response=connection.getresponse();self.assertEqual(response.status,200)
+            self.assertTrue(verify_ack(response.read(),decode_file(packet,lambda _:KEY),KEY))
+            self.assertEqual(self.store.boot_window(MID,SERIAL)[0][0]['samples'],12)
+        finally:
+            connection.close();listener.shutdown();listener.server_close();worker.join(3)
+    def test_native_http_absolute_deadline_rejects_before_committing(self):
+        from . import onboard_receiver as receiver
+        packet=self.packet();listener=server('127.0.0.1',0,OnboardStore(self.path),{DEVICE:DeviceProfile(MID,KEY)},
+            collector_store=self.store,collector_profiles=self.profiles,native_cleartext=True)
+        worker=threading.Thread(target=listener.serve_forever,daemon=True);worker.start()
+        connection=HTTPConnection('127.0.0.1',listener.server_port,timeout=3)
+        try:
+            # The actual handler sees a request older than its fixed budget.
+            # No real network timeout wait or database success is fabricated.
+            with patch.object(receiver.time,'monotonic',side_effect=[0,121]):
+                connection.request('POST','/upload/native-v1',packet,{'Content-Type':MEDIA_TYPE})
+                response=connection.getresponse();self.assertEqual(response.status,408);response.read()
+            self.assertEqual(self.store.saved_logs(MID,SERIAL)['files'],[])
+        finally:
+            connection.close();listener.shutdown();listener.server_close();worker.join(3)
     def test_offline_mowing_fixture_backlog_after_pc_and_wifi_outages(self):
         # Source time advances; this is a simulation, not a real mowing test.
         backlog=[self.packet(number,range(number*12,(number+1)*12)) for number in range(31)]
