@@ -53,6 +53,12 @@ Stopped2/error0/driver0 at90%. A separately claimed observation then matched all
 acknowledged owned-installer retirement, and closed its link. Final battery89%,
 state Stopped2/error0/driver0, PIN preference0. There is no independent raw SPI
 header readback, new field qualification, or owner screen acceptance yet.
+After restore, the strict PC receiver completed two authenticated uploads with
+24 complete saved samples: consecutive cycles828-851, the same native boot,
+115893ms total raw span and a5031ms step across the file boundary. The earlier
+saved history remains present. These are saved-file delivery observations, not
+proof of fresh post-restart acquisition, a new field run or controlled outages.
+Absolute time, terrain and cutting credit remain unqualified.
 All five full logging/delivery criteria remain unpassed.
 
 [Live inventory, recovery and limits](verification/logging-socket-inventory-live-2026-11-28.json).

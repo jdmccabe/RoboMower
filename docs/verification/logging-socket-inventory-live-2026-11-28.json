@@ -52,11 +52,40 @@
     "socket_markers": "d04509b829dff4f5fef7ed096aede598c659958278dcd782e31f79f60f07b40f",
     "native_role_fixture": "1b30b2b2d5adc5231690545609af68a2a3e0cd19a7718ec45a20410d10753222",
     "restore_activation": "0f8ed740083c031c935b4230d328226ffa391f36e7a2d068363c83937b088ab4",
-    "restore_observation": "6bad6bf52bd741933b78f9d9f96d9b8ae7b95013d9244f1f18ad00cc097d3ab8"
+    "restore_observation": "6bad6bf52bd741933b78f9d9f96d9b8ae7b95013d9244f1f18ad00cc097d3ab8",
+    "receiver_after_restore": "14238255114aad2245eff94f2243bbf432b3e7cd12f599e90f1eb8b76f29273b"
   },
   "source_sha256": {
     "firmware-research/onboard_logger/native_network_slots.c": "158e46bfbe6db3c862cf92e93537a630c8ef37a31d9999ad50a3752547ef9a81",
     "firmware-research/decode_logging_socket_inventory.py": "afd7e8242fdbb8c064b731ffaa7a4cbf69c1c48e17cf618e1f05d519db090954"
   },
-  "full_field_acceptance": "All five criteria remain unpassed; no new mowing/outage/delivery claim."
+  "full_field_acceptance": "All five criteria remain unpassed; no new mowing/outage/delivery claim.",
+  "post_restore_delivery": {
+    "source": "authenticated_native_wifi",
+    "files": [
+      {
+        "sha256": "27773bcc004203883cdcd0fe9423e69752338a1676f301d392038bb4e4cf7f7d",
+        "sample_count": 12
+      },
+      {
+        "sha256": "52e73b1c0435967f952e8c8df2a0a2efc2a92218533ff34a80742710121c54a7",
+        "sample_count": 12
+      }
+    ],
+    "complete_samples": 24,
+    "cycles": [
+      828,
+      851
+    ],
+    "same_native_boot": true,
+    "boundary_cycle_step": 1,
+    "boundary_ms_step": 5031,
+    "total_raw_ms_span": 115893,
+    "maximum_raw_ms_step": 5062,
+    "prior_saved_history_retained": true,
+    "absolute_time_qualified": false,
+    "terrain_qualified": false,
+    "cutting_credit": false,
+    "limits": "Delivery of two saved files is observed; this is not proof of fresh post-restart collection, a new 30-minute field run, controlled outage recovery or current continuous delivery."
+  }
 }
