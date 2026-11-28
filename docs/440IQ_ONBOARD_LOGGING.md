@@ -41,10 +41,14 @@ exclusive reservation. Native backend admission allows multiple clients, and a
 queued idle event can start its normal registration lifecycle. A future binding
 must block foreign adoption while it owns the slot, yield to legitimate users,
 preserve the normal callback/timer lifecycle and wait for close completion before
-releasing ownership. It must leave ERIC/backend3 (EPOS) and AMC alone. The native
-send path also takes a mutex with an infinite native wait argument; queue
-acceptance alone does not qualify it as a nonblocking HTTP callback. Task/queue
-integration and buffer-copy lifetime need proof before installation.
+releasing ownership. It must leave ERIC/backend3 (EPOS) and AMC alone. The ordinary native
+send path takes a mutex with an infinite wait argument. The revised compiled
+front uses the same size/reserve/serialize/release sequence with a zero-wait
+mutex acquisition. Busy returns backpressure; an uncertain partial reservation
+fails the stream instead of retrying a fragment. Its ordering matches the actual
+stock front in an isolated comparison. Encoder/reservation/physical serialization
+are explicit mocks in that comparison: lower-driver timing and buffer lifetime
+still need proof before the complete task/queue binding can be installed.
 
 No complete replacement image, signed install/restore pair, native socket
 reservation or live radio/RTOS qualification is claimed. No new mower operation

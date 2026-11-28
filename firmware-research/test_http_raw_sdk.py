@@ -11,7 +11,7 @@ import struct
 import unittest
 from test_http_native_link import RawLink,OUT
 import test_http_native_link as native_link
-from test_wifi_native_link import ENTRY,PAYLOAD,CHANNEL,CALLBACK,RETURN
+from test_wifi_native_link import ENTRY,PAYLOAD,CHANNEL,CALLBACK,RETURN,STACK,frame
 from unicorn.arm_const import UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3
 REGISTRY=0x20038960
 OTHER=CALLBACK+4
@@ -20,6 +20,8 @@ ROOT=Path(__file__).resolve().parent
 class GuardedLink(RawLink):
     def __init__(self,build):
         super().__init__();self.depth=0;self.close_calls=[];self.queue_accept=1
+        self.mutex_available=1;self.encode_ok=1;self.encode_bytes=None;self.reserve_override=None;self.transmit_calls=[]
+        self.cpu.mem_write(0x2002B190,struct.pack('<I',0x1234))
         m=json.loads((build/'manifest.json').read_bytes());raw=(build/'delivery.bin').read_bytes()
         assert sha256(raw).hexdigest()==m['sha256']
         for name,digest in m['source_sha256'].items():
@@ -31,7 +33,35 @@ class GuardedLink(RawLink):
         if a==0x0804158A:self.depth-=1;self.finish();return
         if a==0x0803A4F0:
             self.close_calls.append(self.reg(0));self.finish();return
-        if a==0x08047858 and not self.queue_accept:self.finish(0);return
+        if a==0x0803722E:
+            self.transmit_calls.append(('mutex_take',self.reg(0),self.reg(1)))
+            assert self.reg(0)==0x1234
+            self.finish(self.mutex_available);return
+        if a==0x080371F8:
+            self.transmit_calls.append(('mutex_release',self.reg(0)))
+            self.finish();return
+        if a==0x08046B10:
+            # The actual stock queue front and compiled zero-wait front call
+            # this same encoder with the same six arguments. Physical driver
+            # callbacks and queue copying remain explicit fixture boundaries.
+            from unicorn.arm_const import UC_ARM_REG_SP
+            pointer,out=struct.unpack('<2I',bytes(c.mem_read(c.reg_read(UC_ARM_REG_SP),8)))
+            assert (self.reg(0),self.reg(1),self.reg(2))==(0xFD,CHANNEL,1)
+            self.pending=bytes(c.mem_read(pointer,self.reg(3)))
+            length=len(self.pending)+12 if self.encode_bytes is None else self.encode_bytes
+            c.mem_write(out,struct.pack('<I',length));self.pending_encoded=length
+            self.transmit_calls.append(('encode',self.reg(3),self.pending));self.finish(self.encode_ok);return
+        if a==0x0804815E:
+            assert self.reg(0)==1 and self.reg(2)==0x2002A990
+            self.transmit_calls.append(('reserve',self.reg(1)))
+            self.finish(self.reserve_override if self.reserve_override is not None else self.pending_encoded if self.queue_accept else 0);return
+        if a==0x08058930:
+            h=struct.unpack('<IIB3x',bytes(c.mem_read(self.reg(1),12)))
+            assert h==(0xFD,CHANNEL,1) and self.reg(0)==1
+            data=bytes(c.mem_read(self.reg(2),self.reg(3)));assert data==self.pending
+            self.frames.append(frame(CHANNEL,data,1));self.transmit_calls.append(('serialize',len(data)))
+            self.finish();return
+        if 0x08046982<=a<0x080469EA:return
         return super().hook(c,a,n,u)
     def call(self,name,*args):
         self.run(self.symbols[name],*args);assert self.depth==0
@@ -73,6 +103,36 @@ class GuardedRawSdkTests(unittest.TestCase):
         self.assertEqual(vm.frames,[])
         vm.queue_accept=1;self.assertEqual(vm.call('rmlr_send',CHANNEL,CALLBACK|1,PAYLOAD,256),256)
         self.assertEqual(len(vm.frames),1)
+    def test_zero_wait_front_matches_stock_size_reserve_serialize_and_release(self):
+        raw=b'POST /upload/native-v1 HTTP/1.0\r\n'
+        vm=self.vm();vm.ready();vm.cpu.mem_write(PAYLOAD,raw)
+        self.assertEqual(vm.call('rmlr_send',CHANNEL,CALLBACK|1,PAYLOAD,len(raw)),len(raw))
+        actual=vm.transmit_calls;stock=self.vm();stock.cpu.mem_write(PAYLOAD,raw)
+        stock.cpu.mem_write(STACK,struct.pack('<2I',len(raw),PAYLOAD))
+        stock.run(0x08046982,1,0xFD,CHANNEL,1)
+        self.assertEqual(stock.cpu.reg_read(UC_ARM_REG_R0),1)
+        self.assertEqual(actual[0],('mutex_take',0x1234,0))
+        self.assertEqual(stock.transmit_calls[0],('mutex_take',0x1234,0xffffffff))
+        self.assertEqual(actual[1:],stock.transmit_calls[1:]);self.assertEqual(vm.frames,stock.frames)
+    def test_busy_mutex_returns_before_encoder_reservation_or_release(self):
+        vm=self.vm();vm.ready();vm.mutex_available=0
+        vm.cpu.mem_write(PAYLOAD,b'abc')
+        self.assertEqual(vm.call('rmlr_send',CHANNEL,CALLBACK|1,PAYLOAD,3),0)
+        self.assertEqual(vm.transmit_calls,[('mutex_take',0x1234,0)])
+        self.assertEqual(vm.frames,[])
+    def test_partial_reservation_fails_stream_instead_of_reporting_retryable_zero(self):
+        for reserved in (1,1025):
+            vm=self.vm();vm.ready();vm.reserve_override=reserved;vm.cpu.mem_write(PAYLOAD,b'abc')
+            self.assertEqual(vm.call('rmlr_send',CHANNEL,CALLBACK|1,PAYLOAD,3),-1)
+            self.assertEqual(vm.transmit_calls[-1],('mutex_release',0x1234))
+            self.assertEqual(vm.frames,[])
+    def test_encoder_refusal_and_invalid_size_release_mutex_without_reserving(self):
+        for okay,count in ((0,None),(1,0),(1,1025)):
+            vm=self.vm();vm.ready();vm.encode_ok=okay;vm.encode_bytes=count
+            vm.cpu.mem_write(PAYLOAD,b'abc')
+            self.assertEqual(vm.call('rmlr_send',CHANNEL,CALLBACK|1,PAYLOAD,3),-1)
+            self.assertEqual(vm.transmit_calls[-1],('mutex_release',0x1234))
+            self.assertFalse(any(call[0] in ('reserve','serialize') for call in vm.transmit_calls))
     def test_receive_uses_real_native_copy_only_after_size_check(self):
         vm=self.vm();vm.ready();raw=b'HTTP/1.0 200 OK'+b'x'*125
         vm.receive_data(raw);vm.cpu.mem_write(OUT,b'\xa5'*800)

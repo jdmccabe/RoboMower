@@ -16,12 +16,15 @@
     "limits": "Actual compiled ARM state machines; synthetic source and I/O callbacks; one real loopback HTTP/SQLite end-to-end case. Not native RTOS timing."
   },
   "raw_sdk": {
-    "bytes": 576,
-    "sha256": "12edb7f71705d96c584fa1295906f7fb15ae84e081e625fd96384a33340342e6",
+    "bytes": 716,
+    "sha256": "12a8f0aa1858ff1edc6dd1473d0b0d94464e7eec6c4c2126db51d4218d04cef3",
     "native_protocol_cases": 5,
-    "compiled_guard_cases": 8,
+    "compiled_guard_cases": 12,
     "native_code_matched_accepted_baseline": true,
-    "limits": "Native raw protocol, send and read run; transport queue, list lookup and scheduler are mocks. Close dispatch is mocked; TCP socket ownership is not implemented."
+    "limits": "Actual compiled guards and stock send-front control flow; native raw protocol/read routines execute. List lookup, scheduler, mutex outcome, size encoder, reserve/physical serialization and close dispatch are explicit fixture boundaries. No exclusive TCP/backend ownership, physical queue timing or real buffer lifetime proof.",
+    "zero_wait_encoder_mutex": true,
+    "stock_front_order_compared": true,
+    "partial_reservation_fails_stream": true
   },
   "receiver": {
     "delivery_cases": 10,
@@ -37,7 +40,7 @@
     "All five complete field acceptance criteria remain unpassed.",
     "No fresh onboard acquisition or physical mowing/outage/restart test.",
     "No native socket reservation, task binding, installable image or signed recovery pair.",
-    "Raw send enters a native mutex wait; nonblocking adapter and buffer lifetime are not qualified.",
+    "The revised send front never waits for the encoder mutex, but lower-driver execution time, temporary-buffer lifetime and task scheduling remain unqualified.",
     "Initial maximum-file fixtures failed at the emulation instruction ceiling; valid FEXTRA and a measured larger instruction budget pass without changing production decoding.",
     "The BLE environment lacked FastAPI for one history API module. All22 other regression cases passed; the history API case passed separately in the existing companion app environment."
   ],
@@ -49,18 +52,20 @@
     "receiver-regression-01.txt": "fea7acfa6ae81cad7a9e5c5fe812c93e5302ed043a4a377b2a84c8f7e2f94464",
     "max-file-diagnosis-01.txt": "4721c274fad58cf0135361382812b3a6cc6a91f6d88fd69a85c2ecf7c3fe09c5",
     "max-file-tests-01.txt": "07bb7a2e0f8da5b12efcefd7b97f85acbc840db7fbdf07419872199af0e1d28c",
-    "receiver-history-tests-01.txt": "232f267ba14d3a7952db1ebaab6cf20d4f69624c8048687a9e264dc55cd104f1"
+    "receiver-history-tests-01.txt": "232f267ba14d3a7952db1ebaab6cf20d4f69624c8048687a9e264dc55cd104f1",
+    "raw-sdk-tests-03.txt": "6723a9aafa9e3eb114ca796d10d98fb2f2834a6c950373ee3bbcc0eebec2bd12",
+    "transmit-chain-static-01.json": "58f73357c20ab75c14638eda056feb6345922c5661791a500d24661d3c5080a1"
   },
   "source_sha256": {
     "firmware-research/onboard_logger/http_delivery.c": "9cb204c5fe8be572be6a03e42948f9d6659157d4db8fc867fd882cf81a3f1b76",
     "firmware-research/onboard_logger/http_delivery.h": "815a5306d263427ff28f00654d0b1436d03ef326c69fa9a2d851e756d33f5788",
     "firmware-research/onboard_logger/build_http_delivery.py": "64a11d16fb6ced57443a0fdbd9fbca5f0f1b28543dfbf0af26451058a0de4a92",
-    "firmware-research/onboard_logger/http_raw_sdk.c": "c989e13417909e1f8ca5b002bd06e6fa3414d9e07e271dbc8ea8d7bc64483de3",
+    "firmware-research/onboard_logger/http_raw_sdk.c": "d6d5fd9bf62b17c954c090785b0027f6f5c173a8788647d0ed9b6609d99daf2e",
     "firmware-research/onboard_logger/http_raw_sdk.h": "5470b370212b4c08754d8579d58aca4720d0ea79a2e5dec95044b5f0fbfa3e7f",
     "firmware-research/onboard_logger/build_http_raw_sdk.py": "9941e2be0844d537d7120a259272aa741b12dc02071f96efe42df87fd4ed499d",
     "firmware-research/test_http_delivery.py": "ae930d2ec88506d5a7eeb31b0c9aa2aabeeedea1d29b2b2536e59414159ec824",
-    "firmware-research/test_http_native_link.py": "72bdc6af1cccee9b68743a0d33f90627dfb1f3eb1560c31766f538c23f6b7d40",
-    "firmware-research/test_http_raw_sdk.py": "69ae82e1c135729de3bc72c16a339468cee4fdf60e27cc109e41122d1fc0583a",
+    "firmware-research/test_http_native_link.py": "444aacea39a875e8f1014b557adae26509d4417397a8b474bc76edd47f9e7ead",
+    "firmware-research/test_http_raw_sdk.py": "e255998c889ed3c2b703a219ba299d66bf3fb6cbc6e5ffe346cb745b162a1f69",
     "app/server/onboard_receiver.py": "6455e7040d38325fd20fbbc342a40f82a4c55ea29598dbb14c3215a712dcfb87",
     "app/server/test_collector_delivery.py": "cf5d15a8dac0a6f89d13720f95e49a313c8c4da3612e01abc270fea727b642dd"
   }

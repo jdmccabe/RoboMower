@@ -10,6 +10,7 @@ typedef uint32_t (*one)(uint32_t);
 typedef uint32_t (*two)(uint32_t,uint32_t);
 typedef uint32_t (*three)(uint32_t,uint32_t,uint32_t);
 typedef uint32_t (*four)(uint32_t,uint32_t,uint32_t,uint32_t);
+typedef uint32_t (*six)(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t);
 typedef struct { uint8_t protocol,pad[3];uint32_t callback; } registration;
 typedef struct { uint32_t type,link;uint8_t linked,pad[3]; } header;
 _Static_assert(sizeof(registration)==8u && sizeof(header)==12u,"Pinned SDK layout");
@@ -60,9 +61,31 @@ int rmlr_send(uint32_t link,uint32_t cb,const uint8_t *data,uint32_t size)
     uint8_t *entry=owned(link,cb);
     if(!entry || entry[16]!=2u || !data || !size || size>256u ||
        *(volatile uint32_t *)(const void *)(entry+12u)==UINT32_MAX)return -1;
-    uint32_t accepted=API(0x0803a5ecu,three)(link,size,address(data));
-    if(accepted>1u)return -1;
-    return accepted?(int)size:0;
+    /* The ordinary SDK send waits forever on this shared encoder mutex.
+     * Keep its same size/reserve/serialize sequence, but acquire with zero
+     * wait. A busy native encoder is backpressure, never a reason to stall
+     * the maintenance task. Lower driver timing needs separate qualification. */
+    const uint32_t mutex=*(volatile uint32_t *)(uintptr_t)0x2002b190u;
+    if(!mutex)return -1;
+    if(!API(0x0803722eu,two)(mutex,0u))return 0;
+    uint32_t encoded=0u;int result=0;
+    header h={0xfdu,link,1u,{0u,0u,0u}};
+    uint32_t okay=API(0x08046b10u,six)(h.type,link,1u,size,address(data),address(&encoded));
+    if(okay!=1u || !encoded || encoded>1024u)result=-1;
+    else {
+        const uint32_t physical=*(volatile uint32_t *)(const void *)(entry+12u);
+        uint32_t reserved=API(0x0804815eu,three)(physical,encoded,0x2002a990u);
+        /* A zero reservation is ordinary backpressure. Any partial or
+         * oversized reservation is uncertain: fail this stream rather than
+         * resend a fragment into a potentially half-written frame. */
+        if(reserved && reserved!=encoded)result=-1;
+        if(reserved==encoded) {
+            API(0x08058930u,void (*)(uint32_t,uint32_t,uint32_t,uint32_t))(
+                physical,address(&h),address(data),size);
+            result=(int)size;
+        }
+    }
+    (void)API(0x080371f8u,one)(mutex);return result;
 }
 int rmlr_receive(uint32_t link,uint32_t cb,uint8_t *out,uint32_t capacity)
 {

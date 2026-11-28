@@ -133,8 +133,10 @@ PowerShell processes; no owner-mower result is established:
 owned nonblocking I/O. It reuses the native-file HMAC envelope and durable ACK.
 `http_raw_sdk.c` guards native raw-link protocol registration, local selection,
 copy bounds, queue acceptance and owned close dispatch. It does not open or
-reserve a native TCP socket, and its native send call still requires separate
-RTOS/mutex integration before it can meet the HTTP I/O contract.
+reserve a native TCP socket. Its transmit front acquires the native encoder
+mutex with zero wait, preserves the stock size/reserve/serialize/release order
+and rejects partial reservations as uncertain streams. Physical-driver timing,
+buffer lifetime and complete task/queue integration remain unqualified.
 
 Build each separately in a fresh excluded directory using the existing ARM
 compiler. From the repository root (PowerShell):

@@ -50,3 +50,7 @@ are still required. See the current onboard logging checkpoint and evidence.
 Fresh sanitized source:11 receiver/history API checks passed using existing
 local app dependencies and temporary loopback data. ARM/native checks require
 undistributed private inputs and were not rerun in this public checkout.
+
+Follow-up:the compiled RAW data send front now uses a zero-wait encoder mutex
+and fails uncertain partial reservations. Twelve isolated wrapper/reference
+cases pass; physical-driver timing and exclusive TCP ownership remain unrun.

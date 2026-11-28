@@ -43,7 +43,7 @@ class NativeRawLinkTests(unittest.TestCase):
     def setUpClass(cls):
         root=Path(__file__).resolve().parent
         current=(root/'../app/private/onboard/native-delivery-image.bin').resolve().read_bytes()
-        for lo,hi in ((0x35e54,0x36200),(0x3a2a2,0x3ad30),(0x46200,0x46b20),
+        for lo,hi in ((0x35e54,0x36200),(0x3a2a2,0x3ad30),(0x46200,0x46c10),(0x371f8,0x37280),(0x4815e,0x48524),(0x58928,0x58998),
                       (0x47300,0x47888),(0x58270,0x58900)):
             assert IMAGE[lo:hi]==current[lo:hi],'Current accepted SDK bytes differ from original fixture'
     def test_registering_raw_callback_preserves_existing_rpc_protocol(self):
