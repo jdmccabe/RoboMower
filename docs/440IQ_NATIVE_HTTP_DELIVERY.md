@@ -5,8 +5,9 @@
 This is an exact-version owner modification for Main112.3 on the investigated
 440iQ. The first installation passed full image/startup checks but did not reach the
 HTTP tick because our hook used a blob base instead of its entrypoint. The
-corrected real-caller integration is qualified offline; its installation,
-physical radio/RTOS timing and all five field criteria remain pending. Private images, keys, signatures and
+corrected real-caller integration is installed and full-image/startup verified.
+A fresh ordinary restart exposed native framing rather than HTTP. Physical
+radio/RTOS behavior and all five field criteria remain unpassed. Private images, keys, signatures and
 raw location logs are not distributed. Initial owner-key bootstrap used SWD;
 this work does not establish installation onto an untouched stock mower.
 
@@ -146,3 +147,31 @@ assumed. No package, settings or motion command is available. Uncertain outcomes
 are preserved without replay. A fresh one-use PIN form is needed for a new
 connection attempt. Original signed-release source trees are frozen privately
 before independent PC runtime changes so recovery qualification is preserved.
+
+## November29 native contract review
+
+One fresh ordinary restart reached the PC with native framing but no authenticated
+HTTP file. Independent readback matched all128 corrected blocks. The stuck
+CLOSING/owned state and idle socket still need their real terminal-callback
+contract resolved. The original failed install receipt remains intact.
+
+Unchanged native backend execution selects RootCreateRaw0803A43E with protocol1.
+Our C code calls ordinary RootCreate0803A3E8. Real constructor execution confirms
+opcode14 versus1A; raw reply1B invokes success CB0009 or failure CB000A, unlike
+ordinary CB0005/CB0006. New native-root regressions cover constructors, success,
+rejection and unknown-link completion, with list/transport boundaries explicitly
+mocked. Combined native-link checks pass17 cases. These results do not establish
+private-root routing, radio behavior or peer authentication.
+
+The passive PC observer waits at most250ms for a tiny fragmented control, checks
+header and complete-frame CRC where available, and records bounded opcode/type/
+size and endpoint-role booleans. It consumes no bytes, retains no packet body,
+identifier or name, and sends no native control or vendor registration reply.
+The app/upload/history observer suite passes43 offline cases. Existing HMAC,
+durable ACK and peer rules are unchanged. Detailed live capture awaits a fresh
+ordinary owner restart. Changing only the constructor would be incomplete.
+
+Before another firmware candidate, qualify raw-open callbacks plus failure/idle
+disconnect, buffered EOF and ownership release together. Frozen signed recovery
+sources remain authoritative; PC-only source changes do not qualify a new
+installer. [Evidence and limits](verification/logging-http-native-contract-2026-11-29.json).

@@ -1,5 +1,22 @@
 # Onboard telemetry and Wi-Fi upload
 
+**November 29 - native framing observed; transport mismatch found offline.**
+One ordinary owner restart was acknowledged without firmware, settings or motion
+operations. The PC saw a fresh native-frame prefix, not HTTP; no file arrived.
+Independent readback again matched all128 firmware blocks. The logger still held
+its lease in CLOSING with no close acknowledgment.
+
+Unchanged native SDK execution shows that the stock network path uses a raw
+root, while our client uses an ordinary root. Raw links also use different
+success/failure callbacks. The expanded native constructor/ACK tests pass, but
+radio routing and terminal cleanup remain unqualified. This is our integration
+gap, not a vendor vulnerability. No third firmware candidate is prepared.
+
+The deployed PC-only observer records checksum-checked control metadata, with
+no packet contents, endpoint identifiers, credentials or native replies. A fresh
+one-use ordinary restart form is pending for that capture. All five field
+criteria remain unpassed. [Evidence and limits](verification/logging-http-native-contract-2026-11-29.json).
+
 **November 28 later result - corrected firmware verified; Wi-Fi delivery still fails during link setup.**
 The corrective signed package and the identical retained7/23 restore passed
 complete readback. One stage and one restart were acknowledged. The first

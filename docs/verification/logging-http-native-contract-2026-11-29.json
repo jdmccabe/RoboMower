@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-29",
+  "status": "NATIVE_FRAMING_OBSERVED_RAW_ROOT_CONTRACT_VERIFIED_OFFLINE",
+  "current_image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+  "ordinary_restart": {
+    "acknowledged": true,
+    "firmware_actions": 0,
+    "settings_writes": 0,
+    "motion_requests": 0,
+    "replayed": false,
+    "fresh_connection_shape": "native_frame_prefix",
+    "http_files_committed": 0
+  },
+  "independent_post_restart_read": {
+    "blocks": 128,
+    "battery_percent": 61,
+    "state": "Stopped",
+    "driver": 0,
+    "native_error": 0,
+    "network_phase": "CLOSING",
+    "network_state": 0,
+    "root_state": "ROOT_SENT",
+    "close_ack": 0,
+    "owned": true
+  },
+  "offline_native_contract": {
+    "cases_passed": 17,
+    "constructor_ordinary": "0x0803A3E8",
+    "constructor_raw": "0x0803A43E",
+    "stock_network_constructor": "raw",
+    "stock_protocol": 1,
+    "ordinary_open_opcode": 20,
+    "raw_open_opcode": 26,
+    "raw_reply_opcode": 27,
+    "ordinary_success_callback": "0x00CB0005",
+    "raw_success_callback": "0x00CB0009",
+    "raw_failure_callback": "0x00CB000A",
+    "private_root_id_routing_proven": false,
+    "actual_radio_completion_proven": false
+  },
+  "pc_metadata_observer": {
+    "loopback_app_cases_passed": 43,
+    "records_payload": false,
+    "sends_native_controls": false,
+    "checks_frame_checksum": true,
+    "records_endpoint_ids": false,
+    "live_metadata_capture": "AWAITING_FRESH_OWNER_RESTART"
+  },
+  "field_criteria_passed": 0,
+  "firmware_changed_for_this_experiment": false,
+  "encryption_added": false,
+  "pin_defaults_changed": false,
+  "vendor_vulnerability_identified": false,
+  "next_check": "Capture checksum-checked first control metadata from one fresh ordinary owner restart, then qualify native raw-open and terminal-close lifecycle together before another firmware candidate.",
+  "evidence_sha256": {
+    "restart_receipt": "64e40afac0037f1ca3b7283cadedc0dbf433f76c276b203df4d5c689aff99f65",
+    "pc_after_restart": "51d0938ee065f87bc2e0f3bd0b8dbfeaa874c8a43b2eaf683d3bec46aa50d1e9",
+    "post_restart_read": "97f90ff464bf185e1f82e79cc3f8c8381fc5ce25a6026943adfbf9142940c4cd",
+    "native_contract": "df7f9d85f82fb31f19ab486314462d4e04b6b4d6ea8293c6abe1b27ecd119a44",
+    "native_link_tests": "024c7828d883c52ad8786e5add6f3b2d3d1534314e501adbcbe2bab4fb1a8e94",
+    "pc_metadata_tests": "67f5f1d7e7a6b8d0b29570a1dbedae374c038415b1543b56f7887e963803de4c"
+  },
+  "limits": [
+    "First capture retained only the prefix enum, not the opcode or payload.",
+    "Constructor, serializer and ACK instructions execute unchanged; native list allocation and physical queues remain explicit fixture mocks.",
+    "The stock backend fragment uses synthetic location and node identity; the radio implementation remains unqualified.",
+    "Idle/failure disconnect completion, EOF draining and callback quiescence are unresolved.",
+    "No sustained mowing, reconnect, outage, cleanup or end-to-end HTTP delivery acceptance."
+  ]
+}

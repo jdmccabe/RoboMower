@@ -6,6 +6,7 @@ import threading
 import time
 from .onboard_protocol import MAX_PACKET,AuthenticationError,ProtocolError
 from .onboard_store import OnboardFull,OnboardConflict
+from .collector_link import crc as native_crc
 from .collector_protocol import MAX_PACKET as MAX_COLLECTOR_PACKET, MEDIA_TYPE as COLLECTOR_MEDIA_TYPE
 
 MEDIA_TYPE='application/vnd.robomower.onboard-v1'
@@ -21,6 +22,29 @@ def native_wire_shape(prefix):
     if prefix.startswith(b'\x02\xfd'):return 'native_frame_prefix'
     if prefix.startswith(b'\x16\x03'):return 'tls_prefix'
     return 'other_prefix'
+
+def native_wire_metadata(prefix):
+    """Only bounded protocol metadata; never IDs, names, payload or keys."""
+    result={'kind':native_wire_shape(prefix)}
+    if result['kind']!='native_frame_prefix' or len(prefix)<10:return result
+    size=int.from_bytes(prefix[2:4],'little')+4
+    valid=12<=size<=4096 and prefix[8] in (0,1) and prefix[9]==native_crc(prefix[1:9])
+    result['native_header_valid']=valid
+    if not valid:return result
+    result.update(frame_bytes=size,control=prefix[8])
+    if len(prefix)>=size:
+        result['full_frame_valid']=prefix[size-1]==3 and prefix[size-2]==native_crc(prefix[1:size-2])
+        if not result['full_frame_valid']:return result
+    if len(prefix)>=11:
+        result['opcode']=prefix[10]
+        if result.get('full_frame_valid') and prefix[8]==0 and prefix[10] in (0,0x14,0x15,0x1a) and len(prefix)>=15 and size>=17:
+            endpoint=int.from_bytes(prefix[11:15],'little')
+            result['native_internal_endpoint']=endpoint==0x80280202
+            result['custom_http_endpoint']=(endpoint&0xffffff80)==0x80280280
+        if result.get('full_frame_valid') and prefix[8]==0 and prefix[10] in (0x14,0x1a) and len(prefix)>=19 and size>=22:
+            result['target_type']=int.from_bytes(prefix[15:19],'little')
+        result['native_payload_http']=prefix[10:].startswith(b'POST ')
+    return result
 
 def receiver_address(bind):
     address=ipaddress.ip_address(bind)
@@ -51,9 +75,18 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
             if native_cleartext:
                 try:
                     # Peeking leaves every byte for the unchanged HTTP parser.
-                    # Emit only an enum; no packet content or key material.
+                    # Emit only bounded metadata; no packet content or key material.
                     prefix=self.request.recv(64,socket.MSG_PEEK)
-                    emit('wire_shape',kind=native_wire_shape(prefix))
+                    if prefix.startswith(b'\x02\xfd'):
+                        # One tiny native control may cross TCP fragments.
+                        # Wait at most250ms, retain nothing and consume nothing.
+                        end=time.monotonic()+.25
+                        while time.monotonic()<end:
+                            width=int.from_bytes(prefix[2:4],'little')+4 if len(prefix)>=4 else 12
+                            if len(prefix)>=width or not 12<=width<=64:break
+                            time.sleep(.01)
+                            prefix=self.request.recv(64,socket.MSG_PEEK)
+                    emit('wire_shape',**native_wire_metadata(prefix))
                 except (TimeoutError,OSError):
                     emit('wire_shape',kind='no_data')
                     self.close_connection=True

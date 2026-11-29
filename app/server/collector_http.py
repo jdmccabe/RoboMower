@@ -84,7 +84,7 @@ class CollectorHttpListener(StatusBase):
         super().__init__(root,protect=protect)
         self.update(transport='native-http',connections=0,active_uploads=0,completed_connections=0,
             duplicate_files=0,rejected_peer_connections=0,rejected_uploads=0,
-            image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None)
+            image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None,last_wire_metadata=None)
     def observe(self,event):
         if self.stop.is_set():return
         at=datetime.now(timezone.utc).isoformat()
@@ -96,7 +96,9 @@ class CollectorHttpListener(StatusBase):
                 current.update(state='receiving',message='Receiving onboard logs over Wi-Fi.')
             elif kind=='wire_shape':
                 if event.get('kind') in ('empty','http_prefix','native_frame_prefix','tls_prefix','other_prefix','no_data'):
-                    current.update(last_wire_shape=event['kind'],last_wire_at=at)
+                    metadata={k:event[k] for k in ('native_header_valid','frame_bytes','control','opcode','target_type','full_frame_valid','native_payload_http','native_internal_endpoint','custom_http_endpoint')
+                        if k in event and type(event[k]) in (bool,int) and 0<=event[k]<=0xffffffff}
+                    current.update(last_wire_shape=event['kind'],last_wire_at=at,last_wire_metadata=metadata)
             elif kind=='committed':
                 current['session_files']+=event['new_files'];current['session_samples']+=event['new_samples']
                 current['duplicate_files']+=event['duplicate_files'];current['completed_connections']+=1
