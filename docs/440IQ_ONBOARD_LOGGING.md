@@ -1,5 +1,37 @@
 # Onboard telemetry and Wi-Fi upload
 
+**November 28 later result - corrected firmware verified; Wi-Fi delivery still fails during link setup.**
+The corrective signed package and the identical retained7/23 restore passed
+complete readback. One stage and one restart were acknowledged. The first
+postboot connection timed out before any image block was read; that failed
+receipt was preserved without replaying either command. A separate public read
+then matched all128 corrected blocks. A further independent observation matched
+the full image again, completed12 startup checks over a minute, acknowledged
+owned staging retirement and closed its link. Native state was Stopped, no error,
+no driver ownership. This resolves the image/startup uncertainty, not field
+acceptance. Owner screen detail and all five field criteria remain pending.
+
+The PC saw five inbound mower connections but committed no HTTP files. The
+native diagnostic observed CLOSING/owned, root hello sent but not acknowledged,
+network state0, no received bytes, one attempt and no completed file. The
+current code waits for a disconnect callback before releasing the lease; its
+actual idle/failure callback contract and root negotiation remain unresolved.
+We do not attribute this to Wi-Fi settings or a vendor vulnerability.
+
+After two unsuccessful changed integrations, the next step is a discriminating
+wire observation rather than another firmware patch. The PC now passively peeks
+at the first incoming bytes and records only an enum: HTTP/native-frame/other,
+empty/no-data or a TLS-looking prefix. It stores no packet body or credential,
+negotiates nothing, and changes no authentication or encryption. Real loopback
+HMAC/duplicate/deadline/history tests still pass, including the compiled actual
+maintenance caller. A current-image ordinary-owner restart adapter is offline
+qualified and public-preflight verified; it supplies no package, file write,
+settings or motion command. One fresh PIN entry is required for that restart,
+because prior one-use PINs were discarded. It will let us observe a fresh attempt.
+The original v2 release sources remain frozen and verified for exact recovery.
+
+[Verified corrected image and current runtime limits](verification/logging-http-runtime-2026-11-28.json).
+
 **November 28 live installation - image verified, delivery blocked by our entrypoint error.**
 The first HTTP image installed with one ordinary owner login, one signed stage
 and one acknowledged PowerCycle. All four signed files passed complete readback;

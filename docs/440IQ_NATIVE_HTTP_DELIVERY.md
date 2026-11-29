@@ -124,3 +124,25 @@ reads the entire retained restore plus EOF before any fresh write; partial,
 changed or extended files prevent the update. Original qualified recovery
 sources remain frozen privately. Separate v2 commissioning files preserve the
 old HTTP setup without accepting its wrong hook or silently overwriting it.
+
+## Current physical result and passive diagnosis
+
+The corrected image has passed two separate full postboot fingerprint reads,
+12 startup checks and acknowledged retirement of its owned staged installer.
+The first postboot timeout remains preserved; no stage or restart was replayed.
+That verifies image/startup only. The PC saw connections but no authenticated
+HTTP file. Native status showed root hello pending and a held lease waiting for
+disconnect completion while socket state was0. Root setup and the real failure/
+idle-close contract still need evidence; no third speculative firmware edit is
+qualified by the existing component tests.
+
+The PC-only observer reports first-byte shape without consuming the bytes,
+storing contents, sending native controls or negotiating TLS. Existing peer,
+HMAC, quota and durable-ACK rules remain unchanged. Current-image restart tooling
+reuses ordinary owner authentication, exact128-block verification,25% minimum,
+stationary/no-driver/idle-updater checks and the redacted paced PIN exchange.
+Only one ordinary PowerCycle argument3 is available; its time unit is not
+assumed. No package, settings or motion command is available. Uncertain outcomes
+are preserved without replay. A fresh one-use PIN form is needed for a new
+connection attempt. Original signed-release source trees are frozen privately
+before independent PC runtime changes so recovery qualification is preserved.

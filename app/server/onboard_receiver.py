@@ -14,6 +14,14 @@ MEDIA_TYPE='application/vnd.robomower.onboard-v1'
 NATIVE_IDLE_SECONDS=15
 NATIVE_REQUEST_SECONDS=120
 
+def native_wire_shape(prefix):
+    """Passive prefix classification only. Never retain bytes or negotiate."""
+    if not prefix:return 'empty'
+    if prefix.startswith((b'POST ',b'GET ',b'HEAD ',b'PUT ',b'OPTIONS ')):return 'http_prefix'
+    if prefix.startswith(b'\x02\xfd'):return 'native_frame_prefix'
+    if prefix.startswith(b'\x16\x03'):return 'tls_prefix'
+    return 'other_prefix'
+
 def receiver_address(bind):
     address=ipaddress.ip_address(bind)
     if address.version!=4 or not(address.is_loopback or any(address in ipaddress.ip_network(n) for n in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))):raise ValueError('Use loopback or an explicit private LAN IPv4 address.')
@@ -39,6 +47,18 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
         def setup(self):
             self.request_started=time.monotonic()
             self.request.settimeout(NATIVE_IDLE_SECONDS if native_cleartext else 3);super().setup()
+        def handle_one_request(self):
+            if native_cleartext:
+                try:
+                    # Peeking leaves every byte for the unchanged HTTP parser.
+                    # Emit only an enum; no packet content or key material.
+                    prefix=self.request.recv(64,socket.MSG_PEEK)
+                    emit('wire_shape',kind=native_wire_shape(prefix))
+                except (TimeoutError,OSError):
+                    emit('wire_shape',kind='no_data')
+                    self.close_connection=True
+                    return
+            super().handle_one_request()
         def log_message(self,*args):pass
         def answer(self,status,body=b'',content='text/plain'):
             self.send_response(status);self.send_header('Content-Type',content);self.send_header('Content-Length',str(len(body)))

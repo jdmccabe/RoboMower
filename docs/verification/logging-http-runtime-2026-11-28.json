@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-28",
+  "status": "CORRECTED_IMAGE_STARTUP_VERIFIED_WIFI_DELIVERY_UNRESOLVED",
+  "image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+  "installed": true,
+  "initial_postboot_timed_out": true,
+  "stage_replayed": false,
+  "restart_replayed": false,
+  "independent_verification": {
+    "full_image_reads": 2,
+    "blocks_each": 128,
+    "stable_checks": 12,
+    "owned_retirement_acknowledged": true,
+    "link_close_verified": true,
+    "native_error": 0,
+    "state": "Stopped",
+    "driver": 0
+  },
+  "runtime_snapshot": {
+    "phase": "CLOSING",
+    "owned": true,
+    "root_state": "ROOT_SENT",
+    "network_state": 0,
+    "error": 20,
+    "http_error": 4,
+    "attempts": 1,
+    "received_bytes": 0,
+    "completed_files": 0,
+    "cycle": 17
+  },
+  "pc": {
+    "previous_session_connections": 5,
+    "new_files": 0,
+    "session_counters_reset_on_receiver_restart": true,
+    "passive_shape_observer_deployed": true,
+    "packet_contents_recorded": false,
+    "authentication_changed": false
+  },
+  "next_experiment": "One ordinary owner-authorized restart with PC prefix observer armed; classify actual first bytes before another firmware change.",
+  "offline_checks": {
+    "pc_observer_upload_history_cases": 39,
+    "restart_native_host_cases": 10,
+    "restart_form_cases": 4,
+    "restart_characteristic_binding_cases": 1
+  },
+  "first_restart_preflight_tool_error": "Missing characteristic constant; stopped before protocol exchange. Fixed and covered by a real-services constructor test; fresh public preflight passed.",
+  "firmware_added_encryption": false,
+  "pin_defaults_changed": false,
+  "field_criteria_passed": 0,
+  "vendor_vulnerability_identified": false,
+  "evidence_sha256": {
+    "initial_install": "76a77686f6f69ddb1874a2590427294535a656bb4f4227cda7a20ba6bd76be0c",
+    "separate_read": "15e4ef41a227149e481daa707e09766ecdc92ca2a1c9e5aefa700258defadf76",
+    "startup_and_cleanup": "4d3a8dccf1bf0dd8880027cd40ebb2dd820537754a94595e19b2d1d85c0100de",
+    "pc_tests": "67e0af98320323810724a243e0a797bc71226ac19102c46f976cd34909aed862",
+    "restart_tests": "7a52cc80a8d24e502b9e3055ab1db62a3fa5ffe74fcc441bf11c752fe64b9718",
+    "public_restart_preflight": "8987bcc7fdd15c7213b9639a8bcf42e00d8738aca45b2786a31e588f78848283"
+  },
+  "limits": [
+    "No completed log over HTTP",
+    "No sustained mowing/outage/cleanup acceptance",
+    "Prefix shape is only a diagnostic, not proof of peer identity or firmware",
+    "Owner screen detail and field acceptance remain pending",
+    "Native SDK root control/driver calls are still explicit mocks in the compiled lifecycle fixture"
+  ]
+}
