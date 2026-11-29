@@ -138,7 +138,7 @@ static uint32_t hooks_ready(void)
 {
  return branch_target(0x0806f044u)==(address(rmlt_backend_connect)&~1u) &&
   branch_target(0x08070718u)==(address(rmlt_backend_dispatch)&~1u) &&
-  branch_target(0x081ea800u)==(address(rmlt_tick)&~1u) &&
+  branch_target(0x081ea948u)==(address(rmlt_tick)&~1u) &&
   branch_target(0x081f15ecu)==(address(rmlt_status_get)&~1u);
 }
 uint32_t rmlt_backend_connect(uint32_t backend,uint32_t client)

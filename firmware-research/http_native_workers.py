@@ -38,14 +38,17 @@ def isolated_builder(before,target):
         sectors=[7,23],first_erase_encoding='0x1013a')
     return m
 
-def prepare(output,build):
+def prepare(output,build,install_before=None):
     output=Path(output).resolve();patch.require(output.is_relative_to((ROOT/'private').resolve()),'Private output required.')
     before=patch.BASELINE.read_bytes();target,image_proof=patch.candidate(before,build)
+    install_image=before if install_before is None else Path(install_before).read_bytes()
+    patch.require(sha256(install_image).hexdigest() in (patch.BASE_SHA,'b364de71e2b4f48f2d1899ff155b213b663eb498ddbc4144075b6e1f4b29bcec'),
+                  'Only accepted baseline or exact verified first HTTP image may be the install preimage.')
     builder=isolated_builder(before,target);output.mkdir(parents=True,exist_ok=False)
     document=dict(status='UNSIGNED_NATIVE_HTTP_FIXED_7_23_PAIR_REQUIRES_QUALIFICATION',signed=False,installed=False,
         hardware_contacted=False,encryption_added=False,baseline_sha256=patch.BASE_SHA,
-        target_sha256=sha256(target).hexdigest(),image=image_proof,sectors=[7,23],packages={})
-    for mode,after,expected in (('diagnostic',target,before),('restore',before,target)):
+        install_before_sha256=sha256(install_image).hexdigest(),target_sha256=sha256(target).hexdigest(),image=image_proof,sectors=[7,23],packages={})
+    for mode,after,expected in (('diagnostic',target,install_image),('restore',before,target)):
         raw,metadata=builder.build(before,after)
         patch.require(raw[0x1000:]==b''.join(after[o:o+0x20000] for _,o in SECTORS),'Complete7/23 afterimages required.')
         name='cxu-'+sha256(b'native-http-7-23/'+mode.encode()+raw).hexdigest()[:16]+'.bin'
@@ -62,6 +65,6 @@ def prepare(output,build):
     (output/'manifest.json').write_bytes((json.dumps(document,indent=2)+'\n').encode('utf-8'));return document
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--build',required=True,type=Path)
-    a=p.parse_args();m=prepare(a.output,a.build);print(json.dumps({'status':m['status'],'sectors':m['sectors'],
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--build',required=True,type=Path);p.add_argument('--install-before',type=Path)
+    a=p.parse_args();m=prepare(a.output,a.build,a.install_before);print(json.dumps({'status':m['status'],'sectors':m['sectors'],
         'payloads':{mode:row['payload_filename'] for mode,row in m['packages'].items()}}))

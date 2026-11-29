@@ -17,11 +17,11 @@ from .collector_store import CollectorStore,CollectorProfile
 from .onboard_host import DATABASE,read_profile
 from .onboard_receiver import receiver_address,server
 from .onboard_store import DeviceProfile,OnboardStore
-PLAN,IMAGE='native-http-delivery.json','native-http-image.bin'
+PLAN,IMAGE='native-http-delivery-v2.json','native-http-image-v2.bin'
 HOOKS=((0x0806F044,0x081EFD00,bytes.fromhex('38b50428')),
        (0x08070718,0x081EFD20,bytes.fromhex('2de9f041')),
        (0x081F15EC,0x081EFD40,bytes.fromhex('2de9f04f')),
-       (0x081EA800,None,None))
+       (0x081EA948,None,None))
 
 def require(value,message):
     if not value:raise ValueError(message)

@@ -87,6 +87,14 @@ class HttpReceiverTests(unittest.TestCase):
             with self.subTest(digest=digest):
                 with self.assertRaises(ValueError):commission(self.root,image,digest,'127.0.0.1',self.port,protect=protect)
         self.assertFalse((self.root/module.PLAN).exists())
+    def test_superseded_v1_hook_and_plan_never_activate_the_corrected_receiver(self):
+        old=bytearray(self.image);old[0x1EA800:0x1EA804]=old[0x1EA948:0x1EA94C];old[0x1EA948:0x1EA94C]=bytes(4)
+        with self.assertRaises(ValueError):commission(self.root,bytes(old),sha256(old).hexdigest(),'127.0.0.1',self.port,protect=protect)
+        (self.root/'native-http-delivery.json').write_text('{}',encoding='utf-8')
+        with patch.object(module,'server') as factory:
+            listener=CollectorHttpListener(self.root,protect=protect);listener.start();listener.close()
+        factory.assert_not_called();self.assertEqual(listener.status()['state'],'unconfigured')
+
     def test_changed_saved_image_blocks_start_before_binding(self):
         self.setup_plan();image=self.root/module.IMAGE;raw=bytearray(image.read_bytes());raw[-1]^=1;image.write_bytes(raw)
         with patch.object(module,'server') as factory:

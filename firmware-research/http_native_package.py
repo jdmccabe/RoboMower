@@ -10,11 +10,13 @@ from types import SimpleNamespace
 import http_native_workers as workers
 import prepare_http_native as patch
 ROOT=patch.ROOT
-PRIVATE=ROOT/'private/logging-http-native-20261128'
-BUILD=ROOT/'private/logging-socket-inventory-20261125/continuation-20261128/native-build-03'
+PRIVATE=ROOT/'private/logging-http-native-20261128/revision-02'
+BUILD=PRIVATE/'native-build-01'
 PAIR=PRIVATE/'pair-01'
 RECOVERY=PRIVATE/'recovery-01'
-TARGET_SHA='b364de71e2b4f48f2d1899ff155b213b663eb498ddbc4144075b6e1f4b29bcec'
+TARGET_SHA='b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123'
+INSTALL_BEFORE=ROOT/'private/logging-http-native-20261128/pair-01/diagnostic/target-full.bin'
+INSTALL_BEFORE_SHA='b364de71e2b4f48f2d1899ff155b213b663eb498ddbc4144075b6e1f4b29bcec'
 SECTORS=patch.SECTORS
 require=patch.require
 
@@ -27,7 +29,7 @@ def assets(mode):
     require(mode in ('diagnostic','restore'),'Only the fixed HTTP/update restore pair is supported.')
     m=json.loads((PAIR/'manifest.json').read_bytes())
     require(m['baseline_sha256']==patch.BASE_SHA and m['target_sha256']==TARGET_SHA and
-            m['sectors']==[7,23] and m['signed'] is False and m['encryption_added'] is False,'Wrong fixed 7/23 pair.')
+            m['install_before_sha256']==INSTALL_BEFORE_SHA and m['sectors']==[7,23] and m['signed'] is False and m['encryption_added'] is False,'Wrong fixed 7/23 pair.')
     for name,expected in m['source_sha256'].items():require(digest(ROOT.parent/name)==expected,'Pair source changed: '+name)
     require(digest(BUILD/'manifest.json')==m['build_manifest_sha256'],'Build manifest differs.')
     before=patch.BASELINE.read_bytes();after,proof=patch.candidate(before,BUILD)
@@ -35,7 +37,8 @@ def assets(mode):
     row=m['packages'][mode];name=row['payload_filename']
     require(re.fullmatch(r'cxu-[0-9a-f]{16}\.bin',name),'Reserved fixed package name required.')
     raw=(PAIR/mode/name).read_bytes()
-    expected=(before,after) if mode=='diagnostic' else (after,before)
+    installed=INSTALL_BEFORE.read_bytes();require(sha256(installed).hexdigest()==INSTALL_BEFORE_SHA,'Install preimage differs.')
+    expected=(installed,after) if mode=='diagnostic' else (after,before)
     require(len(raw)==266240 and sha256(raw).hexdigest()==row['sha256'] and
             raw[0x1000:]==b''.join(expected[1][o:o+0x20000] for _,o in SECTORS),'Fixed package differs.')
     require(tuple((PAIR/mode/n).read_bytes() for n in ('expected-before.bin','target-full.bin'))==expected,
@@ -46,7 +49,7 @@ def assets(mode):
                 before_sha256=sha256(expected[0]).hexdigest(),after_sha256=sha256(expected[1]).hexdigest())
 
 def recovery():
-    before,after=(assets('diagnostic')[n] for n in ('before','after'))
+    before=patch.BASELINE.read_bytes();after=assets('diagnostic')['after']
     m=isolated('collector_read_recovery')
     m.DIRECTORY=RECOVERY;m.patch=SimpleNamespace(BASELINE=patch.BASELINE,BASE_SHA=patch.BASE_SHA,
         build=lambda data:after if data==before else None)

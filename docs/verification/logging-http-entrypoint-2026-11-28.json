@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-28",
+  "status": "V1_IMAGE_VERIFIED_DELIVERY_FAILED_OUR_HOOK_V2_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "hardware_contacted": true,
+  "firmware_installed_v1": true,
+  "firmware_installed_v2": false,
+  "field_criteria_passed": 0,
+  "v1": {
+    "image_sha256": "b364de71e2b4f48f2d1899ff155b213b663eb498ddbc4144075b6e1f4b29bcec",
+    "verified_before_blocks": 128,
+    "verified_pre_stage_blocks": 128,
+    "verified_after_blocks": 128,
+    "stable_checks": 12,
+    "stage_acknowledged": true,
+    "cycle_acknowledged": true,
+    "retirement_acknowledged": true,
+    "post_link_close_verified": true,
+    "owner_screen_accepted": false,
+    "native_error": 0,
+    "http_connections": 0,
+    "new_http_files": 0
+  },
+  "cause": {
+    "ours": true,
+    "vendor_vulnerability": false,
+    "wrong_hook": "0x081ea800",
+    "actual_tick": "0x081ea948",
+    "caller": "0x081ea70e",
+    "test_gap": "Earlier tests called the tick directly; corrected tests execute the actual native shim."
+  },
+  "v2": {
+    "image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+    "compiled_sha256": "8aff3ac79b8dfee0e44d8dda110d8a1b757b935694f9d127726c8ab3af9c4ec7",
+    "native_cases": 20,
+    "worker_cases": 11,
+    "app_cases": 12,
+    "owner_host_cases": 10,
+    "form_cases": 3,
+    "recovery_cases": 15,
+    "restore_identical_to_verified_v1_restore": true
+  },
+  "encryption_added": false,
+  "settings_requests": 0,
+  "motion_requests": 0,
+  "private_receipt_sha256": {
+    "installation": "fcf254bafcf8b366146dc58167feefc53dede6c57db8dd7598a5ed0d6af541d0",
+    "status": "072d417b84699df81ffa0a8c69ecc10b7f4f2466c34762986e08f5a2da3e77e5",
+    "before_regression": "80aa07cf24dce12ab0583b50992a4f951b3b84d658e0fa743d7d4914d6ce7a2d",
+    "after_regression": "cb6df7e33e73ec39d45fc321b86f75b1026ac20bcde31f563fb6acf8c90cc2a7",
+    "release": "3942337b9c608b91fa538a8f370fcae36ae9d7eb742b8310a07356544b0541f2"
+  },
+  "limits": [
+    "Owner screen confirmation pending",
+    "Corrected code not physically installed",
+    "No radio timing or continuous logging acceptance",
+    "Staging cleanup acknowledged without independent SPI-header readback",
+    "Stable minute does not prove absence of all short extra reboots"
+  ]
+}

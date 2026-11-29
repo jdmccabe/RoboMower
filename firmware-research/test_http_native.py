@@ -107,6 +107,7 @@ class NativeVM:
                 c.mem_write(r[3],raw);self.put(out,size)
             elif name=='reply':self.response=(r[1],bytes(c.mem_read(r[3],r[2])) if r[2] else b'')
             self.finish(value);return
+        if a==0x08080342:self.calls.append(('native_counter',*r));self.finish(1);return
         if a==0x081F13D4:self.finish(BRIDGE);return
         if a==0x0804157A:self.depth+=1;self.finish();return
         if a==0x0804158A:self.depth-=1;self.finish();return
@@ -193,7 +194,7 @@ class NativeVM:
             self.finish();return
         if a==0x08047878:
             assert self.current is not None;self.current=None;self.releases+=1;self.finish();return
-        allowed=((0x0806F026,0x0806F044),(0x080718E0,0x08071948),(0x0808730C,0x0808738A),(0x080875C2,0x080875CE),
+        allowed=((0x081EA700,0x081EA720),(0x0806F026,0x0806F044),(0x080718E0,0x08071948),(0x0808730C,0x0808738A),(0x080875C2,0x080875CE),
                  (0x08087EA8,0x08087EE6),(0x0803A2A2,0x0803A2F2),(0x0803AA02,0x0803AA26),
                  (0x0803A6B8,0x0803A734),(0x0803AC8E,0x0803ACC0),(0x080201B4,0x0802022A),
                  *((at,at+4) for at,_,_ in patch.HOOKS))
@@ -237,7 +238,8 @@ class NativeVM:
                 self.current=raw[offset:offset+37];self.link(0x00CB0000);assert self.current is None
     def tick(self,delta=5000):
         self.now=(self.now+delta)&0xffffffff;self.cycles+=1
-        self.call('rmlt_tick',self.cycles);self.drain()
+        self.cpu.reg_write(arm.UC_ARM_REG_R6,3<<8);self.cpu.reg_write(arm.UC_ARM_REG_R7,self.cycles)
+        self.call_address(0x081EA700);self.drain()
     def until(self,predicate,limit=120):
         for _ in range(limit):
             self.tick()
@@ -252,6 +254,15 @@ class NativeIntegrationTests(unittest.TestCase):
         temp=tempfile.TemporaryDirectory(dir=parent);self.addCleanup(temp.cleanup);self.root=Path(temp.name)
         self.store=CollectorStore(self.root/'native.sqlite3');self.profiles={DEVICE:CollectorProfile(MID,SERIAL,KEY)}
     def vm(self,**kwargs):return NativeVM(self.build,**kwargs)
+    def test_actual_maintenance_shim_reaches_http_tick_and_preserves_counter_call(self):
+        vm=self.vm();vm.cpu.reg_write(arm.UC_ARM_REG_R6,3<<8);vm.cpu.reg_write(arm.UC_ARM_REG_R7,7)
+        self.assertEqual(vm.call_address(0x081EA700,0x111,0x222,0x333,0x444),1)
+        self.assertEqual(vm.status()[15],7)
+        self.assertIn(('native_counter',0x111,0x222,0x333,0x444),vm.calls)
+        vm.cpu.reg_write(arm.UC_ARM_REG_R6,2<<8);vm.cpu.reg_write(arm.UC_ARM_REG_R7,8)
+        self.assertEqual(vm.call_address(0x081EA700,0x111,0x222,0x333,0x444),1)
+        self.assertEqual(vm.status()[15],7)  # Other actions retain native behavior.
+
     def test_component_without_installed_hooks_cannot_claim_or_open(self):
         vm=self.vm(hooks=False);vm.open()
         self.assertEqual(vm.owners(),(0,0,0));self.assertEqual(vm.status()[4],1)

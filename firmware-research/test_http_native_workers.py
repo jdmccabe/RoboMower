@@ -57,20 +57,21 @@ class NativeHttpWorkerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.payload,cls.meta,cls.before,cls.target=sealed('diagnostic')
+        cls.baseline=package.patch.BASELINE.read_bytes()
         cls.restore,cls.restore_meta,_,_=sealed('restore')
         vm=HttpFlashVM(cls.payload,cls.before,stop_validated=True)
         assert vm.run()=='validated' and not vm.erases and not vm.programs
         cls.snapshot=vm.validation_snapshot
     def test_layout_and_exact_matching_restore_cover_sector7_hooks(self):
         self.assertEqual([r['sector'] for r in self.meta['sectors']],[7,23])
-        self.assertEqual(self.restore[0x1000:0x21000],self.before[0x60000:0x80000])
-        self.assertEqual(self.restore[0x21000:],self.before[0x1E0000:])
+        self.assertEqual(self.restore[0x1000:0x21000],self.baseline[0x60000:0x80000])
+        self.assertEqual(self.restore[0x21000:],self.baseline[0x1E0000:])
         self.assertEqual(self.before[:0x60000],self.target[:0x60000])
         self.assertEqual(self.before[0x80000:0x1E0000],self.target[0x80000:0x1E0000])
         self.assertEqual(self.before[0x1F0400:0x1F0440],self.target[0x1F0400:0x1F0440])
     def test_exact_program_and_footer_last_then_reset(self):
         vm=HttpFlashVM(self.payload,self.before);self.assertEqual(vm.continue_snapshot(self.snapshot),'reset')
-        self.assertEqual(vm.erases,[0x60000,0x1E0000])
+        self.assertEqual(vm.erases,[0x1E0000])
         self.assertEqual(bytes(vm.cpu.mem_read(FLASH,0x200000)),self.target)
         self.assertEqual(vm.flag(),0xB6B6);self.assertEqual(vm.regs[0x40023C00],0x705)
     def test_device_protection_outside_crc_and_payload_guards_precede_unlock(self):
@@ -115,7 +116,7 @@ class NativeHttpWorkerTests(unittest.TestCase):
             return [c.reg_read(reg) for reg in regs],bytes(c.mem_read(0x2004E800,0x800))
         for at,name,trampoline in package.patch.HOOKS:
             if trampoline is not None:
-                with self.subTest(name=name):self.assertEqual(execute(self.before,at,at+4),execute(self.target,trampoline,at+4))
+                with self.subTest(name=name):self.assertEqual(execute(self.baseline,at,at+4),execute(self.target,trampoline,at+4))
 
 # Reuse the existing actual native loader with the new exact private pair.
 spec=importlib.util.spec_from_file_location('_http_native_loader_fixture',ROOT/'test_stock_wifi_service_loader.py')

@@ -3,8 +3,10 @@
 ## Scope and status
 
 This is an exact-version owner modification for Main112.3 on the investigated
-440iQ. Offline integration is qualified; physical radio/RTOS timing and all five
-field acceptance criteria are still unrun. Private images, keys, signatures and
+440iQ. The first installation passed full image/startup checks but did not reach the
+HTTP tick because our hook used a blob base instead of its entrypoint. The
+corrected real-caller integration is qualified offline; its installation,
+physical radio/RTOS timing and all five field criteria remain pending. Private images, keys, signatures and
 raw location logs are not distributed. Initial owner-key bootstrap used SWD;
 this work does not establish installation onto an untouched stock mower.
 
@@ -65,7 +67,7 @@ mode and the legacy native RPC receiver keep their own commissioning and limits.
 ## PC commissioning and status
 
 `app/server/collector_http.py` is disabled unless a separate local
-`native-http-delivery.json` and `native-http-image.bin` have been commissioned.
+`native-http-delivery-v2.json` and `native-http-image-v2.bin` have been commissioned.
 Commissioning pins the local image digest, matching embedded receiver profile,
 four socket/task hooks and original-handler trampolines. It reuses
 `receiver.dpapi` and `received.sqlite3`; it never generates a replacement key.
@@ -104,3 +106,21 @@ The new OpenOCD recovery controller is only fault-tested with `noinit`; invoking
 physical recovery requires a separate reviewed failed-state decision. Successful
 writing is not acceptance: require full postboot fingerprints, stable startup,
 owner screen checks and then the five real mowing/outage/delivery criteria.
+
+## Entrypoint correction and upgrade preimage
+
+Image generation now pins the native maintenance call at081EA70E to081EA948 and
+hooks that entry, rather than the blob base081EA800. The integration fixture
+executes the real081EA700 shim on every tick, checking counter arguments and
+non-maintenance behavior. Firmware fingerprints alone never proved this caller
+reached the HTTP client. The old helper state function is restored byte for byte.
+
+The corrective pair accepts only the exact verified first HTTP image as its
+installation preimage. Its target is reconstructed from the known-good baseline,
+and its restore returns to that baseline rather than the faulty first image.
+The unchanged-flash CRC is identical. Native fixtures prove that the correction
+needs only sector23, while restore removes both7/23 modifications. The transfer
+reads the entire retained restore plus EOF before any fresh write; partial,
+changed or extended files prevent the update. Original qualified recovery
+sources remain frozen privately. Separate v2 commissioning files preserve the
+old HTTP setup without accepting its wrong hook or silently overwriting it.

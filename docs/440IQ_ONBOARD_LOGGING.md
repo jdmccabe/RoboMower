@@ -1,5 +1,34 @@
 # Onboard telemetry and Wi-Fi upload
 
+**November 28 live installation - image verified, delivery blocked by our entrypoint error.**
+The first HTTP image installed with one ordinary owner login, one signed stage
+and one acknowledged PowerCycle. All four signed files passed complete readback;
+the full128-block preimage was checked twice. After boot, all128 candidate blocks
+matched and Main responded through12 checks over a minute. Owned staging cleanup
+and link close were acknowledged; native state was Stopped with no error. This
+is image/startup verification, not functional logging acceptance. The owner
+screen check remains pending, and no new HTTP file reached the app.
+
+A separate public read, after another complete image check, returned no HTTP
+context, cycle or attempts. Offline disassembly proved that our hook used the
+helper blob base081EA800 while the native maintenance shim calls081EA948. The
+old state helper was replaced; the intended maintenance entry was not. Earlier
+tests called `rmlt_tick` directly and missed the actual caller. This is our
+implementation/test error, not a Husqvarna vulnerability.
+
+The real-caller regression failed before the correction and passes afterward.
+Every emulated maintenance tick now executes the actual native shim, including
+counter-argument forwarding and non-maintenance behavior. The corrected native,
+real loopback app, worker and recovery tests pass offline. The corrective image
+is signed but not installed. It upgrades only the exact verified first image
+and reuses the identical7/23 baseline restore already on the mower, verifying
+every byte without rewriting it. Old artifacts and qualified recovery sources
+remain preserved privately. The corrected PC plan uses separate v2 files; the
+wrong-hook plan cannot activate it. No PIN/default change, encryption, vendor
+credential or motion operation was added. All five field criteria remain unpassed.
+
+[Live result and correction limits](verification/logging-http-entrypoint-2026-11-28.json).
+
 **November 28 continuation - integrated socket ownership and PC delivery pass offline; mower installation pending.**
 The new compiled client reserves Internal socket2 before opening it, blocks
 competing backend admission and queued backend dispatch only while it owns that

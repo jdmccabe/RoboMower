@@ -20,7 +20,8 @@ release.SOURCES=tuple(dict.fromkeys(release.SOURCES+(
     'onboard_logger/http_delivery.c','onboard_logger/http_delivery.h','onboard_logger/http_raw_sdk.c',
     'onboard_logger/http_raw_sdk.h','onboard_logger/native_delivery.c','onboard_logger/native_delivery.h',
     '../app/server/onboard_receiver.py','../app/server/collector_http.py','../app/server/collector_delivery.py',
-    '../app/server/service.py','../app/server/test_collector_http.py')))
+    '../app/server/service.py','../app/server/test_collector_http.py',
+    'owner_retained_pair_transfer.py','test_owner_retained_pair_transfer.py')))
 
 def qualification():
     for mode in ('diagnostic','restore'):package.assets(mode)
@@ -38,8 +39,8 @@ def qualification():
     package.require(record['status']=='NATIVE_HTTP_OWNER_INSTALLER_OFFLINE_QUALIFIED' and
         record['hardware_contacted'] is False and record['encryption_added'] is False and
         record['target_sha256']==package.TARGET_SHA and record['source_sha256']==source,'Current owner installer proof required.')
-    expected={'native-tests-06.txt':19,'worker-tests-01.txt':11,'combined-tests-03.txt':11,
-              'host-tests-01.txt':8,'form-tests-01.txt':3}
+    expected={'native-tests-01.txt':20,'worker-tests-01.txt':11,'combined-tests-02.txt':12,
+              'host-tests-01.txt':10,'form-tests-01.txt':3}
     package.require(set(record['proof_sha256'])==set(expected),'Required exact offline checks differ.')
     for name,count in expected.items():
         path=package.PRIVATE/name;raw=path.read_bytes();text=raw.decode()

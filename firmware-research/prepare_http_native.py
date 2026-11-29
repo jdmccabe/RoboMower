@@ -23,7 +23,7 @@ LOW,HIGH=0x081EC000,0x081EFD00
 HOOKS=((0x0806F044,'rmlt_backend_connect',0x081EFD00),
        (0x08070718,'rmlt_backend_dispatch',0x081EFD20),
        (0x081F15EC,'rmlt_status_get',0x081EFD40),
-       (0x081EA800,'rmlt_tick',None))
+       (0x081EA948,'rmlt_tick',None))
 SECTORS=((7,0x60000),(23,0x1e0000))
 
 def require(value,text):
@@ -55,6 +55,9 @@ def candidate(before,build):
         image[offset:offset+len(data)]=data;allowed.update(range(offset,offset+len(data)))
     put(LOW,raw,True)
     decoder=Cs(CS_ARCH_ARM,CS_MODE_THUMB)
+    caller=list(decoder.disasm(before[0x1ea70e:0x1ea712],0x081EA70E))
+    require(len(caller)==1 and caller[0].mnemonic=='bl' and caller[0].op_str=='#0x81ea948',
+            'Actual native maintenance caller must reach the fixed tick entry.')
     for at,name,trampoline in HOOKS:
         target=m['symbols'][name];require(LOW<=target<LOW+len(raw),'Hook target outside compiled code.')
         prefix=before[at-FLASH:at-FLASH+4]
