@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-29",
+  "status": "PC_FRAMED_DELIVERY_OFFLINE_VERIFIED_LIVE_MAIN_LINK_FAILED_HELD_FOR_CHARGING",
+  "last_verified_image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+  "current_mower_image_reconfirmed": false,
+  "restart_attempt": {
+    "bluetooth_connection_timed_out": true,
+    "owner_pin_sent": false,
+    "restart_sent": false,
+    "replayed": false,
+    "firmware_actions": 0
+  },
+  "public_read_attempts": {
+    "count": 2,
+    "connected": false,
+    "identity_read": false,
+    "firmware_or_setting_writes": 0,
+    "scan_target_detected": false
+  },
+  "captured_wire": {
+    "valid_complete_frame": true,
+    "frame_bytes": 17,
+    "control": 0,
+    "opcode": 0,
+    "endpoint_identifier_recorded": false,
+    "packet_contents_recorded": false
+  },
+  "live_framed_attempt": {
+    "sessions": 1,
+    "phase": "link_open",
+    "rpc_requests": 0,
+    "hash_replies": 0,
+    "received_frames": 4,
+    "received_bytes": 67,
+    "sent_bytes": 73,
+    "error_type": "ValueError",
+    "new_files": 0,
+    "new_samples": 0,
+    "peer_identity_reconfirmed": false
+  },
+  "pc_implementation": {
+    "reuse_existing_data_protocol": true,
+    "exact_supported_image_gate": true,
+    "configured_peer_gate": true,
+    "all_128_blocks_before_custom_data": true,
+    "public_role_required": true,
+    "one_file_per_connection": true,
+    "hmac_before_import": true,
+    "durable_commit_before_ack": true,
+    "vendor_authentication_success_emulated": false,
+    "native_framed_held": true,
+    "normal_app_running": true,
+    "original_native_runtime_unchanged": true
+  },
+  "offline_checks": {
+    "pc_final_cases": 73,
+    "native_sdk_and_compiled_lifecycle_cases": 42,
+    "radio_proxy_and_task_delivery_qualified": false,
+    "actual_hardware_contacted_by_tests": false
+  },
+  "terminal_contract": {
+    "connect_failure_posts": 3,
+    "disconnect_reply_posts": 4,
+    "state_change_posts": 6,
+    "already_idle_omits_state_change": true,
+    "disconnect_request_completes_locally": false,
+    "radio_response_proven": false,
+    "queued_callback_quiescence_proven": false,
+    "observed_error20_cause_distinguished": false
+  },
+  "battery": {
+    "owner_report": "Completely empty; hardware testing later",
+    "fresh_measured_percent": null
+  },
+  "field_criteria_passed": 0,
+  "firmware_changed": false,
+  "encryption_added": false,
+  "keys_changed": false,
+  "pin_setting_changed": false,
+  "vendor_vulnerability_identified": false,
+  "next_check": "After renewed owner readiness, remove the private framed hold and restart PC service; observe one connection with bounded control metadata. No firmware installation or new PIN form is currently required.",
+  "limits": [
+    "No completed Main identity/image exchange in the real framed session.",
+    "No real log imported through this new path; older saved files do not qualify it.",
+    "First failed exchange had counts only; the new bounded opcode/role trace is unrun live.",
+    "Native SDK tests prove post ordering with a mocked callback queue, not radio or RTOS completion.",
+    "The current C ordinary/raw root mismatch and failed-close ownership remain unresolved.",
+    "All five mowing/outage/reconnect/cleanup acceptance criteria remain unpassed."
+  ],
+  "evidence_sha256": {
+    "restart_receipt": "5cc53c9d216db461b823b1a265627934036e065e7f0fc65fddb86812f0a4c0ec",
+    "status_read03": "48039564830fb70931c5cd456b89ff50a7946a14c5ce6e1e811e37868debbcac",
+    "status_read04": "01ed7e48071eb60f11135ba15e4f7ade755a695c2a7f44d02953d750b3a9c5c2",
+    "pc_before_attempt": "13f7c2db3d9b749b6f77edb197b708a61135db9f286c692f65bb0f750ea613bf",
+    "pc_deployed": "4d68833130a6729916f9e344f1c00e7d15a23fadf50eb056a7f94200d1a2b880",
+    "pc_real_attempt": "23bf48fd511b496a148e3a0868b71188ee747a28112831debe609507121d5096",
+    "pc_held": "efaf41af8f2655af647a212ab32504aa566a3ee50e7c922d930c62e95f240f59",
+    "pc_final_tests": "66357bcd7dcaced55a4e6973f0bc1b1a6e1d0a5ef5ca54f3b429b1bba5271355",
+    "native_tests": "789e4fa92d97b2c067f0b25e7726b1ec1f5651fb1e3db39270da522d9ed2a1fa",
+    "unchanged_native_runtime": "305faf38bd1ed31ca0d723642ba3b3b6f660c9381e2cb1608fa7fe699395a226"
+  },
+  "source_sha256": {
+    "app/server/collector_http.py": "c24ee0228ee2f010c4790e51b54cf0cb422f72c79abac5b6c5f24847de00b571",
+    "app/server/onboard_receiver.py": "1ac2c0564ba423c72f186514c26247fb04aabc31c0cec2a67b1b799343e96718",
+    "app/server/test_collector_framed.py": "a9c31177302bac539caedefb0667f617021384183ea2ea044a2cae7a1bc4a4e2",
+    "firmware-research/test_http_native_network.py": "90f42e177961a1d5f8aa3a62f797ede54dc254794c0a7d4d4a5b9bc0185d0f46"
+  }
+}

@@ -1,5 +1,23 @@
 # Onboard telemetry and Wi-Fi upload
 
+**November29 later - PC framed receiver prepared; live testing held for charging.**
+The submitted restart stopped before Bluetooth connected: no PIN, restart,
+firmware, settings or motion request reached the mower. Two public read attempts
+also timed out; the owner later reported the battery completely empty.
+
+The passive receiver had captured a checksum-valid17-byte native endpoint
+announcement (opcode0), not an HTTP request. A PC-only path now reuses the existing
+native data receiver on the dedicated port: exact serial/version/public role and
+all128 firmware hashes precede custom reads; file HMAC and durable commit precede
+an authenticated cursor ACK. No vendor registration success or login is supplied.
+
+One real connection exchanged four controls, then failed during Main link setup,
+before version/hash/log requests. No new file arrived. Payload-free bounded
+control diagnostics are ready for the next attempt. The exact-image mode is
+held locally until the owner reports the mower charged and ready. The normal
+app remains running. No new firmware candidate was produced and all five field
+criteria remain unpassed. [Evidence and limits](verification/logging-framed-pc-2026-11-29.json).
+
 **November 29 - native framing observed; transport mismatch found offline.**
 One ordinary owner restart was acknowledged without firmware, settings or motion
 operations. The PC saw a fresh native-frame prefix, not HTTP; no file arrived.

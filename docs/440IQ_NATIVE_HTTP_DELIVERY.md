@@ -175,3 +175,42 @@ Before another firmware candidate, qualify raw-open callbacks plus failure/idle
 disconnect, buffered EOF and ownership release together. Frozen signed recovery
 sources remain authoritative; PC-only source changes do not qualify a new
 installer. [Evidence and limits](verification/logging-http-native-contract-2026-11-29.json).
+
+## PC-only framed connection reuse (November29)
+
+Observed TCP traffic begins with a valid17-byte unlinked endpoint announcement,
+opcode0. It does not establish the sender's Main identity, firmware or authority.
+The dedicated listener can dispatch this exact checksummed greeting to the
+existing25-second data-only native receiver. Other native prefixes do not enter
+that path. The configured peer gate runs first. Support is pinned to the exact
+previously verified B934 image, not merely the saved plan's claimed digest.
+
+The reused receiver opens its own Main link, verifies version, serial, public
+role and every128 image block before custom file reads. It imports at most one
+saved file per connection and returns only the existing HMAC-protected durable
+ACK. No PIN, firmware, generic settings or motion operation is available. Vendor
+registration requests remain unsupported and never receive authentication
+success. Full-loopback refusal, duplicate, PC restart and empty-session cases
+are covered. An empty session never advances the log-receipt timestamp.
+
+One real attempt exchanged four frames before failing in link_open, with zero
+RPC requests, hashes, files or ACKs. This path is not accepted for field use.
+Its dedicated diagnostic subclass records at most16 control metadata entries,
+plus the final entry: numeric kind/length/operation/result and channel-role
+booleans. It retains no channel identifier, packet body, hash response or key.
+The protected original native runtime is unchanged.
+
+While the battery is empty, the private native-framed-paused marker disables
+this automatic experiment. HTTP receipt and the normal app remain available.
+Remove the hold only after renewed owner readiness, restart the PC service, and
+observe the next connection before another firmware change. Original v2 signed
+recovery sources remain frozen; PC changes do not qualify a new installer.
+
+Actual unchanged native network tests also distinguish proxy terminal replies
+from socket state. Failure posts event3, disconnect posts event4; a changed idle
+state then posts event6. An already-idle reply omits event6. Disconnect requests
+only queue a proxy operation and never complete locally, including while idle.
+The tests do not prove the radio answers an idle disconnect or that its RTOS
+queues are drained. Releasing ownership based only on state0 remains unqualified.
+
+[Current result and limits](verification/logging-framed-pc-2026-11-29.json).

@@ -46,18 +46,26 @@ def native_wire_metadata(prefix):
         result['native_payload_http']=prefix[10:].startswith(b'POST ')
     return result
 
+def native_endpoint_announcement(prefix):
+    """One complete checksummed unlinked announcement; no endpoint authority."""
+    meta=native_wire_metadata(prefix)
+    return (meta.get('full_frame_valid') is True and meta.get('frame_bytes')==17
+            and prefix[4:9]==bytes(5) and prefix[10]==0 and any(prefix[11:15]))
+
 def receiver_address(bind):
     address=ipaddress.ip_address(bind)
     if address.version!=4 or not(address.is_loopback or any(address in ipaddress.ip_network(n) for n in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))):raise ValueError('Use loopback or an explicit private LAN IPv4 address.')
     return address
 
-def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,collector_profiles=None,native_cleartext=False,native_peer=None,observe=None):
+def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,collector_profiles=None,native_cleartext=False,native_peer=None,observe=None,native_session=None):
     address=receiver_address(bind)
     if native_peer is not None:
         peer_address=receiver_address(native_peer)
         if not native_cleartext or str(peer_address)!=native_peer or peer_address.is_loopback!=address.is_loopback:
             raise ValueError('Use one canonical native peer in the listener scope.')
     if observe is not None and not callable(observe):raise ValueError('Invalid receiver observer.')
+    if native_session is not None and (not native_cleartext or native_peer is None or not callable(native_session)):
+        raise ValueError('Native framed delivery requires a scoped data-only listener.')
     def emit(event,**values):
         if observe is not None:
             try:observe(dict(event=event,**values))
@@ -87,6 +95,12 @@ def server(bind,port,store,profiles,tls_context=None,*,collector_store=None,coll
                             time.sleep(.01)
                             prefix=self.request.recv(64,socket.MSG_PEEK)
                     emit('wire_shape',**native_wire_metadata(prefix))
+                    if native_session is not None and native_endpoint_announcement(prefix):
+                        # MSG_PEEK leaves the entire stream for the existing
+                        # fixed data-only protocol, including its image gate.
+                        self.close_connection=True
+                        native_session(self.request)
+                        return
                 except (TimeoutError,OSError):
                     emit('wire_shape',kind='no_data')
                     self.close_connection=True

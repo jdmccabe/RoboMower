@@ -14,10 +14,15 @@ import struct
 import threading
 from .collector_listener import CollectorListener as StatusBase,image_matches_profile
 from .collector_store import CollectorStore,CollectorProfile
+from .collector_runtime import ObservedDataLink
+from .collector_link import deliver
 from .onboard_host import DATABASE,read_profile
 from .onboard_receiver import receiver_address,server
 from .onboard_store import DeviceProfile,OnboardStore
 PLAN,IMAGE='native-http-delivery-v2.json','native-http-image-v2.bin'
+# Only the installed, independently read-back image has this data-selector contract.
+FRAMED_IMAGE_SHA='b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123'
+FRAMED_HOLD='native-framed-paused'
 HOOKS=((0x0806F044,0x081EFD00,bytes.fromhex('38b50428')),
        (0x08070718,0x081EFD20,bytes.fromhex('2de9f041')),
        (0x081F15EC,0x081EFD40,bytes.fromhex('2de9f04f')),
@@ -79,12 +84,31 @@ def load_plan(root,*,protect=None):
     check_image(image,profile);check_peer(profile,doc['peer'],doc['port'])
     return profile,image,doc
 
+class FramedObservedDataLink(ObservedDataLink):
+    """Bounded control diagnostics without modifying the sealed native runtime."""
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.receive_trace=[];self.last_receive=None
+    def receive(self,deadline):
+        packet=super().receive(deadline)
+        metadata=self.last_received_metadata
+        summary={k:metadata[k] for k in ('control','kind','bytes','operation','result') if k in metadata}
+        summary.update(on_main=metadata['channel']==self.channel,
+                       on_remote=metadata['channel'] in self.remote_endpoints)
+        self.last_receive=summary
+        if len(self.receive_trace)<16:self.receive_trace.append(summary)
+        return packet
+    def diagnostic(self):
+        return dict(super().diagnostic(),last_receive=self.last_receive,receive_trace=list(self.receive_trace))
+
 class CollectorHttpListener(StatusBase):
     def __init__(self,root,*,protect=None):
         super().__init__(root,protect=protect)
+        self.native_session_lock=threading.Lock()
         self.update(transport='native-http',connections=0,active_uploads=0,completed_connections=0,
             duplicate_files=0,rejected_peer_connections=0,rejected_uploads=0,
-            image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None,last_wire_metadata=None)
+            image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None,last_wire_metadata=None,
+            native_framed_enabled=False,native_sessions=0,native_completed=0,last_native_diagnostic=None,last_native_failure=None)
     def observe(self,event):
         if self.stop.is_set():return
         at=datetime.now(timezone.utc).isoformat()
@@ -109,18 +133,43 @@ class CollectorHttpListener(StatusBase):
             elif kind=='finished':
                 current['active_uploads']=max(0,current['active_uploads']-1)
                 if not current['active_uploads']:current.update(state='waiting',message='Waiting for the mower to upload saved logs.')
+    def receive_native(self,connection,profile,image,store,profiles):
+        # One native reader at a time shares the immutable saved-file adapter.
+        # No queued retry; a duplicate is handled only on a later connection.
+        if not self.native_session_lock.acquire(blocking=False):return
+        link=None
+        try:
+            with self.lock:self.snapshot['native_sessions']+=1
+            link=FramedObservedDataLink(connection,seconds=25,stop=self.stop,defer_backend_registration=True)
+            result=deliver(link,profile.serial,image,store,profiles,max_files=1)
+            if result['files']:
+                self.observe(dict(event='committed',**{k:result[k] for k in ('new_files','new_samples','duplicate_files')}))
+            else:
+                with self.lock:self.snapshot['completed_connections']+=1
+            with self.lock:
+                self.snapshot.update(native_completed=self.snapshot['native_completed']+1,
+                    last_native_diagnostic=link.diagnostic(),last_native_failure=None)
+        except Exception as error:
+            with self.lock:
+                self.snapshot.update(last_native_diagnostic=link.diagnostic() if link is not None else None,
+                    last_native_failure=type(error).__name__,last_error='native_transfer_incomplete')
+        finally:self.native_session_lock.release()
+
     def start(self):
         require(self.thread is None and not self.stop.is_set(),'HTTP listener lifecycle is one-use.')
         if not (self.root/PLAN).is_file():self.ready.set();return
         try:
             profile,image,doc=load_plan(self.root,protect=self.protect);self.mower_id=profile.mower_id
             store=CollectorStore(self.root/DATABASE)
+            collector_profiles={profile.device:CollectorProfile(profile.mower_id,profile.serial,profile.secret)}
+            framed=doc['image_sha256']==FRAMED_IMAGE_SHA and not (self.root/FRAMED_HOLD).exists()
+            session=(lambda connection:self.receive_native(connection,profile,image,store,collector_profiles)) if framed else None
             self.listener=server(profile.bind,doc['port'],OnboardStore(self.root/DATABASE),
                 {profile.device:DeviceProfile(profile.mower_id,profile.secret)},
-                collector_store=store,collector_profiles={profile.device:CollectorProfile(profile.mower_id,profile.serial,profile.secret)},
-                native_cleartext=True,native_peer=doc['peer'],observe=self.observe)
+                collector_store=store,collector_profiles=collector_profiles,
+                native_cleartext=True,native_peer=doc['peer'],observe=self.observe,native_session=session)
             self.update(configured=True,state='waiting',message='Waiting for the mower to upload saved logs.',
-                        expected_image_sha256=doc['image_sha256'])
+                        expected_image_sha256=doc['image_sha256'],native_framed_enabled=framed)
             self.thread=threading.Thread(target=self.serve,daemon=True);self.thread.start()
         except Exception:
             if self.listener is not None:self.listener.server_close()
