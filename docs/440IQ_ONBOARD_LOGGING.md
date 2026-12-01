@@ -1,5 +1,61 @@
 # Onboard telemetry and Wi-Fi upload
 
+**December1 - real Wi-Fi logs reach the PC app; field qualification remains open.**
+The PC receiver now handles interleaved native events and the already documented
+slow firmware-hash replies. A live64-file batch passed all128 image checks,
+imported52 new files/574 samples and acknowledged12 duplicates. The durable inbox
+contains119 files/1,332 samples; every raw-file digest matches. Saved tilt readings
+are visible in History and survive the PC service restarting. These are stationary
+delivery results after the owner unlocked the mower locally, with no PC PIN login,
+Bluetooth session, Pico, firmware update or settings change. Some retained files
+contain older motion; the inbox is not a single continuous stationary run.
+
+The dedicated receiver drains up to64 files per connection within the existing
+120-second,2048-request and1MiB directional byte limits. Each durable file is
+reported immediately even if a later batch member fails. The complete83-case
+PC suite passes. Application-start identities still change while stopped; their
+cause and any gaps are not classified. Absolute sample time and terrain/cutting
+map credit remain unqualified. After318 seconds with the PC service offline,
+the mower reconnected automatically:11 new files/112 samples and53 duplicates
+passed without a PIN submission, Bluetooth, Pico or requested mower action. All
+prior saved bytes and History survived. Exact recording throughout the outage
+interval is not yet established. All five complete field criteria remain
+**UNPASSED**.
+[Current evidence](verification/logging-wifi-delivery-live-2026-12-01.json).
+
+
+The working native path validates an exact-length linked kind2 event only on
+known channels, bounded by32 events/session and12 receive-loop iterations.
+Only the128 admitted hash requests have a60-second receive budget; ordinary
+RPCs remain5 seconds, with a120-second global cap. Unsupported vendor backend
+registration receives an explicit failure, never fabricated success. After the
+full image matches, existing file HMAC/profile checks and one atomic SQLite
+commit precede the existing authenticated cursor ACK. The source cursor is
+volatile and can replay files across application starts; ACK does not delete
+native originals. The newest native file is withheld until closed. Reaching the
+64-file cap alone does not prove that the source is empty. The original legacy
+receiver and frozen recovery sources remain unchanged.
+
+**November30 - PC event handling fixed; Main identity passes over Wi-Fi.**
+The trace identified a valid one-way kind2 event arriving before the version
+reply. Our PC receiver treated it as the reply and aborted. The exact decoder
+layout and a failing loopback regression confirmed the bug; bounded event
+handling now passes. A real automatic connection then verified Main version,
+serial and public role without a PIN. The first image hash timed out after the
+PC's five-second wait; no custom log read or ACK was allowed.
+
+Earlier verified hashes took24.137/30.151 seconds. The dedicated PC path now
+uses the existing60-second storage budget only for its admitted hash calls,
+within a120-second total session. Ordinary reads stay at five seconds. The long
+session refuses unsupported vendor registration rather than deferring it or
+inventing authentication success. All128 hashes, file HMAC and durable-ACK rules
+remain intact. The final79-case PC suite passes; no firmware changed.
+
+No new connection has yet exercised the extended deadline. Full image proof,
+actual log delivery and all five field criteria remain pending. The mower's
+cold/sluggish wheel report is recorded separately, without an asserted cause.
+[Evidence and limits](verification/logging-event-storage-receiver-2026-11-30.json).
+
 **November29 later - PC framed receiver prepared; live testing held for charging.**
 The submitted restart stopped before Bluetooth connected: no PIN, restart,
 firmware, settings or motion request reached the mower. Two public read attempts

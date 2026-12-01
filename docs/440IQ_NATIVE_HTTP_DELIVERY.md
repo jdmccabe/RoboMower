@@ -6,10 +6,16 @@ This is an exact-version owner modification for Main112.3 on the investigated
 440iQ. The first installation passed full image/startup checks but did not reach the
 HTTP tick because our hook used a blob base instead of its entrypoint. The
 corrected real-caller integration is installed and full-image/startup verified.
-A fresh ordinary restart exposed native framing rather than HTTP. Physical
-radio/RTOS behavior and all five field criteria remain unpassed. Private images, keys, signatures and
-raw location logs are not distributed. Initial owner-key bootstrap used SWD;
-this work does not establish installation onto an untouched stock mower.
+A fresh ordinary restart exposed native framing rather than HTTP. The current
+PC path consumes that framing through a dedicated data-only receiver. Real
+stationary file delivery and reconnection after a318-second PC outage now pass,
+with no new firmware. All five complete field criteria, radio terminal cleanup
+and sustained mowing delivery remain unqualified. Private images, keys,
+signatures and raw location logs are not distributed. Initial owner-key bootstrap
+used SWD; this work does not establish installation onto an untouched stock mower.
+
+The December1 section below supersedes older dated connection results.
+[Current evidence](verification/logging-wifi-delivery-live-2026-12-01.json).
 
 ## Onboard lifecycle
 
@@ -40,7 +46,11 @@ queue refusal defers release rather than blocking. Native foreign endpoint,
 callback or client changes are never disconnected or overwritten. Only the
 logger's lease is removed. A queued native demand causes a30-second yield delay.
 
-## Upload protocol
+## Implemented HTTP message format
+
+This is the sender format implemented offline. The current successful radio
+path uses the native framed receiver described below; no actual HTTP upload
+is claimed from that radio path.
 
 The client uses HTTP POST `/upload/native-v1` with Content-Type
 `application/vnd.robomower.collector-file-v1` and a fixed Content-Length.
@@ -81,7 +91,9 @@ app shows HTTP progress and a compact legacy status. The existing collector and
 History APIs use the same durable inbox. Counters distinguish new file/sample
 commits, duplicate files, active connections and bounded failures. The status
 explicitly reports `image_attested=false`: authenticated uploads are not remote
-firmware attestation. Full image fingerprints remain a separate Bluetooth gate.
+firmware attestation. The current framed data path independently checks all128
+firmware fingerprints over Wi-Fi before its fixed saved-file selectors.
+Installation preflights retain their separate exact-image checks.
 
 ## Installation and recovery
 
@@ -214,3 +226,59 @@ The tests do not prove the radio answers an idle disconnect or that its RTOS
 queues are drained. Releasing ownership based only on state0 remains unqualified.
 
 [Current result and limits](verification/logging-framed-pc-2026-11-29.json).
+
+## November30 PC corrections and historical proof
+
+A real trace exposed a linked kind2 one-way event on the accepted remote
+endpoint before the Main version reply. The unchanged local SDK decoder uses
+kind/family/event/uint16 length/data; there is no request transaction in this
+message. The dedicated subclass now validates its exact length, accepts only
+known channels, discards no more than32 events per session and bounds each
+receive loop. It never treats an event as a reply or authentication result.
+Malformed/foreign-channel events and floods still fail. The sealed original
+native transport and runtime remain unchanged.
+
+A real post-fix connection passed Main version, serial and public-role checks
+without a PIN, then stopped before the first firmware hash reply. The old
+five-second wait contradicts existing24/30-second hash evidence. The subclass
+now applies60 seconds only after the inherited allowlist admits an exact hash
+request. The total session cap remains120 seconds; ordinary RPCs keep five.
+Long sessions explicitly refuse unsupported registration instead of deferring
+it; they never generate vendor challenges, credentials or success responses.
+
+These corrections pass the full79-case PC suite. Complete128-block proof is
+still mandatory before saved-file reads and the authenticated cursor ACK.
+There is no new firmware, key, encryption or security-setting change. The new
+storage timing is not yet verified on the mower; no field criterion passed.
+[Evidence](verification/logging-event-storage-receiver-2026-11-30.json).
+
+## December1 delivery and PC-outage recovery
+
+The current dedicated framed receiver passes Main version/serial/public-role
+checks and all128 firmware hashes on each connection before reading saved logs.
+A real64-file connection imported52 new files/574 samples and acknowledged12
+duplicates. The archive reached119 files/1,332 samples, with matching raw hashes.
+After the PC service was stopped for318 seconds, the mower reconnected without
+any PC PIN submission, Bluetooth, Pico or requested mower button press. That
+connection accepted11 new files/112 samples and53 duplicates. Prior archive
+bytes and History survived, and the PC cloud account reconnected from saved
+credentials. The owner had unlocked the mower locally before these observations;
+this does not prove operation at an untouched PIN prompt.
+
+The dedicated batch limit is64, matching the configured file window; the legacy
+path retains16. This does not change the global120-second,2048-request or1MiB
+per-direction budgets. Each file is authenticated and committed atomically before
+its existing ACK; per-file progress remains visible if a later batch member fails.
+An empty batch is distinguished from reaching the64-file cap. The newest native
+file is withheld until closed. Source cursors are volatile and replay is expected
+across Main application starts. Original saved files are not deleted by an ACK.
+
+No firmware, key, encryption, PIN setting or vendor permission changed. Earlier
+five-second waits and interleaved-event handling were defects in our PC code.
+The radio close/ownership behavior is still not fully qualified. The sample
+corpus spans multiple source application starts and contains gaps; unqualified
+source wall time cannot prove exact recording throughout the outage interval.
+Stationary reconnection is separate from mowing beyond Bluetooth range, actual
+Wi-Fi interruption, measured retention limits and normal charging/cleanup.
+All five full field criteria remain unpassed.
+[Receipts, checks and limits](verification/logging-wifi-delivery-live-2026-12-01.json).

@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-01",
+  "status": "REAL_STATIONARY_WIFI_DELIVERY_AND_PC_OUTAGE_RECOVERY_PASSED_FIELD_TEST_PENDING",
+  "firmware_changed": false,
+  "pin_setting_changed": false,
+  "encryption_added": false,
+  "keys_changed": false,
+  "vendor_vulnerability_identified": false,
+  "owner_setup": {
+    "unlocked_locally": true,
+    "pin_entry_confirmed": true,
+    "stopped_nearby": true,
+    "phone_bluetooth_off": true,
+    "pico_disconnected": true
+  },
+  "pc_actions": {
+    "pin_login": false,
+    "bluetooth_connection": false,
+    "mower_restart": false,
+    "motion": false,
+    "settings_change": false
+  },
+  "live": {
+    "main_identity_verified": true,
+    "firmware_blocks_matched": 128,
+    "image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+    "single_connection_files": 64,
+    "single_connection_new_files": 52,
+    "single_connection_new_samples": 574,
+    "single_connection_duplicate_files": 12,
+    "source_empty_claimed": false,
+    "corpus_files": 130,
+    "corpus_samples": 1444,
+    "all_raw_sha256_match": true,
+    "sqlite_integrity": "ok",
+    "history_visible": true,
+    "persists_pc_service_restart": true
+  },
+  "offline": {
+    "full_pc_cases": 83,
+    "lost_ack_after_commit_targeted_case_passed": true,
+    "targeted_cases_before_lost_ack_addition": 21
+  },
+  "security": {
+    "authenticated_ack_after_durable_commit": true,
+    "all_image_hashes_before_custom_source": true,
+    "vendor_authentication_emulated": false,
+    "request_cap": 2048,
+    "session_seconds": 120,
+    "directional_byte_cap": 1048576
+  },
+  "sample_quality": {
+    "samples": 1332,
+    "complete": 1332,
+    "pitch_roll": 1332,
+    "boots": 41,
+    "within_boot_cycle_gaps": 2,
+    "adjacent_step_ms_min": 5028,
+    "adjacent_step_ms_max": 10902,
+    "nonzero_speed": 26,
+    "reliable_position": 77,
+    "absolute_time_qualified": false,
+    "terrain_qualified": false,
+    "cutting_credit": false
+  },
+  "pc_outage": {
+    "status": "STATIONARY_DELIVERY_RECOVERY_PASSED",
+    "minimum_seconds": 300,
+    "stationary": true,
+    "actual_wifi_interruption": false,
+    "offline_seconds": 317.96845054626465,
+    "history_series_after_restart": 3,
+    "cloud_reconnected_from_saved_credentials": true,
+    "first_connection_observed_seconds_after_restart_request": 160.413644,
+    "new_files": 11,
+    "new_samples": 112,
+    "duplicate_files": 53,
+    "all_prior_raw_bytes_unchanged": true,
+    "all_new_raw_sha256_match": true,
+    "pin_submitted": false,
+    "bluetooth_session": false,
+    "pico": false,
+    "mower_button_press_requested": false,
+    "recording_through_exact_outage_interval_qualified": false
+  },
+  "field_criteria_passed": 0,
+  "all_five_field_criteria_passed": false,
+  "limits": [
+    "Stationary receipt tests do not establish30-minute mowing delivery.",
+    "Owner unlocked locally; no claim of delivery from an untouched PIN prompt.",
+    "Inbox includes older retained motion samples, not one continuous test run.",
+    "Application-start changes while stopped are unexplained; source-time and position qualification remain incomplete.",
+    "Actual Wi-Fi interruption, measured retention bound, field charging and cleanup remain untested.",
+    "No terrain or cutting map credit granted.",
+    "Stationary reconnection was observed after the PC outage, but unqualified absolute source times do not prove recording throughout its exact five-minute interval."
+  ],
+  "evidence_sha256": {
+    "pc-retention-live-01.json": "7531d8a8ea257e2dd93f644ecfc7df5e37d59bf968adbb3208d8206246fee98d",
+    "pc-retention-suite-final.txt": "75623dae5c2336c912befd1fdd68d0951028e2e22fef7bb1ba45f76e0cb3f223",
+    "pre-outage-persistence-summary.json": "8e8dc26d10c17faea99d3acf70710a0882cf029b032d60cbe158b43c74175f57",
+    "pre-outage-sample-quality.json": "e36fc190129cdafe53cf4a8604a04e6dfccecbf6bd5120b2d9d455db195bf081",
+    "history-known-file-after-restart.json": "600659e3a9f7109ba15474971ac9f251af4eb7b012d526ec43685301bbbb444d",
+    "pc-outage-duration.json": "4993a47ad723ff3c5fd3acdb2eeca3093df122ea22b905b34bdf76ce53995e6a",
+    "history-after-five-minute-outage.json": "4d78c33f610f064d09cded7b1c61a8a188fd36ea96a76819165c19f4f9d1e8fd",
+    "pc-outage-persistence.json": "a34c55a2c4f44697f1e12af28284d43ea2eb357720edf16f5ef2fdf33e0d8d6e",
+    "pc-outage-reconnected.json": "88fc33b9bb31ffa9c47f1dbf902088f13b68330a6a7f0b649fdecbad184765ea",
+    "lost-ack-targeted.txt": "69fd66a7da44487edc17a02e3da6050284e098f380173bee2c8156ef3a4e5af1",
+    "pc-delivery-final-suite.txt": "e9f97e932517114b8120ef16369bc9441f91dd78b468f217f6e6880036a25f36"
+  },
+  "source_sha256": {
+    "app/server/collector_http.py": "934331bd1d10409d85ada61dbfd40a84872b177f64485f132a5b6a8bd0d9c05b",
+    "app/server/test_collector_framed.py": "63d6e22fd22d7252c0a050525f40442a25477b70144bdc54935eab9823b40b3f"
+  }
+}

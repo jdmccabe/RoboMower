@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "status": "PC_EVENT_FIX_VERIFIED_PUBLIC_WIFI_IDENTITY_PASSED_HASH_DELIVERY_STILL_PENDING",
+  "firmware_changed": false,
+  "pin_setting_changed": false,
+  "encryption_added": false,
+  "keys_changed": false,
+  "vendor_vulnerability_identified": false,
+  "owner_setup": {
+    "charged_awake_stopped_nearby": true,
+    "phone_bluetooth_off": true,
+    "owner_power_cycle_reported": true,
+    "last_reported_screen": "PIN prompt",
+    "cold_controls_reported_sluggish": true,
+    "temperature_measured": false
+  },
+  "bluetooth": {
+    "read_attempts": 2,
+    "connected": false,
+    "pin_sent": false,
+    "restart_sent": false,
+    "settings_written": false
+  },
+  "root_cause_proved": {
+    "component": "our PC receiver",
+    "unhandled_message": "validated linked kind2 one-way event on accepted remote endpoint",
+    "effect": "event consumed as awaited RPC response; version read aborted",
+    "source_contract_reviewed": true,
+    "loopback_failed_before_passed_after": true,
+    "vendor_authentication_success_emulated": false
+  },
+  "live_after_event_fix": {
+    "main_version_serial_public_role_verified": true,
+    "phase": "image_verification",
+    "hash_replies": 0,
+    "requests": 4,
+    "ignored_events": 1,
+    "error_type": "TimeoutError",
+    "new_files": 0,
+    "new_samples": 0
+  },
+  "storage_deadline_correction": {
+    "known_prior_valid_reply_seconds": [
+      24.137,
+      30.151
+    ],
+    "old_pc_hash_seconds": 5,
+    "new_exact_hash_seconds": 60,
+    "total_session_cap_seconds": 120,
+    "ordinary_rpc_seconds": 5,
+    "backend_registration": "unsupported; explicit failure, never deferred in the long session",
+    "admitted_operations_unchanged": true,
+    "all_128_hashes_still_required": true,
+    "full_image_verified_live": false,
+    "post_deadline_fix_live_attempt": "NO_NEW_CONNECTION_YET"
+  },
+  "cold_weather_reference": {
+    "url": "https://content.tdr.dss.husqvarnagroup.net/pub000104398/doc000258616",
+    "manual": "440iQ2455-00716.06.2026,page4",
+    "operating_celsius": [
+      -10,
+      60
+    ],
+    "charging_celsius": [
+      0,
+      50
+    ],
+    "sluggish_wheel_cause_established": false
+  },
+  "verification": {
+    "targeted_pc_cases": 18,
+    "full_pc_cases": 79,
+    "radio_driver_rtOS_qualified": false,
+    "field_criteria_passed": 0
+  },
+  "limits": [
+    "No full firmware image proof over Wi-Fi yet.",
+    "No new log received; no custom data read or ACK passed the firmware gate.",
+    "The documented slow-hash budget is now supported, but the current timeout cause is not yet proven.",
+    "Native C root/close issues and all five field criteria remain unresolved.",
+    "No inference that cold caused the controls problem; temperature unknown."
+  ],
+  "next_check": "Observe the long-deadline connection after the owner enters the PIN locally and leaves the mower stopped. No update or new PIN form is prepared.",
+  "evidence_sha256": {
+    "before_event_fix": "e3d49a26f763f95f92d3340f9b242f841ba74db6c40f834ac3f7a10d5d515858",
+    "after_event_fix": "bb1f8c0af4d14ec7a60847590cd9f08211f33a2baa12ea90ddc5635837d60349",
+    "event_repro": "3d922109695948de550d6580613688d196a8d0a13e106f4c6758ccc2d15f86c4",
+    "event_tests": "6b06142ed9ba4bf72a78896a5f8958445889b6fc0ece7cfdf54775875e75d3d2",
+    "storage_repro": "a9e43743a699f607c465a446b35b5c30ace9df881c403648c8073027006a2abb",
+    "storage_event_tests": "d88824efa74860b12058718dc8dec4d03c8f70fdf8582c5b324ba37a57470095",
+    "final_tests": "da6c56007be962bbec8c968a9e4606ab24e7f01b045eb78400709a15f53147e5",
+    "contract_review": "e82b873a421e2d2cf1bbc7f495f9007244a82f2fd254136eb99985a2e84944a5"
+  },
+  "source_sha256": {
+    "app/server/collector_http.py": "95de4bd605f3ee7e0790862f7e297f2cca87658dcd2c5aeb9577692a0f6fe6a2",
+    "app/server/test_collector_framed.py": "732cc898df0040a58c35b24ce00ea74c9922be8ba1f00c1f5f30c081b190f663"
+  }
+}

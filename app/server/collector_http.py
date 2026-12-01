@@ -12,10 +12,10 @@ import os
 from pathlib import Path
 import struct
 import threading
+from time import monotonic
 from .collector_listener import CollectorListener as StatusBase,image_matches_profile
 from .collector_store import CollectorStore,CollectorProfile
 from .collector_runtime import ObservedDataLink
-from .collector_link import deliver
 from .onboard_host import DATABASE,read_profile
 from .onboard_receiver import receiver_address,server
 from .onboard_store import DeviceProfile,OnboardStore
@@ -88,7 +88,7 @@ class FramedObservedDataLink(ObservedDataLink):
     """Bounded control diagnostics without modifying the sealed native runtime."""
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.receive_trace=[];self.last_receive=None
+        self.receive_trace=[];self.last_receive=None;self.ignored_events=0
     def receive(self,deadline):
         packet=super().receive(deadline)
         metadata=self.last_received_metadata
@@ -98,8 +98,55 @@ class FramedObservedDataLink(ObservedDataLink):
         self.last_receive=summary
         if len(self.receive_trace)<16:self.receive_trace.append(summary)
         return packet
+    def receive_payload(self,deadline):
+        # TIF kind2 is a one-way event:kind/family/event/uint16 length/data.
+        # It has no request transaction and must not become an RPC reply.
+        # The inherited allowlist has already admitted the exact128 hash names;
+        # existing hardware evidence includes24/30-second storage replies.
+        if self.last_operation==[5826,1]:
+            deadline=min(self.deadline,max(deadline,monotonic()+60))
+        for _ in range(12):
+            packet=super().receive_payload(deadline)
+            body=packet[10:-2];channel=int.from_bytes(packet[4:8],'little')
+            if packet[8]==1 and body[:1]==b'\2' and channel in self.remote_endpoints|{self.channel}:
+                require(len(body)>=7 and len(body)==7+int.from_bytes(body[5:7],'little'),
+                        'Malformed interleaved native event.')
+                require(self.ignored_events<32,'Native event budget exhausted.')
+                self.ignored_events+=1
+                continue
+            return packet
+        raise ValueError('Native interleaved event budget exhausted.')
     def diagnostic(self):
-        return dict(super().diagnostic(),last_receive=self.last_receive,receive_trace=list(self.receive_trace))
+        return dict(super().diagnostic(),last_receive=self.last_receive,receive_trace=list(self.receive_trace),
+                    ignored_events=self.ignored_events)
+
+def _deliver_retained_backlog(link,serial,image,store,profiles):
+    """Drain up to the configured64-file window under one unchanged link budget.
+
+    The protected legacy receiver retains its16-file policy. This dedicated
+    path still uses the same per-frame, byte,2048-request and120-second caps.
+    """
+    link.handshake();link.verify(serial,image)
+    result=dict(files=0,new_files=0,new_samples=0,duplicate_files=0,empty=False)
+    for _ in range(64):
+        packet=link.packet()
+        if packet is None:result['empty']=True;break
+        ack,imported=store.accept(packet,profiles)
+        state=link.acknowledge(ack)
+        require(state[5]==int.from_bytes(ack[32:40],'little'),'Collector ACK cursor differs.')
+        result['files']+=1
+        for name in ('new_files','new_samples','duplicate_files'):result[name]+=imported[name]
+    link.close()
+    return result
+
+class _NativeInbox:
+    """Report each durable file even if a later ACK or batch member fails."""
+    def __init__(self,store,observe):self.store=store;self.observe=observe
+    def accept(self,packet,profiles):
+        ack,result=self.store.accept(packet,profiles)
+        try:self.observe(dict(event='native_committed',**result))
+        except Exception:pass  # Progress reporting cannot suppress a durable ACK.
+        return ack,result
 
 class CollectorHttpListener(StatusBase):
     def __init__(self,root,*,protect=None):
@@ -108,7 +155,7 @@ class CollectorHttpListener(StatusBase):
         self.update(transport='native-http',connections=0,active_uploads=0,completed_connections=0,
             duplicate_files=0,rejected_peer_connections=0,rejected_uploads=0,
             image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None,last_wire_metadata=None,
-            native_framed_enabled=False,native_sessions=0,native_completed=0,last_native_diagnostic=None,last_native_failure=None)
+            native_framed_enabled=False,native_sessions=0,native_completed=0,last_native_diagnostic=None,last_native_failure=None,last_native_batch=None)
     def observe(self,event):
         if self.stop.is_set():return
         at=datetime.now(timezone.utc).isoformat()
@@ -123,9 +170,10 @@ class CollectorHttpListener(StatusBase):
                     metadata={k:event[k] for k in ('native_header_valid','frame_bytes','control','opcode','target_type','full_frame_valid','native_payload_http','native_internal_endpoint','custom_http_endpoint')
                         if k in event and type(event[k]) in (bool,int) and 0<=event[k]<=0xffffffff}
                     current.update(last_wire_shape=event['kind'],last_wire_at=at,last_wire_metadata=metadata)
-            elif kind=='committed':
+            elif kind in ('committed','native_committed'):
                 current['session_files']+=event['new_files'];current['session_samples']+=event['new_samples']
-                current['duplicate_files']+=event['duplicate_files'];current['completed_connections']+=1
+                current['duplicate_files']+=event['duplicate_files']
+                if kind=='committed':current['completed_connections']+=1
                 current.update(last_received_at=at,last_error=None)
             elif kind=='rejected_peer':current['rejected_peer_connections']+=1
             elif kind=='rejected':
@@ -140,15 +188,12 @@ class CollectorHttpListener(StatusBase):
         link=None
         try:
             with self.lock:self.snapshot['native_sessions']+=1
-            link=FramedObservedDataLink(connection,seconds=25,stop=self.stop,defer_backend_registration=True)
-            result=deliver(link,profile.serial,image,store,profiles,max_files=1)
-            if result['files']:
-                self.observe(dict(event='committed',**{k:result[k] for k in ('new_files','new_samples','duplicate_files')}))
-            else:
-                with self.lock:self.snapshot['completed_connections']+=1
+            link=FramedObservedDataLink(connection,seconds=120,stop=self.stop,defer_backend_registration=False)
+            result=_deliver_retained_backlog(link,profile.serial,image,_NativeInbox(store,self.observe),profiles)
             with self.lock:
+                self.snapshot['completed_connections']+=1
                 self.snapshot.update(native_completed=self.snapshot['native_completed']+1,
-                    last_native_diagnostic=link.diagnostic(),last_native_failure=None)
+                    last_native_diagnostic=link.diagnostic(),last_native_failure=None,last_native_batch=result)
         except Exception as error:
             with self.lock:
                 self.snapshot.update(last_native_diagnostic=link.diagnostic() if link is not None else None,
