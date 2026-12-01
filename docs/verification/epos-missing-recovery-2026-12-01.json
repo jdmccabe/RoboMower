@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-01",
+  "status": "NORMAL_REMOTE_ERROR_CONFIRMATION_PASSED_START_AND_PARK_BLOCKED_BY_EPOS132",
+  "mowing_test_started": false,
+  "mowing_minutes_verified": 0,
+  "charging_verified": false,
+  "maintenance_arrival_verified": false,
+  "owner_report": "Local Start accepted; mower preparing to mow. Owner subsequently authorized unattended normal recovery,30-minute mowing,Park/charge and maintenance-point return.",
+  "normal_pc_actions": [
+    {
+      "kind": "ConfirmError",
+      "http_status": 202,
+      "status": "accepted",
+      "verification": {
+        "observed_at": "2026-12-01T15:38:59.390154+00:00",
+        "source_timestamp": 1796139539054,
+        "status": {
+          "state": "PAUSED",
+          "activity": "NOT_APPLICABLE",
+          "mode": "MAIN_AREA",
+          "inactive_reason": "NONE",
+          "error_code": 0,
+          "error_confirmable": false,
+          "work_area_id": null
+        },
+        "matches": true,
+        "newer_source_status": true,
+        "note": "This is the latest cloud report. API acceptance and matching status do not prove physical execution."
+      }
+    },
+    {
+      "kind": "Start",
+      "http_status": 202,
+      "status": "accepted",
+      "verification": {
+        "observed_at": "2026-12-01T15:40:05.148350+00:00",
+        "source_timestamp": 1796139605096,
+        "status": {
+          "state": "IN_OPERATION",
+          "activity": "NOT_APPLICABLE",
+          "mode": "MAIN_AREA",
+          "inactive_reason": "NONE",
+          "error_code": 0,
+          "error_confirmable": false,
+          "work_area_id": null
+        },
+        "matches": false,
+        "newer_source_status": true,
+        "note": "This is the latest cloud report. API acceptance and matching status do not prove physical execution."
+      }
+    },
+    {
+      "kind": "ParkUntilFurtherNotice",
+      "http_status": 202,
+      "status": "accepted",
+      "verification": {
+        "observed_at": "2026-12-01T15:43:01.220999+00:00",
+        "source_timestamp": 1796139780510,
+        "status": {
+          "state": "ERROR",
+          "activity": "NOT_APPLICABLE",
+          "mode": "HOME",
+          "inactive_reason": "NONE",
+          "error_code": 132,
+          "error_confirmable": true,
+          "work_area_id": null
+        },
+        "matches": false,
+        "newer_source_status": true,
+        "park": {
+          "phase": "fault",
+          "last_evidence": {
+            "phase": "fault",
+            "observed_at": "2026-12-01T15:43:01.220999+00:00",
+            "source_timestamp": 1796139780510
+          }
+        },
+        "note": "This is the latest cloud report. API acceptance and matching status do not prove physical execution."
+      }
+    }
+  ],
+  "epos": {
+    "enabled": true,
+    "available": false,
+    "gnss_ready": true,
+    "gps_satellites": 24,
+    "gps_fix": "3d_fix",
+    "rtk_solution": "no_fix",
+    "position_reliable": false,
+    "reference_available": false,
+    "cloud_service_enabled": false
+  },
+  "comparison": {
+    "earlier_date": "2026-11-23",
+    "epos_available": true,
+    "reference_available": true,
+    "rtk_solution": "fix",
+    "cloud_service_enabled": false,
+    "also_prior_no_fix_with_epos_available": true
+  },
+  "logger_transport": {
+    "image_blocks_matched": 128,
+    "phase": "CLOSING",
+    "owned": 1,
+    "error": 20,
+    "socket_state": 0,
+    "close_ack": 0,
+    "attempts": 1,
+    "atomic_snapshot": false,
+    "epos_causality_established": false
+  },
+  "safety": {
+    "firmware_changed": false,
+    "pin_setting_changed": false,
+    "encryption_added": false,
+    "protection_overridden": false,
+    "unverified_command_replayed": false,
+    "vendor_vulnerability_identified": false
+  },
+  "limits": [
+    "Poor reception can explain absent RTK but does not establish the cause of132.",
+    "No proof of a disconnected accessory or logger-caused EPOS failure.",
+    "Park acceptance/Home mode do not prove travel,charger arrival or charging.",
+    "No ordinary authenticated restart/restore was attempted: no owner PIN is saved,and active132 also fails current qualified recovery admission.",
+    "Maintenance-point control remains unqualified in this app; no invented action was sent."
+  ],
+  "next_checks": [
+    "Clear-sky/reference-station status check when owner available.",
+    "Normally authenticated controlled restart or exact baseline comparison only after its existing power/state/owner-login gates pass.",
+    "Qualify terminal failure/close ownership release before another logger firmware candidate."
+  ],
+  "evidence_sha256": {
+    "native-after-start.json": "0e73918f065d27a09d9ba1e0df47323b46450cc265dadbc178748bf0a6861bad",
+    "epos-after-start.json": "a24a391f8ccc8865111ad7a5ebc3f28d0c74e6c338857433e91c70f5be39eed8",
+    "epos-after-confirm.json": "edc0b634e5ead44244b5b2ab1476a9d78660c37be94e86c960a96b231b4a749b",
+    "epos-later-recovery-check.json": "86f81231c54740e4c4275ca0eee00091991b4554eb3037740490144a5fdd7a3b",
+    "confirm-result.json": "d09fc66a5f0b5168fc212407d69b72277f7d528feb85a90b8ad400e16a404292",
+    "owned-start-result.json": "496977687b6163c250dc8b709d278341072c963a2889fa01eb78ac08f129b8d5",
+    "post-owned-start-watch.json": "7444ea40b53791f03c4c233867fa839c821635e8502e86f89df222a7d2583a7a",
+    "recovery-park-result.json": "125ebb6c7faa6710d7c16f783ac3d00dc7575aea511180c35a57514ff0cad0e8",
+    "logger-transport-read.json": "a9bdbde2d16ada0ccc28c759d12c12923342a2937c88e8479c4c8ec0c0bd4520",
+    "cloud-final-recovery-check.json": "d23c5a0bcdb8c95908a7223e027add8960cbb11979ad8c43895683457d585806"
+  }
+}

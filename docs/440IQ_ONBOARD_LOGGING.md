@@ -1,5 +1,30 @@
 # Onboard telemetry and Wi-Fi upload
 
+**December1 recovery result - EPOS132 prevents the field run.**
+The owner's local Start cleared software STOP but reached Error132, EPOS accessory
+missing. The normal PC error-confirmation action succeeded and the mower reported
+Paused/error0. One owner-authorized timed Start then reproduced132. One normal
+Park request was accepted and selected Home, but132 still prevented confirmed
+travel or charging. No mowing was verified; the30-minute test and maintenance
+return were not performed. These three ordinary API actions were not replayed.
+
+Public EPOS reads show enabled but unavailable,24-25 GPS satellites/3D fix,
+unreliable local position,no RTK fix and unavailable reference station. Prior
+readings had EPOS/reference availability with cloud EPOS disabled; prior no-RTK
+readings also had EPOS available. Poor reception is plausible for no fix but
+does not establish the cause of132 or a disconnected accessory.
+
+The independently image-gated logger read matched128 blocks and found CLOSING,
+owned1,network state0,error20 and close_ack0. That identifies an unresolved
+cleanup condition in our transport; causation of the EPOS error is unproved.
+No firmware,setting,PIN preference,key or protection was changed. No owner PIN
+is saved for an unattended authenticated restart/restore,and active132 also
+fails its current qualified admission. The next discriminating checks are
+clear-sky/reference status and,when eligible,a normal authenticated restart or
+exact retained baseline comparison. Root cleanup needs terminal-event and
+ownership-release qualification before another firmware candidate.
+[Actions and limits](verification/epos-missing-recovery-2026-12-01.json).
+
 **December1 field-test start blocked by native STOP state.**
 The owner attempted timed Start twice in the PC app. Both60-minute requests
 received202 acceptance, but neither verified mowing. A separate exact-version,
