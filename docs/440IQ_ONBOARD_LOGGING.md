@@ -1,5 +1,19 @@
 # Onboard telemetry and Wi-Fi upload
 
+**December1 field-test start blocked by native STOP state.**
+The owner attempted timed Start twice in the PC app. Both60-minute requests
+received202 acceptance, but neither verified mowing. A separate exact-version,
+identity-checked public Bluetooth capture found Main Stopped, software STOP and
+release block active, local operator authenticated, and no driver owner. Wheel
+and blade gates reported `stopButtonActive` and `noLoopSignal`; blade also
+reported warning sound required and standstill timeout. The physical STOP-switch
+getter was unavailable. The generic loop flag does not prove a missing boundary
+wire on this EPOS model. No extra Start, PIN, reset, setting or firmware operation
+was sent. The owner was asked for one normal outdoor Mow/START attempt; the
+30-minute mowing qualification has not started. Wi-Fi logs continued arriving
+before these requests. No logger-caused or vendor-defect conclusion is drawn.
+[Captured conditions](verification/remote-start-blocked-2026-12-01.json).
+
 **December1 - real Wi-Fi logs reach the PC app; field qualification remains open.**
 The PC receiver now handles interleaved native events and the already documented
 slow firmware-hash replies. A live64-file batch passed all128 image checks,

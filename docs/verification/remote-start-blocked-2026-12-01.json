@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-01",
+  "status": "REMOTE_START_ACCEPTED_NATIVE_STOP_RELEASE_BLOCK_CONFIRMED",
+  "owner_report": {
+    "start_did_not_mow": true,
+    "screen": "menu"
+  },
+  "cloud": {
+    "requests": 2,
+    "action": "Start",
+    "duration_minutes": 60,
+    "http_status": 202,
+    "mowing_confirmed": false,
+    "reported_state": "IN_OPERATION",
+    "reported_activity": "NOT_APPLICABLE",
+    "error_code": 0
+  },
+  "native": {
+    "identity_version_verified": true,
+    "read_only_public_getters": true,
+    "capture_finished_at": "2026-12-01T15:29:37.627040+00:00",
+    "application_state": "Stopped",
+    "driver_owner": "None",
+    "software_stop": true,
+    "release_block": true,
+    "local_operator": true,
+    "stop_protection": true,
+    "battery_percent": 27,
+    "display": "In menu",
+    "physical_stop_state_available": false,
+    "gates": [
+      {
+        "id": "wheel",
+        "allowed": false,
+        "active": [
+          "stopButtonActive",
+          "noLoopSignal"
+        ]
+      },
+      {
+        "id": "blade",
+        "allowed": false,
+        "active": [
+          "stopButtonActive",
+          "noLoopSignal",
+          "needWarningSound",
+          "standStillTimedOut"
+        ]
+      },
+      {
+        "id": "height",
+        "allowed": false,
+        "active": [
+          "stopButtonActive"
+        ]
+      }
+    ]
+  },
+  "agent_actions": {
+    "start_sent": false,
+    "restart_sent": false,
+    "pin_sent": false,
+    "setting_changed": false,
+    "firmware_changed": false,
+    "safety_gate_cleared": false
+  },
+  "limits": [
+    "A202 response is API acceptance, not physical execution.",
+    "Cloud and native observations have different timestamps; no simultaneous-state or vendor-defect claim.",
+    "The physical STOP switch getter was unavailable; a software STOP flag does not prove the button is currently pressed.",
+    "noLoopSignal is a native generic flag; it does not prove a missing boundary wire on this EPOS mower.",
+    "No claim that a firmware regression or logger caused this condition."
+  ],
+  "next_check": "Owner normal outdoor Mow/START sequence once, preserving state until then. If it fails, capture before power cycling.",
+  "evidence_sha256": {
+    "workspace.json": "cfe4325434bda65526e5921c202c3acbae76e26a3377328534cd1df25789b667",
+    "native-start-read.json": "ad246611cb025866c72ddb7e35efb7c2e5db47391e24a694c068ad99fe6318dc",
+    "collector.json": "94fac23937a3823e5d2db54c194627f669a890300850e8d2a4be03f252f680e8"
+  }
+}
