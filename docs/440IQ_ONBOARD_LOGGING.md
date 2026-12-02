@@ -1,5 +1,27 @@
 # Onboard telemetry and Wi-Fi upload
 
+**December1 - complete framed-client replacement qualified offline;not installed.**
+The replacement removes the unused HTTP/raw-root handshake and fixes the
+captured failed-open lease hold using actual native terminal-event semantics.
+A30-minute saved-log simulation delivered360 synthetic samples through compiled
+firmware/source ACK handling and the real PC receiver across separate5-minute
+PC/Wi-Fi outages,restarts and lost ACKs. Normal native demand yields correctly.
+The PC switch is atomic and requires independent128-block readback. The normal
+owner installer now accepts enabled PIN preference without changing it;fresh
+owner authentication and all other power/state/image/signature gates remain.
+
+The exact update and1BA restore are signed with the existing owner identity.
+All required native,PC,installer,form,ARM worker/loader,15-case recovery and real
+signed-package native RSA/staging checks passed. The candidate was not installed
+or tested on the mower;no key generation,encryption or security-setting change
+was made. Existing PC firewall allowances were observed without changing
+policy. The experimental receiver is held while the owner charges the mower.
+No return trip or live PIN form is requested now. The radio/RTOS/sensor boundary
+and all five full field criteria still require one consolidated hardware
+acceptance;EPOS132 is not claimed fixed.
+[Complete design and operation](440IQ_NATIVE_LOG_CLIENT.md) |
+[Checks and limits](verification/native-log-client-offline-2026-12-01.json).
+
 **December1 recovery result - EPOS132 prevents the field run.**
 The owner's local Start cleared software STOP but reached Error132, EPOS accessory
 missing. The normal PC error-confirmation action succeeded and the mower reported

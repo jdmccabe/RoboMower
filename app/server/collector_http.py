@@ -9,6 +9,7 @@ from hashlib import sha256
 import ipaddress
 import json
 import os
+import re
 from pathlib import Path
 import struct
 import threading
@@ -22,6 +23,7 @@ from .onboard_store import DeviceProfile,OnboardStore
 PLAN,IMAGE='native-http-delivery-v2.json','native-http-image-v2.bin'
 # Only the installed, independently read-back image has this data-selector contract.
 FRAMED_IMAGE_SHA='b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123'
+FRAMED_CLIENT_IMAGE_SHA='fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634'
 FRAMED_HOLD='native-framed-paused'
 HOOKS=((0x0806F044,0x081EFD00,bytes.fromhex('38b50428')),
        (0x08070718,0x081EFD20,bytes.fromhex('2de9f041')),
@@ -72,14 +74,17 @@ def commission(root,image,expected_sha256,peer,port,*,protect=None):
 
 def load_plan(root,*,protect=None):
     root=Path(root)
-    require((root/PLAN).stat().st_size<=2048 and (root/IMAGE).stat().st_size==0x200000,'HTTP plan files exceed bounds.')
+    require((root/PLAN).stat().st_size<=2048,'HTTP plan files exceed bounds.')
     profile=read_profile(root,**({'protect':protect} if protect else {}))
     raw=(root/PLAN).read_bytes();require(0<len(raw)<=2048,'Invalid HTTP plan length.')
     doc=json.loads(raw)
     require(set(doc)=={'version','device','serial','image_sha256','peer','port'} and
-            type(doc['version']) is int and doc['version']==1 and type(doc['serial']) is int and
+            type(doc['version']) is int and doc['version'] in (1,2) and type(doc['serial']) is int and
             doc['serial']==profile.serial and doc['device']==profile.device.hex(),'HTTP plan identity differs.')
-    image=(root/IMAGE).read_bytes()
+    require(isinstance(doc['image_sha256'],str) and re.fullmatch(r'[0-9a-f]{64}',doc['image_sha256']) is not None,'Invalid fixed image digest.')
+    name=IMAGE if doc['version']==1 else 'native-framed-image-'+doc['image_sha256']+'.bin'
+    require((root/name).stat().st_size==0x200000,'HTTP image exceeds bounds.')
+    image=(root/name).read_bytes()
     require(sha256(image).hexdigest()==doc['image_sha256'],'HTTP plan image differs.')
     check_image(image,profile);check_peer(profile,doc['peer'],doc['port'])
     return profile,image,doc
@@ -207,7 +212,7 @@ class CollectorHttpListener(StatusBase):
             profile,image,doc=load_plan(self.root,protect=self.protect);self.mower_id=profile.mower_id
             store=CollectorStore(self.root/DATABASE)
             collector_profiles={profile.device:CollectorProfile(profile.mower_id,profile.serial,profile.secret)}
-            framed=doc['image_sha256']==FRAMED_IMAGE_SHA and not (self.root/FRAMED_HOLD).exists()
+            framed=doc['image_sha256'] in (FRAMED_IMAGE_SHA,FRAMED_CLIENT_IMAGE_SHA) and not (self.root/FRAMED_HOLD).exists()
             session=(lambda connection:self.receive_native(connection,profile,image,store,collector_profiles)) if framed else None
             self.listener=server(profile.bind,doc['port'],OnboardStore(self.root/DATABASE),
                 {profile.device:DeviceProfile(profile.mower_id,profile.secret)},

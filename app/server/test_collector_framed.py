@@ -1,5 +1,6 @@
 """Loopback PC-only native framed delivery through the dedicated listener."""
 import socket
+import json
 import struct
 import time
 import unittest
@@ -84,6 +85,28 @@ class FramedDeliveryTests(unittest.TestCase):
             listener=module.CollectorHttpListener(self.root,protect=fixtures.protect)
             self.addCleanup(listener.close);listener.start()
         self.assertTrue(listener.ready.wait(2));return listener
+    def test_version2_content_addressed_plan_restarts_and_delivers_without_changing_original_image(self):
+        listener=self.listener();listener.close();original=(self.root/module.IMAGE).read_bytes()
+        doc=json.loads((self.root/module.PLAN).read_bytes());doc['version']=2
+        (self.root/('native-framed-image-'+self.digest+'.bin')).write_bytes(self.image)
+        (self.root/module.PLAN).write_text(json.dumps(doc),encoding='utf-8')
+        restarted=self.new_listener();self.assertTrue(self.connect(self.source()).closed)
+        self.wait(lambda:restarted.status()['native_completed']==1)
+        self.assertEqual(restarted.status()['session_samples'],24)
+        self.assertEqual((self.root/module.IMAGE).read_bytes(),original)
+    def test_version2_malformed_digest_cannot_select_a_path(self):
+        listener=self.listener();listener.close();doc=json.loads((self.root/module.PLAN).read_bytes())
+        doc.update(version=2,image_sha256='../outside');(self.root/module.PLAN).write_text(json.dumps(doc))
+        restarted=self.new_listener();self.assertEqual(restarted.status()['state'],'blocked')
+        self.assertFalse(restarted.status()['configured'])
+    def test_new_client_exact_image_is_admitted_with_all_existing_hash_and_hmac_gates(self):
+        with patch.object(module,'FRAMED_IMAGE_SHA','0'*64),patch.object(module,'FRAMED_CLIENT_IMAGE_SHA',self.digest):
+            listener=fixtures.HttpReceiverTests.listener(self)
+        self.assertTrue(listener.status()['native_framed_enabled'])
+        peer=self.connect(self.source(),wrong_hash=0)
+        self.wait(lambda:listener.status()['last_native_failure'] is not None)
+        self.assertFalse(any(op[0] in ((4826,4),(4826,5)) for op in peer.operations))
+
     def test_empty_native_session_does_not_report_a_log_receipt(self):
         listener=self.listener()
         source=FileSource({},device=self.profile.device,key=self.profile.secret)

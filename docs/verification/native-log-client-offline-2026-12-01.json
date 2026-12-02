@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-01",
+  "status": "COMPLETE_NATIVE_FRAMED_LOG_CLIENT_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "hardware_contacted": false,
+  "mower_updated": false,
+  "uploaded": false,
+  "receiver_held": true,
+  "target_sha256": "fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634",
+  "current_preimage_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+  "baseline_restore_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "sectors": [
+    7,
+    23
+  ],
+  "build": {
+    "bytes": 5812,
+    "sha256": "3e1104ca3c13a985581b6df7cb9843cb087df5da4bcf7ade8130aa4e9af2b38f",
+    "no_writable_static": true
+  },
+  "changes": [
+    "Use the existing native framed endpoint;remove unused HTTP engine/raw protocol/root registration.",
+    "Retire on verified failed-open/peer-close receipts with idle socket and no outstanding command.",
+    "Keep pending files immutable;commit/HMAC before ACK;retry with5-60second backoff.",
+    "Keep native demand,driver/state,power,PIN,firmware and owner-signature gates.",
+    "Activate the PC receiver through an atomic content-addressed plan after128-block independent readback.",
+    "Allow enabled PIN preference while retaining mandatory normal owner login;write no security preference."
+  ],
+  "simulation": {
+    "virtual_minutes": 30,
+    "synthetic_samples": 360,
+    "saved_files": 30,
+    "pc_outage_seconds": 300,
+    "wifi_outage_seconds": 300,
+    "mower_restart": true,
+    "pc_restart": true,
+    "lost_ack_duplicate_safe": true
+  },
+  "verification": {
+    "native-tests-01.txt": {
+      "cases": 19,
+      "sha256": "0d10a0e64fa8657c27dcf5ad6d6f429c7e6a2cb3752dd654f4616b21b914c2c1"
+    },
+    "worker-tests-01.txt": {
+      "cases": 11,
+      "sha256": "e2550c3882b6f0d629c7a5b7774923166b6ba243f410a67f7e57a5ce98fb5806"
+    },
+    "pc-tests-01.txt": {
+      "cases": 94,
+      "sha256": "a2d5e4420ef29035d8fe8aaa2274dbc8041e6bf5e36feef4a5b2d6a61de7cb36"
+    },
+    "host-tests-01.txt": {
+      "cases": 13,
+      "sha256": "ee37cc777be81ad359f26de9bde1341a267bf36970914c231449920f8a6dc084"
+    },
+    "form-tests-01.txt": {
+      "cases": 3,
+      "sha256": "2e03c38e73d0ebd1c3c798d874ac33fdbd1e664650c0dda8432e21039d44442f"
+    },
+    "native-sdk-tests-01.txt": {
+      "cases": 4,
+      "sha256": "8eaaf790dcba8624ec9bde7fccd6b0d32c0386af07dc15214457a287565dff53"
+    },
+    "recovery": {
+      "cases": 15,
+      "sha256": "84507fce68323e2dbfa0fd5507d07417002bde7bcb6d7a9234676334ea72ebd5"
+    }
+  },
+  "release_sha256": "bc28081a12efcb1a1eec082c6fb655e5873ad2c8b675ec12a88b8a82a49d8400",
+  "signatures_sha256": "1fc651d0db2520e31f6ff39703791e64d66b7495480ff739116718b88d6b776a",
+  "signed_input_reuse_basis": "Exact before/after firmware,payload,signature,name and native verifier fixture hashes are unchanged;only host PIN-preference admission/provenance binding changed. Current source and signed inputs are rechecked by the final release gate.",
+  "existing_pc_firewall": {
+    "local_python_inbound_allowances_observed": true,
+    "policy_changed": false,
+    "connectivity_tested": false
+  },
+  "security": {
+    "new_keys": false,
+    "encryption_added": false,
+    "pin_setting_changed": false,
+    "vendor_authentication_emulated": false,
+    "management_added_to_data_channel": false
+  },
+  "field_criteria_passed": 0,
+  "all_five_field_criteria_passed": false,
+  "limits": [
+    "The radio endpoint,RTOS scheduling,sensors and peripheral timing remain explicit fixture boundaries.",
+    "No new firmware was installed;no physical mowing,charging or EPOS correction is proven by these tests.",
+    "Configured64-file retention is not a measured hardware bound;oldest native files can be overwritten.",
+    "An unanswered driver command is not treated as safely retired just because socket state is idle.",
+    "Absolute sample time,terrain calibration,collision/slip event coverage and cutting credit retain their separate limits.",
+    "Current EPOS132 causality is not established."
+  ],
+  "next_action": "Keep experimental receiver held while mower charges. No owner action requested now. One future owner-authorized complete installation/field acceptance includes fresh gates,independent readback,PC activation/hold release,recording/outages and normal charging."
+}
