@@ -1,8 +1,9 @@
 # Complete native framed onboard log client
 
 Status: complete replacement implemented and offline release qualification passed.
-It is not installed. The mower receiver is held at the owner's request while the
-mower charges. No hardware return or PIN submission is requested during this work.
+It is not installed. The owner-authorized consolidated run has completed obsolete
+diagnostic cleanup and met the unchanged storage gate. Installation awaits the
+normal one-use owner PIN;the experimental receiver remains held until readback.
 
 ## Behavior
 
@@ -133,3 +134,22 @@ the unchanged gate before another one-use owner installation. All five full
 field criteria remain unpassed.
 
 [Consolidated attempt receipt](verification/native-log-client-consolidated-2026-12-01.json).
+
+## Storage prerequisite completed, December 2
+
+After the owner woke the display,all128 B934 blocks and fresh native Stopped/
+no-driver/no-error state passed with PIN enabled. Each of the eight fixed files
+matched its archived size and SHA256 before any removal. Every removal and
+absence check passed;the link closed normally. Used bytes fell1,078,389.
+
+The erased-block count initially remained2. A separate public read confirmed
+automatic GC was already enabled and observed3 blocks. A bounded read-only
+follow-up observed4 blocks and4,932,096 logical free bytes,meeting the unchanged
+installation reserve. No manual GC,authentication,firmware,setting,restart or
+motion command was sent during cleanup or these reads.
+
+The fresh owner installation form is prepared. A reported submission has not
+reached that form yet;no installation helper has started. Firmware remains
+B934 and all five full field criteria remain unpassed.
+
+[Cleanup and native-GC evidence](verification/native-log-client-storage-2026-12-02.json).

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "status": "OBSOLETE_DIAGNOSTICS_REMOVED_NATIVE_GC_STORAGE_GATE_MET",
+  "hardware_contacted": true,
+  "full_image_blocks": 128,
+  "current_image_sha256": "b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123",
+  "battery_after_percent": 61,
+  "native_state": 2,
+  "driver_ownership": 0,
+  "errors": 0,
+  "pin_preference": 1,
+  "obsolete_files_hashed": 8,
+  "removals_acknowledged": 8,
+  "absence_verified": 8,
+  "used_bytes_recovered": 1078389,
+  "capacity_before": {
+    "total": 14246193,
+    "used": 10392486,
+    "blocks": 448,
+    "free_blocks": 2,
+    "pages_allocated": 20498,
+    "pages_deleted": 7596,
+    "result": 0
+  },
+  "capacity_after_cleanup": {
+    "total": 14246193,
+    "used": 9314097,
+    "blocks": 448,
+    "free_blocks": 2,
+    "pages_allocated": 18371,
+    "pages_deleted": 9709,
+    "result": 0
+  },
+  "capacity_after_native_gc": {
+    "total": 14246193,
+    "used": 9314097,
+    "blocks": 448,
+    "free_blocks": 4,
+    "pages_allocated": 18371,
+    "pages_deleted": 9596,
+    "result": 0
+  },
+  "automatic_gc_enabled": true,
+  "manual_gc_requests": 0,
+  "pin_requests": 0,
+  "firmware_requests": 0,
+  "settings_requests": 0,
+  "motion_requests": 0,
+  "restart_requests": 0,
+  "full_field_criteria_passed": 0,
+  "link_closure_verified": true,
+  "limits": [
+    "Four-block storage reserve is a fresh observation and will be checked again before upload.",
+    "No new firmware is installed.",
+    "Current one-use owner form has not accepted a PIN submission."
+  ]
+}
