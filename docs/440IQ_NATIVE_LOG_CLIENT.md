@@ -108,3 +108,28 @@ coverage and cutting credit retain their existing separate limits. The current
 EPOS132 cause is not established by this offline implementation.
 
 [Exact offline evidence and remaining limits](verification/native-log-client-offline-2026-12-01.json).
+
+## First consolidated hardware attempt, December 1
+
+Normal cloud Pause changed native Operating/driver-owned to Paused/no driver;
+no physical STOP was required. Public preflight matched all128 B934 blocks at
+81% battery with Require PIN enabled. One ordinary owner login succeeded.
+The uploader stopped before file creation:logical free space was3,879,564 bytes,
+but only two erased free blocks remained;the established minimum is four.
+Logout and link closure were confirmed. No firmware was staged or restarted.
+
+`native_log_client_storage.py` adapts the existing fixed-file cleanup engine
+for four obsolete diagnostic pairs. All eight files are signed by the existing
+owner key and have hash-verified backups on both PC drives. The fixed scope
+protects current/new packages and every restore;it permits no maps,logs,settings,
+format,manual garbage collection or restart. Fresh identity,image,state,remote
+size/hash checks and one-shot deletion/absence proofs remain mandatory. Six
+offline scope,hash,state and uncertain-reply guards passed.
+
+The first cleanup connection timed out opening Main before identity or deletion.
+It was not replayed. No cleanup is accepted yet;the owner was asked to wake
+the display without entering the local PIN or restarting. Capacity must meet
+the unchanged gate before another one-use owner installation. All five full
+field criteria remain unpassed.
+
+[Consolidated attempt receipt](verification/native-log-client-consolidated-2026-12-01.json).

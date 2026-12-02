@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "status": "CONSOLIDATED_ACCEPTANCE_BLOCKED_BEFORE_FILE_CREATION",
+  "hardware_contacted": true,
+  "mower_updated": false,
+  "normal_pause_verified": true,
+  "initial_battery_percent": 81,
+  "complete_preflight_blocks": 128,
+  "pin_preference": 1,
+  "normal_owner_login_succeeded": true,
+  "owner_logout_verified": true,
+  "link_close_verified": true,
+  "installer_storage_guard_preserved": true,
+  "capacity": {
+    "total": 14246193,
+    "used": 10366629,
+    "blocks": 448,
+    "free_blocks": 2,
+    "pages_allocated": 20447,
+    "pages_deleted": 7648,
+    "result": 0
+  },
+  "logical_free_bytes": 3879564,
+  "required_erased_free_blocks": 4,
+  "files_created": 0,
+  "firmware_stage_sent": false,
+  "restart_sent": false,
+  "obsolete_cleanup": {
+    "files": 8,
+    "bytes": 1065984,
+    "signed_local_backups_verified": true,
+    "two_backup_locations_verified": true,
+    "offline_guard_cases_passed": 6,
+    "remote_files_verified": 0,
+    "files_removed": 0,
+    "stop": "Main link-open timeout before identity;no removal or replay"
+  },
+  "field_criteria_passed": 0,
+  "limits": [
+    "No new image installed.",
+    "No Main standby cause or remote wake mechanism established.",
+    "A fresh owner PIN will be needed after successful cleanup and capacity confirmation."
+  ]
+}
