@@ -1,0 +1,58 @@
+{
+  "status": "DISCONNECT_CORRECTION_FULL_OFFLINE_QUALIFICATION_PASSED_NOT_INSTALLED",
+  "hardware_contacted": false,
+  "encryption_added": false,
+  "pin_settings_changed": false,
+  "authentication_policy_changed": false,
+  "install_before_sha256": "fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634",
+  "target_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+  "baseline_restore_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "compiled_client_sha256": "788436035d4facbb907301fda7f2d6a7b457c07c2ca41468ae69aa277630134e",
+  "compiled_client_bytes": 5832,
+  "source_files": 75,
+  "checks": {
+    "compiled_connection_delivery": 28,
+    "compiled_worker_loader": 11,
+    "pc_receiver_history_activation": 104,
+    "owner_transaction": 13,
+    "local_form": 3,
+    "public_keeper_handoff": 7,
+    "recovery_faults": 15,
+    "native_signed_stage": 4
+  },
+  "proof_sha256": {
+    "native-tests-02.txt": "709e2fc17b299ce4bd1c63db3fa41779922677fcf689dde382579d2775ee9bb9",
+    "worker-tests-01.txt": "cfe786e178185645ba1781257273137bd909a20b8b901a80e230951315532748",
+    "pc-tests-01.txt": "4790b27a8db2e5896693ef4513867b0521af54ae39727b762046dc4109c55de6",
+    "pc-extra-tests-01.txt": "e2fca7a4ec129e006339d4ecf3c98dfbcc90d92b950258c867cee32e862cc5dc",
+    "host-tests-01.txt": "64eca1e26dc17e39139bbf43b6ad3cfb7190daa42982fa80af2514ea36bb78e1",
+    "form-tests-01.txt": "4174f9e316778609935299be1729dd4edb4dd5c088eb6c62e3ad5fb36471c826",
+    "keeper-tests-01.txt": "6e589c5eada98101a262ace85ce8ab706c2bd7999475e2569849ab9271df4ee2",
+    "native-sdk-tests-01.txt": "b91b21606dc65dc818e20061cc1b15c21d87dcf8a00ca992657d87c22490b63b"
+  },
+  "release_sha256": "310efeef6759eceab30fe527139beef058ac5aa386a59b6df449daba0609383f",
+  "signed_stage_qualification_sha256": "520f03a47471ebb95e37db705a6022e96c4c9617fad696c78d53652b321d4fc7",
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-1574e4b21a439058.bin",
+      "before_sha256": "fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634",
+      "after_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+      "payload_sha256": "f476796c6c3709e68720a93465f6cf80156ab315eb308f43a19fa9815118bb13",
+      "signature_sha256": "cc71520f94abf0a738acb4cc599604b4f0bf11d357db272f41f1310de235eb7f"
+    },
+    "restore": {
+      "name": "cxu-0d7cbf92a8e61860.bin",
+      "before_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+      "after_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+      "payload_sha256": "cadcfb62fdbf7c0e7accde3a89893396b9d5b6269884deff7b175dbadf6d30b2",
+      "signature_sha256": "f75b5a9ff60a7144ec9bc938b22de7d5e852467b7c8951733084fd643caaaed4"
+    }
+  },
+  "field_acceptance_criteria_passed": 0,
+  "limits": [
+    "No corrected firmware installed",
+    "RTOS delivery,radio replies and filesystem are explicit emulation fixtures",
+    "Outstanding unanswered accepted commands retain ownership",
+    "Real mowing,Wi-Fi outage,retention and repeated delivery remain unqualified"
+  ]
+}

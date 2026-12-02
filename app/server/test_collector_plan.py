@@ -72,4 +72,17 @@ class CollectorPlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.activate()
         self.assertEqual(name.read_bytes(),b'wrong');self.assertEqual((self.root/http.PLAN).read_bytes(),self.old_plan)
 
+class ReconnectImageAdmissionTests(unittest.TestCase):
+    setup_plan=CollectorPlanTests.setup_plan
+    setUp=CollectorPlanTests.setUp
+    activate=CollectorPlanTests.activate
+    def test_reviewed_reconnect_digest_uses_the_same_complete_activation_gates(self):
+        with patch.object(http,'FRAMED_CLIENT_IMAGE_SHA','f'*64),patch.object(http,'FRAMED_RECONNECT_IMAGE_SHA',self.next_sha):
+            self.assertTrue(self.activate()['activated'])
+            self.assertEqual(http.load_plan(self.root,protect=protect)[2]['image_sha256'],self.next_sha)
+    def test_unknown_digest_cannot_activate_even_with_matching_block_receipt(self):
+        with patch.object(http,'FRAMED_CLIENT_IMAGE_SHA','f'*64),patch.object(http,'FRAMED_RECONNECT_IMAGE_SHA','e'*64):
+            with self.assertRaises(ValueError):self.activate()
+        self.assertEqual((self.root/http.PLAN).read_bytes(),self.old_plan)
+
 if __name__=='__main__':unittest.main(verbosity=2)

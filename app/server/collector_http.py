@@ -24,6 +24,7 @@ PLAN,IMAGE='native-http-delivery-v2.json','native-http-image-v2.bin'
 # Only the installed, independently read-back image has this data-selector contract.
 FRAMED_IMAGE_SHA='b9348746724d78de116f353037a72aa961be58ca7f52534061d21992be606123'
 FRAMED_CLIENT_IMAGE_SHA='fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634'
+FRAMED_RECONNECT_IMAGE_SHA='5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea'
 FRAMED_HOLD='native-framed-paused'
 HOOKS=((0x0806F044,0x081EFD00,bytes.fromhex('38b50428')),
        (0x08070718,0x081EFD20,bytes.fromhex('2de9f041')),
@@ -212,7 +213,7 @@ class CollectorHttpListener(StatusBase):
             profile,image,doc=load_plan(self.root,protect=self.protect);self.mower_id=profile.mower_id
             store=CollectorStore(self.root/DATABASE)
             collector_profiles={profile.device:CollectorProfile(profile.mower_id,profile.serial,profile.secret)}
-            framed=doc['image_sha256'] in (FRAMED_IMAGE_SHA,FRAMED_CLIENT_IMAGE_SHA) and not (self.root/FRAMED_HOLD).exists()
+            framed=doc['image_sha256'] in (FRAMED_IMAGE_SHA,FRAMED_CLIENT_IMAGE_SHA,FRAMED_RECONNECT_IMAGE_SHA) and not (self.root/FRAMED_HOLD).exists()
             session=(lambda connection:self.receive_native(connection,profile,image,store,collector_profiles)) if framed else None
             self.listener=server(profile.bind,doc['port'],OnboardStore(self.root/DATABASE),
                 {profile.device:DeviceProfile(profile.mower_id,profile.secret)},

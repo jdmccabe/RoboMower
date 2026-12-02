@@ -35,7 +35,7 @@ def immutable(path,raw):
 def activate(root,image,readback,expected_previous_sha256,*,protect=None):
     root=Path(root);profile,previous,doc=http.load_plan(root,protect=protect)
     digest=sha256(image).hexdigest()
-    http.require(digest==http.FRAMED_CLIENT_IMAGE_SHA,'Only the qualified framed client image can be activated.')
+    http.require(digest in (http.FRAMED_CLIENT_IMAGE_SHA,http.FRAMED_RECONNECT_IMAGE_SHA),'Only the qualified framed client image can be activated.')
     http.check_image(image,profile);verified_readback(readback,image,profile.serial)
     if doc['version']==2 and doc['image_sha256']==digest:return dict(activated=True,already_active=True,image_sha256=digest)
     http.require(doc['image_sha256']==expected_previous_sha256,'The receiver plan changed; review it before activation.')

@@ -4,6 +4,8 @@ Status:FB8 is installed and all128 blocks plus a stable minute are verified.
 The PC recording-segment fix completed a real64-file batch. Recurrent transport
 still fails while mowing:the client waits for a close reply after a peer-close
 notification and native idle state. All five full field criteria remain unpassed.
+A [receipt-based reconnect correction](440IQ_NATIVE_LOG_RECONNECT.md) is fully
+qualified offline with its exact restore; hardware acceptance remains unrun.
 
 ## Behavior
 

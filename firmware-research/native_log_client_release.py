@@ -6,7 +6,7 @@ from pathlib import Path
 import native_log_client_package as package
 release=package.isolated('native_delivery_bundle')
 release.PRIVATE=package.PRIVATE;release.PAIR,release.BUILD,release.RECOVERY=package.PAIR,package.BUILD,package.RECOVERY
-release.QUALIFICATION,release.RELEASE,release.SIGNATURES=(package.PRIVATE/n for n in ['installer-qualification-03.json','release-03.json','release-signatures-03.json'])
+release.QUALIFICATION,release.RELEASE,release.SIGNATURES=(package.PRIVATE/n for n in ['installer-qualification-04.json','release-04.json','release-signatures-04.json'])
 release.TARGET_SHA=package.TARGET_SHA;release.assets=package.assets
 release.SOURCES=tuple(dict.fromkeys(release.SOURCES+(
  'native_log_client_package.py','native_log_client_release.py','native_log_client_host.py','http_native_package.py','http_native_workers.py','prepare_http_native.py',
@@ -21,7 +21,7 @@ release.SOURCES=tuple(dict.fromkeys(release.SOURCES+(
  '../app/server/collector_store.py','../app/server/collector_protocol.py','../app/server/collector_decode.py',
  '../app/server/onboard_receiver.py','../app/server/onboard_host.py','../app/server/onboard_protocol.py',
  '../app/server/test_collector_http.py','../app/server/test_collector_link.py','../app/server/test_collector_delivery.py','../app/server/test_collector_recording_segments.py')))
-REQUIRED={'native-tests-03-epoch.txt':19,'worker-tests-04-epoch.txt':11,'pc-tests-02-epoch.txt':102,'host-tests-03-epoch.txt':13,'form-tests-03-epoch.txt':3}
+REQUIRED={'native-tests-03-epoch.txt':19,'worker-tests-04-epoch.txt':11,'pc-tests-03-reconnect.txt':76,'pc-extra-tests-03-reconnect.txt':28,'host-tests-03-epoch.txt':13,'form-tests-03-epoch.txt':3}
 
 def qualification():
     for mode in ['diagnostic','restore']:package.assets(mode)
@@ -41,10 +41,10 @@ def qualification():
     previous=package.PRIVATE/'installer-qualification-02.json'
     prior=json.loads(previous.read_bytes())
     delta={name for name in set(source)|set(prior['source_sha256']) if source.get(name)!=prior['source_sha256'].get(name)}
-    package.require(delta=={'native_log_client_release.py','../app/server/collector_store.py','../app/server/test_collector_recording_segments.py'}
+    package.require(delta=={'native_log_client_release.py','../app/server/collector_store.py','../app/server/test_collector_recording_segments.py','../app/server/collector_http.py','../app/server/collector_plan.py','../app/server/test_collector_plan.py'}
         and record['previous_qualification_sha256']==package.digest(previous)
         and record['unchanged_signed_inputs']==_stage_inputs(),
-        'Only the freshly checked PC recording-segment correction and evidence binding may differ;firmware/owner pipeline bytes must stay unchanged.')
+        'Only the freshly checked PC recording-segment/exact-image compatibility and evidence binding may differ;firmware/owner pipeline bytes must stay unchanged.')
     package.require(set(record['proof_sha256'])==set(REQUIRED),'All required checks must be present.')
     for name,count in REQUIRED.items():
         raw=(package.PRIVATE/name).read_bytes();text=raw.decode('utf-8').replace('\r','')
@@ -69,7 +69,7 @@ def _stage_inputs():
 
 def verify_release():
     record=_base_verify()
-    readiness=json.loads((package.PRIVATE/'signed-stage-qualification-03.json').read_bytes())
+    readiness=json.loads((package.PRIVATE/'signed-stage-qualification-04.json').read_bytes())
     package.require(readiness['status']=='NATIVE_FRAMED_SIGNED_STAGE_OFFLINE_QUALIFIED' and
         readiness['hardware_contacted'] is False and readiness['target_sha256']==package.TARGET_SHA and
         readiness['release_sha256']==digest(release.RELEASE) and readiness['signatures_sha256']==digest(release.SIGNATURES),
