@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-02",
+  "status": "BOUNDED_PUBLIC_KEEPER_HANDOFF_PASSED_UPLOAD_IN_PROGRESS",
+  "firmware_changed": false,
+  "offline_checks": {
+    "keeper_guards": 7,
+    "existing_form_and_child_launcher": 3
+  },
+  "source_sha256": {
+    "native_log_client_form_keepalive.py": "5babc5a43f6833ac414fae0b537eda6fdd9b9b8428f6c984ab98f745a15151b5",
+    "test_native_log_client_form_keepalive.py": "a16d7d7fc878e2e3da3987f80c6ccc53edcd2419fef05cdeecede92d79a0f6a5"
+  },
+  "live": {
+    "full_current_image_blocks": 128,
+    "initial_native_state": 5,
+    "initial_battery": 58,
+    "storage": {
+      "total": 14246193,
+      "used": 9325758,
+      "free_blocks": 6,
+      "blocks": 448
+    },
+    "keepalives_while_waiting": 12,
+    "keeper_link_close_confirmed": true,
+    "keeper_native_lease_released": true,
+    "fresh_child_full_image_blocks": 128,
+    "normal_owner_role_before_transfer": 1,
+    "upload_started": true
+  },
+  "security": {
+    "new_encryption": false,
+    "keeper_auth_requests": 0,
+    "keeper_firmware_writes": 0,
+    "keeper_motion_requests": 0,
+    "normal_owner_login_required": true,
+    "storage_limit_unchanged": true,
+    "uncertain_handoff_forbids_child": true,
+    "pin_persistence": false
+  },
+  "limits": [
+    "Handoff and upload start only;no new image verification yet.",
+    "Cold Main wake/handshake recovery remains unresolved.",
+    "All five full field criteria remain unpassed."
+  ]
+}

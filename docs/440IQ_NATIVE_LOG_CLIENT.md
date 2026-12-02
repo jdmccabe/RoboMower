@@ -1,9 +1,10 @@
 # Complete native framed onboard log client
 
 Status: complete replacement implemented and offline release qualification passed.
-It is not installed. The owner-authorized consolidated run has completed obsolete
-diagnostic cleanup and met the unchanged storage gate. Installation awaits the
-normal one-use owner PIN;the experimental receiver remains held until readback.
+The owner-authorized consolidated run completed obsolete diagnostic cleanup and
+met the unchanged storage gate. Normal-owner upload is now running after the
+verified bounded PIN-wait handoff;no new installation is verified yet. The
+experimental receiver remains held until complete readback.
 
 ## Behavior
 
@@ -153,3 +154,35 @@ reached that form yet;no installation helper has started. Firmware remains
 B934 and all five full field criteria remain unpassed.
 
 [Cleanup and native-GC evidence](verification/native-log-client-storage-2026-12-02.json).
+
+## Bounded PIN-wait handoff, December 2
+
+The prior submitted helper received an acknowledged Main link-open,but its
+protocol handshake timed out. Link closure passed;no PIN was sent to the
+mower,no files were created and no stage/restart was sent. The discarded PIN
+was never retried. A later fresh public readiness check matched all128 blocks.
+
+`native_log_client_form_keepalive.py` now performs exact identity,image,state
+and storage preflight before exposing the existing one-use form. Only the
+public readiness/hash/capacity getters and temporary KeepAlive are allowed.
+Waiting is bounded to20 minutes. The form cannot launch the unchanged owner
+helper until link closure and native-lease release are both confirmed. Failure
+or uncertain closure discards the PIN without a login. No setting,cipher,key,
+firmware image or role permission changes.
+
+Seven keeper guard checks and the three existing real local form/child-launch
+checks passed offline. The live keeper matched128 blocks at58% battery,Paused
+with no driver/error,with six erased free blocks. Twelve keepalives preserved
+readiness during the PIN wait. Closure and lease release passed;the new helper
+matched128 blocks,authenticated normally as Operator,and began the exact signed
+package transfer. This qualifies the handoff and upload start only. Cold-wake
+recovery,the installation and all five full field criteria remain unqualified.
+
+[Handoff evidence and limits](verification/native-log-client-handoff-2026-12-02.json).
+
+The owner requested a more reliable deployment workflow as a separate ongoing
+improvement. The new keeper resolves the observed gap between completed
+preflight and a later PIN submission. Remaining hardening includes cold-Main
+handshake readiness,phase-specific failure reporting,and carefully verified
+partial-transfer continuation. None permits blind write/restart replay or
+relaxes the existing installation/owner-authentication gates.
