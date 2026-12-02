@@ -14,7 +14,7 @@ export type OnboardSampling = {
 export type HistoryChartData = {
   mower_id:string; source:'cloud'|'demo'; view:ChartView; clock:ChartClock; series:ChartSeries[]; truncated:boolean;
   files?:{sha256:string; imported_at:string; sample_count:number}[]; file_sha256?:string|null;
-  boot_sessions?:{id:string;last_upload_at:string;application_restarts?:number}[];boot_session?:string|null;
+  boot_sessions?:{id:string;last_upload_at:string;application_restarts?:number;recording_segment?:number}[];boot_session?:string|null;
   boot_info?:{source_next_lower_bound:string;source_lost_lower_bound:string;unreceived_tail:string;counter_uncertainty_seen:boolean}|null;
   boot_sampling?:OnboardSampling|null;
   delivery?:{source:string;files_in_window:number;samples_in_window:number;incomplete_samples:number;absolute_time_qualified:boolean}|null;

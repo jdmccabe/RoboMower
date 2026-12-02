@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "status": "PC_RECORDING_SEGMENT_FIX_ACCEPTED_OFFLINE_AND_LIVE",
+  "firmware_changed": false,
+  "reproduction": {
+    "authenticated_file": 4901,
+    "reported_boot": 14262,
+    "reported_reset": 0,
+    "prior_last_cycle": 155,
+    "prior_last_ms_raw": 790534,
+    "next_first_cycle": 1,
+    "next_first_ms_raw": 43077,
+    "later_raw_st": true,
+    "conflicting_samples": 11
+  },
+  "migration": {
+    "all_prior_samples_preserved": 8529,
+    "all_prior_raw_files_preserved": true,
+    "explicit_transaction": true,
+    "old_session_ids_preserved": true
+  },
+  "new_segment_guard": [
+    "Later authenticated native file number",
+    "Lower collector cycle",
+    "Lower native millisecond clock",
+    "Later native raw st counter"
+  ],
+  "strict_same_segment_conflicts_preserved": true,
+  "raw_files_unchanged": true,
+  "offline_actual_capture_replay": {
+    "status": "EXACT_AUTHENTICATED_HARDWARE_CONFLICT_REPLAYED_PC_ONLY",
+    "hardware_contacted": false,
+    "all_prior_samples_preserved": 8529,
+    "all_prior_raw_files_preserved": true,
+    "file_number": 4901,
+    "new_samples": 11,
+    "duplicate_replay": {
+      "new_files": 0,
+      "new_samples": 0,
+      "duplicate_files": 1
+    },
+    "recording_segment": 1,
+    "old_segment_preserved": true,
+    "ack_authenticated": true,
+    "mower_ack_sent": false
+  },
+  "pc_cases": 102,
+  "native_integration_cases": 19,
+  "worker_cases": 11,
+  "owner_cases": 13,
+  "form_cases": 3,
+  "ui_typecheck_and_build": true,
+  "live_batch": {
+    "files": 64,
+    "new_files": 34,
+    "new_samples": 370,
+    "duplicates": 30,
+    "completed": true,
+    "error": null
+  },
+  "existing_payloads_and_signature_bytes_unchanged": true,
+  "secure_restore_source_binding_refreshed": true,
+  "full_field_criteria_passed": 0
+}

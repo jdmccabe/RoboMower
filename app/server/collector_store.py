@@ -40,9 +40,67 @@ class CollectorStore:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
             db.execute('CREATE TABLE IF NOT EXISTS collector_devices(device BLOB PRIMARY KEY,mower_id TEXT NOT NULL,serial INTEGER NOT NULL,profile BLOB NOT NULL)')
             db.execute('CREATE TABLE IF NOT EXISTS collector_files(device BLOB NOT NULL,digest BLOB NOT NULL,file_number TEXT NOT NULL,received_at TEXT NOT NULL,sample_count INTEGER NOT NULL,raw_ms_span INTEGER,raw BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,digest))')
-            db.execute('CREATE TABLE IF NOT EXISTS collector_samples(device BLOB NOT NULL,boot INTEGER NOT NULL,reset INTEGER NOT NULL,cycle INTEGER NOT NULL,received_at TEXT NOT NULL,file_digest BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,boot,reset,cycle))')
+            self._samples_schema(db)
+
+    @staticmethod
+    def _samples_schema(db):
+        definition = ('CREATE TABLE collector_samples(device BLOB NOT NULL,boot INTEGER NOT NULL,reset INTEGER NOT NULL,'
+                      'epoch INTEGER NOT NULL DEFAULT 0,cycle INTEGER NOT NULL,received_at TEXT NOT NULL,'
+                      'file_digest BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,boot,reset,epoch,cycle))')
+        columns = [row[1] for row in db.execute('PRAGMA table_info(collector_samples)')]
+        if not columns:
+            db.execute(definition)
+        elif 'epoch' not in columns:
+            # The surrounding explicit transaction includes DDL and data copy.
+            # Existing source bytes and legacy session IDs remain unchanged.
+            db.execute('ALTER TABLE collector_samples RENAME TO collector_samples_before_epochs')
+            db.execute(definition)
+            fields = 'device,boot,reset,cycle,received_at,file_digest,payload'
+            db.execute('INSERT INTO collector_samples ('+fields+') SELECT '+fields+' FROM collector_samples_before_epochs')
+            if (db.execute('SELECT COUNT(*) FROM collector_samples').fetchone() !=
+                db.execute('SELECT COUNT(*) FROM collector_samples_before_epochs').fetchone() or
+                db.execute('SELECT '+fields+' FROM collector_samples_before_epochs EXCEPT SELECT '+fields+' FROM collector_samples').fetchone()):
+                raise OnboardConflict('Recording-segment migration did not preserve prior samples.')
+            db.execute('DROP TABLE collector_samples_before_epochs')
+        db.execute('CREATE INDEX IF NOT EXISTS collector_sample_cycle_lookup ON collector_samples(device,boot,reset,cycle)')
+        db.execute('CREATE INDEX IF NOT EXISTS collector_sample_file_lookup ON collector_samples(device,boot,reset,file_digest,epoch,cycle)')
+
+    @staticmethod
+    def _sample(db, packet, sample, now):
+        base = (packet.device, *sample['boot_identity'])
+        payload = canonical(sample)
+        # A genuine replay can also overlap a previous recording segment.
+        prior = db.execute('SELECT epoch,payload FROM collector_samples WHERE device=? AND boot=? AND reset=? AND cycle=?',
+                           (*base,sample['cycle'])).fetchall()
+        if any(previous == payload for _,previous in prior):
+            return 0
+        latest = db.execute('SELECT s.epoch,s.cycle,s.payload,f.file_number FROM collector_samples s '
+                            'JOIN collector_files f ON f.device=s.device AND f.digest=s.file_digest '
+                            'WHERE s.device=? AND s.boot=? AND s.reset=? ORDER BY s.epoch DESC,s.cycle DESC LIMIT 1',base).fetchone()
+        # Samples inserted in this transaction do not yet join their file row.
+        pending = db.execute('SELECT epoch,cycle,payload FROM collector_samples WHERE device=? AND boot=? AND reset=? '
+                             'AND file_digest=? ORDER BY epoch DESC,cycle DESC LIMIT 1',(*base,packet.file_sha256)).fetchone()
+        if pending and (latest is None or (pending[0],pending[1]) > (latest[0],latest[1])):
+            latest = (*pending,f'{packet.file_number:016x}')
+        epoch = latest[0] if latest else 0
+        if latest:
+            previous = json.loads(latest[2])
+            # Recorded source evidence must show all four independent ordering
+            # facts. Native st is used only as a raw ordering counter,not UTC.
+            boundary = (packet.file_number > int(latest[3],16) and sample['cycle'] < latest[1]
+                        and sample['ms_raw'] < previous['ms_raw'] and sample['st_raw'] > previous['st_raw'])
+            if boundary:
+                if epoch == 0xffffffff:
+                    raise OnboardFull('Recording-segment identity space exhausted.')
+                epoch += 1
+        if any(existing_epoch == epoch for existing_epoch,_ in prior):
+            raise OnboardConflict('A native boot/cycle identity has conflicting readings within its recording segment.')
+        db.execute('INSERT INTO collector_samples VALUES(?,?,?,?,?,?,?,?)',
+                   (*base,epoch,sample['cycle'],now,packet.file_sha256,payload))
+        return 1
 
     @contextmanager
     def connect(self):
@@ -79,15 +137,7 @@ class CollectorStore:
                 for sample in capture['samples']:
                     if sample['boot_identity'] is None:
                         continue  # Raw file retained; unknown samples cannot join a run.
-                    key = (packet.device, *sample['boot_identity'], sample['cycle'])
-                    sample_payload = canonical(sample)
-                    previous = db.execute('SELECT payload FROM collector_samples WHERE device=? AND boot=? AND reset=? AND cycle=?', key).fetchone()
-                    if previous:
-                        if previous[0] != sample_payload:
-                            raise OnboardConflict('A native boot/cycle identity has conflicting readings.')
-                    else:
-                        db.execute('INSERT INTO collector_samples VALUES(?,?,?,?,?,?,?)', (*key, now, packet.file_sha256, sample_payload))
-                        new_samples += 1
+                    new_samples += self._sample(db, packet, sample, now)
                 db.execute('INSERT INTO collector_files VALUES(?,?,?,?,?,?,?,?)',
                            (packet.device, packet.file_sha256, f'{packet.file_number:016x}', now,
                             len(capture['samples']), capture['raw_ms_span'], packet.raw, payload))
@@ -126,18 +176,22 @@ class CollectorStore:
             return [], None, []
         with self.connect() as db:
             db.execute('BEGIN')
-            boots = db.execute('SELECT s.device,s.boot,s.reset,MAX(s.received_at),COUNT(*) '
+            modern = any(row[1]=='epoch' for row in db.execute('PRAGMA table_info(collector_samples)'))
+            epoch = 's.epoch' if modern else 'CAST(0 AS INTEGER)'
+            boots = db.execute('SELECT s.device,s.boot,s.reset,'+epoch+' AS recording_epoch,MAX(s.received_at),COUNT(*) '
                                'FROM collector_samples s JOIN collector_devices d USING(device) '
-                               'WHERE d.mower_id=? AND d.serial=? GROUP BY s.device,s.boot,s.reset '
-                               'ORDER BY MAX(s.received_at) DESC,s.device,s.boot DESC LIMIT 31', (mower_id, serial)).fetchall()
+                               'WHERE d.mower_id=? AND d.serial=? GROUP BY s.device,s.boot,s.reset,recording_epoch '
+                               'ORDER BY MAX(s.received_at) DESC,s.device,s.boot DESC,recording_epoch DESC LIMIT 31', (mower_id, serial)).fetchall()
             def identifier(boot):
-                return boot[0].hex() + f'{boot[1]:08x}{boot[2]:08x}' + '0000000000000008'
-            sessions = [dict(id=identifier(row), last_upload_at=row[3], samples=row[4],
-                             application_restarts=row[1], counter_reset_time_raw=row[2]) for row in boots[:30]]
+                return boot[0].hex() + f'{boot[1]:08x}{boot[2]:08x}{boot[3]:08x}00000008'
+            sessions = [dict(id=identifier(row), last_upload_at=row[4], samples=row[5],
+                             application_restarts=row[1], counter_reset_time_raw=row[2],recording_segment=row[3],
+                             boundary_reason='native_clock_and_cycle_reset' if row[3] else 'reported_boot_identity') for row in boots[:30]]
             chosen = next((row for row in boots[:30] if selected is None or identifier(row)==selected), None)
             if selected is not None and chosen is None:
-                raise ValueError('The native run is unavailable for the selected mower.')
+                raise ValueError('The native recording segment is unavailable for the selected mower.')
             rows = db.execute('SELECT payload,received_at,file_digest FROM collector_samples '
-                              'WHERE device=? AND boot=? AND reset=? ORDER BY cycle DESC LIMIT ?',
-                              (*chosen[:3], limit+1)).fetchall() if chosen else []
+                              'WHERE device=? AND boot=? AND reset=? '+('AND epoch=? ' if modern else '')+
+                              'ORDER BY cycle DESC LIMIT ?',
+                              (*(chosen[:4] if modern else chosen[:3]), limit+1)).fetchall() if chosen else []
         return sessions, identifier(chosen) if chosen else None, [(json.loads(raw), at, digest.hex()) for raw, at, digest in reversed(rows)]

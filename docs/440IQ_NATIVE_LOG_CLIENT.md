@@ -1,10 +1,9 @@
 # Complete native framed onboard log client
 
-Status: complete replacement implemented and offline release qualification passed.
-The owner-authorized consolidated run completed obsolete diagnostic cleanup and
-met the unchanged storage gate. Normal-owner upload is now running after the
-verified bounded PIN-wait handoff;no new installation is verified yet. The
-experimental receiver remains held until complete readback.
+Status:FB8 is installed and all128 blocks plus a stable minute are verified.
+The PC recording-segment fix completed a real64-file batch. Recurrent transport
+still fails while mowing:the client waits for a close reply after a peer-close
+notification and native idle state. All five full field criteria remain unpassed.
 
 ## Behavior
 
@@ -186,3 +185,39 @@ preflight and a later PIN submission. Remaining hardening includes cold-Main
 handshake readiness,phase-specific failure reporting,and carefully verified
 partial-transfer continuation. None permits blind write/restart replay or
 relaxes the existing installation/owner-authentication gates.
+
+## Installed image and PC recording segments, December 2
+
+The bounded owner handoff completed the signed update and exact restore upload,
+all byte readbacks,the single stage/restart,128 postboot hashes,12 stability
+checks and owned installer retirement. The independent128-block/v2 read passed;
+the PC plan was activated and its explicit hold released. PIN remained enabled.
+The first authenticated Wi-Fi delivery imported58 files/654 samples,including
+backlog. It stopped at a genuine source-ID collision in file4901.
+
+The same reported boot/reset counters identified two different recording periods.
+The prior period reached cycle155/ms790534;the later file began at cycle1/ms43077
+with a later raw st counter. The importer now creates a separate recording segment
+only when later file order,cycle rewind,millisecond rewind and later raw st all
+agree. It does not treat raw st as UTC. Same-segment conflicts still fail without
+an ACK. Raw files and all prior readings remain unchanged. The explicit SQLite
+DDL/data transaction preserves old session IDs;history labels each segment.
+
+Replay of the exact captured authenticated file preserved8529 prior samples and
+all raw files,accepted its11 distinct readings,and deduplicated a lost-ACK retry.
+All102 PC,19 compiled client,11 ARM worker,13 owner and3 form checks passed;the UI
+type-check/build passed. A live64-file batch then completed:34 new files/370
+samples and30 duplicate files,with no import error. Existing signature bytes,
+firmware payloads and native RSA fixture inputs are unchanged. Their current PC
+source binding is release03;all earlier receipts remain preserved.
+
+The mower accepted one normal45-minute Start through the PC app and reported
+Mowing without error. No pause or reset was sent for the subsequent read-only
+status capture. Wi-Fi ping remained reachable,but no second delivery session
+started. The fixed diagnostic showed Closing6,owned1,pendingClose2,socketIdle0,
+lastPeerClose5,ACK4934,cycle141. Recurrent transport remains failed;it must not be
+reported as accepted from the completed batch. A coherent terminal/state-ordering
+correction is being investigated offline while normal mowing continues.
+
+[Installed image and transport limit](verification/native-log-client-installed-2026-12-02.json),
+[PC segment migration and live batch](verification/native-log-recording-segments-2026-12-02.json).

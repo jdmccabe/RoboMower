@@ -14,7 +14,7 @@ const clockNames:Record<ChartClock,string> = {
 }
 const viewNotes:Record<ChartView,string> = {
   battery:'Saved battery reports use PC receipt time. Limited points show older, repeated or offline reports.',
-  nearby:'Each measurement uses its own getter receipt. Reported position accuracy describes the mower’s estimate.',
+  nearby:'Each measurement uses its own getter receipt. Reported position accuracy describes the mowerâ€™s estimate.',
   epos:'Each point is a separate nearby capture. The charts use getter receipt times and show the GPS receiver fix time when available.',
   collector:'One verified file at a time. Lines require consecutive records and ordered native ticks.',
   onboard:'One boot at a time. Dashed markers show unreceived sequences. The reading inspector shows boot ticks and first PC receipts separately.',
@@ -43,7 +43,7 @@ function SeriesPlot({series,clock}:{series:ChartSeries;clock:ChartClock}) {
     clock==='record_order'||clock==='boot_record_order'?
     `Record ${value}`:display.date(new Date(value).toISOString())
   const pcTime=clock==='pc_receipt'||clock==='getter_receipt'
-  const unit=series.unit==='%'||series.unit==='°'?series.unit:` ${series.unit}`
+  const unit=series.unit==='%'||series.unit==='Â°'?series.unit:` ${series.unit}`
   const runs=states?[]:chartRuns(points)
   const stateName=(value:number)=>eposStateLabels[series.key]?.[states?.[value]??'']??'Unrecognized'
   return <div className="telemetry-plot">
@@ -51,7 +51,7 @@ function SeriesPlot({series,clock}:{series:ChartSeries;clock:ChartClock}) {
       <desc>{series.label}{states?' categories':` in ${series.unit}`}. {clockNames[clock]}. Gaps separate readings with limited timing or missing data.</desc>
       {ticks.map(tick=>{
         const name=states?stateName(tick):digits(tick)
-        const shortName=name.length>23?`${name.slice(0,22)}…`:name
+        const shortName=name.length>23?`${name.slice(0,22)}â€¦`:name
         return <g key={tick} className="telemetry-grid">
           <line x1={left} y1={y(tick)} x2={right} y2={y(tick)}/>
           <text x={left-6} y={y(tick)+4} textAnchor="end">{shortName}{shortName!==name&&<title>{name}</title>}</text>
@@ -73,7 +73,7 @@ function SeriesPlot({series,clock}:{series:ChartSeries;clock:ChartClock}) {
         cx={x(point.x)} cy={y(point.value)} r={index===activeIndex?5:3.2}/>)}
     </svg>
     <div className="telemetry-axis"><span>{formatX(minX)}</span><span>{clockNames[clock]}</span>{minX!==maxX&&<span>{formatX(maxX)}</span>}</div>
-    <p className="small-note">{series.label}{states?'':` (${series.unit})`} · {values.length} readings · {points.filter(point=>point.quality==='limited').length} limited · {points.length-values.length} unavailable</p>
+    <p className="small-note">{series.label}{states?'':` (${series.unit})`} Â· {values.length} readings Â· {points.filter(point=>point.quality==='limited').length} limited Â· {points.length-values.length} unavailable</p>
     <label className="telemetry-inspect">Inspect reading <span>{activeIndex+1} of {points.length}</span>
       <input type="range" min={0} max={points.length-1} value={activeIndex} disabled={points.length===1}
         aria-valuetext={`${activeIndex+1} of ${points.length}`} onChange={event=>setInspected(event.target.valueAsNumber)}/>
@@ -106,7 +106,7 @@ function BootSampling({sampling:s}:{sampling:OnboardSampling}) {
       <dt>Longest continuous stretch</dt><dd>{interval(s.longest_run_ms)}</dd>
       <dt>Unreceived sequences between readings</dt><dd>{s.unreceived_sequences} in {s.sequence_gaps} {s.sequence_gaps===1?'gap':'gaps'}</dd>
       <dt>Clock breaks in consecutive readings</dt><dd>{s.clock_breaks}</dd>
-      <dt>Pauses over {pauseSeconds} s in consecutive readings</dt><dd>{s.pause_count}{s.longest_pause_ms!==null&&` · longest ${s.longest_pause_ms} ms`}</dd>
+      <dt>Pauses over {pauseSeconds} s in consecutive readings</dt><dd>{s.pause_count}{s.longest_pause_ms!==null&&` Â· longest ${s.longest_pause_ms} ms`}</dd>
     </dl>
   </section>
 }
@@ -151,13 +151,13 @@ export default function TelemetryHistory({workspace:w}:{workspace:Workspace}) {
       {!!data?.files?.length && <label>Saved collector file<select disabled={busy} value={selection||data.file_sha256||''} onChange={event=>{
         setSelection(event.target.value);setBusy(true)
       }}>
-        {data.files.map(entry=><option key={entry.sha256} value={entry.sha256}>{display.date(entry.imported_at)} · {entry.sample_count} readings · {entry.sha256.slice(0,8)}</option>)}
+        {data.files.map(entry=><option key={entry.sha256} value={entry.sha256}>{display.date(entry.imported_at)} Â· {entry.sample_count} readings Â· {entry.sha256.slice(0,8)}</option>)}
       </select></label>}
-      {!!data?.boot_sessions?.length && <label>Saved boot session<select disabled={busy} value={selection||data.boot_session||''} onChange={event=>{
+      {!!data?.boot_sessions?.length && <label>Saved recording session<select disabled={busy} value={selection||data.boot_session||''} onChange={event=>{
         setSelection(event.target.value);setBusy(true)
       }}>
         {data.boot_sessions.map(entry=><option key={entry.id} value={entry.id}>
-          {display.date(entry.last_upload_at)} · boot {entry.application_restarts??entry.id.slice(-8)}
+          {display.date(entry.last_upload_at)} Â· boot {entry.application_restarts??entry.id.slice(-8)}
         </option>)}
       </select></label>}
       {data && data.series.length>1 && <label>Measurement<select disabled={busy} value={selected?.key} onChange={event=>setChannel(event.target.value)}>
@@ -166,7 +166,7 @@ export default function TelemetryHistory({workspace:w}:{workspace:Workspace}) {
     </div>
     <p>{source==='demo'?'Saved examples use their PC receipt times.':viewNotes[view]}</p>
     {error && <p className="notice error" role="alert">{error}</p>}
-    {busy && <p role="status">Loading saved measurements…</p>}
+    {busy && <p role="status">Loading saved measurementsâ€¦</p>}
     {!busy && data && (selected?
       <SeriesPlot key={`${view}:${data.boot_session??data.file_sha256}:${selected.key}:${selected.points.length}:${selected.points.at(-1)?.x}`} series={selected} clock={data.clock}/>:
       <p>{view==='onboard'?'No saved onboard uploads yet.':'No verified measurements are available for this source.'}</p>)}

@@ -1,12 +1,12 @@
-"""History projection of durable native uploads, joined only by boot and cycle."""
+"""History projection of durable native uploads, joined by verified recording segment and cycle."""
 from statistics import median
 
 
 CHANNELS = (
-    ('roll','Roll','°','orientation','roll_tenths',10),
-    ('pitch','Pitch','°','orientation','pitch_tenths',10),
-    ('yaw','Yaw','°','orientation','yaw_tenths',10),
-    ('slope','Reported slope','°','slope','tenths',10),
+    ('roll','Roll','Â°','orientation','roll_tenths',10),
+    ('pitch','Pitch','Â°','orientation','pitch_tenths',10),
+    ('yaw','Yaw','Â°','orientation','yaw_tenths',10),
+    ('slope','Reported slope','Â°','slope','tenths',10),
     ('speed','Drive speed','mm/s','motion','speed_mm_s',1),
     ('blade_rpm','Measured blade speed','rpm','blade','measured_rpm',1),
     ('blade_state','Blade running state','state','blade_state','running_state',1),
@@ -15,7 +15,7 @@ CHANNELS = (
     ('error','Error code','code','error','value',1),
     ('x','Local east position','mm','position','x_mm',1),
     ('y','Local north position','mm','position','y_mm',1),
-    ('heading','Position heading','°','position','heading_tenths',10),
+    ('heading','Position heading','Â°','position','heading_tenths',10),
     ('accuracy','Reported horizontal accuracy','mm','position','accuracy_xy_mm',1),
     ('position_ready','Position ready','state','ready','value',1),
     ('position_reliable','Position reliable','state','reliable','value',1),
@@ -62,7 +62,7 @@ def history(store, mower_id, serial, selected):
             readings = row['readings']
             value = readings.get(group,{}).get(field)
             limited = False
-            detail = 'Authenticated saved native file; boot/cycle identity recorded.'
+            detail = 'Authenticated saved native file; recording-segment/cycle identity recorded.'
             if group in ('orientation','slope'):
                 limited = readings.get('sensor_ok',{}).get('value') != 1
                 if limited:

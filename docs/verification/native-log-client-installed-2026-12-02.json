@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02",
+  "status": "FB8_INSTALLED_FULLY_READ_BACK_RECURRENT_TRANSPORT_FAILED",
+  "hardware_contacted": true,
+  "image_sha256": "fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5ee475a634",
+  "full_image_blocks": 128,
+  "stable_checks": 12,
+  "stage_acknowledged": true,
+  "ordinary_restart_acknowledged": true,
+  "installer_retired": true,
+  "link_closed": true,
+  "pin_required": 1,
+  "normal_owner_login_count": 1,
+  "packages_verified": 4,
+  "pc_plan_activated": true,
+  "pc_experimental_hold_released": true,
+  "first_delivery": {
+    "new_files": 58,
+    "new_samples": 654,
+    "includes_backlog": true
+  },
+  "recurrent_failure": {
+    "magic": 827607122,
+    "version": 2,
+    "phase": 6,
+    "owned": 1,
+    "error": 0,
+    "last_event": 32636933,
+    "pending_operation": 2,
+    "network_state": 0,
+    "source_phase": 3,
+    "attempts": 1,
+    "ack_cursor": 4934,
+    "source_error": 0,
+    "close_ack": 0,
+    "yielded": 0,
+    "backend_state": 1,
+    "cycle": 141,
+    "atomic_snapshot": false
+  },
+  "all_five_field_criteria_passed": false,
+  "limits": [
+    "Postboot image/stability is verified;owner screen acceptance remains pending.",
+    "First delivery is not continuous reconnect acceptance.",
+    "No safety or PIN setting was changed."
+  ]
+}
