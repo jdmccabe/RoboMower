@@ -10,11 +10,12 @@ from .calendar_data import normalize_tasks
 from .activity import stamp
 from .mowing_profiles import PROFILE_COMMANDS, profile_command_plan, scoped_fingerprint, validate_profile_command
 from .stay_out_zones import checked_zone, zone_id
+from . import maintenance_point
 
 TIMED = {'Start', 'Park', 'StartInWorkArea'}
 SCHEDULE_EXCEPTION = 'ScheduleException'
 PARK_ACTIONS = {'Park', 'ParkUntilNextSchedule', 'ParkUntilFurtherNotice', SCHEDULE_EXCEPTION}
-ACTIONS = TIMED | PARK_ACTIONS | {'Pause', 'ResumeSchedule'}
+ACTIONS = TIMED | PARK_ACTIONS | {'Pause', 'ResumeSchedule', maintenance_point.KIND}
 PARK_DOCK_PHASES = {'docked', 'charging'}
 PARK_OBSERVATION_SECONDS = 180
 PARK_CLOCK_SKEW_MS = 1000
@@ -114,6 +115,7 @@ def command_plan(kind, params, snapshot, detail=None, installation_revision=None
     validate_command(kind, params)
     if kind in PROFILE_COMMANDS:
         return profile_command_plan(kind,params,snapshot,detail)
+    if kind==maintenance_point.KIND:return maintenance_point.command_plan(snapshot,detail)
     base = '/mowers/' + identifier(snapshot['mower']['id'])
     if kind=='SetStayOutZone':
         if snapshot['capabilities'].get('stayOutZones') is not True:
@@ -274,6 +276,7 @@ def schedule_exception_view(operation, snapshot, now):
 
 def verification(kind, params, snapshot, before, previous=None):
     """Cloud observation comparison, never a claim of physical execution."""
+    if kind==maintenance_point.KIND:return maintenance_point.verification(snapshot,before,previous)
     s = snapshot['status']
     old, new = before.get('source_timestamp'), snapshot.get('source_timestamp')
     newer=type(old) is int and type(new) is int and new>old

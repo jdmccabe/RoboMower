@@ -12,6 +12,7 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'connect'))
 from automower import Client, ApiError, identifier  # noqa: E402
 from .site_map import MapCache, MapError, download_site_map
+from . import maintenance_point
 from .credentials import CredentialVault, CredentialError
 from .commands import (PARK_ACTIONS, PARK_DOCK_PHASES, PARK_OBSERVATION_SECONDS, SCHEDULE_EXCEPTION, command_plan,
                        park_phase, request_id, schedule_exception_view, validate_command, verification)
@@ -348,18 +349,19 @@ class CompanionService:
         if not latest:
             return
         operation = latest[0]
-        if operation['kind'] not in PARK_ACTIONS or operation['status'] not in ('accepted','uncertain'):
+        maintenance=operation['kind']==maintenance_point.KIND
+        if (operation['kind'] not in PARK_ACTIONS and not maintenance) or operation['status'] not in ('accepted','uncertain'):
             return
         previous = operation.get('verification') or {}
-        last = (previous.get('park') or {}).get('last_evidence') or {}
-        if last.get('phase') in PARK_DOCK_PHASES:
+        last = (previous.get('maintenance' if maintenance else 'park') or {}).get('last_evidence') or {}
+        if last.get('phase') in ({'parked_reported'} if maintenance else PARK_DOCK_PHASES):
             return
         before = operation.get('before') or {}
         try:
             elapsed = (stamp(snapshot['observed_at']) - stamp(before.get('observed_at'))).total_seconds()
         except ValueError:
             return
-        if not 0 <= elapsed <= PARK_OBSERVATION_SECONDS:
+        if not 0 <= elapsed <= (maintenance_point.MAX_OBSERVATION_SECONDS if maintenance else PARK_OBSERVATION_SECONDS):
             return
         result = verification(operation['kind'], operation['params'], snapshot, before, previous)
         if result['newer_source_status']:
@@ -1114,6 +1116,7 @@ class CompanionService:
     def terrain(self, expected_mower_id, expected_map_sha256, calibration=None):
         with self.io_lock:
             snapshot,site,registration = self._native_map_target(expected_mower_id,expected_map_sha256)
+            registration=self.locations.for_site(snapshot,site)
             if calibration is not None:
                 self.terrain_survey.calibrate(snapshot,*calibration,site=site,registration=registration)
             return self.terrain_survey.view(snapshot,site,registration)
@@ -1386,6 +1389,8 @@ class CompanionService:
                 detail=read_detail(client,mid,'zones')
             elif kind in PROFILE_COMMANDS:
                 detail=read_detail(client,mid,'profiles')
+            elif kind==maintenance_point.KIND:
+                detail=maintenance_point.read_resource(client,fresh)
             plan = command_plan(kind,params,fresh,detail,fingerprint(context) if context else None)
             if kind in PROFILE_EDITS:
                 current=read_current_profile(client,mid)
@@ -1414,7 +1419,7 @@ class CompanionService:
             self.store.update_command(nonce, status='not_sent', message='The fresh status/capability check failed. No command was sent.')
             return
         try:
-            status, response = client.request(plan['method'], plan['path'], plan['body'])
+            status, response = maintenance_point.submit(client,plan) if kind==maintenance_point.KIND else client.request(plan['method'], plan['path'], plan['body'])
         except ApiError as error:
             status = getattr(error,'http_status',None)
             rejected = status is not None and 400 <= status < 500
@@ -1424,7 +1429,7 @@ class CompanionService:
             return
         returned=response_profile_id(response) if kind in (CREATE_PROFILE,RENAME_PROFILE) else None
         conflict=returned is not None and conflicting_profile_response(kind,params,plan,returned)
-        accepted=status==plan.get('accepted_status',202) and not conflict
+        accepted=(status in (200,202,204) if kind==maintenance_point.KIND else status==plan.get('accepted_status',202)) and not conflict
         message='Unexpected cloud response. Inspect status before another command.'
         if accepted:
             message='Accepted by Husqvarna. Waiting for the reported result.'

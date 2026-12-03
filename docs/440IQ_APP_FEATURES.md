@@ -1,6 +1,6 @@
 # RoboMower app: complete screen feature list
 
-Updated November 23, 2026. Platform: responsive React/TypeScript progressive web app,
+Updated December 2, 2026. Platform: responsive React/TypeScript progressive web app,
 with a Python/FastAPI service and SQLite observation storage on the PC.
 Windows is the first target; the same interface adapts to Android.
 
@@ -20,7 +20,7 @@ registered mower/station markers are verified on the owner Main 112.3 mower.
 General Bluetooth control, mower Wi-Fi configuration, map editing, driving
 remain incomplete. Fixed firmware job and file-delivery controls are software-qualified,
 with owner execution pending. Fixed cloud controls have contract and browser coverage;
-owner execution tests remain unrun. See [control boundaries](440IQ_APP_CONTROLS.md).
+hardware outcomes are recorded per capability. See [control boundaries](440IQ_APP_CONTROLS.md).
 
 The app runs on this PC at `http://127.0.0.1:8321`. Opt-in phone access uses
 authenticated HTTPS over a private network while the PC service runs.
@@ -34,7 +34,8 @@ source timestamps and keeps sample/real-mower histories separate.
 Overview combines the EPOS map, object controls and saved layers.
 Its object list enables/disables supported work areas and synchronized zones.
 The owner cloud currently returns no controllable zones; those boxes stay unavailable.
-Paths, maintenance-point parking and a cutting trace remain unavailable.
+Path editing and a cutting trace remain unavailable. Maintenance-point parking uses
+the normal vendor-app cloud route; physical arrival is not independently verified.
 Planning, calibration and map revisions are retained under Map tools.
 It does not substitute the example lawn if download fails. Nearby position
 overlays show source, age and reported accuracy, with timestamped GPS fallback
@@ -71,7 +72,7 @@ Map, mower controls and saved lawn layers.
 | Connection and data age (upgrade) | Show source, receipt time, vendor timestamp and unknown or stale values explicitly. | Available in this starter | App |
 | Mower selection | Switch between mowers returned by the connected account. | Available in this starter | Cloud |
 | Mow, pause and park | Timed start, selected-area start, resume schedule and park options with separate API and status results. Park distinguishes travel, stops and charger reports. | Available in this starter | Cloud |
-| Park at maintenance point over Wi-Fi (upgrade) | Send the mower to its saved maintenance point from this app over Wi-Fi without a nearby Bluetooth connection. Track travel and confirm arrival. | Requested November 14; command protocol and wireless execution remain unverified. | App / Wi-Fi route to qualify |
+| Park at maintenance point (upgrade) | Send the mower to its saved maintenance point through its normal cloud connection without nearby Bluetooth. Track reported mode, travel and parking separately from physical arrival. | Live owner request accepted; leaving and stopped-in-garden reports in POI mode verified. Physical location remains a separate check. | Existing account; normal vendor-app cloud route |
 | Current job and next start | Reported current area and progress, next start on the mower clock, schedule override and nonzero charging estimate when available. | Available in this starter | Cloud |
 | Actionable attention card (upgrade) | Explain reported faults/stops, link to recovery details and preserve a fresh observation without clearing the state. | Available in this starter | App |
 | Alerts and notifications | Persistent inbox for reported faults, area completion, charging, update state and prolonged satellite search; optional desktop alerts with quiet hours. | Available in this starter | App |

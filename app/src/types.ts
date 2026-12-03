@@ -38,12 +38,14 @@ export type Workspace = {
 
 export type ParkPhase = 'park_requested'|'travelling'|'charging'|'docked'|'stopped'|'fault'|'awaiting'|'offline'|'stale'|'unknown'
 
+export type MaintenancePhase = 'unknown'|'offline'|'stale'|'fault'|'manual_action'|'at_charger'|'satellite_search'|'travelling'|'parked_reported'|'requested'|'awaiting'
+
 export type MowerCommand = {
   id: string; kind: string; params: Record<string, unknown>; created_at: string;
   submitted_at?:string|null;
   status: 'preparing'|'submitting'|'not_sent'|'accepted'|'uncertain'|'rejected'; message: string;
   verification?: {observed_at:string; source_timestamp:number|null; status:Snapshot['status']; matches:boolean|null;
-    newer_source_status:boolean; blade_usage_seconds?:number|null; zone_enabled?:boolean;zone_id?:string;note:string;
+    newer_source_status:boolean; maintenance?:{phase:MaintenancePhase;last_evidence:{phase:MaintenancePhase;observed_at:string;source_timestamp:number}|null}; blade_usage_seconds?:number|null; zone_enabled?:boolean;zone_id?:string;note:string;
     park?: {phase:ParkPhase; last_evidence:{phase:ParkPhase; observed_at:string; source_timestamp:number}|null}}|null;
   verification_error?:string|null;
   profile_verification?:{profile_id:string|null;name:string|null;observed_at:string;matches:boolean|null;message?:string}|null;

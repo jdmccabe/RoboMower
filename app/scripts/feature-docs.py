@@ -9,7 +9,7 @@ stages = {'ready': 'Available in this starter', 'planned': 'Planned', 'research'
 routes = {'app': 'App', 'cloud': 'Cloud', 'local': 'Local bridge', 'cloud-local': 'Cloud/local bridge', 'firmware': 'Firmware'}
 lines = [
     '# RoboMower app: complete screen feature list', '',
-    'Updated November 23, 2026. Platform: responsive React/TypeScript progressive web app,',
+    'Updated December 2, 2026. Platform: responsive React/TypeScript progressive web app,',
     'with a Python/FastAPI service and SQLite observation storage on the PC.',
     'Windows is the first target; the same interface adapts to Android.', '',
     'This is the target inventory for the 440 iQ, including capability-dependent',
@@ -26,7 +26,7 @@ lines = [
     'General Bluetooth control, mower Wi-Fi configuration, map editing, driving',
     'remain incomplete. Fixed firmware job and file-delivery controls are software-qualified,',
     'with owner execution pending. Fixed cloud controls have contract and browser coverage;',
-    'owner execution tests remain unrun. See [control boundaries](440IQ_APP_CONTROLS.md).', '',
+    'hardware outcomes are recorded per capability. See [control boundaries](440IQ_APP_CONTROLS.md).', '',
     'The app runs on this PC at `http://127.0.0.1:8321`. Opt-in phone access uses',
     'authenticated HTTPS over a private network while the PC service runs.',
     'See [phone setup](../app/README.md#phone-access). Android installation and',
@@ -37,7 +37,8 @@ lines = [
     'Overview combines the EPOS map, object controls and saved layers.',
     'Its object list enables/disables supported work areas and synchronized zones.',
     'The owner cloud currently returns no controllable zones; those boxes stay unavailable.',
-    'Paths, maintenance-point parking and a cutting trace remain unavailable.',
+    'Path editing and a cutting trace remain unavailable. Maintenance-point parking uses',
+    'the normal vendor-app cloud route; physical arrival is not independently verified.',
     'Planning, calibration and map revisions are retained under Map tools.',
     'It does not substitute the example lawn if download fails. Nearby position',
     'overlays show source, age and reported accuracy, with timestamped GPS fallback',

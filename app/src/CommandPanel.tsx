@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {House, Pause, Play, RefreshCw, TriangleAlert, X} from 'lucide-react'
-import type {ParkPhase, Workspace} from './types'
+import type {MaintenancePhase,ParkPhase, Workspace} from './types'
 import {commandStatuses,isProfileEdit,profileEditLabels} from './display'
 import {useDisplay} from './preferenceContext'
 import {operatorSettingLabels} from './nativeSettingLabels'
@@ -8,6 +8,7 @@ import './controls.css'
 
 export type Action = (endpoint:string, body?:unknown) => Promise<boolean>
 const names:Record<string,string> = {Start:'Timed mowing', StartInWorkArea:'Mow one area', ResumeSchedule:'Resume schedule',
+  ParkAtMaintenancePoint:'Park at Maintenance Point',
   SetStayOutZone:'Save zone state',
   SetNativeSpotSensitivity:'Spot-cutting sensitivity',
   SetNativeOperatorSetting:'Nearby setting',
@@ -26,6 +27,20 @@ const parkReports:Record<ParkPhase,string> = {
   unknown:'A connected report with a usable timestamp is needed.',
 }
 
+const maintenanceReports:Record<MaintenancePhase,string> = {
+  unknown:'A connected mower report with a usable timestamp is needed.',
+  offline:'The mower is offline. Maintenance-point travel is unconfirmed.',
+  stale:'This status is cached or out of order. Waiting for a newer report.',
+  fault:'The mower reports a fault. Check Recovery before another request.',
+  manual_action:'The mower reports a stop or pause. Its normal controls may require manual action.',
+  at_charger:'The mower is still reported at the charger. Maintenance-point arrival is unconfirmed.',
+  satellite_search:'The mower is in maintenance mode and searching for satellites.',
+  travelling:'The mower reports travel in maintenance mode. Arrival is unconfirmed.',
+  parked_reported:'The mower reports stopped in maintenance mode. Confirm that it is at your maintenance point.',
+  requested:'The mower reports maintenance mode. Waiting for travel or a stopped-in-garden report.',
+  awaiting:'Waiting for the mower to report maintenance mode.',
+}
+
 export function CommandResult({workspace:w,act,busy,kind}:{workspace:Workspace;act:Action;busy:boolean;kind?:string}) {
   const display=useDisplay()
   const command = kind?w.commands?.find(item=>item.kind===kind):w.commands?.[0]
@@ -34,7 +49,7 @@ export function CommandResult({workspace:w,act,busy,kind}:{workspace:Workspace;a
   const profile=command.profile_verification
   const activation=command.kind==='ActivateProfile'
   const profileEdit=isProfileEdit(command.kind)
-  const counter=command.kind==='ResetBladeCounter'
+  const counter=command.kind==='ResetBladeCounter',maintenance=command.kind==='ParkAtMaintenancePoint'
   const nativeKind=['SetNativeSpotSensitivity','SetNativeOperatorSetting'].includes(command.kind),native=command.native_verification
   const operator=command.kind==='SetNativeOperatorSetting'
   const nativeLabel=operator?operatorSettingLabels[String(command.params.setting)]??'Native setting':'sensitivity'
@@ -43,7 +58,8 @@ export function CommandResult({workspace:w,act,busy,kind}:{workspace:Workspace;a
   const settings = ['SetCalendar','SetArea','SetStayOutZone','SetHeadlight','SetGlobalHeight'].includes(command.kind)
   let message=command.message
   if (command.status==='accepted') {
-    if (park) message='Husqvarna accepted the Park request.'
+    if (maintenance) message='Husqvarna accepted the maintenance-point request. Arrival is not yet verified.'
+    else if (park) message='Husqvarna accepted the Park request.'
     else if (activation) message='Husqvarna accepted the profile switch.'
     else if (profileEdit) message='Husqvarna accepted the profile edit.'
   }
@@ -63,7 +79,10 @@ export function CommandResult({workspace:w,act,busy,kind}:{workspace:Workspace;a
       {v.park && v.newer_source_status && <small>State {text(v.status.state)}. Activity {text(v.status.activity)}{v.status.error_code ? `. Error ${v.status.error_code}` : ''}.</small>}
       {lastPark && <small>Last fresh check {display.date(lastPark.observed_at,true)}. {parkReports[lastPark.phase]}</small>}
       <small>Checked {display.date(v.observed_at,true)}. Verify physical arrival separately.</small></p>}
-    {v && !counter && !park && <p>{command.kind==='ResumeSchedule' && v.matches===true ? 'Schedule override cleared. Check the reported activity below.' : v.matches === true ? 'The latest cloud status matches the request.' : v.matches === false ? 'The requested state has not been reported yet.' : 'Inspect the reported state to check the result.'}
+    {v&&maintenance&&<p>{v.maintenance?maintenanceReports[v.maintenance.phase]:'Use Check status for a newer maintenance-point report.'}
+      {v.maintenance?.last_evidence&&!v.newer_source_status&&<small>Last fresh report: {maintenanceReports[v.maintenance.last_evidence.phase]}</small>}
+      <small>Checked {display.date(v.observed_at,true)}. A cloud report does not independently verify the physical destination.</small></p>}
+    {v && !counter && !park && !maintenance && <p>{command.kind==='ResumeSchedule' && v.matches===true ? 'Schedule override cleared. Check the reported activity below.' : v.matches === true ? 'The latest cloud status matches the request.' : v.matches === false ? 'The requested state has not been reported yet.' : 'Inspect the reported state to check the result.'}
       {!settings&&<> State: {text(v.status.state)}; activity: {text(v.status.activity)}{v.status.error_code ? `; error ${v.status.error_code}` : ''}.</>}
       <small>Read {display.date(v.observed_at,true)}. {settings?'Compared with the cloud-reported settings.':'This does not verify physical motion.'}</small></p>}
     {command.verification_error && <p>{command.verification_error}</p>}
@@ -97,13 +116,12 @@ export function CommandPanel({workspace:w, act, busy}:{workspace:Workspace; act:
     {panel && <form className="command-options" aria-label={panel==='mow' ? 'Mowing options' : 'Parking options'} onSubmit={event=>{event.preventDefault();void send()}}>
       <button type="button" className="icon-button close-command" aria-label="Close command options" onClick={()=>setPanel(null)}><X size={15}/></button>
       <label>Action<select aria-label="Action" value={kind} onChange={event=>setKind(event.target.value)}>
-        {(panel==='mow' ? ['Start',...(w.snapshot.capabilities.workAreas && w.snapshot.work_areas.length ? ['StartInWorkArea'] : []),'ResumeSchedule'] : ['ParkUntilNextSchedule','ParkUntilFurtherNotice','Park']).map(k=><option key={k} value={k}>{names[k]}</option>)}
-        {panel==='park'&&<option value="ParkAtMaintenancePoint" disabled>Park at Maintenance Point (unavailable)</option>}
+        {(panel==='mow' ? ['Start',...(w.snapshot.capabilities.workAreas && w.snapshot.work_areas.length ? ['StartInWorkArea'] : []),'ResumeSchedule'] : ['ParkUntilNextSchedule','ParkUntilFurtherNotice','Park','ParkAtMaintenancePoint']).map(k=><option key={k} value={k}>{names[k]}</option>)}
       </select></label>
       {timed && <label>Duration (minutes)<input type="number" min="1" max="65000" step="1" required value={minutes} onChange={event=>setMinutes(event.target.valueAsNumber)}/></label>}
       {kind === 'StartInWorkArea' && <label>Work area<select aria-label="Work area" value={area} onChange={event=>setArea(Number(event.target.value))}>{w.snapshot.work_areas.map(a=><option key={a.workAreaId} value={a.workAreaId}>{a.name}</option>)}</select></label>}
-      <p>{kind === 'ResumeSchedule' ? 'Remove the current override and follow the saved schedule.' : kind === 'ParkUntilFurtherNotice' ? 'Return to the charger and stay there until you resume.' : panel === 'mow' ? 'The mower may begin moving and cutting.' : 'The mower may drive back to its charger.'}</p>
-      {panel==='park'&&<p className="control-note">Maintenance-point parking is not yet supported by this app’s mower connection.</p>}
+      <p>{kind==='ParkAtMaintenancePoint'?'Travel to the saved maintenance point and stay there until you select another mode. The mower may leave its charger and move.':kind === 'ResumeSchedule' ? 'Remove the current override and follow the saved schedule.' : kind === 'ParkUntilFurtherNotice' ? 'Return to the charger and stay there until you resume.' : panel === 'mow' ? 'The mower may begin moving and cutting.' : 'The mower may drive back to its charger.'}</p>
+      {kind==='ParkAtMaintenancePoint'&&<p className="control-note">Uses your existing account over the internet; nearby Bluetooth is not needed. The mower must have an installed maintenance point and a usable route. Normal mower errors and STOP requirements still apply.</p>}
       <button className="button primary" disabled={disabled || (timed && (!Number.isInteger(minutes)||minutes<1||minutes>65000))}>{names[kind]}</button>
     </form>}
     <CommandResult workspace={w} act={act} busy={busy}/>

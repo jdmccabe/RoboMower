@@ -100,7 +100,7 @@ Do not infer a completion percentage from its implementation-stage counts.
 | Mow narrow grass corridors / paths | **Partial: drafts and route models** | No modified path-mowing behavior is installed. Create and verify a real grass corridor, cutting permissions, turns and charge access, then qualify onboard execution. |
 | Dead reckoning during satellite loss, with boundary/terrain limits | **Research: PC replay only** | Calibrate motion, timing, slip and uncertainty; implement onboard estimation and bounded continuation; verify stopping clearance and GNSS reacquisition in field trials. |
 | Concentric contour mowing pattern | **Partial: PC preview/comparison** | No mower executes the preview. Qualify full-area coverage, turns, transitions and return to charge, then measure turn/stuck counts against stripes. |
-| Send to the maintenance point from our app over Wi-Fi | **Not implemented** | Establish command protocol, dispatch without PC Bluetooth, observe travel and confirm arrival/parking. |
+| Send to the maintenance point from our app over Wi-Fi | **Implemented; live maintenance parking reported** | Existing account cloud request, serial-bound backend identity, normal mower checks and distinct status display. One normal request produced POI mode, Leaving, then Stopped in garden with no error. Physical destination remains a separate confirmation. See [maintenance parking](440IQ_MAINTENANCE_POINT.md). |
 | Share a reproducible toolkit; initial custom install without soldering | **Partial** | Protocols/source and local commits exist. No public release/general installer is established. Initial bootstrap used physical SWD; no stock software-only bootstrap or solderless fixture is qualified. |
 
 ### Remaining app work by screen

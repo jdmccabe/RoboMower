@@ -1,0 +1,49 @@
+{
+  "status": "MAINTENANCE_POINT_IMPLEMENTED_LIVE_PARKING_REPORTED_PHYSICAL_CONFIRMATION_PENDING",
+  "cloud_control_sent": true,
+  "bluetooth_used": false,
+  "pin_requests": 0,
+  "firmware_requests": 0,
+  "settings_requests": 0,
+  "encryption_added": false,
+  "normal_authentication_and_interlocks_preserved": true,
+  "normal_owner_account": true,
+  "owner_backend_serial_match": true,
+  "single_motion_submission": true,
+  "command": "ParkAtMaintenancePoint",
+  "backend_http_status": 200,
+  "reported_mode": "POI",
+  "reported_activity": "STOPPED_IN_GARDEN",
+  "physical_arrival_verified": false,
+  "tests": {
+    "server_command_contracts": 43,
+    "shared_scheduling_activity": 26,
+    "synthetic_browser_checks": 2,
+    "typescript": "PASS",
+    "production_build": "PASS",
+    "catalogue_document_check": "PASS"
+  },
+  "proof_sha256": {
+    "server-tests-01.txt": "13f5c0eb654b024d6ffe0e996b48683c5ef3901feba3acdf27f913f99d3b855a",
+    "related-tests-02.txt": "e94b989fd7406afe4de09c7432e38578ff2e61ac872960f794d5d581d3bc2e3d",
+    "browser-tests-03.txt": "1a57da02a5eba870a9912fca8676ca138c0a12a526853dfc6cc38a941a84f7ac",
+    "live-command-01.json": "b176163329c12d715217d1c36b18d08c96f9f3679ce3d97f5d49274bd83ea2cd",
+    "live-status-02.json": "1cd42fdc3c11c4e3fadfd211fd5c20a8608ba9fbcfd2d252ea53b91512c62634",
+    "live-status-03.json": "118d9d98e06ea987b1450f92a8c9600def5cb46c497630008b549900747031fa",
+    "live-status-04.json": "a377290ae725ef0dcad6f5974109c274520a017640fbbcbd9ebe2ba8d7e25959",
+    "live-status-05.json": "382d872e3474f12d3abcaaf59bd4e867a65a5736e60dc8571d5314f70d26ff77"
+  },
+  "limits": [
+    "Uses the normal vendor-app cloud endpoint outside the published developer API schema",
+    "A newer maintenance-mode stopped-in-garden report passed;physical destination has not been independently confirmed",
+    "Accepted requests and reported state are distinct from physical execution",
+    "No Bluetooth,owner PIN,native command or firmware update was used"
+  ],
+  "live_report_sequence": [
+    "POI/PARKED_IN_CS",
+    "POI/LEAVING",
+    "POI/STOPPED_IN_GARDEN"
+  ],
+  "error_code": 0,
+  "bluetooth_discovery_after_reported_parking": true
+}
