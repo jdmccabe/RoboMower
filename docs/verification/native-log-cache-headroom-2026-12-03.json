@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "status": "HOST_CACHE_CORRECTION_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "hardware_contacted": true,
+  "firmware_installed": false,
+  "firmware_or_restart_sent": false,
+  "files_created_by_failed_install": 0,
+  "initial_capacity_failure_exact_reply": "not retained;precise cause unknown",
+  "retained_restore_blocker": "Original create-only path rejects exact existing baseline restore;new host verifies cache before writes.",
+  "headroom_cleanup": {
+    "files_removed_and_absent": 16,
+    "all_remote_hashes_matched": true,
+    "pre_removal_backups_both_verified": true,
+    "reported_used_bytes_freed": 2153736,
+    "free_blocks_before": 4,
+    "free_blocks_after": 4,
+    "protected_current_and_next_recovery": true,
+    "pin_requests": 0,
+    "firmware_requests": 0,
+    "settings_requests": 0,
+    "motion_requests": 0,
+    "garbage_collection_requests": 0,
+    "offline_guard_tests": 10
+  },
+  "field_acceptance_criteria_passed": 0,
+  "fresh_checks": {
+    "owner_form_handoff": 34,
+    "owner_cache_guard_and_legacy_transfer": 16,
+    "complete_cache_aware_owner_pipeline": 13
+  },
+  "reuse_basis": {
+    "firmware_and_signatures": "Exact unchanged5AF image and signed update/restore;all existing native source seals pass.",
+    "app_display": "Exact unchanged app source hashes match the prior batch;16 saved quality/history tests plus UI build and desktop/phone browser evidence reused.",
+    "prior_batch_qualification_sha256": "1c3b166b85d974c50559b794da673844a9d13777b9cbed3b48b6b23fa692327e"
+  }
+}

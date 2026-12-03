@@ -75,7 +75,7 @@ class BatchTests(unittest.TestCase):
     def test_read_only_result_or_wrong_directory_cannot_be_treated_as_install(self):
         with self.assertRaises(ValueError):b.finish(self.root,read_once=self.read,activate=self.activate)
     def test_form_binds_the_complete_batch_helper(self):
-        with patch.object(b.h.host,'__file__'),patch.object(b.h.install,'__file__'),patch.object(b.h.update,'__file__'),patch.object(b.h.host,'execute_form'):
+        with patch.object(b.h.host,'__file__'),patch.object(b.h.install,'__file__'),patch.object(b.h.update,'__file__'),patch.object(b.h.host,'execute_form'),patch.object(b.h.install,'FixedPackageFiles'),patch.object(b.h.install,'transfer'):
             b.configure()
             self.assertEqual(b.h.install.__file__,b.__file__)
             self.assertEqual(b.h.update.__file__,b.__file__)

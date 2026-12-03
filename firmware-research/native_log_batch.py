@@ -13,13 +13,13 @@ import sys
 import native_log_reconnect_host as h
 from record_json import save
 
-BATCH=h.package.PRIVATE/'batch-20261202'
+BATCH=h.package.PRIVATE/'batch-20261203'
 SOURCES=('native_log_batch.py','test_native_log_batch.py',
     '../app/server/collector_run_quality.py','../app/server/collector_runs.py','../app/server/test_collector_run_quality.py',
     '../app/src/NativeRunQuality.tsx','../app/src/CollectorDeliveryDiagnostics.tsx',
     '../app/src/TelemetryHistory.tsx','../app/src/telemetryChart.ts','../app/src/SavedCollectorPanel.tsx',
-    '../app/scripts/logging-batch-browser-smoke.js')
-PROOFS=('batch-tests.txt','quality-tests.txt','ui-build.txt','ui-render.txt')
+    '../app/scripts/logging-batch-browser-smoke.js','owner_package_cache.py','test_owner_package_cache.py','test_native_log_cached_pipeline.py')
+PROOFS=('batch-tests.txt','quality-tests.txt','ui-build.txt','ui-render.txt','cache-tests.txt','cached-pipeline-tests.txt')
 SUCCESS='OWNER_LOGGING_IMAGE_VERIFIED_SCREEN_AND_FIELD_CHECKS_PENDING'
 
 
@@ -106,6 +106,9 @@ def execute_form(pin):
 
 
 def configure():
+    import owner_package_cache as cached
+    h.install.FixedPackageFiles=cached.CachedPackageFiles
+    h.install.transfer=cached.transfer
     # The form pins this complete wrapper, not an earlier helper path.
     h.host.__file__=h.install.__file__=h.update.__file__=__file__
     h.host.execute_form=execute_form

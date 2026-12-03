@@ -23,7 +23,7 @@ remain **unpassed**. No mower was contacted while preparing this batch.
    duplicate/new files and whether a completed batch hit the 64-file limit.
    These counters reset with the PC service. Saved telemetry survives restart.
    The last completed batch and last connection can describe different attempts.
-5. One-use owner form -> unchanged installer -> independent public 128-block
+5. One-use owner form -> owner installer -> independent public 128-block
    readback -> atomic PC receiver-plan activation. The new wrapper continues
    after proven success without another PIN. The PC service must then reload
    the plan; the agent can do that locally without owner interaction.
@@ -97,3 +97,42 @@ in that check is intercepted; it contacts no mower or cloud endpoint.
 The original compiled-client, native-worker, signature/staging and rollback
 qualification remains valid only while its exact source/input seals match.
 The added PC logic and wrapper have separate fresh offline evidence.
+
+## December 3 host correction before installation
+
+The first owner attempt stopped during the capacity query, before any package
+creation, staging, restart or flash operation. Its exact failed capacity reply
+was not retained, so a transient space failure is unconfirmed. Subsequent public
+reads reported four free erase blocks, the existing minimum reserve.
+
+A separate definite blocker was found: the current and next releases share the
+same exact baseline restore filename and signed bytes. The original transfer
+requires every filename to be absent, so it would reject that retained restore.
+The corrected host uses `owner_package_cache.py`:
+
+- List the four exact configured package paths.
+- Verify every retained file byte-for-byte, through EOF, then positively close
+  each handle before creating any absent file.
+- Create and verify only absent files. Never overwrite a cached file or resume
+  an uncertain write. Incorrect cache size, contents, name or signature bytes
+  stop the transaction before staging.
+- Keep the existing capacity, battery, identity, firmware, owner-login and
+  signature gates. Record numeric capacity and the precise file-gate failure
+  without recording PINs or package bodies.
+
+This changes the PC transfer implementation. The 5AF firmware and both signed
+packages are unchanged; their exact native qualification is reused. The new
+transfer and complete owner transaction receive fresh separate offline checks.
+Unchanged app-display evidence is reused only after its source hashes match.
+
+The public filesystem inventory found obsolete test uploads. A fixed cleanup
+removed sixteen exact signed, archived files after all remote hashes matched;
+absence was verified. Both private backups were verified before removal.
+It freed 2,153,736 reported used bytes. Current/next recovery pairs, ambiguous
+duplicate listing names, all collector logs, maps and settings were protected.
+No forced garbage collection, authentication or firmware operation was used.
+The four-free-block count was unchanged immediately after cleanup.
+
+Use only the newly qualified batch and a fresh one-use form. The previous PIN
+was discarded after verified logout and positive link closure. Do not resubmit
+the failed form or infer that a firmware installation already occurred.
