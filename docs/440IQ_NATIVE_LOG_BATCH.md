@@ -1,8 +1,10 @@
 # Consolidated onboard logging test
 
-Prepared December 2, 2026. Offline checks qualify the software paths only. The
-reconnect correction is **not installed** and all five complete field criteria
-remain **unpassed**. No mower was contacted while preparing this batch.
+Prepared December 2, 2026; live status updated December 3. The 5AF reconnect
+correction is installed, fully read back, startup-checked and retired from its
+installer. Initial authenticated Wi-Fi delivery reached the PC app. All five
+complete field criteria remain **unpassed**; the outdoor mowing and outage
+run is pending. [Live evidence](verification/native-log-installed-initial-wifi-2026-12-03.json).
 
 ## What is included
 
@@ -41,8 +43,8 @@ Use the existing five acceptance criteria; keep the results separate:
 
 | Step | Evidence required | Current status |
 | --- | --- | --- |
-| Install once | Fresh identity, expected current image, battery/storage/state gates; signed update and retained restore; 128 matching blocks; stable startup and installer retirement; independent readback and receiver plan | Unrun |
-| Repeated delivery | Multiple fresh automatic connections; authenticated exact saved bytes; durable commit before ACK; no duplicate samples or PIN/Pico/BT requirement for delivery | Unrun |
+| Install once | Fresh identity, expected current image, battery/storage/state gates; signed update and retained restore; 128 matching blocks; stable startup and installer retirement; independent readback and receiver plan | Passed; one stage and one restart |
+| Repeated delivery | Multiple fresh automatic connections; authenticated exact saved bytes; durable commit before ACK; no duplicate samples or PIN/Pico/BT requirement for delivery | Initial batch observed; continuous criterion pending |
 | Mow for 30 minutes | Actual mowing outside PC Bluetooth range; source intervals, required channels, missing samples and gaps reported | Unrun |
 | PC outage | Stop only the receiver/service for 5 minutes; saved recording continues; automatic backlog delivery after recovery | Unrun |
 | Wi-Fi outage | Actual mower Wi-Fi unavailable for 5 minutes, separately from the PC outage; saved recording and recovery within measured retention | Unrun |

@@ -1,8 +1,10 @@
 # Native log reconnect correction
 
-Status: all required offline checks passed, including both actual signed packages
-through native RSA and staging. The corrected firmware has not been installed. The installed FB8
-image still has the observed reconnect failure. Full field acceptance is pending.
+Status, December 3: corrected 5AF firmware is installed. All 128 blocks matched,
+12 startup-version checks passed, and installer retirement was acknowledged.
+The PC receiver delivered an initial authenticated batch of 23 new files and
+258 samples. Continuous mowing and outage acceptance remain pending. See the
+[live installation evidence](verification/native-log-installed-initial-wifi-2026-12-03.json).
 
 ## Observed failure and cause
 

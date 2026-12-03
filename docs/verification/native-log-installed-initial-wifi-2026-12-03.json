@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-03",
+  "status": "INSTALLED_VERIFIED_INITIAL_WIFI_DELIVERY_FIELD_ACCEPTANCE_PENDING",
+  "hardware_contacted": true,
+  "image_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+  "signed_stage_requests": 1,
+  "ordinary_restart_requests": 1,
+  "installer_retirement_requests": 1,
+  "all_four_signed_files_byte_verified": true,
+  "retained_restore_reused": true,
+  "post_restart_block_matches": 128,
+  "stable_version_checks": 12,
+  "retirement_acknowledged": true,
+  "independent_post_cleanup_readback_blocks": 128,
+  "pc_receiver_plan_activated": true,
+  "pc_receiver_reloaded": true,
+  "initial_post_restart_connection": "Timed out before Main link opened. Independent exact-image read then qualified stability/first-retirement observation succeeded. No repeated staging or restart.",
+  "first_completed_wifi_batch": {
+    "files": 63,
+    "new_files": 23,
+    "new_samples": 258,
+    "duplicate_files": 40,
+    "closed_backlog_drained": true
+  },
+  "pc_persistence": {
+    "before_reload_files": 977,
+    "before_reload_samples": 10745,
+    "after_initial_delivery_files": 1000,
+    "after_initial_delivery_samples": 11003
+  },
+  "app_history": {
+    "channels": 17,
+    "selected_window_samples": 107,
+    "median_interval_ms": 5031,
+    "longest_interval_ms": 5159,
+    "sequence_gaps": 0,
+    "orientation_ready_samples": 107,
+    "position_quality_accepted_samples": 0,
+    "terrain_qualified": false,
+    "cutting_credit": false
+  },
+  "later_connection": {
+    "observed_sessions": 2,
+    "completed_sessions": 1,
+    "last_failure": "ValueError",
+    "scope": "A later batch stopped after ACK when a fixed custom status read returned result1 with an empty body. No claim of continuous-delivery acceptance."
+  },
+  "normal_app_start": {
+    "accepted": true,
+    "mowing_reported": false,
+    "native_state": "Paused",
+    "blocking_wheel_reasons": [
+      "noLoopSignal",
+      "outsideBoundary"
+    ]
+  },
+  "security": {
+    "pin_preference_changed": false,
+    "new_encryption": false,
+    "new_keys": false,
+    "vendor_credentials_used": false
+  },
+  "limits": [
+    "Owner display check and actual30-minute mowing remain pending.",
+    "Separate5-minute PC and actual mower Wi-Fi outages are unrun.",
+    "Stable version checks do not prove absence of every short restart.",
+    "Source ticks and PC receipt times use separate clocks.",
+    "All five complete field criteria remain unpassed."
+  ],
+  "next": "Owner places mower in normal outdoor work area with clear sky and starts normally;then continue consolidated logging and outage tests without another firmware installation."
+}
