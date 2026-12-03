@@ -1,5 +1,6 @@
 """History projection of durable native uploads, joined by verified recording segment and cycle."""
 from statistics import median
+from .collector_run_quality import summarize
 
 
 CHANNELS = (
@@ -25,7 +26,7 @@ CHANNELS = (
 
 def history(store, mower_id, serial, selected):
     empty = dict(clock='boot_elapsed',series=[],truncated=False,boot_sessions=[],boot_session=None,
-                 boot_info=None,boot_sampling=None,delivery=None)
+                 boot_info=None,boot_sampling=None,delivery=None,run_quality=None)
     if store is None:
         return empty
     sessions, chosen, rows = store.boot_window(mower_id, serial, selected, limit=512)
@@ -90,6 +91,7 @@ def history(store, mower_id, serial, selected):
         current = current+step if not boundaries[index] else 0
         longest = max(longest,current)
     return dict(clock='boot_elapsed' if ordered else 'boot_record_order',series=channels,
+                run_quality=summarize(rows,truncated=truncated),
                 truncated=truncated or len(sessions)>=30,boot_sessions=sessions,boot_session=chosen,boot_info=None,
                 boot_sampling=dict(adjacent_pairs=max(0,len(rows)-1),cadence_pairs=cadence,
                     median_interval_ms=median(intervals) if intervals else None,slowest_interval_ms=max(intervals,default=None),

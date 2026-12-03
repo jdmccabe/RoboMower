@@ -2,12 +2,14 @@ import {useEffect, useState} from 'react'
 import {RefreshCw} from 'lucide-react'
 import {api} from './api'
 import {useDisplay} from './preferenceContext'
+import {CollectorDeliveryDiagnostics} from './CollectorDeliveryDiagnostics'
+import type {DeliveryStatus} from './CollectorDeliveryDiagnostics'
 
 type FileInfo = {sha256:string; imported_at:string; sample_count:number; raw_ms_span:number|null}
 type Sample = {ms_raw:number; sc_raw:number|null; roll_deg:number|null; pitch_deg:number|null; slope_deg:number|null}
 type SavedFiles = {
   mower_id:string; files:FileInfo[]; truncated:boolean;
-  delivery?:{configured:boolean;state:string;message:string;last_received_at?:string|null};
+  delivery?:DeliveryStatus;
   file:(FileInfo & {
     main_version:string; samples:Sample[]; native_sequence_counter_present:boolean;
     source?:string;
@@ -53,6 +55,7 @@ export function SavedCollectorPanel({mowerId}:{mowerId:string}) {
     {error && <div className="notice error" role="alert">{error}</div>}
     {data?.delivery && <p role="status">{data.delivery.message}
       {data.delivery.last_received_at && ` Last successful transfer ${display.date(data.delivery.last_received_at)}.`}</p>}
+    {data?.delivery&&<CollectorDeliveryDiagnostics status={data.delivery}/>}
     {busy && <p role="status">Reading files saved on this PC…</p>}
     {data && !file && <p>No verified Wi-Fi collector files are saved for this mower.</p>}
     {file && data && <>

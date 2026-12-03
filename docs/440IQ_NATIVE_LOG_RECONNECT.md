@@ -73,3 +73,11 @@ only after an independent exact readback. Then test repeated automatic delivery,
 restart persistence and normal charging. Report missing samples and source timing.
 Do not repeat an uncertain firmware command or request another PIN to investigate
 an unqualified candidate.
+
+## Additional PC batch for the next run
+
+The [consolidated test instructions](440IQ_NATIVE_LOG_BATCH.md) add saved-run
+quality and fault observations, visible delivery diagnostics, and a one-PIN
+install/readback/receiver-plan handoff. The qualified firmware and signed pair
+remain unchanged. These are offline-qualified additions; actual repeated
+radio delivery and the five complete field criteria still need the hardware run.

@@ -1,0 +1,29 @@
+{
+  "status": "BATCH_OFFLINE_QUALIFIED_NOT_INSTALLED",
+  "date": "2026-12-02",
+  "hardware_contacted": false,
+  "installed": false,
+  "target_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+  "firmware_and_signed_payloads_unchanged": true,
+  "fresh_checks": {
+    "owner_pipeline_and_batch": 34,
+    "saved_quality_history_segments": 16,
+    "chart": 2,
+    "browser": "desktop and phone synthetic only",
+    "build": "PASS"
+  },
+  "reused_evidence": "Exact unchanged firmware, signed packages and75-file source seal;185 prior required offline checks. Revalidated current release and rollback seals.",
+  "added": [
+    "saved-run quality and fault observations",
+    "existing receiver diagnostics visible in app",
+    "one-use install-to-independent-readback-and-local-plan handoff",
+    "explicit telemetry source accessible name"
+  ],
+  "limits": [
+    "all five full field criteria remain unpassed",
+    "no extra motion,fault-clearing,navigation,PIN,crypto or key changes",
+    "PC listener counters reset at service restart;durable native samples do not",
+    "receiver plan reload remains a local PC step after verified installation"
+  ],
+  "next": "One installation after fresh remote readiness and one owner PIN;then consolidated field acceptance."
+}

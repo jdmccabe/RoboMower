@@ -1,3 +1,4 @@
+import type {NativeRunSummary} from './NativeRunQuality'
 export type ChartView = 'battery'|'nearby'|'epos'|'collector'|'onboard'|'native_logs'
 export type ChartClock = 'pc_receipt'|'getter_receipt'|'native_elapsed'|'record_order'|'boot_elapsed'|'boot_record_order'
 export type ChartPoint = {
@@ -17,6 +18,7 @@ export type HistoryChartData = {
   boot_sessions?:{id:string;last_upload_at:string;application_restarts?:number;recording_segment?:number}[];boot_session?:string|null;
   boot_info?:{source_next_lower_bound:string;source_lost_lower_bound:string;unreceived_tail:string;counter_uncertainty_seen:boolean}|null;
   boot_sampling?:OnboardSampling|null;
+  run_quality?:NativeRunSummary|null;
   delivery?:{source:string;files_in_window:number;samples_in_window:number;incomplete_samples:number;absolute_time_qualified:boolean}|null;
 }
 

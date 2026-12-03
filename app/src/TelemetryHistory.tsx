@@ -6,6 +6,7 @@ import {chartRuns} from './telemetryChart'
 import type {ChartClock,ChartSeries,ChartView,HistoryChartData,OnboardSampling} from './telemetryChart'
 import type {Workspace} from './types'
 import './telemetry.css'
+import {NativeRunQuality} from './NativeRunQuality'
 
 const clockNames:Record<ChartClock,string> = {
   pc_receipt:'PC observation receipt', getter_receipt:'PC getter receipt',
@@ -141,7 +142,7 @@ export default function TelemetryHistory({workspace:w}:{workspace:Workspace}) {
       <button className="button secondary" disabled={busy} onClick={()=>{setBusy(true);setRefresh(n=>n+1)}}>Refresh saved chart</button>
     </div>
     <div className="editor-fields">
-      <label>Telemetry source<select value={view} onChange={event=>{
+      <label>Telemetry source<select aria-label="Telemetry source" value={view} onChange={event=>{
         setView(event.target.value as ChartView);setSelection('');setChannel('');setData(null);setError('');setBusy(true)
       }}>
         <option value="battery">{source==='demo'?'Example battery':'Cloud battery'}</option>
@@ -170,6 +171,7 @@ export default function TelemetryHistory({workspace:w}:{workspace:Workspace}) {
     {!busy && data && (selected?
       <SeriesPlot key={`${view}:${data.boot_session??data.file_sha256}:${selected.key}:${selected.points.length}:${selected.points.at(-1)?.x}`} series={selected} clock={data.clock}/>:
       <p>{view==='onboard'?'No saved onboard uploads yet.':'No verified measurements are available for this source.'}</p>)}
+    {!busy && data?.run_quality && <NativeRunQuality summary={data.run_quality}/>}
     {!busy && data?.boot_sampling && <BootSampling sampling={data.boot_sampling}/>}
     {!busy && data?.delivery && <p className="small-note">{data.delivery.samples_in_window} saved readings from {data.delivery.files_in_window} files in this window.
       {data.delivery.incomplete_samples>0&&` ${data.delivery.incomplete_samples} incomplete readings.`} Receipt dates show when this PC saved the data; absolute sample times are not yet calibrated.</p>}

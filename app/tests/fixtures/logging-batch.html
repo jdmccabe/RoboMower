@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import TelemetryHistory from '/src/TelemetryHistory.tsx';
+import {SavedCollectorPanel} from '/src/SavedCollectorPanel.tsx';
+import '/src/base.css';
+createRoot(document.getElementById('root')).render(React.createElement('main',null,
+  React.createElement(TelemetryHistory,{workspace:{snapshot:{source:'cloud',mower:{id:'fixture'}},recording:{count:0}}}),
+  React.createElement(SavedCollectorPanel,{mowerId:'fixture'})));
+</script></body></html>
