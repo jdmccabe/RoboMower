@@ -1,0 +1,17 @@
+{
+  "status": "PC_SAVED_LOG_INDEX_PERSISTENCE_SUBCHECK_PASSED",
+  "verified_at_utc": "2026-12-07 15:48:13 UTC",
+  "hardware_contacted": false,
+  "mower_commands": 0,
+  "service_restart": "Gracefully stopped the previous local companion and restarted it with app/start.ps1 -NoOpen.",
+  "account_after_restart": "Connected using the saved local account credentials.",
+  "receiver_after_restart": "Waiting for the mower to upload saved logs.",
+  "file_count_before": 50,
+  "file_count_after": 50,
+  "metadata_index_sha256_before": "4cb9a237694b32f9b595357848b81959b2be3abd34ed938bb3b57e285fb63659",
+  "metadata_index_sha256_after": "4cb9a237694b32f9b595357848b81959b2be3abd34ed938bb3b57e285fb63659",
+  "latest_saved_file_samples": 12,
+  "latest_saved_file_source_span_ms": 55330,
+  "scope_limit": "Existing PC archive persistence only; no real mowing-run, firmware, continuous acquisition, outage, or field-delivery acceptance."
+}
+
