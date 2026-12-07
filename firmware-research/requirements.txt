@@ -1,0 +1,4 @@
+# Shared app protocol/storage dependencies plus the pinned Windows BLE client.
+-r ../app/server/requirements.txt
+bleak==3.0.2
+
