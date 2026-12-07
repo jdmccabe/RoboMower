@@ -1,0 +1,51 @@
+{
+  "status": "DISCONNECT_CORRECTION_FULL_OFFLINE_QUALIFICATION_PASSED_NOT_INSTALLED",
+  "hardware_contacted": false,
+  "encryption_added": false,
+  "pin_settings_changed": false,
+  "authentication_policy_changed": false,
+  "install_before_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+  "target_sha256": "7ce267b0b471e5920c56162b127301aba34d421bc5bd6a5c901d44a7d168d122",
+  "baseline_restore_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+  "compiled_client_sha256": "9ba93e380d8b90a1cc60ec955ba533c47e4fda114778613966a45da5e384fde9",
+  "compiled_client_bytes": 5860,
+  "source_files": 75,
+  "checks": {
+    "compiled_connection_delivery": 34,
+    "worker_loader": 11,
+    "pc_receiver": 81,
+    "pc_history_listener_diagnostics": 28,
+    "owner_transaction": 13,
+    "one_use_form": 3,
+    "keeper": 7,
+    "cache_transfer": 16,
+    "cached_owner_pipeline": 13,
+    "recovery_faults": 15,
+    "native_signed_stage": 4
+  },
+  "release_sha256": "05066e827d0d18e0e8580763eeafee983c32030dce56e34d6fff19c0183e0839",
+  "signed_stage_qualification_sha256": "fe0ae18e325d1143e1567a5616a73dddd2f512993a7607e6f9a0b760ad17f270",
+  "packages": {
+    "diagnostic": {
+      "name": "cxu-5fe4638c06fa2420.bin",
+      "before_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+      "after_sha256": "7ce267b0b471e5920c56162b127301aba34d421bc5bd6a5c901d44a7d168d122",
+      "payload_sha256": "33ed70d8c8f17ecf8707015fa05ffa7e3a73a217316251ad97b416549aacbbf8",
+      "signature_sha256": "35dbd062e2372f67a59972242bfa8a8188c1172d788ffdc1c7fb5cf96c901b02"
+    },
+    "restore": {
+      "name": "cxu-0d7cbf92a8e61860.bin",
+      "before_sha256": "7ce267b0b471e5920c56162b127301aba34d421bc5bd6a5c901d44a7d168d122",
+      "after_sha256": "1ba82722d7534a691c034c39b50e4f2cc3e44383ccc849b3702bedff79de088c",
+      "payload_sha256": "cadcfb62fdbf7c0e7accde3a89893396b9d5b6269884deff7b175dbadf6d30b2",
+      "signature_sha256": "f75b5a9ff60a7144ec9bc938b22de7d5e852467b7c8951733084fd643caaaed4"
+    }
+  },
+  "field_acceptance_criteria_passed": 0,
+  "limits": [
+    "Corrected image is not installed.",
+    "RTOS event delivery and physical radio reply are emulation boundaries.",
+    "Actual mowing log delivery and outage acceptance remain unpassed."
+  ]
+}
+
