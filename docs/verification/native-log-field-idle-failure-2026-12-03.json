@@ -1,0 +1,52 @@
+{
+  "status": "REMOTE_START_AND_NORMAL_RETURN_OBSERVED_LOGGING_RECONNECT_FAILED",
+  "hardware_contacted": true,
+  "actual_mowing_observed_seconds": 1817,
+  "remote_start_once": true,
+  "local_start_action_required": false,
+  "native_bluetooth_during_mowing_interval": false,
+  "normal_park_once": true,
+  "charging_station_reported": true,
+  "battery_increase_observed": true,
+  "new_wifi_samples_during_mowing_received": false,
+  "pc_outage": "not_run_baseline_delivery_stalled",
+  "wifi_outage": "not_run_baseline_delivery_stalled",
+  "exact_installed_image_sha256": "5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea",
+  "full_image_blocks": 128,
+  "after_run_status": {
+    "magic": 827607122,
+    "version": 2,
+    "phase": 6,
+    "owned": 1,
+    "error": 0,
+    "last_event": 32636934,
+    "pending_operation": 0,
+    "network_state": 0,
+    "source_phase": 3,
+    "attempts": 1,
+    "ack_cursor": 5146,
+    "source_error": 0,
+    "close_ack": 0,
+    "yielded": 0,
+    "backend_state": 1,
+    "cycle": 467,
+    "atomic_snapshot": false
+  },
+  "read_only_diagnostic": {
+    "pin_requests": 0,
+    "ack_requests": 0,
+    "firmware_requests": 0,
+    "settings_requests": 0,
+    "motion_requests": 0,
+    "receipt_sha256": "8e26f47d772d3de1347f0ebc8542ae79c9ebb99271ade16f22d3adafee56e434"
+  },
+  "root_cause": "Our client requires a separate terminal event, but the unchanged native generic status handler can announce Idle using event6 alone with no pending operation.",
+  "offline_reproduction_sha256": "b3af6ed81b3e246c1ae727b0bd5590c3667fa9dbb9a570756ffddf44a42b76b0",
+  "field_acceptance_criteria_passed": 0,
+  "limits": [
+    "Cloud mowing and parking status are not a verified cutting trace.",
+    "New logging candidate not installed.",
+    "No actual outage acceptance was performed."
+  ]
+}
+
