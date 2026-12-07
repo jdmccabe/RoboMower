@@ -1,0 +1,51 @@
+{
+  "status": "EXISTING_30M_AUTHENTICATED_MOWING_CANDIDATE_OUTSIDE_RANGE_CONFIRMATION_PENDING",
+  "verified_at_utc": "2026-12-07 16:04:15 UTC",
+  "hardware_contacted_this_check": false,
+  "source": "Selected mower's authenticated native Wi-Fi files already stored on the PC.",
+  "physical_context_confirmation": "Pending owner confirmation that the run occurred outdoors and outside this PC's Bluetooth range.",
+  "mowing_segment": {
+    "local_time_window": "2026-12-03 around 8:22 PM America/Chicago; source clock duration is authoritative.",
+    "state": "IN_OPERATION",
+    "activity": "MOWING",
+    "source_span_ms": 1940152,
+    "samples": 386,
+    "complete_samples": 386,
+    "consecutive_intervals": 385,
+    "cycle_gaps": 0,
+    "interval_ms": {"minimum": 5029, "median": 5035, "maximum": 5072},
+    "contributing_authenticated_wifi_files": 33,
+    "blade_rpm_positive_samples": 377,
+    "blade_running_state_samples": 376,
+    "trusted_position_samples": 385,
+    "tilt_sensor_ready_samples": 386,
+    "motion_feedback_samples": 386,
+    "samples_with_nonzero_error": 0,
+    "first_file_receipt_utc": "2026-12-04T02:22:29.957768+00:00",
+    "last_file_receipt_utc": "2026-12-04T02:22:47.705417+00:00"
+  },
+  "pc_history_projection": {
+    "same_recording_session": true,
+    "samples_in_bounded_window": 512,
+    "source_span_ms": 2573847,
+    "longest_quality_run_ms": 2573847,
+    "median_interval_ms": 5034,
+    "sequence_gaps": 0,
+    "incomplete_samples": 0,
+    "authenticated_source": "authenticated_native_wifi",
+    "absolute_time_qualified": false,
+    "terrain_qualified": false,
+    "cutting_credit": false
+  },
+  "pc_archive_integrity": {
+    "selected_mower_files": 1169,
+    "stored_raw_bytes": 591481,
+    "stored_digest_mismatches": 0,
+    "decoded_payload_invalid": 0,
+    "sample_count_mismatches": 0,
+    "deduplicated_source_samples": 12911,
+    "sqlite_quick_check": "ok"
+  },
+  "scope_limit": "The telemetry establishes a continuous mower-reported MOWING run and authenticated Wi-Fi delivery. It does not establish outdoor location or distance from the PC's Bluetooth range."
+}
+
