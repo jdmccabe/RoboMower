@@ -115,8 +115,10 @@ field gaps, or its quality summary survive that restart. See
 ## Owner installation entry point
 
 Use `firmware-research/native_log_batch.py`. It defaults to an offline batch
-check. The fixed qualified update and baseline restore remain in the private
-revision 04 artifacts; recover them from the verified private backup if needed.
+check. The signed update and exact baseline restore are intentionally excluded
+from this public repository. Use only the locally retained, verified recovery
+pair for the target mower; do not substitute another image or publish package
+bodies.
 
 - `--prepare-form --run <new-private-form-directory>` pins the full batch helper.
 - `--serve-form --run <same-directory>` starts the existing public keeper and
