@@ -13,9 +13,23 @@ type Controller = ReturnType<typeof useTerrainSurvey>
 
 export function TerrainLayer({survey}:{survey:Controller}) {
   const {data} = survey
-  if (!survey.current || !survey.showCells || !data) return null
+  if (!survey.current || !data) return null
   const size=data.cell_size_mm,shaft=size*.28,wing=size*.14
-  return <g aria-label="Measured terrain cells" pointerEvents="none">
+  const logged=data.historical_tilt
+  return <g pointerEvents="none">
+    {survey.showHistoricalCells && logged?.status==='ready' && <g aria-label="Historical onboard reported tilt cells">
+      {logged.cells.map(cell=>{
+        const slope=cell.slope_deg
+        const color=slope===null?'#76538c':`hsl(${275-220*Math.min(slope/25,1)} 55% 46%)`
+        return <rect key={`logged:${cell.x_mm}:${cell.y_mm}`} data-logged-tilt-cell={cell.quality}
+          x={cell.x_mm} y={cell.y_mm} width={size} height={size} fill={color}
+          stroke={color} strokeDasharray={slope===null?'4 3':undefined}
+          fillOpacity={cell.quality==='repeated' ? 0.38 : 0.23} vectorEffect="non-scaling-stroke">
+          <title>{slope===null?'Conflicting logged incline readings':`${slope}° historical mower-reported incline`} · {cell.observations} samples · not calibrated</title>
+        </rect>
+      })}
+    </g>}
+    {survey.showCells && <g aria-label="Measured terrain cells">
     {data.cells.map(cell => {
       const slope = cell.slope_deg
       const color = slope===null ? '#9c5743' : `hsl(${115-95*Math.min(slope/20,1)} 61% 42%)`
@@ -36,6 +50,7 @@ export function TerrainLayer({survey}:{survey:Controller}) {
         </path>}
       </g>
     })}
+    </g>}
   </g>
 }
 
@@ -64,11 +79,18 @@ export function TerrainPanel({survey,allowCalibration=true}:{survey:Controller;a
     {data?.status==='needs_registration' && <p>Read nearby installation positions to match the current EPOS map.</p>}
     {data?.status==='ready' && !survey.current && <p role="status">{busy ? 'Reading saved terrain…' : 'Refresh terrain for the current map registration.'}</p>}
     {survey.current && <>
-      <label><input type="checkbox" checked={survey.showCells} onChange={e=>survey.setShowCells(e.target.checked)}/>Show steepness cells</label>
+      <label><input type="checkbox" checked={survey.showCells} onChange={e=>survey.setShowCells(e.target.checked)}/>Show nearby sensor steepness cells</label>
       <p>{good} measured {good===1 ? 'cell' : 'cells'}{conflicting>0 && ` · ${conflicting} with conflicting readings`}.
         {good===0 ? ' Capture stopped samples at survey points with a reliable position.' : ' Green is gentler, orange is steeper. Darker cells have repeat observations.'}</p>
       {data?.direction_ready && <p>{directional} {directional===1?'cell':'cells'} with agreeing downhill readings. Arrows point downhill.</p>}
       {direction && !data?.direction_ready && <p>Calibrate downhill direction again for this EPOS origin.</p>}
+      {data?.historical_tilt?.status==='ready' && <>
+        <label><input type="checkbox" checked={survey.showHistoricalCells}
+          onChange={e=>survey.setShowHistoricalCells(e.target.checked)}/>Show historical onboard tilt</label>
+        <p>Saved onboard logs cover {data.historical_tilt.coverage.covered_cells} of {data.historical_tilt.coverage.map_cells} one-metre work-area cells
+          ({data.historical_tilt.coverage.percent}%) from {data.historical_tilt.samples_used} position-qualified samples.</p>
+        <p className="small-note">{data.historical_tilt.note} {data.historical_tilt.time_note}</p>
+      </>}
     </>}
     {data?.calibration && <p className="small-note">Saved reference {data.calibration.reference_deg}° · second-heading error {data.calibration.check_error_deg}°.</p>}
     {direction && <p className="small-note">Saved downhill bearing {direction.reference_bearing_deg}° from north · quarter-turn disagreement {direction.check_error_deg}°.</p>}

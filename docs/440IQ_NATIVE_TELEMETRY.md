@@ -156,6 +156,21 @@ Other sensor readings remain visible when position is unreliable or unmapped.
 The raw sample flags remain observational. The separate stationary survey
 and last-cut layers apply their own calibration and evidence checks.
 
+## Historical onboard tilt layer
+
+The Terrain panel also offers **Historical onboard tilt** from authenticated
+collector logs. It is a separate purple planning layer, not merged with the
+nearby stationary survey. Samples are placed only after the collector origin
+matches the verified EPOS frame, the current map registration passes the dock
+anchor check, and the reported position is reliable with at most 250 mm error.
+Only work-area cells outside stay-out zones are counted. The panel reports the
+fraction of 1 m work-area cells with observations. These logs use boot-relative
+sample clocks, so upload receipt time is not displayed as the time of mowing.
+This layer has no calibrated downhill direction, is not proof of grass being
+cut, and does not authorize terrain-based routing. Conflicting readings remain
+marked and blank cells remain unknown. A broad scan still requires verified
+coverage of the full registered work area.
+
 ## Stationary steepness map
 
 On **Terrain & incidents**, use **Capture 3 sensor samples** for each reference.

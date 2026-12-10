@@ -48,6 +48,7 @@ from .telemetry_history import read_telemetry_history
 from .history_privacy import HistoryPrivacy
 from .message_archive import MessageArchive
 from .native_telemetry import NativeTelemetry,NativeTelemetryBridge
+from .collector_terrain import view as collector_tilt_view
 from .onboard_frame import verified_frame
 from .onboard_host import DATABASE as ONBOARD_DATABASE
 from .collector_delivery import CollectorListener
@@ -1119,7 +1120,9 @@ class CompanionService:
             registration=self.locations.for_site(snapshot,site)
             if calibration is not None:
                 self.terrain_survey.calibrate(snapshot,*calibration,site=site,registration=registration)
-            return self.terrain_survey.view(snapshot,site,registration)
+            result=self.terrain_survey.view(snapshot,site,registration)
+            result['historical_tilt']=collector_tilt_view(snapshot,site,registration,self.collector_uploads)
+            return result
 
     def satellite_searches(self, expected_mower_id, expected_map_sha256, from_day=None, through_day=None):
         with self.io_lock:

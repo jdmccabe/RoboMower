@@ -195,3 +195,19 @@ class CollectorStore:
                               'ORDER BY cycle DESC LIMIT ?',
                               (*(chosen[:4] if modern else chosen[:3]), limit+1)).fetchall() if chosen else []
         return sessions, identifier(chosen) if chosen else None, [(json.loads(raw), at, digest.hex()) for raw, at, digest in reversed(rows)]
+
+    def terrain_samples(self, mower_id, serial, limit=200000):
+        """Read bounded decoded samples for the exact saved mower identity."""
+        if type(limit) is not int or not 1 <= limit <= 200000:
+            raise ValueError('Invalid collector terrain sample limit.')
+        if not self.available():
+            return []
+        with self.connect() as db:
+            rows = db.execute(
+                'SELECT s.payload,s.received_at FROM collector_samples s '
+                'JOIN collector_devices d USING(device) '
+                'WHERE d.mower_id=? AND d.serial=? '
+                'ORDER BY s.received_at,s.boot,s.reset,s.epoch,s.cycle LIMIT ?',
+                (mower_id, serial, limit),
+            ).fetchall()
+        return [(json.loads(payload), received_at) for payload, received_at in rows]
