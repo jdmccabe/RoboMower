@@ -276,6 +276,57 @@ class LocationCache:
     def read(self,mower_id):
         return self._read(self.path(mower_id),mower_id)
 
+    def _recover_geography(self,cached,site):
+        """Recover only the fixed transform. Never substitute a past mower fix."""
+        latest=cached['native']
+        if not latest.get('origin') or latest.get('version')!=VERSION:
+            return cached
+        try:
+            register(latest,site)
+        except LocationError:
+            return cached
+        for path in sorted(self.root.glob('locations-*.json'),reverse=True)[:64]:
+            try:
+                if path.is_symlink() or path.stat().st_size>65536:
+                    continue
+                prior=decode_capture(json.loads(path.read_bytes()),cached['serial_number'],legacy_quality=True)
+                if timestamp(prior['read_at'])>=timestamp(latest['read_at']):
+                    continue
+                if any(prior[key]!=latest[key] for key in ('origin','tower','entry','reference')):
+                    continue
+                proof=register(prior,site)
+                if proof['geographic_verified']:
+                    calibration={**cached['calibration'],'geographic_verified':True,
+                                 'native_global_error_mm':proof['native_global_error_mm'],
+                                 'geographic_verified_at':prior['read_at']}
+                    return {**cached,'calibration':calibration}
+            except (OSError,LocationError,ValueError,TypeError,KeyError,AttributeError,OverflowError):
+                continue
+        return cached
+
+    def for_site(self,snapshot,site):
+        """Reuse a saved frame only after checking identity and unchanged dock anchors."""
+        mid=snapshot['mower']['id']
+        cached=self.read(mid)
+        if (not cached or cached.get('serial_number')!=serial_number(snapshot['mower'].get('serial_number'))
+            or not site or site.get('mower_id')!=mid or not site.get('source_sha256')):
+            return None
+        if not cached['calibration']['geographic_verified']:
+            cached=self._recover_geography(cached,site)
+        if site['source_sha256']==cached.get('map_sha256'):
+            return cached
+        try:
+            calibration=register(cached['native'],site)
+        except LocationError:
+            return None
+        if cached['calibration']['geographic_verified'] and not calibration['geographic_verified']:
+            calibration.update(geographic_verified=True,
+                native_global_error_mm=cached['calibration']['native_global_error_mm'],
+                reference_current_offset_m=cached['calibration'].get('reference_current_offset_m'))
+        # This is a read-only frame view; never relabel or rewrite the saved capture.
+        return {**cached,'map_sha256':site['source_sha256'],'source_map_sha256':cached['map_sha256'],
+                'calibration':calibration,'calibration_revalidated':True}
+
     @staticmethod
     def _read(path,mower_id):
         try:
@@ -339,15 +390,16 @@ class LocationCache:
         native=decode_capture(record,serial)
         calibration=register(native,site)
         with self.lock:
-            previous=self.read(mid)
+            previous=self.for_site(snapshot,site)
             last_position=None
             last_gps=None
-            if previous and previous.get('serial_number')==serial and previous.get('map_sha256')==site['source_sha256']:
+            if previous and all(previous['native'].get(k)==native.get(k) for k in ('origin','tower','entry','reference','version')):
                 last_position=previous.get('last_position')
                 last_gps=previous.get('last_gps')
                 # A low-quality sample may update installation data, not erase a verified transform.
                 if not calibration['geographic_verified'] and previous['calibration']['geographic_verified'] and previous['native']['origin']==native['origin']:
                     calibration.update(geographic_verified=True,native_global_error_mm=previous['calibration']['native_global_error_mm'])
+                    calibration['geographic_verified_at']=previous['calibration'].get('geographic_verified_at',previous['native']['read_at'])
             if native['position'] is not None and native['ready'] and native['reliable']:
                 last_position={'point':native['position'],'read_at':native['position_read_at'],'accuracy_mm':native['accuracy_mm']}
             if native['gps'] and calibration['geographic_verified'] and native['origin']:
@@ -366,17 +418,22 @@ class LocationCache:
                 'calibration':None,'captured_at':None,'cloud_separation_m':None}
         cached=self.read(mid)
         if not cached or cached.get('serial_number')!=serial_number(snapshot['mower'].get('serial_number')): return result
-        if not site or site.get('mower_id')!=mid or site.get('source_sha256')!=cached.get('map_sha256'):
-            result.update(status='map_changed',message='The map changed. Read nearby positions again before overlaying them.')
+        registered=self.for_site(snapshot,site)
+        if registered is None:
+            result.update(status='map_changed',message='The map or charging-station anchors changed. Read nearby positions again before overlaying them.')
             return result
-        native=cached['native'];calibration=cached['calibration'];read_at=native['read_at']
+        cached=registered
+        native=registered['native'];calibration=registered['calibration'];read_at=native['read_at']
+        if registered.get('calibration_revalidated'):
+            result['calibration_revalidated']=True
         result.update(status='ready',captured_at=read_at,calibration=calibration)
         result.update(position_ready=native['ready'],position_reliable=native['reliable'],latest_accuracy_mm=native['accuracy_mm'])
         result['quality']=native.get('quality') or {}
         last=cached.get('last_position')
         gps=cached.get('last_gps')
         def fresh(date):
-            age=(now-timestamp(date)).total_seconds()
+            try: age=(now-timestamp(date)).total_seconds()
+            except LocationError: return False
             return -5<=age<=FRESH_SECONDS
         rtk_current=last and fresh(last['read_at']) and native['ready'] and native['reliable']
         gps_current=gps and fresh(gps['fix_at']) and native.get('gps') is not None
@@ -405,14 +462,21 @@ class LocationCache:
                 try: cloud=geo_to_local(native['origin'],position)
                 except LocationError: pass
         if cloud is not None:
-            cloud_marker=marker('cloud_gps','Cloud GPS',cloud,source='cloud_gps',read_at=snapshot.get('observed_at'),
+            observed=snapshot.get('observed_at')
+            cloud_marker=marker('cloud_gps','Cloud GPS',cloud,source='cloud_gps',read_at=observed,stale=not fresh(observed),
                                 note='Approximate reported GPS position. The cloud provides no individual fix timestamp or accuracy.')
-            if result['markers'][0]['available']:
-                result['cloud_separation_m']=math.dist(result['markers'][0]['point'],cloud)/1000
-                result['markers'].append(cloud_marker)
-            else:
+            primary=result['markers'][0]
+            try: cloud_newer=timestamp(observed)>timestamp(primary.get('fix_at') or primary['read_at'])
+            except LocationError: cloud_newer=False
+            if not primary['available'] or primary['stale'] and cloud_newer:
                 result['markers'][0]={**cloud_marker,'id':'mower','label':'Mower'}
-        if not all(m['available'] for m in result['markers'][:3]) or result['markers'][0]['stale'] or not native['reliable']: result['status']='partial'
+                if last and not any(m['id']=='last_rtk' for m in result['markers']):
+                    result['markers'].append(marker('last_rtk','Last reliable RTK',last['point'],source='nearby_rtk',read_at=last['read_at'],
+                        accuracy=last['accuracy_mm'],stale=True,note='Previous precise RTK point; not the current mower position.'))
+            else:
+                result['cloud_separation_m']=math.dist(primary['point'],cloud)/1000
+                result['markers'].append(cloud_marker)
+        if not all(m['available'] for m in result['markers'][:3]) or result['markers'][0]['stale'] or not native['reliable'] or result['markers'][0]['source']=='cloud_gps': result['status']='partial'
         return result
 
 
