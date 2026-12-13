@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr, StrictBool, StrictInt, model_validator
 
 from .service import CompanionService, ApiError
+from .receiver_diagnostics import diagnose_receiver
 from .store import Store
 from .site_map import MapError
 from .credentials import CredentialError
@@ -263,6 +264,7 @@ def create_app(service=None,phone=None,dist=None):
     async def lifespan(app):
         service.start()
         try:
+            diagnose_receiver(getattr(service, 'collector_listener', None))
             yield
         finally:
             phone.stop()

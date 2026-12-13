@@ -13,7 +13,7 @@ export function CollectorDeliveryDiagnostics({status:s}:{status:DeliveryStatus})
       <dt>Connection attempts / completed</dt><dd>{s.native_sessions} / {s.native_completed??0}</dd>
       <dt>Active uploads</dt><dd>{s.active_uploads??0}</dd>
       <dt>Last connection phase</dt><dd>{d?.phase??'None observed'}</dd>
-      <dt>Last failure type</dt><dd>{s.last_native_failure??'None recorded'}</dd>
+      <dt>Last failure type</dt><dd>{s.state==='blocked'?s.message:s.last_native_failure??'None recorded'}</dd>
       {d&&<><dt>Firmware block checks in that connection</dt><dd>{d.hash_replies} of 128; {d.image_verified?'matched':'not verified'}</dd>
         <dt>Last operation</dt><dd>{d.last_operation?.join(' / ')??'None'}</dd>
         <dt>Received / sent bytes</dt><dd>{d.received_bytes} / {d.sent_bytes}</dd></>}
