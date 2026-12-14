@@ -35,6 +35,7 @@ const localConditions:Record<number,string> = {
   29:'Too steep slope',31:'Failed Start/Stop button',32:'Failed tilt sensor',33:'Maximum tilt angle reached',148:'Chassis collision',
 }
 
+export function faultName(code:number) { return inspectedCauses[code]?.name??localConditions[code]??(code===93||code===111?'Positioning problem':`Error ${code}`) }
 const check=(id:CheckId,status:CheckStatus,detail:string):RecoveryCheck=>({id,status,detail})
 const epochMs=(value:unknown):value is number=>typeof value==='number' && Number.isSafeInteger(value) && value>0
 function receiptMs(value:string) {
@@ -123,7 +124,7 @@ export function evaluateRecovery(scenario:RecoveryScenario):RecoveryPreview {
   const code=typeof raw==='number' && Number.isInteger(raw) && raw>=0 && raw<=2_147_483_647 ? raw : null
   const offered=code!==null && code>0 && error_confirmable===true && snapshot.capabilities.canConfirmError===true
   const condition=code===null?'Error code unavailable':code===0?(state==='STOPPED'?'Stopped with no reported error':'No reported error'):
-    inspectedCauses[code]?.name??localConditions[code]??(code===93||code===111?'Positioning problem':`Error ${code}`)
+    faultName(code)
   const checks=[sourceCheck(scenario),stateCheck(state,activity,code),
     offered?check('cloud','pass','Cloud capability and the current error flag offer acknowledgement.'):
       check('cloud','pending','Both cloud capability and the specific error must offer acknowledgement.'),

@@ -204,6 +204,8 @@ class CompanionService:
         self.last_recorded = None
         self.last_error = None
         self.next_record = 0
+        self.status_retry_at = 0
+        self.status_failures = 0
         self.stop_event = threading.Event()
         self.thread = None
 
@@ -213,6 +215,7 @@ class CompanionService:
             exception = self.store.latest_schedule_exception(snapshot['mower']['id']) if self.client else None
             context=profile_context(self.store.latest_profile_activation(snapshot['mower']['id'])) if self.client else None
             return {'mode': 'live' if self.client else 'demo', 'snapshot': snapshot,
+                    'status_refresh_failed': bool(self.client and self.status_failures),
                     'mowers': self.mowers, 'env_credentials_available': bool(
                         os.getenv('HUSQVARNA_CLIENT_ID') and os.getenv('HUSQVARNA_CLIENT_SECRET')),
                     'recording': {'active': self.recording, 'interval_seconds': self.interval,
@@ -291,6 +294,7 @@ class CompanionService:
             with self.lock:
                 old = self.client
                 self.client, self.mowers, self.snapshot = candidate, choices, snapshot
+                self.status_failures = self.status_retry_at = 0
                 self.recording = False
                 self.last_error = None
                 self.last_recorded = None
@@ -341,7 +345,9 @@ class CompanionService:
                 self._observe_park(snapshot)
             with self.lock:
                 self.snapshot = snapshot
-                self.last_error = None
+                self.status_failures = self.status_retry_at = 0
+                if self.recording:
+                    self.last_error = None
             return self.view()
 
     def _observe_park(self, snapshot):
@@ -1563,6 +1569,26 @@ class CompanionService:
             if self.snapshot['mower']['id']==mower_id:
                 self.snapshot=snapshot
 
+    def refresh_status_if_due(self):
+        # One shared cloud read for all windows, independent of history recording.
+        if not self.io_lock.acquire(blocking=False):
+            return
+        try:
+            with self.lock:
+                if not self.client or time.monotonic() < self.status_retry_at:
+                    return
+                age = (stamp(utc_now()) - stamp(self.snapshot['observed_at'])).total_seconds()
+                if 0 <= age < 60:
+                    return
+            try:
+                self.refresh()
+            except Exception:
+                with self.lock:
+                    self.status_failures += 1
+                    self.status_retry_at = time.monotonic() + min(600, 60 * 2 ** min(4, self.status_failures - 1))
+        finally:
+            self.io_lock.release()
+
     def _loop(self):
         while not self.stop_event.wait(1):
             error=None
@@ -1573,7 +1599,9 @@ class CompanionService:
             with self.lock:
                 self.schedule_event_error=error
                 due = self.recording and time.monotonic() >= self.next_record
-            if not due: continue
+            if not due:
+                self.refresh_status_if_due()
+                continue
             try:
                 self.record_once()
                 with self.lock: self.next_record = time.monotonic() + self.interval

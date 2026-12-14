@@ -50,6 +50,34 @@ class CompanionTests(unittest.TestCase):
         self.service = CompanionService(self.store, FakeClient)
         self.addCleanup(self.service.close)
 
+    def test_background_status_without_recording(self):
+        service = self.service
+        service.connect('key', 'test')
+        service.snapshot['observed_at'] = '2025-01-01T00:00:00+00:00'
+        with patch.dict(RESOURCE['data']['attributes']['mower'], errorCode=15, workAreaId=753):
+            service.refresh_status_if_due()
+        service.refresh_status_if_due()
+        self.assertEqual(service.snapshot['status']['error_code'], 15)
+        self.assertEqual(service.snapshot['status']['work_area_id'], 753)
+        self.assertEqual(service.history(), [])
+        self.assertFalse(service.recording)
+
+    def test_failed_poll_retains_snapshot_and_backs_off(self):
+        service = self.service
+        service.connect('key', 'test')
+        service.snapshot['observed_at'] = '2025-01-01T00:00:00+00:00'
+        before = service.snapshot
+        service.client.fail = True
+        service.refresh_status_if_due()
+        self.assertTrue(service.view()['status_refresh_failed'])
+        service.client.fail = False
+        service.refresh_status_if_due()
+        self.assertIs(service.snapshot, before)
+        service.status_retry_at = 0
+        service.refresh_status_if_due()
+        self.assertFalse(service.view()['status_refresh_failed'])
+        self.assertIsNot(service.snapshot, before)
+
     def test_normalization_preserves_unknowns_zero_and_source_time(self):
         s = normalize(RESOURCE)
         self.assertEqual(s['battery_percent'], 0)

@@ -16,6 +16,7 @@ export type Snapshot = {
 }
 export type PhoneDevice = {id:string;name:string;paired_at:string;expires_at:string}
 export type Workspace = {
+  status_refresh_failed?: boolean;
   mode: 'demo' | 'live'; snapshot: Snapshot; read_only: boolean; phone_access: string;
   access_role?:'phone';phone_device?:PhoneDevice|null;
   connection?: {state: 'disconnected'|'connecting'|'connected'|'failed'; message: string; active: boolean; saved_credentials: boolean; connected_at: string|null; attempted_at: string|null; source: string|null; storage_error: string|null};

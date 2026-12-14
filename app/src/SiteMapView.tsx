@@ -537,6 +537,7 @@ export function SiteMapView({snapshot, compact = false,showTerrain=false,showCov
   async function download() {
     setBusy(true); setError('')
     try {
+      if (act && snapshot.source==='cloud') await act('refresh',{})
       const result = await api<MapResponse>('site-map/download', {})
       if (result.status !== 'ready') throw new Error('Connect the cloud account before downloading the EPOS map.')
       setMap(result)
@@ -547,7 +548,7 @@ export function SiteMapView({snapshot, compact = false,showTerrain=false,showCov
   return <section className={`panel full-map epos-panel${compact ? ' compact-site-map' : ''}${dashboard?' dashboard-map':''}`}>
     <div className="panel-heading"><div>{!dashboard&&<span className="eyebrow">YOUR SAVED INSTALLATION</span>}<h3>EPOS site map</h3>
       <p className="map-downloaded-at">{map ? `Downloaded ${display.date(map.downloaded_at)}` : 'Work areas, exclusions and connecting routes'}</p>
-    </div><button className="button secondary" disabled={busy} onClick={() => void download()}>
+    </div><button className="button secondary" disabled={busy || commandBusy} onClick={() => void download()}>
       {busy ? <RefreshCw size={15} className="map-loading-icon"/> : <Download size={15}/>}{busy ? 'Loading map…' : map ? 'Refresh map' : 'Download map'}
     </button></div>
     {error && <div className="epos-error notice error" role="alert">{error}{map && ' The previously downloaded map remains visible.'}</div>}

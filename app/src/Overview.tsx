@@ -27,7 +27,8 @@ export function Overview({workspace:w,act,busy}:{workspace:Workspace;act:Action;
         </div>
         <h2>{s.mower.name}</h2><p>{s.mower.model}</p>
         <dl className="selected-mower-state"><dt>Activity</dt><dd>{title(s.status.activity)}</dd>
-          <dt>State</dt><dd>{title(s.status.state)}</dd></dl>
+          <dt>State</dt><dd>{title(s.status.state)}</dd>
+          <dt>Reported area</dt><dd>{s.work_areas.find(a=>a.workAreaId===s.status.work_area_id)?.name??'Not reported'}</dd></dl>
         <div className="battery-row"><BatteryMedium size={19}/><span>Battery</span><strong>{s.battery_percent===null?'Unknown':`${s.battery_percent}%`}</strong></div>
         <div className="battery-track"><i style={{width:`${s.battery_percent??0}%`}}/></div>
         <CommandPanel workspace={w} act={act} busy={busy}/>
