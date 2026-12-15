@@ -48,6 +48,89 @@ def _map_cells(work_areas, stay_outs):
     return result
 
 
+def _turn(a, b):
+    return abs((a - b + 1800) % 3600 - 1800)
+
+
+def _steady(a, b):
+    """Evidence of steady travel, not a direct measurement of acceleration."""
+    if (not a or not b or not a['boot'] or a['boot'] != b['boot']
+            or a['segment'] != b['segment']):
+        return False
+    if any(type(row[k]) is not int for row in (a, b)
+           for k in ('cycle', 'ms', 'speed', 'heading', 'uncertainty')):
+        return False
+    dt = b['ms'] - a['ms']
+    if b['cycle'] != a['cycle'] + 1 or not 500 <= dt <= 7500:
+        return False
+    if any(not (0 < p['uncertainty'] <= 50 and -1800 <= p['heading'] <= 1800
+                and 50 <= p['speed'] <= 1000) for p in (a, b)):
+        return False
+    if _turn(a['heading'], b['heading']) > 120 or abs(a['speed'] - b['speed']) > 50:
+        return False
+    distance = math.hypot(b['x'] - a['x'], b['y'] - a['y'])
+    predicted = dt * (a['speed'] + b['speed']) / 2000
+    return distance > a['accuracy'] + b['accuracy'] and abs(distance - predicted) <= (
+        predicted * .25 + a['accuracy'] + b['accuracy'])
+
+
+def _survey(counts, map_cells, work_areas, stay_outs):
+    measured, conflicts, estimates = {}, set(), {}
+    for tile, entry in counts.items():
+        stable = entry['stable']
+        if not stable:
+            continue
+        slopes = [p['slope'] for p in stable]
+        if max(slopes) - min(slopes) > 2:
+            conflicts.add(tile)
+            continue
+        headings = {p['heading'] for p in stable}
+        # Require different travel axes, not just a return along the same line.
+        cross = any(450 <= _turn(a, b) <= 1350 for a in headings for b in headings)
+        quality = 'cross_heading' if cross else 'repeated' if len(slopes) > 1 else 'single'
+        measured[tile] = dict(slope_deg=round(median(slopes), 1), quality=quality,
+                              observations=len(slopes))
+
+    def clear_segment(a, b):
+        # Axial segments only. Reject any polygon edge contact, even a thin exclusion.
+        horizontal = a[1] == b[1]
+        def orient(pt):
+            return pt if horizontal else (pt[1], pt[0])
+        lo, line = orient(a)
+        hi, _ = orient(b)
+        if not any(_inside(a, poly) and _inside(b, poly) for poly in work_areas):
+            return False
+        for poly in work_areas + stay_outs:
+            for i, pt in enumerate(poly):
+                x, y = orient(pt)
+                u, v = orient(poly[i - 1])
+                if min(y, v) <= line <= max(y, v):
+                    if y == v:
+                        if max(x, u) >= lo and min(x, u) <= hi:
+                            return False
+                    elif lo <= x + (line - y) * (u - x) / (v - y) <= hi:
+                        return False
+        return True
+
+    for x, y in map_cells - counts.keys():
+        support = []
+        for dx, dy in ((1, 0), (0, 1)):
+            pair = [(x - dx, y - dy), (x + dx, y + dy)]
+            if all(p in measured for p in pair) and clear_segment(
+                    *[((i + .5) * CELL_MM, (j + .5) * CELL_MM) for i, j in pair]):
+                support.extend(measured[p]['slope_deg'] for p in pair)
+        if support and max(support) - min(support) <= 2:
+            estimates[x, y] = dict(slope_deg=round(median(support), 1), quality='estimated',
+                                   observations=0)
+    cells = [dict(x_mm=x * CELL_MM, y_mm=y * CELL_MM, **value)
+             for (x, y), value in sorted({**measured, **estimates}.items())]
+    return dict(cells=cells, measured=len(measured), estimated=len(estimates),
+                conflicting=len(conflicts), unsteady=len(counts) - len(measured) - len(conflicts),
+                gaps=[[x * CELL_MM, y * CELL_MM] for x, y in sorted(map_cells - counts.keys() - estimates.keys())],
+                conflicts=[[x * CELL_MM, y * CELL_MM] for x, y in sorted(conflicts)],
+                unscreened=[[x * CELL_MM, y * CELL_MM] for x, y in sorted(counts.keys() - measured.keys() - conflicts)])
+
+
 def view(snapshot, site, registration, collector_store):
     mower = snapshot['mower']
     mower_id = mower['id']
@@ -75,7 +158,9 @@ def view(snapshot, site, registration, collector_store):
     accepted = 0
     rejected_origin = 0
     rows = collector_store.terrain_samples(mower_id, serial, MAX_SAMPLES)
+    previous = None
     for sample, _received_at in rows:
+        prior, previous = previous, None
         if sample.get('complete') is not True:
             continue
         readings = sample.get('readings')
@@ -111,11 +196,23 @@ def view(snapshot, site, registration, collector_store):
             continue
         low = ((x - accuracy) // CELL_MM, (y - accuracy) // CELL_MM)
         high = ((x + accuracy) // CELL_MM, (y + accuracy) // CELL_MM)
-        if low != high or low not in map_cells:
+        current = dict(boot=sample.get('boot_identity'), segment=sample.get('segment'),
+                       cycle=sample.get('cycle'), ms=sample.get('ms_raw'),
+                       speed=(readings.get('motion') or {}).get('speed_mm_s'), x=x, y=y, accuracy=accuracy,
+                       heading=position.get('heading_tenths'), uncertainty=position.get('accuracy_heading_tenths'),
+                       slope=slope_deg, tile=low if low == high and low in map_cells else None)
+        previous = current
+        steady = _steady(prior, current)
+        if steady and prior['tile'] is not None and not prior.get('used'):
+            counts[prior['tile']]['stable'].append(prior)
+        if current['tile'] is None:
             continue
         # Only collector fields sampled in the same native record are paired.
         tile = low
-        entry = counts.setdefault(tile, {'slopes': [], 'max_accuracy_mm': 0})
+        entry = counts.setdefault(tile, {'slopes': [], 'stable': [], 'max_accuracy_mm': 0})
+        if steady:
+            entry['stable'].append(current)
+            current['used'] = True
         entry['slopes'].append(slope_deg)
         entry['max_accuracy_mm'] = max(entry['max_accuracy_mm'], accuracy)
         accepted += 1
@@ -131,11 +228,22 @@ def view(snapshot, site, registration, collector_store):
             'observations': len(slopes), 'spread_deg': round(spread, 1),
             'max_accuracy_mm': entry['max_accuracy_mm'], 'quality': quality,
         })
+    survey = _survey(counts, map_cells, work_areas, stay_outs)
+    direct = {(c['x_mm'] // CELL_MM, c['y_mm'] // CELL_MM) for c in survey['cells']
+              if c['quality'] != 'estimated'}
+    survey['areas'] = []
+    for feature in site['features']:
+        if feature.get('kind') != 'work_area' or feature.get('shape') != 'polygon':
+            continue
+        area = {p for p in map_cells if _inside(((p[0]+.5)*CELL_MM, (p[1]+.5)*CELL_MM), feature['points'])}
+        if area:
+            survey['areas'].append(dict(label=feature.get('label') or 'Unnamed area', total=len(area),
+                                        measured=len(area & direct), missing=len(area - counts.keys())))
     result.update(
         status='ready', cells=cells, samples_used=accepted,
+        survey=survey,
         coverage={'map_cells': len(map_cells), 'covered_cells': len(counts),
                   'percent': round(100 * len(counts) / len(map_cells), 1) if map_cells else 0.0},
         rejected_origin_samples=rejected_origin,
     )
     return result
-

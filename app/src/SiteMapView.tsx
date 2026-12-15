@@ -426,6 +426,7 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       {terrain.showCells&&(terrain.busy?<p>Loading terrain…</p>:terrain.error?<p>{terrain.error}</p>:
         terrain.data?.status==='needs_calibration'?<p>The steepness map needs slope calibration. Open Map tools to set it up.</p>:
         terrain.data?.status==='needs_registration'?<p>The steepness map needs the saved installation positions.</p>:
+          terrain.current&&terrain.data?.historical_tilt?.survey?<p>{terrain.data.historical_tilt.survey.measured} steady-travel cells · {terrain.data.historical_tilt.survey.gaps.length} missing. Open Terrain details for confidence and gaps.</p>:
         terrain.data?.status==='ready'&&!terrain.data.cells.length?<p>No measured terrain cells for this map.</p>:null)}
       {showIncidents&&(faults.error||faultEpisodes.error||satelliteSearches.error)&&<p>{faults.error||faultEpisodes.error||satelliteSearches.error}</p>}
     </div>}

@@ -204,10 +204,11 @@ class CollectorStore:
             return []
         with self.connect() as db:
             rows = db.execute(
-                'SELECT s.payload,s.received_at FROM collector_samples s '
+                'SELECT s.payload,s.received_at,s.device,s.epoch FROM collector_samples s '
                 'JOIN collector_devices d USING(device) '
                 'WHERE d.mower_id=? AND d.serial=? '
-                'ORDER BY s.received_at,s.boot,s.reset,s.epoch,s.cycle LIMIT ?',
+                'ORDER BY s.device,s.boot,s.reset,s.epoch,s.cycle LIMIT ?',
                 (mower_id, serial, limit),
             ).fetchall()
-        return [(json.loads(payload), received_at) for payload, received_at in rows]
+        return [(dict(json.loads(payload), segment=(device, epoch)), received_at)
+                for payload, received_at, device, epoch in rows]

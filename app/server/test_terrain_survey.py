@@ -1,0 +1,72 @@
+import gzip
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+import cbor2
+
+from .collector_protocol import encode_file, verify_ack, decode_file
+from .collector_store import CollectorProfile, CollectorStore
+from .collector_terrain import _steady, _survey, view
+from .map_locations import VERSION
+from .test_collector_delivery import native_file, DEVICE, SERIAL, KEY, MID
+
+
+def entry(*pairs):
+    return {'stable': [dict(heading=h, slope=s) for h, s in pairs]}
+
+
+class TerrainSurveyTests(unittest.TestCase):
+    def test_turn_speed_slip_clock_and_segment(self):
+        a = dict(boot=[1, 1], segment=(1, 0), cycle=1, ms=0, speed=200, x=0, y=0,
+                 heading=1790, uncertainty=8, accuracy=35)
+        b = dict(a, cycle=2, ms=2500, x=500, heading=-1790)
+        self.assertTrue(_steady(a, b))
+        self.assertTrue(_steady(a, dict(b, ms=5000, x=1000)))
+        for change in [dict(heading=200), dict(speed=290), dict(x=50), dict(ms=0),
+                       dict(cycle=4), dict(boot=[2, 1]), dict(segment=(1, 1)), dict(uncertainty=90)]:
+            self.assertFalse(_steady(a, dict(b, **change)), change)
+
+    def test_estimates_require_opposite_support_and_respect_exclusions(self):
+        work = [[(0, 0), (5000, 0), (5000, 1000), (0, 1000)]]
+        tiles = {(i, 0) for i in range(5)}
+        observations = {(0, 0): entry((0, 3), (900, 4)), (2, 0): entry((0, 4)),
+                        (3, 0): entry((0, 1), (10, 8)), (4, 0): entry()}
+        res = _survey(observations, tiles, work, [])
+        self.assertEqual([c['quality'] for c in res['cells']], ['cross_heading', 'estimated', 'single'])
+        self.assertEqual(res['conflicts'], [[3000, 0]])
+        self.assertEqual(res['unscreened'], [[4000, 0]])
+        thin = [[(900, 0), (950, 0), (950, 1000), (900, 1000)]]
+        self.assertEqual(_survey(observations, tiles, work, thin)['estimated'], 0)
+        observations[2, 0] = entry((0, 10))
+        self.assertEqual(_survey(observations, tiles, work, [])['estimated'], 0)
+
+    def test_two_and_half_second_delivery_and_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = CollectorStore(Path(tmp) / 'survey.db')
+            profile = CollectorProfile(MID, SERIAL, KEY)
+            for number in (1, 0):  # Delayed earlier batch after a disconnect
+                doc = cbor2.loads(gzip.decompress(native_file(range(number*12, number*12+12))))
+                for i, row in enumerate(doc['recordings'], number*12):
+                    row.update(ms=1000+i*2500, st=100000+i*5//2)
+                    values = row['rsp'][0]['a']['s']
+                    values[5000<<16|26] = struct.pack('<h', 200)
+                    values[5242<<16|5] = struct.pack('<iiihiih', 250+500*i, 500, 0, 900, 15, 25, 8)
+                packet = encode_file(DEVICE, SERIAL, number, gzip.compress(cbor2.dumps(doc)), KEY)
+                ack, result = store.accept(packet, {DEVICE: profile})
+                verify_ack(ack, decode_file(packet, lambda device: KEY), KEY)
+                self.assertEqual(result['new_samples'], 12)
+                self.assertEqual(store.accept(packet, {DEVICE: profile})[1]['new_samples'], 0)
+            site = dict(features=[dict(kind='work_area', shape='polygon', label='Yard',
+                                       points=[[0, 0], [12000, 0], [12000, 1000], [0, 1000]])])
+            site.update(mower_id=MID, source_sha256='test')
+            snapshot = dict(source='cloud', mower=dict(id=MID, serial_number=SERIAL))
+            registration = dict(mower_id=MID, serial_number=SERIAL, map_sha256='test',
+                calibration=dict(frame='native_east_north_mm_matches_export', geographic_verified=True),
+                native=dict(serial_number=SERIAL, version=VERSION, origin=dict(latitude=45, longitude=-100)))
+            result = view(snapshot, site, registration, store)
+            self.assertEqual(result['samples_used'], 24)
+            self.assertEqual(result['survey']['measured'], 12)
+            self.assertEqual(result['survey']['areas'][0]['missing'], 0)
+            self.assertFalse(result['cutting_credit'])

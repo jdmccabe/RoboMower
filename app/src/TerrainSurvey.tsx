@@ -10,14 +10,37 @@ const fields = [
 ] as const
 
 type Controller = ReturnType<typeof useTerrainSurvey>
+const confidenceColors={single:'#98c6dd',repeated:'#147f9e',cross_heading:'#06445f',estimated:'#d49621'}
+const slopeColor=(degrees:number)=>`hsl(${115-95*Math.min(degrees/20,1)} 61% 42%)`
 
 export function TerrainLayer({survey}:{survey:Controller}) {
   const {data} = survey
-  if (!survey.current || !data) return null
+  if (!survey.visible || !data) return null
   const size=data.cell_size_mm,shaft=size*.28,wing=size*.14
   const logged=data.historical_tilt
+  const screened=survey.surveyMode==='raw'?undefined:logged?.survey
+  const confidence=survey.surveyMode==='confidence'
+  const paths=(points:number[][])=>points.map(([x,y])=>`M${x} ${y}h${size}v${size}h-${size}Z`).join('')
   return <g pointerEvents="none">
-    {survey.showHistoricalCells && logged?.status==='ready' && <g aria-label="Historical onboard reported tilt cells">
+    {survey.showCells && survey.showHistoricalCells && screened && <g aria-label="Screened onboard survey">
+      {confidence && <>
+        <path data-survey="missing" d={paths(screened.gaps)} fill="#899698" fillOpacity=".23"/>
+        <path data-survey="motion" d={paths(screened.unscreened)} fill="#606672" fillOpacity=".65"/>
+      </>}
+      <path data-survey="conflict" d={paths(screened.conflicts)} fill="#8845ad" fillOpacity=".8"/>
+      {screened.cells.map(cell=>{
+        const estimated=cell.quality==='estimated'
+        if(estimated&&!survey.showEstimates)return null
+        const color=confidence?confidenceColors[cell.quality]:slopeColor(cell.slope_deg)
+        return <rect key={`${cell.x_mm}:${cell.y_mm}`} data-logged-tilt-cell={cell.quality}
+          x={cell.x_mm} y={cell.y_mm} width={size} height={size} fill={color}
+          fillOpacity={confidence ? .87 : estimated ? .25 : cell.quality==='single' ? .55 : .85}
+          stroke={estimated?'#976307':'none'} strokeDasharray="3 2" vectorEffect="non-scaling-stroke">
+          <title>{cell.slope_deg}° · {cell.quality.replace('_',' ')} · {cell.observations} direct readings</title>
+        </rect>
+      })}
+    </g>}
+    {survey.showCells && survey.showHistoricalCells && !screened && logged?.status==='ready' && <g aria-label="Historical onboard reported tilt cells">
       {logged.cells.map(cell=>{
         const slope=cell.slope_deg
         const color=slope===null?'#76538c':`hsl(${275-220*Math.min(slope/25,1)} 55% 46%)`
@@ -29,7 +52,7 @@ export function TerrainLayer({survey}:{survey:Controller}) {
         </rect>
       })}
     </g>}
-    {survey.showCells && <g aria-label="Measured terrain cells">
+    {survey.showCells && !confidence && <g aria-label="Measured terrain cells">
     {data.cells.map(cell => {
       const slope = cell.slope_deg
       const color = slope===null ? '#9c5743' : `hsl(${115-95*Math.min(slope/20,1)} 61% 42%)`
@@ -68,6 +91,7 @@ export function TerrainPanel({survey,allowCalibration=true}:{survey:Controller;a
   const conflicting = (data?.cells.length ?? 0)-good
   const directional=data?.cells.filter(cell=>cell.downhill).length??0
   const direction=data?.calibration?.direction
+  const grid=data?.historical_tilt?.survey
   return <section className="native-sensor-panel" aria-label="Stationary terrain survey">
     <div className="panel-heading"><div><span className="eyebrow">STATIONARY TERRAIN SURVEY</span>
       <h3>Steepness map</h3><p>Measured slope estimates in one-metre cells on the EPOS map.</p>
@@ -77,9 +101,9 @@ export function TerrainPanel({survey,allowCalibration=true}:{survey:Controller;a
     {error && <div className="notice error" role="alert">{error}</div>}
     {data?.status==='needs_calibration' && <p>Save a slope calibration to begin mapping.</p>}
     {data?.status==='needs_registration' && <p>Read nearby installation positions to match the current EPOS map.</p>}
-    {data?.status==='ready' && !survey.current && <p role="status">{busy ? 'Reading saved terrain…' : 'Refresh terrain for the current map registration.'}</p>}
-    {survey.current && <>
-      <label><input type="checkbox" checked={survey.showCells} onChange={e=>survey.setShowCells(e.target.checked)}/>Show nearby sensor steepness cells</label>
+    {data?.status==='ready' && !survey.visible && <p role="status">{busy ? 'Reading saved terrain…' : 'Refresh terrain for the current map registration.'}</p>}
+    {survey.visible && <>
+      <label><input type="checkbox" checked={survey.showCells} onChange={e=>survey.setShowCells(e.target.checked)}/>Show terrain layer</label>
       <p>{good} measured {good===1 ? 'cell' : 'cells'}{conflicting>0 && ` · ${conflicting} with conflicting readings`}.
         {good===0 ? ' Capture stopped samples at survey points with a reliable position.' : ' Green is gentler, orange is steeper. Darker cells have repeat observations.'}</p>
       {data?.direction_ready && <p>{directional} {directional===1?'cell':'cells'} with agreeing downhill readings. Arrows point downhill.</p>}
@@ -87,6 +111,23 @@ export function TerrainPanel({survey,allowCalibration=true}:{survey:Controller;a
       {data?.historical_tilt?.status==='ready' && <>
         <label><input type="checkbox" checked={survey.showHistoricalCells}
           onChange={e=>survey.setShowHistoricalCells(e.target.checked)}/>Show historical onboard tilt</label>
+        {grid && survey.showHistoricalCells && <>
+          <label>Survey view<select value={survey.surveyMode} onChange={e=>survey.setSurveyMode(e.target.value as Controller['surveyMode'])}>
+            <option value="screened">Steady travel · incline</option>
+            <option value="confidence">Confidence and gaps</option>
+            <option value="raw">All position-qualified readings</option>
+          </select></label>
+          {survey.surveyMode!=='raw' && <>
+            <p><strong>{grid.measured} measured</strong> · {grid.estimated} estimated · {grid.conflicting} conflicting · {grid.unsteady} without steady travel · {grid.gaps.length} missing</p>
+            <label><input type="checkbox" checked={survey.showEstimates} onChange={e=>survey.setShowEstimates(e.target.checked)}/>Show estimates between agreeing neighbours</label>
+            <p>{survey.surveyMode==='confidence'?'Blue darkens from single to repeated to cross-heading readings. Grey marks gaps, dark grey marks uncertain motion. Gold marks estimates.':'Green is gentler, orange is steeper. Dashed outlines mark estimates.'} Purple marks conflicting readings.</p>
+            <p className="small-note">Speed, travel distance and heading changes screen for steady travel. Confidence describes repeatability. Estimates never count as measurements.</p>
+            <details><summary>Survey coverage by work area</summary>
+              {grid.areas.map((a,i)=><p key={i}><strong>{a.label}</strong> · {a.measured} of {a.total} measured · {a.missing} without direct samples</p>)}
+              <p className="small-note">Areas can overlap. Counts include disabled areas and exclude stay-out zones.</p>
+            </details>
+          </>}
+        </>}
         <p>Saved onboard logs cover {data.historical_tilt.coverage.covered_cells} of {data.historical_tilt.coverage.map_cells} one-metre work-area cells
           ({data.historical_tilt.coverage.percent}%) from {data.historical_tilt.samples_used} position-qualified samples.</p>
         <p className="small-note">{data.historical_tilt.note} {data.historical_tilt.time_note}</p>
