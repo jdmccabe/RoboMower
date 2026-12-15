@@ -33,6 +33,23 @@ class SurveyCadence:
             raise ValueError('Survey settings changed. Do not overwrite them.')
         return original
 
+    def settings_pair(self, saved, restarted):
+        """Check two historical snapshots and model a timing-only round trip.
+
+        Native padding can change on reboot. Compare defined fields across
+        snapshots, but always preserve every byte of the later record when
+        constructing the rollback. Never copy an earlier settings table.
+        """
+        for table in (saved, restarted):
+            if len(table) != 12 or any(type(r) is not bytes or len(r) != 84 for r in table):
+                raise ValueError('Two complete logger snapshots required')
+        for before, after in zip(saved, restarted):
+            if before[:1] != after[:1] or before[4:83] != after[4:83]:
+                raise ValueError('Logger settings changed across snapshots')
+        original = restarted[8]
+        fast = self.candidate(original)
+        return fast, self.restore(original, fast)
+
     def budget(self, minutes, *, bytes_per_sample, bytes_free, files_free, samples_free):
         """Count complete files plus the withheld file and one partial batch."""
         if any(type(v) is not int or v < 0 for v in

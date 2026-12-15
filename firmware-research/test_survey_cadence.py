@@ -5,6 +5,21 @@ from survey_cadence import SURVEY
 
 
 class TimingTests(unittest.TestCase):
+    def test_restart_padding_is_local_to_each_record(self):
+        before = [bytes(84) for _ in range(12)]
+        before[8] = struct.pack('<B3x3I3B64sx', 1, 5000, 0, 64, 1, 1, 1, b'Configs/RoboMowerTelemetry1')
+        after = [r[:1] + b'pad' + r[4:83] + b'!' for r in before]
+        fast, restore = SURVEY.settings_pair(before, after)
+        self.assertEqual(fast, SURVEY.candidate(after[8]))
+        self.assertEqual(restore, after[8])
+        for index in range(12):
+            changed = after.copy()
+            changed[index] = bytes([after[index][0] ^ 1]) + after[index][1:]
+            with self.assertRaises(ValueError):
+                SURVEY.settings_pair(before, changed)
+        with self.assertRaises(ValueError):
+            SURVEY.settings_pair(before, after[:-1])
+
     def test_only_interval_changes(self):
         baseline = struct.pack('<B3x3I3B64sx', 1, 5000, 0, 64, 1, 1, 1, b'Configs/RoboMowerTelemetry1')
         candidate = SURVEY.candidate(baseline)
