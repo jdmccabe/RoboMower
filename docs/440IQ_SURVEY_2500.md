@@ -2,7 +2,13 @@
 
 The survey candidate is based on the working `7ce267b0` firmware. Its full
 SHA-256 is `7d34778d34cc34cbae7acfe0b8ece7b03e2efa161474bea93d6bedd43f22ac61`.
-Preparation is offline. Installation and field acceptance are pending.
+The candidate is installed. Independent readback matched all 128 blocks, a
+fresh minute of twelve version reads passed, and native installer retirement
+was acknowledged. Paused Wi-Fi logs measured a 2,531 ms median native interval.
+A bounded Back field survey and a five-minute PC receiver outage passed.
+The mower reports parked in maintenance mode at 38% battery. Physical display
+and destination inspection remain unrun. See the
+[sanitized live verification](verification/survey-2500-live-20261215.json).
 
 The custom logger accepts either 5,000 or 2,500 milliseconds in its runtime
 context. After checking the complete owned channel 8 profile, it sets only the
@@ -50,3 +56,55 @@ The first offline candidate used a separate settings migration. It was never
 installed. Its signed files are retained under the original private directory.
 Revision 02 removes that migration and reduces the firmware delta to 111 bytes
 inside the owned logger routine and application checksums.
+
+## PC app installation follow-up
+
+The owner requested the existing Firmware screen as the standard interface for
+agent-run installations, including PIN entry and visible progress. The current
+`FirmwareJobsPanel` already has PIN input, phase reporting and Wi-Fi delivery
+controls, but its backend is bound to an older fixed package contract. Connect
+the current signed package and installer to that existing durable job model.
+Keep the owner PIN in memory for one authentication and allow the agent to
+prepare and monitor the job through the same API used by the screen.
+
+Show transfer byte counts and separate before-image verification, package
+readback, signature staging, activation, startup, complete-image readback,
+installer retirement and restored log delivery. A queued or accepted command
+must remain in progress until its independent verification completes. A failure
+must identify the last completed phase and any uncertain operation, with no
+automatic replay. Preserve the exact restore reference alongside the update.
+Complete the active installation before replacing its user interface or host.
+
+## Live result
+
+The initial startup observer lost Bluetooth after four image blocks. A fresh
+independent read matched all 128 target blocks. A separate continuation then
+completed twelve version reads over a minute, acknowledged native installer
+retirement and closed its link. There was one installation and one activation.
+The actual adapter copied packages over paced Bluetooth. The normal owner
+signature and staging process was reused. Automatic log delivery uses Wi-Fi.
+
+The field archive contains 722 complete samples over 1,841,264 native
+milliseconds, with no sequence gaps and error code zero throughout. Of those,
+711 report Mowing activity. The longest uninterrupted Mowing run contains 625
+samples over 1,593,920 ms, with a 2,535 ms median and 3,112 ms maximum interval.
+All 625 logged positions in that run fall inside the registered Back polygon.
+These are source activity reports and registered positions. Absolute acquisition
+time and terrain angle calibration remain unqualified.
+
+After the PC receiver was stopped for five minutes, automatic delivery recovered
+145 complete samples spanning 366,093 native milliseconds with zero sequence
+gaps. No mower controls or restart were needed for recovery. This is a PC
+outage result. Actual mower WLAN disassociation remains untested.
+
+Back gained 23 previously unsampled one-metre cells. Steady-travel measured
+cells in Back increased from 197 to 202. Whole-map raw coverage increased from
+1,435 to 1,475 of 3,860 cells, including samples during travel. Additional
+readings also revealed more conflicts, so added samples alone do not establish
+greater terrain accuracy. Full terrain coverage remains incomplete.
+
+The current recovery pair, existing protected owner key, saved map and a
+consistent log database snapshot were copied to a local backup under the
+owner's Windows profile on C because the E backup drive was absent. The initial
+backup verified 99 files, 163,634,048 bytes and 37,765 collector samples. Private
+keys, device positions, raw packets and full firmware remain excluded from Git.

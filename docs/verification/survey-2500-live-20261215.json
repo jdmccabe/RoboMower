@@ -1,0 +1,82 @@
+{
+  "scope": "2.5-second sampling and automatic Wi-Fi log delivery",
+  "installed_image_sha256": "7d34778d34cc34cbae7acfe0b8ece7b03e2efa161474bea93d6bedd43f22ac61",
+  "restore_image_sha256": "7ce267b0b471e5920c56162b127301aba34d421bc5bd6a5c901d44a7d168d122",
+  "matched_firmware_blocks": 128,
+  "stable_version_reads": 12,
+  "retirement_acknowledged": true,
+  "post_link_close_verified": true,
+  "physical_display_checked": false,
+  "pc_outage": {
+    "samples": 145,
+    "first_cycle": 251,
+    "last_cycle": 395,
+    "sequence_gaps": 0,
+    "source_span_ms": 366093,
+    "complete": 145,
+    "median_interval_ms": 2535.0,
+    "maximum_interval_ms": 3036,
+    "nonzero_errors": 0
+  },
+  "field": {
+    "samples": 625,
+    "source_mowing_span_ms": 1593920,
+    "median_interval_ms": 2535.0,
+    "maximum_interval_ms": 3112,
+    "sequence_gaps": 0,
+    "complete_samples": 625,
+    "inside_back": 625,
+    "position_ready": 604,
+    "blade_running_samples": 495,
+    "nonzero_error_samples": 0,
+    "absolute_time_qualified": false,
+    "field_samples": 722,
+    "field_source_span_ms": 1841264,
+    "field_sequence_gaps": 0,
+    "field_clock_maximum_interval_ms": 3112,
+    "field_error_counts": {
+      "0": 722
+    },
+    "field_activity_counts": {
+      "3": 711,
+      "0": 11
+    },
+    "field_mowing_samples": 711,
+    "field_complete_samples": 722
+  },
+  "baseline_coverage": {
+    "map_cells": 3860,
+    "covered_cells": 1435,
+    "percent": 37.2
+  },
+  "final_coverage": {
+    "map_cells": 3860,
+    "covered_cells": 1475,
+    "percent": 38.2
+  },
+  "baseline_survey": {
+    "measured": 519,
+    "estimated": 33,
+    "conflicting": 66,
+    "back_area": {
+      "total": 1159,
+      "measured": 197,
+      "missing": 638
+    }
+  },
+  "final_survey": {
+    "measured": 527,
+    "estimated": 33,
+    "conflicting": 99,
+    "back_area": {
+      "total": 1159,
+      "measured": 202,
+      "missing": 615
+    }
+  },
+  "maintenance_park_reported": true,
+  "destination_independently_checked": false,
+  "battery_percent": 38,
+  "grade_calibration_pending": true,
+  "mower_wlan_outage_tested": false
+}
