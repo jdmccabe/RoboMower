@@ -1,4 +1,4 @@
-"""Offline terrain survey timing candidate. No installer or device I/O."""
+"""Reversible, offline terrain survey timing profile. No installer or device I/O."""
 from dataclasses import dataclass
 import struct
 
@@ -18,12 +18,20 @@ class SurveyCadence:
         return self.interval_ms, 0, self.file_slots
 
     def candidate(self, original):
-        """Construct a candidate from the existing logger configuration only."""
-        fmt = '<B3x3I3B64sx'
-        expected = struct.pack(fmt, 1, 5000, 0, 64, 1, 1, 1, b'Configs/RoboMowerTelemetry1')
-        if original != expected:
+        """Change only the interval. The native settings writer owns the padding."""
+        if type(original) is not bytes or len(original) != 84:
+            raise ValueError('An exact telemetry record is required')
+        fields = struct.unpack('<B3x3I3B64sx', original)
+        expected = (1, 5000, 0, 64, 1, 1, 1, b'Configs/RoboMowerTelemetry1'.ljust(64, b'\0'))
+        if fields != expected:
             raise ValueError('Unknown logging settings. Preserve the existing configuration.')
-        return struct.pack(fmt, 1, *self.timing, 1, 1, 1, b'Configs/RoboMowerTelemetry1')
+        return original[:4] + struct.pack('<I', self.interval_ms) + original[8:]
+
+    def restore(self, original, current):
+        """Require the exact survey record, including the original padding."""
+        if type(current) is not bytes or self.candidate(original) != current:
+            raise ValueError('Survey settings changed. Do not overwrite them.')
+        return original
 
     def budget(self, minutes, *, bytes_per_sample, bytes_free, files_free, samples_free):
         """Count complete files plus the withheld file and one partial batch."""

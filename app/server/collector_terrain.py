@@ -1,7 +1,9 @@
 """Map saved collector tilt as an explicitly uncalibrated planning layer."""
 import math
+from itertools import groupby
 from statistics import median
 
+from .collector_cadence import interval_ms, within_interval
 from .map_locations import serial_number
 from .onboard_frame import verified_frame, frame_id
 
@@ -52,7 +54,7 @@ def _turn(a, b):
     return abs((a - b + 1800) % 3600 - 1800)
 
 
-def _steady(a, b):
+def _steady(a, b, nominal=None):
     """Evidence of steady travel, not a direct measurement of acceleration."""
     if (not a or not b or not a['boot'] or a['boot'] != b['boot']
             or a['segment'] != b['segment']):
@@ -61,7 +63,7 @@ def _steady(a, b):
            for k in ('cycle', 'ms', 'speed', 'heading', 'uncertainty')):
         return False
     dt = b['ms'] - a['ms']
-    if b['cycle'] != a['cycle'] + 1 or not 500 <= dt <= 7500:
+    if b['cycle'] != a['cycle'] + 1 or not within_interval(dt, nominal or (2500 if dt < 3500 else 5000)):
         return False
     if any(not (0 < p['uncertainty'] <= 50 and -1800 <= p['heading'] <= 1800
                 and 50 <= p['speed'] <= 1000) for p in (a, b)):
@@ -131,6 +133,16 @@ def _survey(counts, map_cells, work_areas, stay_outs):
                 unscreened=[[x * CELL_MM, y * CELL_MM] for x, y in sorted(counts.keys() - measured.keys() - conflicts)])
 
 
+def _timed_samples(rows):
+    def identity(row):
+        return row[0].get('segment'), row[0].get('boot_identity')
+    for _, group in groupby(rows, key=identity):
+        samples = [sample for sample, _ in group]
+        nominal = interval_ms(samples)
+        for sample in samples:
+            yield sample, nominal
+
+
 def view(snapshot, site, registration, collector_store):
     mower = snapshot['mower']
     mower_id = mower['id']
@@ -159,7 +171,7 @@ def view(snapshot, site, registration, collector_store):
     rejected_origin = 0
     rows = collector_store.terrain_samples(mower_id, serial, MAX_SAMPLES)
     previous = None
-    for sample, _received_at in rows:
+    for sample, nominal in _timed_samples(rows):
         prior, previous = previous, None
         if sample.get('complete') is not True:
             continue
@@ -202,7 +214,7 @@ def view(snapshot, site, registration, collector_store):
                        heading=position.get('heading_tenths'), uncertainty=position.get('accuracy_heading_tenths'),
                        slope=slope_deg, tile=low if low == high and low in map_cells else None)
         previous = current
-        steady = _steady(prior, current)
+        steady = _steady(prior, current, nominal)
         if steady and prior['tile'] is not None and not prior.get('used'):
             counts[prior['tile']]['stable'].append(prior)
         if current['tile'] is None:

@@ -1,6 +1,7 @@
 """History projection of durable native uploads, joined by verified recording segment and cycle."""
 from statistics import median
 from .collector_run_quality import summarize
+from .collector_cadence import within_interval
 
 
 CHANNELS = (
@@ -23,26 +24,33 @@ CHANNELS = (
     ('position_trusted','Position trusted','state','trusted','value',1),
 )
 
+# Covers over an hour at 2.5 seconds and over two hours at 5 seconds.
+MAX_HISTORY_SAMPLES = 2048
+
 
 def history(store, mower_id, serial, selected):
     empty = dict(clock='boot_elapsed',series=[],truncated=False,boot_sessions=[],boot_session=None,
                  boot_info=None,boot_sampling=None,delivery=None,run_quality=None)
     if store is None:
         return empty
-    sessions, chosen, rows = store.boot_window(mower_id, serial, selected, limit=512)
+    sessions, chosen, rows = store.boot_window(mower_id, serial, selected, limit=MAX_HISTORY_SAMPLES)
     if not chosen:
         return empty
-    truncated = len(rows)>512
+    session_samples = next((session['samples'] for session in sessions if session['id']==chosen), None)
+    truncated = len(rows)>MAX_HISTORY_SAMPLES
     predecessor = rows[0][0] if truncated else None
-    rows = rows[-512:]
+    rows = rows[-MAX_HISTORY_SAMPLES:]
+    quality = summarize(rows, truncated=truncated)
+    nominal = quality['inferred_interval_ms']
+    threshold = nominal * 3 // 2
     ticks = [row['ms_raw'] for row,_,_ in rows]
     ordered = all(a<b for a,b in zip(ticks,ticks[1:]))
     intervals, gaps, missing, clocks, cadence = [], 0, 0, 0, 0
     boundaries = []
     prior = predecessor
-    for row, _, _ in rows:
+    for index, (row, _, _) in enumerate(rows):
         boundary = True
-        if prior is not None:
+        if index:
             delta, cycles = row['ms_raw']-prior['ms_raw'], row['cycle']-prior['cycle']
             if cycles != 1:
                 gaps += 1
@@ -51,9 +59,16 @@ def history(store, mower_id, serial, selected):
                 clocks += 1
             else:
                 intervals.append(delta)
-            if cycles==1 and 3500<=delta<=7500:
+            if cycles==1 and within_interval(delta, nominal):
                 cadence += 1
-            boundary = cycles!=1 or not 0<delta<=7500 or not row['complete'] or not prior['complete']
+            boundary = cycles!=1 or not within_interval(delta, nominal) or not row['complete'] or not prior['complete']
+        elif prior:
+            # The predecessor is outside the chart. Preserve evidence of lost
+            # sequence numbers, without counting an extra interval.
+            cycles = row['cycle'] - prior['cycle']
+            if cycles != 1:
+                gaps += 1
+                missing += max(0, cycles-1)
         boundaries.append(boundary)
         prior = row
     channels = []
@@ -91,12 +106,13 @@ def history(store, mower_id, serial, selected):
         current = current+step if not boundaries[index] else 0
         longest = max(longest,current)
     return dict(clock='boot_elapsed' if ordered else 'boot_record_order',series=channels,
-                run_quality=summarize(rows,truncated=truncated),
+                run_quality=quality,
                 truncated=truncated or len(sessions)>=30,boot_sessions=sessions,boot_session=chosen,boot_info=None,
                 boot_sampling=dict(adjacent_pairs=max(0,len(rows)-1),cadence_pairs=cadence,
                     median_interval_ms=median(intervals) if intervals else None,slowest_interval_ms=max(intervals,default=None),
                     longest_run_ms=longest,sequence_gaps=gaps,unreceived_sequences=str(missing),clock_breaks=clocks,
-                    pause_count=sum(step>7500 for step in intervals),longest_pause_ms=str(max((s for s in intervals if s>7500),default=0)),pause_threshold_ms=7500),
+                    pause_count=sum(step>threshold for step in intervals),longest_pause_ms=str(max((s for s in intervals if s>threshold),default=0)),pause_threshold_ms=threshold),
                 delivery=dict(source='authenticated_native_wifi',files_in_window=len({digest for _,_,digest in rows}),
-                              samples_in_window=len(rows),incomplete_samples=sum(not row['complete'] for row,_,_ in rows),
+                              samples_in_window=len(rows),samples_in_session=session_samples,window_truncated=truncated,
+                              incomplete_samples=sum(not row['complete'] for row,_,_ in rows),
                               absolute_time_qualified=False,terrain_qualified=False,cutting_credit=False))

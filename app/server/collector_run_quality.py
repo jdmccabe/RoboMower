@@ -5,8 +5,12 @@ cutting credit, fault clearing, network access or acceptance decision.
 """
 
 
+from .collector_cadence import interval_ms, within_interval
+
+
 def summarize(rows, *, truncated=False):
     samples = [row for row, _, _ in rows]
+    nominal = interval_ms(samples)
     def value(row, group, field='value'):
         return row['readings'].get(group, {}).get(field)
     def positioned(row):
@@ -30,7 +34,7 @@ def summarize(rows, *, truncated=False):
         gap = True
         if prior is not None:
             delta = row['ms_raw'] - prior['ms_raw']
-            gap = row['cycle'] != prior['cycle'] + 1 or not 0 < delta <= 7500
+            gap = row['cycle'] != prior['cycle'] + 1 or not within_interval(delta, nominal)
             if not gap:
                 adjacent_ms += delta
             usable = not gap and row['complete'] and prior['complete'] and positioned(row) and positioned(prior) and orientation(row) and orientation(prior)
@@ -47,7 +51,7 @@ def summarize(rows, *, truncated=False):
         prior = row
     ticks = [row['ms_raw'] for row in samples]
     ordered = bool(ticks) and all(a < b for a,b in zip(ticks,ticks[1:]))
-    return dict(samples=len(samples), source_span_ms=ticks[-1]-ticks[0] if ordered else None,
+    return dict(samples=len(samples), inferred_interval_ms=nominal, source_span_ms=ticks[-1]-ticks[0] if ordered else None,
         consecutive_sample_ms=adjacent_ms, quality_sample_ms=quality_ms, longest_quality_run_ms=longest,
         qualified_samples=channels, error_observations=transitions[-32:],
         error_observations_truncated=len(transitions)>32, window_truncated=truncated,

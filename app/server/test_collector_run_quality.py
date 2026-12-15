@@ -16,6 +16,61 @@ def rows(cycles=range(12), **kwargs):
     return [(s,'2026-01-01T00:00:00+00:00','ab'*32) for i in range(0,len(values),12) for s in decode(native_file(values[i:i+12],**kwargs))['samples']]
 
 class QualityTests(unittest.TestCase):
+    def test_survey_cadence_and_delayed_sample(self):
+        data = rows(range(13))
+        for i, (sample, _, _) in enumerate(data):
+            sample['ms_raw'] = 1000 + 2535*i + (2500 if i >= 7 else 0)
+        class Store:
+            def boot_window(self, *args, **kwargs):
+                return [{'id':'test','samples':len(data)}], 'test', data
+        result = history(Store(), MID, SERIAL, None)
+        sampling = result['boot_sampling']
+        self.assertEqual(sampling['cadence_pairs'], 11)
+        self.assertEqual(sampling['pause_count'], 1)
+        self.assertEqual(sampling['pause_threshold_ms'], 3750)
+        self.assertEqual(sampling['longest_run_ms'], 6*2535)
+        self.assertEqual(result['run_quality']['quality_sample_ms'], 11*2535)
+        self.assertEqual(result['run_quality']['inferred_interval_ms'], 2500)
+
+    def test_legacy_segment_with_one_short_interval_stays_legacy(self):
+        data = rows()
+        data[0][0]['ms_raw'] += 2500
+        result = summarize(data)
+        self.assertEqual(result['inferred_interval_ms'], 5000)
+        self.assertEqual(result['quality_sample_ms'], 10*5000)
+
+    def test_history_window_includes_the_complete_687_sample_mowing_session(self):
+        data=rows(range(687))
+        class FixtureStore:
+            limit=None
+            def boot_window(self,mower_id,serial,selected,limit):
+                self.limit=limit
+                session=dict(id='fixture',last_upload_at='2026-01-01T01:00:00+00:00',samples=len(data))
+                return ([session],'fixture',data)
+        store=FixtureStore()
+        result=history(store,MID,SERIAL,None)
+        self.assertEqual(store.limit,2048)
+        self.assertEqual(result['delivery']['samples_in_window'],687)
+        self.assertEqual(result['delivery']['samples_in_session'],687)
+        self.assertFalse(result['delivery']['window_truncated'])
+        self.assertFalse(result['truncated'])
+        self.assertEqual(result['run_quality']['samples'],687)
+        self.assertEqual(len(result['series'][0]['points']),687)
+
+    def test_history_window_marks_and_bounds_sessions_over_2048_samples(self):
+        all_rows=rows(range(2100))
+        class FixtureStore:
+            def boot_window(self,mower_id,serial,selected,limit):
+                session=dict(id='fixture',last_upload_at='2026-01-01T01:00:00+00:00',samples=len(all_rows))
+                return ([session],'fixture',all_rows[-(limit+1):])
+        result=history(FixtureStore(),MID,SERIAL,None)
+        self.assertEqual(result['delivery']['samples_in_session'],2100)
+        self.assertEqual(result['delivery']['samples_in_window'],2048)
+        self.assertTrue(result['delivery']['window_truncated'])
+        self.assertTrue(result['truncated'])
+        self.assertEqual(result['series'][0]['points'][0]['sequence'],'52')
+        self.assertEqual(result['run_quality']['samples'],2048)
+
     def test_complete_source_span_is_not_mowing_or_acceptance_credit(self):
         result=summarize(rows(range(361)))
         self.assertEqual(result['source_span_ms'],1800000)

@@ -8,6 +8,7 @@ import cbor2
 
 from .collector_protocol import encode_file, verify_ack, decode_file
 from .collector_store import CollectorProfile, CollectorStore
+from .collector_runs import history
 from .collector_terrain import _steady, _survey, view
 from .map_locations import VERSION
 from .test_collector_delivery import native_file, DEVICE, SERIAL, KEY, MID
@@ -18,6 +19,35 @@ def entry(*pairs):
 
 
 class TerrainSurveyTests(unittest.TestCase):
+    def test_hour_at_double_rate_with_five_minute_receiver_outage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'survey.db'
+            store = CollectorStore(path)
+            profiles = {DEVICE: CollectorProfile(MID, SERIAL, KEY)}
+            pending = []
+            for number in range(120):
+                start = number * 12
+                doc = cbor2.loads(gzip.decompress(native_file(range(start, start + 12))))
+                for i, record in enumerate(doc['recordings'], start):
+                    record.update(ms=1000+i*2500, st=100000+i*5//2)
+                pending.append(encode_file(DEVICE, SERIAL, number, gzip.compress(cbor2.dumps(doc)), KEY))
+                if 50 <= number < 60:
+                    continue
+                if number == 60:
+                    self.assertEqual(len(pending), 11)
+                    store = CollectorStore(path)
+                for packet in pending:
+                    ack, receipt = store.accept(packet, profiles)
+                    verify_ack(ack, decode_file(packet, lambda device: KEY), KEY)
+                    self.assertEqual(receipt['new_samples'], 12)
+                pending.clear()
+            result = history(CollectorStore(path, readonly=True), MID, SERIAL, None)
+            self.assertEqual(result['delivery']['files_in_window'], 120)
+            self.assertEqual(result['boot_sampling']['cadence_pairs'], 1439)
+            self.assertEqual(result['boot_sampling']['sequence_gaps'], 0)
+            self.assertEqual(result['run_quality']['longest_quality_run_ms'], 1439 * 2500)
+            self.assertFalse(result['truncated'])
+
     def test_turn_speed_slip_clock_and_segment(self):
         a = dict(boot=[1, 1], segment=(1, 0), cycle=1, ms=0, speed=200, x=0, y=0,
                  heading=1790, uncertainty=8, accuracy=35)
