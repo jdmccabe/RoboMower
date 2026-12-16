@@ -1,0 +1,39 @@
+{
+  "scope": "Stationary tilt magnitude reference check",
+  "date_local": "2026-12-15",
+  "level_reference": "Owner spirit level, checked in both directions",
+  "level_offsets_deg": {
+    "roll": -0.6,
+    "pitch": -1.3
+  },
+  "incline_reference": {
+    "rise_inches": 10.5,
+    "horizontal_run_inches": 48,
+    "reference_deg": 12.339087278326195,
+    "orientation": "facing downhill"
+  },
+  "corrected_first_slope_deg": 12.50150068396871,
+  "tangent_scale": 0.9865951954801606,
+  "cross_check_slope_deg": 11.950333501898454,
+  "cross_check_error_deg": 0.3887537764277411,
+  "stable_samples_per_capture": 3,
+  "wheel_counters_constant_each_capture": true,
+  "wheel_and_blade_speeds_zero": true,
+  "owner_reports_possible_diagonal_first_incline": true,
+  "saved_calibration_readback_matched": true,
+  "absolute_downhill_direction_validated": false,
+  "dynamic_tilt_validated": false,
+  "historical_collector_layer_calibrated": false,
+  "firmware_changed": false,
+  "remaining_survey_start": {
+    "file_samples": 12,
+    "moving_samples": 9,
+    "native_mowing_samples": 12,
+    "blade_on_samples": 12,
+    "reliable_position_samples": 12,
+    "median_interval_ms": 2535,
+    "work_area": "All",
+    "error_code": 0,
+    "map_complete": false
+  }
+}

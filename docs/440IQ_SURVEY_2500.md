@@ -108,3 +108,37 @@ consistent log database snapshot were copied to a local backup under the
 owner's Windows profile on C because the E backup drive was absent. The initial
 backup verified 99 files, 163,634,048 bytes and 37,765 collector samples. Private
 keys, device positions, raw packets and full firmware remain excluded from Git.
+
+## Stationary tilt reference check, 2026-12-15
+
+The owner checked the level surface in both directions with a spirit level.
+Three stopped samples established roll/pitch offsets of -0.6 and -1.3 degrees.
+An independently measured 10.5-inch rise over a 48-inch horizontal run gives
+12.339 degrees. The first incline capture measured 12.502 degrees after level
+offset correction. Its fitted tangent scale is 0.986595.
+
+Three further samples on the same plane with the mower turned approximately
+90 degrees measured 11.950 degrees after applying that scale. The independent
+cross-check error is 0.389 degrees, within the existing 1.5-degree limit.
+Both incline captures had zero wheel/blade speeds, unchanged wheel counters,
+and stable tilt readings. The owner reported a possible diagonal position in
+the first capture; a precise downhill alignment is unnecessary for this
+magnitude-only check. The app saved the three references and calibration;
+an independent API readback matched the saved revision.
+See the [sanitized reference check](verification/stationary-tilt-live-20261215.json).
+
+This accepts stationary magnitude near the reference angle. Absolute downhill
+bearing, dynamic effects, and the historical collector planning layer remain
+unqualified. No firmware, mower settings, safety gates or navigation behavior
+were changed.
+
+The owner subsequently returned the mower to the lawn. A single remote
+whole-lawn start was accepted, but native software STOP and release blocking
+remained active. Fresh public start-gate reads identified STOP as the wheel
+block, with no lift, tilt, collision or reported fault. The owner entered the
+PIN and used normal local Mow/All/START controls. Satellite acquisition then
+cleared and the cloud reported Mowing in All. The next verified Wi-Fi file
+contained 12 complete samples: all 12 reported native Mowing activity, reliable
+positioning and blade speed above 1,000 rpm; nine reported positive wheel speed.
+Its median native sample interval was 2,535 ms. No fault was reported.
+This verifies the start of the remaining survey, not completion of the lawn map.
