@@ -39,6 +39,7 @@ import {workAreaForObject} from './mapObjectModel'
 import {MapLocationPanel,MapMarkerLayer} from './MapLocations'
 import {useMapLocations} from './useMapLocations'
 import type {LocationMarker} from './locationTypes'
+import {locationAge,locationSource} from './locationTypes'
 import './site-map.css'
 
 export type MapKind = 'work_area' | 'stay_out' | 'transport_path' | 'connection' | 'other_boundary'
@@ -79,10 +80,11 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
   dashboard:boolean;workspace?:Workspace;act?:Action;busy:boolean;extraTools?:ReactNode;initialLayer?:string;initialToolsOpen:boolean;
 }) {
   const areas=snapshot.work_areas
+  const [showIncidents,setShowIncidents]=useState(!dashboard||initialLayer==='incidents'||initialLayer==='terrain')
   const positions=useMapLocations(snapshot.mower.id,map.source_sha256)
   const notes=useGroundNotes(snapshot.mower.id,map.source_sha256,map.bounds)
   const telemetry=useNativeTelemetry(snapshot.mower.id,map.source_sha256,showNativeTelemetry)
-  const faults=useFaultReports(snapshot.mower.id,map.source_sha256,showTerrain,positions.data?.captured_at??null)
+  const faults=useFaultReports(snapshot.mower.id,map.source_sha256,showIncidents,positions.data?.captured_at??null)
   const terrain=useTerrainSurvey(snapshot.mower.id,map.source_sha256,showTerrain,telemetry.data?.capture_count??0,positions.data?.captured_at??null,
     !dashboard||initialLayer==='terrain')
   const replayRegistration=positions.data?.captured_at??null
@@ -90,9 +92,9 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
   const motion=useNativeMapLayer<MotionReplayView,never>('motion-replay-windows',snapshot.mower.id,map.source_sha256,
     showTerrain&&headingRevision!==null,telemetry.data?.capture_count??0,replayRegistration,
     headingRevision?new URLSearchParams({expected_revision:headingRevision}).toString():'')
-  const satelliteSearches=useSatelliteSearchMap(snapshot.mower.id,map.source_sha256,showTerrain,
+  const satelliteSearches=useSatelliteSearchMap(snapshot.mower.id,map.source_sha256,showIncidents,
     telemetry.data?.capture_count??0,positions.data?.captured_at??null)
-  const faultEpisodes=useFaultEpisodeMap(snapshot.mower.id,map.source_sha256,showTerrain,
+  const faultEpisodes=useFaultEpisodeMap(snapshot.mower.id,map.source_sha256,showIncidents,
     telemetry.data?.capture_count??0,positions.data?.captured_at??null)
   const coverage=useNativeMapLayer<CoverageView,CoverageReference>('coverage',snapshot.mower.id,map.source_sha256,
     showCoverage,telemetry.data?.capture_count??0,positions.data?.captured_at??null,'',!dashboard||initialLayer==='coverage')
@@ -100,8 +102,18 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
   if(notes.draft.point)noteMarkers.push({id:'note-draft',label:'Unsaved ground note',point:notes.draft.point,available:true,source:'ground_note',read_at:null,accuracy_mm:null,radius_mm:notes.draft.radius_mm,stale:false,note:'Unsaved'})
   const [showCloud,setShowCloud]=useState(false)
   const [showLastRtk,setShowLastRtk]=useState(false)
-  const [showIncidents,setShowIncidents]=useState(!dashboard||initialLayer==='incidents'||initialLayer==='terrain')
   const [toolsOpen,setToolsOpen]=useState(initialToolsOpen)
+  type ToolSection='terrain'|'positions'|'coverage'|'sensors'
+  const [toolsTarget,setToolsTarget]=useState<{section:ToolSection}|null>(null)
+  const terrainTools=useRef<HTMLDivElement>(null),positionTools=useRef<HTMLDivElement>(null)
+  const coverageTools=useRef<HTMLDivElement>(null),sensorTools=useRef<HTMLDivElement>(null)
+  function openTools(target:ToolSection){setToolsOpen(true);setToolsTarget({section:target})}
+  useEffect(()=>{
+    if(!toolsOpen||!toolsTarget)return
+    const target={terrain:terrainTools,positions:positionTools,coverage:coverageTools,sensors:sensorTools}[toolsTarget.section].current
+    target?.scrollIntoView({block:'start',behavior:'instant'})
+    target?.focus({preventScroll:true})
+  },[toolsOpen,toolsTarget])
   const markers=positions.data?.status==='map_changed'?[]:positions.data?.markers??[]
   const [camera, setCamera] = useState(() => fitBounds(map.bounds))
   const [layers, setLayers] = useState(allLayers)
@@ -346,8 +358,8 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       key={previewArea?.id??'no-detour-area'} area={previewArea} areas={areaFeatures} features={map.features}
       registered={detourRegistered} evidenceReady={detourEvidenceReady} truncated={searchEvidence?.truncated??false}
       flags={[...satelliteSearches.cells.values()].map(cell=>cell.origin)} cellSizeMm={searchEvidence?.cell_size_mm??2000}
-      terrain={routeTerrain} terrainMessage={terrain.busy?'Reading saved terrain…':terrain.data?.status==='needs_calibration'
-        ? 'Save a slope calibration in the steepness map below.' : 'Refresh the steepness map for the registered EPOS map.'}
+      terrain={routeTerrain} terrainMessage={terrain.busy?'Reading saved terrain…':!terrain.data?.calibration
+        ? 'Add measured slope references in Terrain details before using slopes in route previews.' : 'Refresh the steepness map for the registered EPOS map.'}
       faults={routeFaults} faultTruncated={faults.data?.truncated??false}
       faultMessage={faults.busy?'Reading saved fault reports…':faults.invalidRange
         ? 'Choose a valid date range in the fault-report heat map.' : faults.error || 'Refresh saved fault reports for this map registration.'}
@@ -380,10 +392,10 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       onReadMotion={headingRevision && !motion.busy ? ()=>void motion.read() : undefined}
       onReplay={value=>setReplayResult(value && previewArea ? {areaId:previewArea.id,anchor:detourEndpoints.start,
         registration:replayRegistration,motion:savedMotion,run:value} : null)}/></Suspense>}
-    <MapLocationPanel {...positions} onRead={phone?undefined:positions.read} onLocate={locate} onFit={fitPositions} compact={compact}
-      showCloud={showCloud} setShowCloud={setShowCloud} showLastRtk={showLastRtk} setShowLastRtk={setShowLastRtk}/>
-    {showNativeTelemetry&&<NativeSensorPanel telemetry={telemetry} mowerId={snapshot.mower.id} allowCapture={!phone}/>}
-    {showCoverage&&<CuttingCoveragePanel coverage={coverage} allowCalibration={!phone}/>}
+    <div ref={positionTools} tabIndex={-1}><MapLocationPanel {...positions} onRead={phone?undefined:positions.read} onLocate={locate} onFit={fitPositions} compact={compact}
+      showCloud={showCloud} setShowCloud={setShowCloud} showLastRtk={showLastRtk} setShowLastRtk={setShowLastRtk}/></div>
+    {showNativeTelemetry&&<div ref={sensorTools} tabIndex={-1}><NativeSensorPanel telemetry={telemetry} mowerId={snapshot.mower.id} allowCapture={!phone}/></div>}
+    {showCoverage&&<div ref={coverageTools} tabIndex={-1}><CuttingCoveragePanel coverage={coverage} allowCalibration={!phone}/></div>}
     {showCoverage && <Suspense fallback={null}><CuttingCoverageComparison history={comparisonHistory} map={map}
       data={currentComparison?.data??null} shown={comparisonShown}
       onResult={data=>setCutComparison(data && comparisonHistory?{history:comparisonHistory,data,shown:true}:null)}
@@ -392,7 +404,8 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       if (approach?.picking) setApproachState({...approach,picking:false})
       svg.current?.scrollIntoView({block:'center',behavior:'instant'})
     }}/>
-    {showTerrain&&<><TerrainPanel survey={terrain} allowCalibration={!phone}/>
+    {showTerrain&&<><div ref={terrainTools} tabIndex={-1}><TerrainPanel survey={terrain} allowCalibration={!phone}
+      onShowSensors={showNativeTelemetry?()=>openTools('sensors'):undefined}/></div>
       <FaultReportPanel faults={faults} onFit={fitFaults} onLocate={point=>setCamera(c=>({...c,x:point[0]-c.width/2,y:point[1]-c.height/2}))}/>
       <FaultEpisodePanel incidents={faultEpisodes} onLocate={([x,y])=>{
         setCamera(fitBounds([x-2000,y-2000,x+2000,y+2000]))
@@ -420,14 +433,24 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
     </div>}
     {dashboard&&<div className="map-overlay-status" role="status">
       {coverage.showCells&&(coverage.busy?<p>Loading cutting coverage…</p>:coverage.error?<p>{coverage.error}</p>:
-        coverage.data?.status==='needs_calibration'?<p>Cutting coverage needs a measured cut reference. Open Map tools to set it up.</p>:
-        coverage.data?.status==='needs_registration'?<p>Cutting coverage needs the saved installation positions. Open Map tools to read them.</p>:
+        coverage.data?.recorded_activity?.cells.length?<p>Recorded blade-on positions: {coverage.data.recorded_activity.sample_count.toLocaleString()} samples. Gaps remain unknown; this is not a complete cut footprint.</p>:
+        coverage.data?.status==='needs_calibration'?<p>Cutting coverage needs a measured cut reference. <button type="button" className="button secondary" onClick={()=>openTools('coverage')}>Set up cutting coverage</button></p>:
+        coverage.data?.status==='needs_registration'?<p>Cutting coverage needs the saved installation positions. <button type="button" className="button secondary" onClick={()=>openTools('positions')}>Open position tools</button></p>:
         coverage.data?.status==='ready'&&!coverage.data.cells.length?<p>No saved cutting coverage for this map.</p>:null)}
-      {terrain.showCells&&(terrain.busy?<p>Loading terrain…</p>:terrain.error?<p>{terrain.error}</p>:
-        terrain.data?.status==='needs_calibration'?<p>The steepness map needs slope calibration. Open Map tools to set it up.</p>:
-        terrain.data?.status==='needs_registration'?<p>The steepness map needs the saved installation positions.</p>:
+      {terrain.showCells&&<div>
+        {terrain.busy?<p>Loading terrain…</p>:terrain.error?<p>{terrain.error}</p>:
+          terrain.data?.status==='needs_registration'?<p>Terrain needs verified installation positions for this map.</p>:
+          terrain.data?.status==='needs_calibration'?<p>No app calibration is required for mower-reported slope. Refresh terrain in the details.</p>:
           terrain.current&&terrain.data?.historical_tilt?.survey?<p>{terrain.data.historical_tilt.survey.measured} steady-travel cells · {terrain.data.historical_tilt.survey.gaps.length} missing. Open Terrain details for confidence and gaps.</p>:
-        terrain.data?.status==='ready'&&!terrain.data.cells.length?<p>No measured terrain cells for this map.</p>:null)}
+          terrain.data?.status==='ready'&&!terrain.data.cells.length?<p>{terrain.data.capture_count===0?
+            'No usable terrain samples are saved yet. Calibration is not required.':
+            'No saved readings have usable positions and stable slope for this map.'}</p>:
+          terrain.data?.measurement_source==='mower_reported'?<p>Showing mower-reported incline; reference calibration is optional.</p>:null}
+        <button type="button" className="button secondary" onClick={()=>openTools(terrain.data?.status==='needs_registration'?'positions':'terrain')}>
+          {terrain.data?.status==='needs_registration'?'Open position tools':'Terrain details'}
+        </button>
+      </div>}
+      {markers.find(marker=>marker.id==='mower'&&marker.available)&&<p className="position-update-status" role="status">Mower position: {locationSource(markers.find(marker=>marker.id==='mower')!)} · report received {locationAge(markers.find(marker=>marker.id==='mower')!.read_at)}. Position display refreshes automatically every 10 seconds.</p>}
       {showIncidents&&(faults.error||faultEpisodes.error||satelliteSearches.error)&&<p>{faults.error||faultEpisodes.error||satelliteSearches.error}</p>}
     </div>}
     {!dashboard&&planningControls}
@@ -461,9 +484,9 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
           <CuttingCoverageLayer coverage={coverage} map={map}/>)}
         {showCoverage && resume && !comparisonShown && <ResumePriorityLayer plan={resume}/>}
         {showNativeTelemetry&&<NativeSensorLayer telemetry={telemetry} camera={camera}/>}
-        {showTerrain&&showIncidents&&<FaultReportLayer faults={faults} camera={camera}/>}
-        {showTerrain&&showIncidents&&<FaultEpisodeLayer incidents={faultEpisodes}/>}
-        {showTerrain&&showIncidents&&<SatelliteSearchLayer searches={satelliteSearches} camera={camera}/>}
+        {showIncidents&&<FaultReportLayer faults={faults} camera={camera}/>}
+        {showIncidents&&<FaultEpisodeLayer incidents={faultEpisodes}/>}
+        {showIncidents&&<SatelliteSearchLayer searches={satelliteSearches} camera={camera}/>}
         {showTerrain && detourRegistered && previewArea && <Suspense fallback={null}>
           <DetourPreviewLayer preview={detour} endpoints={detourEndpoints} camera={camera}/>
         </Suspense>}

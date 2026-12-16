@@ -54,6 +54,7 @@ from .onboard_host import DATABASE as ONBOARD_DATABASE
 from .collector_delivery import CollectorListener
 from .onboard_store import OnboardStore
 from .fault_map import fault_map
+from .collector_map_activity import view as collector_map_activity
 from .fault_episode_map import fault_episode_map
 from .satellite_search_map import satellite_search_map
 from .collector_history import saved_logs
@@ -1035,7 +1036,12 @@ class CompanionService:
                 snapshot=self.snapshot;mid=snapshot['mower']['id']
                 if mid not in {m['id'] for m in self.mowers}:raise ValueError('Select a mower from the connected account.')
             cache=self.store.detail(mid,'messages','');self.message_archive.index_cache(mid,cache)
-            result=fault_map(snapshot,self._current_site_map(mid),self.locations.read(mid),self.message_archive.recent(mid))
+            site=self._current_site_map(mid)
+            registration=self.locations.for_site(snapshot,site)
+            result=fault_map(snapshot,site,registration,self.message_archive.recent(mid))
+            result['native_reports']=collector_map_activity(snapshot,site,registration,self.collector_uploads)['incidents']
+            if any(r['category']=='other' for r in result['native_reports']):
+                result['categories']=[*result['categories'],{'id':'other','label':'Other logged faults','codes':[]}]
             result['messages_read_at']=(cache or {}).get('observed_at')
             return result
 
@@ -1096,7 +1102,7 @@ class CompanionService:
                 current=self.snapshot
             latest_site=self._current_site_map(mid)
             if not latest_site or latest_site['source_sha256']!=site['source_sha256']:raise ValueError('The saved map changed during capture. No samples were imported.')
-            decoded=self.native_telemetry.accept(current,latest_site,self.locations.read(mid),record)
+            decoded=self.native_telemetry.accept(current,latest_site,self.locations.for_site(current,latest_site),record)
         except (ValueError,LocationError) as error:
             self.telemetry_errors[mid]=str(error);raise
         self.telemetry_errors[mid]='Capture stopped early; complete samples were retained. No retry was sent.' if decoded['status']=='partial' else None
@@ -1118,7 +1124,7 @@ class CompanionService:
         site = self._current_site_map(mid)
         if not site or site['source_sha256'] != expected_map_sha256:
             raise ValueError('The saved map changed. Refresh the map.')
-        return snapshot,site,self.locations.read(mid)
+        return snapshot,site,self.locations.for_site(snapshot,site)
 
     def terrain(self, expected_mower_id, expected_map_sha256, calibration=None):
         with self.io_lock:
@@ -1153,7 +1159,9 @@ class CompanionService:
             snapshot,site,registration = self._native_map_target(expected_mower_id,expected_map_sha256)
             if calibration is not None:
                 self.cutting_coverage.calibrate(snapshot,site,registration,*calibration)
-            return self.cutting_coverage.view(snapshot,site,registration)
+            result=self.cutting_coverage.view(snapshot,site,registration)
+            result['recorded_activity']=collector_map_activity(snapshot,site,registration,self.collector_uploads)
+            return result
 
     def coverage_comparison(self, expected_mower_id, expected_map_sha256, a_map_sha256, window_a, window_b):
         with self.io_lock:
@@ -1578,7 +1586,7 @@ class CompanionService:
                 if not self.client or time.monotonic() < self.status_retry_at:
                     return
                 age = (stamp(utc_now()) - stamp(self.snapshot['observed_at'])).total_seconds()
-                if 0 <= age < 60:
+                if 0 <= age < 45:
                     return
             try:
                 self.refresh()

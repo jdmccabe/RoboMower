@@ -59,6 +59,42 @@ class LocationServiceTests(unittest.TestCase):
         self.service.demo()
         self.assertEqual(self.service.map_locations(),{'status':'not_connected','markers':[]})
 
+    def test_edited_map_http_positions_revalidate_without_a_new_radio_read(self):
+        with TestClient(create_app(self.service)) as client:
+            client.post('/api/connect',json={'key':'fixture-key','secret':'fixture-secret'})
+            old=client.post('/api/site-map/download').json()
+            self.assertEqual(client.post('/api/map-locations/read',json={'expected_mower_id':'location-fixture'}).status_code,200)
+            before=self.service.locations.path('location-fixture').read_bytes()
+            self.service.map_fetcher=lambda *a:SVG.replace(b'</svg>',b'<polygon fill="green" points="0,0 1000,0 0,1000"/></svg>')
+            new=client.post('/api/site-map/download').json()
+            self.assertNotEqual(old['source_sha256'],new['source_sha256'])
+            response=client.get('/api/map-locations')
+            self.assertEqual(response.status_code,200)
+            result=response.json()
+            self.assertEqual(result['map_sha256'],new['source_sha256'])
+            self.assertTrue(result['calibration_revalidated'])
+            self.assertTrue(all(m['available'] for m in result['markers'][:3]))
+            terrain=client.get('/api/terrain',params={'expected_mower_id':'location-fixture','expected_map_sha256':new['source_sha256']})
+            self.assertEqual(terrain.status_code,200)
+            self.assertEqual(terrain.json()['status'],'ready')
+            self.assertEqual(terrain.json()['measurement_source'],'mower_reported')
+            self.assertIsNone(terrain.json()['calibration'])
+            target={'expected_mower_id':'location-fixture','expected_map_sha256':new['source_sha256']}
+            coverage=client.get('/api/coverage',params=target).json()
+            self.assertEqual(coverage['status'],'needs_calibration')
+            self.assertEqual(coverage['recorded_activity']['status'],'ready')
+            self.assertEqual(client.get('/api/fault-reports').json()['status'],'ready')
+            self.assertEqual(client.get('/api/fault-episode-map',params=target).json()['status'],'ready')
+            self.assertEqual(client.get('/api/satellite-search-map',params=target).json()['status'],'ready')
+            self.assertEqual(self.bridge.calls,1)
+            self.assertEqual(self.service.locations.path('location-fixture').read_bytes(),before)
+            self.assertEqual(response.headers['cache-control'],'no-store')
+            self.service.map_fetcher=lambda *a:SVG.replace(b'1200,2300',b'2200,2300',1)
+            moved=client.post('/api/site-map/download').json()
+            changed={**target,'expected_map_sha256':moved['source_sha256']}
+            self.assertEqual(client.get('/api/coverage',params=changed).json()['status'],'needs_registration')
+            self.assertEqual(self.bridge.calls,1)
+
     def test_failed_read_keeps_accepted_markers(self):
         self.service.connect('fixture-key','fixture-secret');self.service.site_map(download=True)
         good=self.service.read_map_locations('location-fixture')

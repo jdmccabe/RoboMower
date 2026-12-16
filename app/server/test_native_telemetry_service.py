@@ -239,7 +239,10 @@ class NativeTelemetryServiceTests(unittest.TestCase):
         request = {**target,'level_capture_id':refs[0],'incline_capture_id':refs[1],'check_capture_id':refs[2],
                    'reference_deg':10,'expected_revision':None}
         with TestClient(create_app(self.service)) as client:
-            self.assertEqual(client.get('/api/terrain',params=target).json()['status'],'needs_calibration')
+            preview=client.get('/api/terrain',params=target).json()
+            self.assertEqual(preview['status'],'ready')
+            self.assertEqual(preview['measurement_source'],'mower_reported')
+            self.assertIsNone(preview['calibration'])
             self.assertEqual(client.post('/api/terrain/calibration',json={**request,'expected_map_sha256':'a'*64}).status_code,400)
             self.assertEqual(client.post('/api/terrain/calibration',json={**request,'slope':10}).status_code,422)
             result = client.post('/api/terrain/calibration',json=request)
@@ -312,7 +315,7 @@ class NativeTelemetryServiceTests(unittest.TestCase):
             new_map_sha = self.service.maps.read(mower)['source_sha256']
             self.assertEqual(client.get('/api/coverage',params=target).status_code,400)
             target['expected_map_sha256'] = new_map_sha
-            self.assertEqual(client.get('/api/coverage',params=target).json()['status'],'needs_registration')
+            self.assertEqual(client.get('/api/coverage',params=target).json()['status'],'ready')
             self.service.read_map_locations(mower)
             self.assertEqual(client.get('/api/coverage',params=target).json()['cells'],cells)
             self.assertEqual(self.bridge.calls,0)
@@ -339,7 +342,7 @@ class NativeTelemetryServiceTests(unittest.TestCase):
             self.service.maps.save(mid,SVG.replace(b'20000,-10000',b'21000,-10000',1))
             target['expected_map_sha256'] = self.service.maps.read(mid)['source_sha256']
             target['a_map_sha256'] = sha
-            self.assertEqual(client.get(path,params=target).json()['status'],'needs_registration')
+            self.assertEqual(client.get(path,params=target).json()['status'],'ready')
             self.service.read_map_locations(mid)
             result = client.get(path,params=target)
             self.assertEqual(result.status_code,200)

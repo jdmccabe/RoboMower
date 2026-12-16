@@ -1,0 +1,34 @@
+{
+  "verified_at": "2026-12-16T04:31:43.344454+00:00",
+  "battery_percent": 45,
+  "coverage_status": "needs_calibration",
+  "wifi_cutting_status": "ready",
+  "wifi_cutting_samples": 5977,
+  "wifi_cutting_points": 4247,
+  "fault_map_status": "ready",
+  "archived_messages": 111,
+  "cloud_fault_reports": 21,
+  "located_cloud_reports": 20,
+  "native_fault_episodes": 34,
+  "located_native_faults": 6,
+  "messages_read_at": "2026-12-16T04:31:37.663640+00:00",
+  "wifi_delivery": {
+    "state": "waiting",
+    "last_received_at": "2026-12-16T04:31:37.468652+00:00",
+    "last_error": null
+  },
+  "scope": "PC map display fixes; no firmware or mower settings changed",
+  "cloud_poll_seconds": 45,
+  "position_display_poll_seconds": 10,
+  "map_layer_poll_seconds": 30,
+  "saved_installation_revalidated": true,
+  "backend_checks": "35 focused tests passed; 12 additional focused checks passed",
+  "browser_check": {
+    "automaticPositionUpdates": true,
+    "automaticWifiCuttingSamples": true,
+    "independentIncidentCheckbox": true,
+    "mower_commands_sent": 0
+  },
+  "legacy_overview_check": "Contains an obsolete unavailable-maintenance-point assertion; left unchanged. A focused map regression was used.",
+  "cut_footprints_and_last_cut_dates_qualified": false
+}

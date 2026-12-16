@@ -10,7 +10,7 @@ export function useMapLocations(mowerId:string,mapSha:string) {
     return result.map_sha256&&result.map_sha256!==mapSha?{...result,status:'map_changed' as const,markers:[],message:'The saved map changed. Refresh the map before showing positions.'}:result
   },[mowerId,mapSha])
   const load=useCallback(async()=>{
-    try{const result=validate(await api<MapLocations>('map-locations'));if(active.current){setData(result);if(result.status==='map_changed')setLive(false)}}
+    try{const result=validate(await api<MapLocations>('map-locations'));if(active.current){setData(result);setError('');if(result.status==='map_changed')setLive(false)}}
     catch(e){if(active.current)setError(e instanceof Error?e.message:'Could not load saved positions.')}
   },[validate])
   const read=useCallback(async()=>{

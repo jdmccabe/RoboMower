@@ -8,10 +8,11 @@ export function useNativeMapLayer<View extends {mower_id:string;map_sha256:strin
   const [error,setError] = useState('')
   const [busy,setBusy] = useState(false)
   const [showCells,setShowCells] = useState(initiallyShown)
-  const request = useRef({version:0})
+  const request = useRef({version:0,pending:0})
   const read = useCallback(async (references?:References) => {
     const state = request.current
     const version = ++state.version
+    state.pending++
     setBusy(true);setError('')
     const target = {expected_mower_id:mowerId,expected_map_sha256:mapSha}
     try {
@@ -26,13 +27,14 @@ export function useNativeMapLayer<View extends {mower_id:string;map_sha256:strin
         if (!references) setData(null)
         setError(e instanceof Error ? e.message : 'The saved map layer is unavailable.')
       }
-    } finally {if (state.version===version) setBusy(false)}
+    } finally {state.pending--;if (state.version===version) setBusy(false)}
   },[endpoint,mowerId,mapSha,query])
   useEffect(() => {
     if (!enabled) return
     const state = request.current
     const timer = setTimeout(() => void read(),0)
-    return () => {clearTimeout(timer);state.version++}
-  },[enabled,read,captureCount,positionReadAt])
+    const poll = setInterval(() => {if (showCells && !document.hidden && !state.pending) void read()},30_000)
+    return () => {clearTimeout(timer);clearInterval(poll);state.version++}
+  },[enabled,read,captureCount,positionReadAt,showCells])
   return {data,error,busy,read,showCells,setShowCells}
 }

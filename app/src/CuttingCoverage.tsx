@@ -6,6 +6,7 @@ import type {SiteMapData} from './SiteMapView'
 
 type Cell = {x_mm:number;y_mm:number;subcells:[number,number][]}
 export type CoverageView = {
+  recorded_activity?:{status:string;sample_count:number;cells:{x_mm:number;y_mm:number;observations:number;last_received_at:string}[];note:string};
   status:'needs_calibration'|'needs_registration'|'ready';mower_id:string;map_sha256:string;
   registration_read_at:string|null;
   cell_size_mm:number;subcell_size_mm:number;cells:Cell[];
@@ -25,7 +26,7 @@ const ageBands = [
 
 export function CuttingCoverageLayer({coverage,map}:{coverage:Controller;map:SiteMapData}) {
   const id = useId()
-  const {data,busy,showCells} = coverage
+  const {data,showCells} = coverage
   const [now,setNow] = useState(Date.now)
   useEffect(()=>{
     const timer = setInterval(()=>setNow(Date.now()),60_000)
@@ -45,7 +46,8 @@ export function CuttingCoverageLayer({coverage,map}:{coverage:Controller;map:Sit
     }
     return groups.map(parts=>parts.join(' '))
   },[data,now,showCells])
-  if (busy || !showCells || data?.status!=='ready' || !data.cells.length) return null
+  const recorded=data?.recorded_activity?.cells??[]
+  if (!showCells || !data || (!recorded.length && (data.status!=='ready' || !data.cells.length))) return null
   const allowed = map.features.filter(feature=>feature.kind==='work_area' && feature.shape==='polygon')
   if (!allowed.length) return null
   const excluded = map.features.filter(feature=>feature.kind==='stay_out' && feature.shape==='polygon')
@@ -63,6 +65,7 @@ export function CuttingCoverageLayer({coverage,map}:{coverage:Controller;map:Sit
       </mask>
     </defs>
     <g clipPath={`url(#${clip})`} mask={`url(#${mask})`}>
+      {recorded.map((point,index)=><circle key={index} data-recorded-cut={index} cx={point.x_mm} cy={point.y_mm} r={90} fill="#358c66" fillOpacity=".7"><title>Blade-on observations: {point.observations}; last received {point.last_received_at}</title></circle>)}
       {paths.map((path,index)=>path && <path key={index} data-cutting-age={index}
         d={path} fill={ageBands[index].color} fillOpacity=".78"/>)}
     </g>
@@ -88,7 +91,8 @@ export function CuttingCoveragePanel({coverage,allowCalibration=true}:{coverage:
     </button></div>
     {error && <div className="notice error" role="alert">{error}</div>}
     {data?.status==='needs_registration' && <p>Read nearby installation positions to match the current EPOS map.</p>}
-    {data?.status==='needs_calibration' && <p>Save a measured cut reference to begin mapping.</p>}
+    {!!data?.recorded_activity?.cells.length&&<p>{data.recorded_activity.sample_count.toLocaleString()} Wi-Fi blade-on samples. {data.recorded_activity.note}</p>}
+    {data?.status==='needs_calibration' && <p>Recorded blade-on positions are shown automatically when available. A measured cut reference is needed for confirmed footprints and last-cut dates.</p>}
     {data?.status==='ready' && <>
       <label><input type="checkbox" checked={coverage.showCells} onChange={event=>coverage.setShowCells(event.target.checked)}/>Show last-cut footprints</label>
       <div className="coverage-age-legend" aria-label="Cut age legend">

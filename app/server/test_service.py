@@ -1,5 +1,6 @@
 import tempfile
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
 import unittest
 import threading
 from unittest.mock import patch
@@ -61,6 +62,15 @@ class CompanionTests(unittest.TestCase):
         self.assertEqual(service.snapshot['status']['work_area_id'], 753)
         self.assertEqual(service.history(), [])
         self.assertFalse(service.recording)
+
+    def test_cloud_position_poll_budget_leaves_time_for_display_refresh(self):
+        self.service.connect('key','test')
+        self.service.snapshot['observed_at']=(datetime.now(timezone.utc)-timedelta(seconds=46)).isoformat()
+        before=len(self.service.client.calls)
+        self.service.refresh_status_if_due()
+        self.assertEqual(len(self.service.client.calls),before+1)
+        self.service.refresh_status_if_due()
+        self.assertEqual(len(self.service.client.calls),before+1)
 
     def test_failed_poll_retains_snapshot_and_backs_off(self):
         service = self.service

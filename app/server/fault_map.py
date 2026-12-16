@@ -4,7 +4,8 @@ from .map_locations import VERSION,LocationError,geo_to_local,serial_number
 CATEGORIES=[{'id':'trapped','label':'Trapped reports','codes':[9]},
             {'id':'collision','label':'Chassis collision reports','codes':[148]},
             {'id':'position','label':'Position-fix reports (duration unknown)','codes':[93,111]},
-            {'id':'dock','label':'Stuck in charging station reports','codes':[16]}]
+            {'id':'dock','label':'Stuck in charging station reports','codes':[16]},
+            {'id':'lift','label':'Lift reports','codes':[14,15]}]
 
 
 def fault_map(snapshot,site,registered,archive):
