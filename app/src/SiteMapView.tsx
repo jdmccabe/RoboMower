@@ -433,11 +433,7 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
     </div>}
     {dashboard&&<div className="map-overlay-status" role="status">
       {coverage.showCells&&(coverage.busy&&!coverage.data?<p>Loading cutting coverage…</p>:coverage.error?<p>{coverage.error}</p>:
-        coverage.data?.estimated_last_cut?.status==='ready'?<><p>Estimated last-cut strips · automatic updates every 30 seconds. Gaps remain unknown.</p><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>:
-        coverage.data?.recorded_activity?.cells.length?<p>Saved blade-on samples have no verified cut dates yet; those locations remain gray.</p>:
-        coverage.data?.status==='needs_calibration'?<p>Cutting coverage needs a measured cut reference. <button type="button" className="button secondary" onClick={()=>openTools('coverage')}>Set up cutting coverage</button></p>:
-        coverage.data?.status==='needs_registration'?<p>Cutting coverage needs the saved installation positions. <button type="button" className="button secondary" onClick={()=>openTools('positions')}>Open position tools</button></p>:
-        coverage.data?.status==='ready'&&!coverage.data.cells.length?<p>No saved cutting coverage for this map.</p>:null)}
+        <><p>Time since last mower visit · {coverage.data?.visitation?.cells.length.toLocaleString()??0} dated 25 cm tiles · automatic updates every 30 seconds. Gray means no dated visit.</p><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>)}
       {terrain.showCells&&<div>
         <p>Incline tiles: white high side → dark low side. At 45° the low side is black. Directions are estimated; dashed uniform-gray tiles have no qualified slope direction.</p>
         {coverage.showCells&&<p>Terrain is above the cut-age colors. Hide Terrain to inspect cutting coverage.</p>}

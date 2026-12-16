@@ -62,7 +62,7 @@ from .collector_store import CollectorStore
 from .terrain import TerrainSurvey
 from .motion_replay import saved_replay_windows
 from .cutting_coverage import CuttingCoverage
-from .collector_last_cut import view as collector_last_cut
+from .collector_visits import view as collector_visits
 from .schedule_events import ScheduleEvents, window_problem
 from .weather_rules import WeatherError, WeatherRules, assess_forecast, fetch_forecast, validate_rule
 from .growth_rules import GrowthProfiles, assess_growth, fetch_growth_forecast
@@ -1162,7 +1162,7 @@ class CompanionService:
                 self.cutting_coverage.calibrate(snapshot,site,registration,*calibration)
             result=self.cutting_coverage.view(snapshot,site,registration)
             result['recorded_activity']=collector_map_activity(snapshot,site,registration,self.collector_uploads)
-            result['estimated_last_cut']=collector_last_cut(snapshot,site,registration,self.collector_uploads)
+            result['visitation']=collector_visits(snapshot,site,registration,self.collector_uploads)
             return result
 
     def coverage_comparison(self, expected_mower_id, expected_map_sha256, a_map_sha256, window_a, window_b):

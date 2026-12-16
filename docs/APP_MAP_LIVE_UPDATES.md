@@ -10,12 +10,10 @@ An area edit or a new export does not require another nearby installation read
 when the mower identity and dock anchors still match. Changed anchors still
 block map placement. The existing source capture is preserved.
 
-Cutting coverage now includes [estimated dated Wi-Fi cutting strips](APP_LAST_CUT_MAP.md).
-It uses a verified source-clock reference, the reported cutter offset and
-qualified blade/position samples. Gaps remain gray and unknown. Older recordings
-without a clock reference remain in the archive but are not colored as dated
-cuts. Their receipt times are not substituted for last-cut dates. The optional measured-reference
-footprint layer remains separate.
+Coverage now shows [whole-tile mower visit ages](APP_LAST_CUT_MAP.md), regardless
+of blade state. It uses the registered native position and verified source-clock
+references, fills crossed tiles along short continuous tracks, and leaves
+undated ground gray. Blade events and cutter footprints are not displayed.
 
 Incidents is independent of Terrain. The app refreshes its saved layers every
 30 seconds while shown and requests cloud messages automatically when that

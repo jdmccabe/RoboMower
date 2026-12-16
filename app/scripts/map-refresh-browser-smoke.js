@@ -111,8 +111,8 @@ async(page,_baseUrl,artifactDir)=>{
     await check.clock.runFor(30_100);
     await check.clock.resume();
     if(!coverageReplies.includes(2))throw new Error('Coverage did not refresh after new Wi-Fi files');
-    coverage.estimated_last_cut={status:'ready',estimated:true,cell_size_mm:250,subcell_size_mm:50,
-      cells:[{x_mm:7000,y_mm:7000,subcells:[[0,Date.now()-3600000],[1,Date.now()-2*86400000]]}],time_uncertainty_ms:4000,undated_samples:12,note:'Estimated strips.'};
+    coverage.estimated_last_cut={status:'ready',cells:[{x_mm:1000,y_mm:1000,subcells:[[0,Date.now()]]}]};
+    coverage.visitation={status:'ready',cell_size_mm:250,cells:[{x_mm:7000,y_mm:7000,last_visited_at:Date.now()-600000},{x_mm:7250,y_mm:7000,last_visited_at:Date.now()-7200000}],samples_used:2,undated_samples:12,note:'Tile visits, independent of blade state.'};
     await check.clock.runFor(30_100);await check.clock.resume();
     await check.locator('[data-cutting-age="0"]').waitFor();
     await check.locator('[data-cutting-age="1"]').waitFor();
@@ -121,9 +121,11 @@ async(page,_baseUrl,artifactDir)=>{
       const p=new DOMPoint(7025,7025).matrixTransform(svg.getScreenCTM());return {x:p.x,y:p.y};
     });
     await check.mouse.move(target.x,target.y);
-    await check.getByText(/^Last cut \(estimated\):/).waitFor();
+    await check.getByText(/^Last visit:/).waitFor();
+    const visitPath=await check.locator('[data-cutting-age="0"]').getAttribute('d');
+    if(!visitPath.includes('h250v250h-250Z')||visitPath.includes('M1000 1000'))throw new Error('View must color whole visit tiles and ignore cutter footprints');
     const beforeCut=await check.locator('[data-cutting-age="0"]').getAttribute('d');
-    coverage.estimated_last_cut.cells.push({x_mm:7500,y_mm:7000,subcells:[[0,Date.now()]]});
+    coverage.visitation.cells.push({x_mm:7500,y_mm:7000,last_visited_at:Date.now()});
     await check.clock.runFor(30_100);await check.clock.resume();
     await check.waitForFunction(previous=>document.querySelector('[data-cutting-age="0"]')?.getAttribute('d')!==previous,beforeCut);
     await check.screenshot({path:artifactDir+'/last-cut-estimate.png'});
@@ -133,7 +135,7 @@ async(page,_baseUrl,artifactDir)=>{
       const p=new DOMPoint(7025,7025).matrixTransform(svg.getScreenCTM());return {x:p.x,y:p.y};
     });
     await check.mouse.click(phoneTarget.x,phoneTarget.y);
-    await check.getByText(/^Last cut \(estimated\):/).waitFor();
+    await check.getByText(/^Last visit:/).waitFor();
     terrain.direction_ready=true;
     terrain.cells=[{x_mm:6000,y_mm:6000,slope_deg:45,observations:4,spread_deg:1,quality:'cross_heading',downhill:{bearing_deg:90,observations:4,spread_deg:2}},
       {x_mm:7000,y_mm:6000,slope_deg:10,observations:1,spread_deg:0,quality:'single',downhill:null}];
@@ -146,6 +148,6 @@ async(page,_baseUrl,artifactDir)=>{
     if(unexpected.length)throw new Error('Missing fixture handlers: '+unexpected.join(', '));
     if(errors.length)throw new Error(errors.join('; '));
     if(commands.length)throw new Error('Map display sent a mower command');
-    return {scope:'isolated synthetic API; no real mower controls',automaticPositionUpdates:true,automaticWifiCuttingSamples:true,automaticDatedStrips:true,pointReadout:true,grayUnknownGround:true,directionalGrayscaleTerrain:true,independentIncidentCheckbox:true,commands:0,pageErrors:errors};
+    return {scope:'isolated synthetic API; no real mower controls',automaticPositionUpdates:true,automaticWifiCuttingSamples:true,automaticDatedVisits:true,pointReadout:true,grayUnknownGround:true,directionalGrayscaleTerrain:true,independentIncidentCheckbox:true,commands:0,pageErrors:errors};
   }finally{await check.close();}
 }

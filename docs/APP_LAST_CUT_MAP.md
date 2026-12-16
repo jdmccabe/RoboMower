@@ -1,80 +1,57 @@
-# Automatic last-cut map
+# Coverage: time since the mower last visited each tile
 
-The PC app derives estimated cutting strips from saved native Wi-Fi logs. Enable
-**Cutting coverage** on the map. Color shows age; point at or tap the map for the
-last-cut date at that location. Gray ground has no dated cutting evidence.
-The open layer refreshes every 30 seconds and
-its age colors refresh every minute. No nearby Bluetooth session, PIN, or new
-firmware installation is required for this PC feature.
+The Coverage overlay colors **whole 25 cm tiles** by the latest mower visit.
+It does not display blade-on events, cutter discs, cut strips, or measured
+blade footprints. This follows the owner's December 16 clarification: use
+where the mower has been as the coverage proxy, regardless of blade state.
 
-## Evidence and limits
+The visible scale distinguishes under one hour, 1-6 hours, 6-24 hours, 1-3 days,
+3-7 days and seven days or more. Gray means no dated visit. Hover or tap anywhere
+in a tile for elapsed time and the most recent visit date. All mowable ground
+is shown; work-area boundaries and stay-out zones clip the display exactly.
 
-- The known 440 iQ uses its specified 240 mm cutting width. The receiver reads
-  the cutting-disc offset using the existing public Dimensions.GetCoordinate
-  getter, rather than placing the blade at the GNSS reference point.
-- Only complete samples with matching origin, reliable/trusted/ready position,
-  mowing state/activity, no active fault, running blade feedback and measured
-  blade speed at least 1000 rpm qualify. Position accuracy must be at most
-  100 mm and heading accuracy at most one degree.
-- Consecutive cycles can form a strip when their interval is 1–6 seconds,
-  distance 50–2000 mm, speeds agree with the displacement, heading change is
-  at most 12 degrees and both headings agree with travel direction within
-  12 degrees. A gentle-bend sagitta allowance narrows the estimated strip.
-  Stops, missing cycles, sharp turns, poor fixes and suspected sideways slip
-  break the connection. Unconnected qualifying samples contribute only their
-  estimated cutting-disc footprint.
-- Each 25 cm display tile retains separate 5 cm squares. Only squares wholly
-  within a modeled strip and current mowable geometry are filled. Boundary
-  contacts and narrow stay-out slivers are excluded. The newest cut wins,
-  including after delayed uploads. Gray ground is unknown, not necessarily
-  uncut. The resolution does not imply 5 cm physical accuracy.
-- These are **estimates**. Intermediate trajectories and grass removal are not
-  directly measured. They are separate from the existing measured-reference
-  footprint layer and do not grant routing or firmware control authority.
+## Position history
 
-## Source time, persistence and outages
+Reliable, ready and trusted native positions with reported horizontal accuracy
+at most 250 mm count in any operating mode. Blade state, RPM, heading, fault
+state and mowing activity do not filter visits. The original position is used,
+without adding the cutter offset. A position colors its entire tile.
 
-Native `st` is not assumed to be Unix UTC. After durable file import and ACK,
-the already image-verified Wi-Fi session reads public Clock.GetLocalTime and
-Dimensions.GetCoordinate(CUTTING_DISC). The RPC allowlist adds only these exact
-getters; clock setters, other selectors and authentication changes remain
-blocked. No time setting or encryption changes are made.
+Consecutive cycles in the same boot/recording/clock segment can fill every tile
+crossed by a short interpolated position track. Missing cycles, invalid fixes,
+intervals over six seconds, non-monotonic dates and implausible position jumps
+break tracks. The newest visit wins even when older files arrive later.
+Interpolation is an estimate of travel between samples, not proof of cutting.
 
-The PC records a bounded UTC observation around the source-clock read. A recent
-tail (at most five minutes behind that read) binds the reference to the exact
-device, boot, recording segment and file/cycle. References and cutter offsets
-are stored in the existing private SQLite inbox. A failed optional read leaves
-already acknowledged logs intact, disables further probes until service restart
-and reports clock unavailability.
+## Dates and automatic updates
 
-The map splits source-clock discontinuities, interpolates small observed drift,
-and rejects inconsistent references. Its time uncertainty includes integer-second
-quantization, observation duration and a 1000 ppm extrapolation allowance.
-Displayed dates follow the app timezone preference. They are acquisition-time
-estimates, never substituted upload times.
+The existing image-verified Wi-Fi receiver saves source-clock references in
+`app/private/onboard/received.sqlite3`. Source `st` is translated using those
+references; upload time is never substituted for visit time. Older recording
+segments without a reference remain undated and preserved in the archive.
+Within one boot/recording segment, native elapsed milliseconds carry dates
+back to earlier positions even if the adjustable source wall clock changed.
+Counter resets split this mapping; it never crosses an unreferenced reset.
+Disagreement over five seconds between wall-clock and elapsed-time steps also
+splits it, so a possible suspended counter is not used to backdate old data.
+Conflicting clock references split the usable timing windows. Established
+windows remain dated; an isolated later conflict and its transition gap stay
+undated instead of blanking the entire recording.
 
-Delayed files from an anchored continuous segment keep their original dates.
-Older boots/segments without a clock reference remain undated. That history is
-preserved for future investigation; no timestamps are invented. All anchored
-segments are read without the terrain preview's 200,000-row limit. Same-frame
-area edits reclip saved evidence; changed frame/anchors block placement.
-
-Back up `app/private/onboard/received.sqlite3` with the existing private backup
-procedure. It contains original logs, decoded samples and clock references;
-the map is reconstructed from these after PC restart. Private maps and receiver
-profiles remain private. No private logs or screenshots belong in Git.
+The map refreshes saved position history every 30 seconds while visible and
+updates age colors/elapsed labels every minute. Same-frame area edits reclip
+history; a changed coordinate frame still blocks placement. No measured cutter
+calibration, Bluetooth visit, PIN entry, or firmware installation is needed.
+The old cutter-footprint engine remains available for separate research and
+planning; this overlay never falls back to its data.
 
 ## Verification
 
-Offline checks cover dated strips, cutter offset rotation, delayed older data,
-missing clock references, clock jumps/drift, geometry clipping, lift faults,
-bad fixes, blade-off samples, sharp turns and sideways displacement. Receiver
-tests verify persisted/deduplicated identity-bound references and successful
-durable log delivery even if the optional clock getter fails.
-
-The isolated `scripts/map-refresh-browser-smoke.js` test uses synthetic API
-replies to verify automatic position/strip updates, age coloring, date lookup
-and incident overlays. It sends no mower commands. Real saved-log/API and
-read-only owner-page checks verified dated tiles, date lookup, retained
-references across a PC restart and continuing Wi-Fi arrivals. Physical strip
-edges and per-square grass removal have not been independently measured.
+Offline tests verify whole tiles and crossed cells, blade-off/fault visits,
+missing heading/other sensor fields, delayed older data, unknown clocks,
+negative/reverse coordinates, broken tracks, exclusions and registration.
+The browser fixture supplies conflicting old blade/footprint data and checks
+that only full visit tiles are rendered. It verifies automatic updates,
+different hourly age colors, elapsed/date lookup and phone-width interaction.
+Live checks use the owner's saved logs and read-only app display. Private maps,
+positions, screenshots and clock references remain excluded from Git.

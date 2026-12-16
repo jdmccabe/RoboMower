@@ -3,6 +3,14 @@
 Updated December 16, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
+December 16 coverage correction: the owner clarified that coverage should show
+**whole-tile last mower visits**, regardless of blade state. The Coverage overlay
+now uses reliable position history, fills crossed tiles along short continuous
+tracks, colors every dated 25 cm tile, and leaves undated tiles gray. It does
+not display blade events or cutter footprints. Hour/day age bands and elapsed
+hover/tap labels replace the narrow strip display. The earlier strip-engine
+checkpoint below is historical, not the current overlay's behavior.
+
 December 16 last-cut checkpoint: the PC app now derives estimated dated strips
 from timed native Wi-Fi samples, with automatic refresh and point/tap lookup.
 Read-only clock/dimension observations persist in the private inbox. Live map

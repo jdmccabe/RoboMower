@@ -1,0 +1,40 @@
+{
+  "scope": "Whole-tile mower visit age, replacing cutter-footprint display",
+  "user_requirement": "Color every tile by the latest mower visit; do not show blade-on events",
+  "tile_size_mm": 250,
+  "position_filters": "matched origin, reliable/ready/trusted, horizontal accuracy at most 250 mm",
+  "blade_rpm_state_activity_fault_heading_filters": "none",
+  "tests": {
+    "visit_unit_tests": {"run": 11, "passed": 11},
+    "map_registration_service_tests": {"run": 4, "passed": 4},
+    "frontend_build": "passed with existing bundle-size warning",
+    "lint": "passed with existing warnings",
+    "synthetic_browser": {
+      "whole_250mm_tiles": true,
+      "legacy_blade_points_and_cut_footprints_ignored": true,
+      "hourly_age_colors": true,
+      "automatic_refresh": true,
+      "elapsed_time_and_date_lookup": true,
+      "phone_width_lookup": true,
+      "mower_commands": 0
+    }
+  },
+  "live_read_only_check": {
+    "dated_tiles": 6320,
+    "whole_tile_area_square_metres": 395,
+    "reliable_position_samples_used": 7094,
+    "interpolated_pairs": 7063,
+    "undated_samples": 43830,
+    "age_bands_rendered": 3,
+    "blade_event_nodes": 0,
+    "elapsed_lookup": "observed",
+    "api_mutations": 0
+  },
+  "clock_history_correction": "Stable windows are retained around conflicting references. Same-recording elapsed counters date earlier positions across small source-wall-clock corrections. Resets and wall/elapsed disagreements over five seconds split the mapping.",
+  "limits": [
+    "A visit is not proof of cutting; blade state is deliberately irrelevant.",
+    "Short intervening tracks are interpolated position estimates.",
+    "Unreliable positions and recordings without a time reference remain unknown/gray.",
+    "No firmware, PIN, security setting or mower operating command changed."
+  ]
+}
