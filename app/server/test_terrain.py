@@ -3,6 +3,8 @@ from datetime import timedelta
 from pathlib import Path
 import tempfile
 import unittest
+import math
+from unittest.mock import patch
 from uuid import UUID
 
 from .map_locations import LocationCache, timestamp
@@ -67,11 +69,61 @@ class TerrainTests(unittest.TestCase):
         return self.survey.calibrate(snapshot(),refs or self.direction_references(),10,expected,
             downhill_bearing_deg=350,site=site(),registration=self.registration)
 
+    def test_native_direction_uses_explicit_poses_and_checked_cutter_geometry(self):
+        ids=self.direction_references()
+        refs={i:deepcopy(self.native.saved_capture(MID,i)) for i in ids}
+        for ref in refs.values():
+            ref['decoded']['context']['cutter_offset']={'x':193,'y':0}
+            for row in ref['decoded']['samples']:
+                p=row['position'];h=math.radians(p['heading_deg'])
+                p['cutter_x_mm']=round(p['x_mm']+193*math.cos(h))
+                p['cutter_y_mm']=round(p['y_mm']+193*math.sin(h))
+        with patch.object(self.native,'saved_capture',side_effect=lambda mid,i:refs[i]):
+            result=self.survey.calibrate(snapshot(),ids,10,None,native_heading_reference=True,
+                                         site=site(),registration=self.registration)
+            self.assertEqual(result['direction']['reference_bearing_deg'],50)
+            self.assertEqual(result['direction']['source'],'native_heading_and_owner_placement')
+            refs[ids[1]]['decoded']['samples'][0]['position']['cutter_x_mm']+=20
+            with self.assertRaisesRegex(ValueError,'coordinate|convention'):
+                self.survey.calibrate(snapshot(),ids,10,result['revision'],native_heading_reference=True,
+                                      site=site(),registration=self.registration)
+
     def view(self, map_data=None, registration=None):
         return self.survey.view(snapshot(), map_data or site(), registration or self.registration)
 
+    def test_reported_slope_maps_automatically_while_operating_without_saving_calibration(self):
+        raw=survey(1,10,55,motion=200)
+        for sample in raw['samples']:
+            values={row['key']:row for row in sample['queries']}
+            values['slope']['values']['slope']['value']=65
+            values['mower_state']['values']['mowerState']['value']=6
+        self.native.accept(snapshot(),site(),self.registration,raw)
+        result=self.view()
+        self.assertEqual(result['status'],'ready')
+        self.assertEqual(result['measurement_source'],'mower_reported')
+        self.assertIsNone(result['calibration'])
+        self.assertFalse(result['direction_ready'])
+        self.assertEqual(result['capture_count'],1)
+        self.assertEqual(result['cells'][0]['slope_deg'],6.5)
+        self.assertIsNone(self.survey.calibration(snapshot()['mower']))
+
+    def test_reported_slope_rejects_bad_sensor_unstable_readings_and_bad_positions(self):
+        for index,kind in enumerate(('sensor','ready','slope','unstable','position','origin'),1):
+            raw=survey(index,10,55,shift_origin=1 if kind=='origin' else 0,end_accuracy=400 if kind=='position' else 30)
+            row={item['key']:item for item in raw['samples'][0]['queries']}
+            if kind=='sensor':row['sensor_ok']['values']['isOk']['value']=False
+            if kind=='ready':row['imu_ready']['values']['isReady']['value']=False
+            if kind=='slope':row['slope'].update(result=1,values=None)
+            if kind=='unstable':row['slope']['values']['slope']['value']=250
+            self.native.accept(snapshot(),site(),self.registration,raw)
+        result=self.view()
+        self.assertEqual(result['cells'],[])
+        self.assertEqual(result['capture_count'],6)
+        self.assertIsNone(result['calibration'])
+
     def test_stationary_calibration_and_signed_one_metre_cells(self):
-        self.assertEqual(self.view()['status'],'needs_calibration')
+        self.assertEqual(self.view()['status'],'ready')
+        self.assertIsNone(self.view()['calibration'])
         calibration = self.calibrate()
         self.assertEqual(calibration['check_error_deg'],0)
         self.record(4,10,55,heading=0)

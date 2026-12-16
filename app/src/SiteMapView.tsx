@@ -11,7 +11,7 @@ import {NativeSensorLayer,NativeSensorPanel} from './NativeSensorPanel'
 import {SavedCollectorPanel} from './SavedCollectorPanel'
 import {TerrainLayer,TerrainPanel} from './TerrainSurvey'
 import {useTerrainSurvey} from './useTerrainSurvey'
-import {CuttingCoverageLayer,CuttingCoveragePanel} from './CuttingCoverage'
+import {CuttingCoverageLayer,CuttingCoveragePanel,CuttingAgeLegend,CuttingDateReadout} from './CuttingCoverage'
 import type {CoverageView,CoverageReference} from './CuttingCoverage'
 import type {PublishedCutComparison} from './CuttingCoverageComparison'
 import {useNativeMapLayer} from './useNativeMapLayer'
@@ -432,12 +432,15 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       <label title="A saved, time-ordered cutting trace is not available."><input type="checkbox" checked={false} disabled/>Cutting path <small>unavailable</small></label>
     </div>}
     {dashboard&&<div className="map-overlay-status" role="status">
-      {coverage.showCells&&(coverage.busy?<p>Loading cutting coverage…</p>:coverage.error?<p>{coverage.error}</p>:
-        coverage.data?.recorded_activity?.cells.length?<p>Recorded blade-on positions: {coverage.data.recorded_activity.sample_count.toLocaleString()} samples. Gaps remain unknown; this is not a complete cut footprint.</p>:
+      {coverage.showCells&&(coverage.busy&&!coverage.data?<p>Loading cutting coverage…</p>:coverage.error?<p>{coverage.error}</p>:
+        coverage.data?.estimated_last_cut?.status==='ready'?<><p>Estimated last-cut strips · automatic updates every 30 seconds. Gaps remain unknown.</p><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>:
+        coverage.data?.recorded_activity?.cells.length?<p>Saved blade-on samples have no verified cut dates yet; those locations remain gray.</p>:
         coverage.data?.status==='needs_calibration'?<p>Cutting coverage needs a measured cut reference. <button type="button" className="button secondary" onClick={()=>openTools('coverage')}>Set up cutting coverage</button></p>:
         coverage.data?.status==='needs_registration'?<p>Cutting coverage needs the saved installation positions. <button type="button" className="button secondary" onClick={()=>openTools('positions')}>Open position tools</button></p>:
         coverage.data?.status==='ready'&&!coverage.data.cells.length?<p>No saved cutting coverage for this map.</p>:null)}
       {terrain.showCells&&<div>
+        <p>Incline tiles: white high side → dark low side. At 45° the low side is black. Directions are estimated; dashed uniform-gray tiles have no qualified slope direction.</p>
+        {coverage.showCells&&<p>Terrain is above the cut-age colors. Hide Terrain to inspect cutting coverage.</p>}
         {terrain.busy?<p>Loading terrain…</p>:terrain.error?<p>{terrain.error}</p>:
           terrain.data?.status==='needs_registration'?<p>Terrain needs verified installation positions for this map.</p>:
           terrain.data?.status==='needs_calibration'?<p>No app calibration is required for mower-reported slope. Refresh terrain in the details.</p>:
@@ -454,6 +457,7 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
       {showIncidents&&(faults.error||faultEpisodes.error||satelliteSearches.error)&&<p>{faults.error||faultEpisodes.error||satelliteSearches.error}</p>}
     </div>}
     {!dashboard&&planningControls}
+    {!dashboard&&coverage.showCells&&<><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>}
     <div className={dashboard?'dashboard-map-grid':undefined}>
     <div className="epos-canvas-wrap" ref={canvasWrap}>
       <svg ref={svg} className={`epos-canvas${!notes.placing && (detourPick && detourRegistered || approach?.picking)?' detour-picking':''}`} viewBox={`${camera.x} ${camera.y} ${camera.width} ${camera.height}`}
@@ -479,9 +483,9 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
             ? <polygon key={feature.id} {...props}><title>{feature.label || labels[feature.kind]}</title></polygon>
             : <polyline key={feature.id} {...props}><title>{feature.label || labels[feature.kind]}</title></polyline>
         })}
-        {showTerrain&&<TerrainLayer survey={terrain}/>}
         {showCoverage && (comparisonShown ? <Suspense fallback={null}><CutComparisonLayer data={currentComparison.data}/></Suspense> :
           <CuttingCoverageLayer coverage={coverage} map={map}/>)}
+        {showTerrain&&<TerrainLayer survey={terrain}/>}
         {showCoverage && resume && !comparisonShown && <ResumePriorityLayer plan={resume}/>}
         {showNativeTelemetry&&<NativeSensorLayer telemetry={telemetry} camera={camera}/>}
         {showIncidents&&<FaultReportLayer faults={faults} camera={camera}/>}

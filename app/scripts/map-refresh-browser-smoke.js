@@ -49,6 +49,7 @@ async(page,_baseUrl,artifactDir)=>{
     if(path==='/api/ground-notes')return reply({source:'cloud',...base,entries:[]});
     if(path==='/api/native-telemetry')return reply({...base,status:'ready',configured:true,busy:false,capture_count:0,sample_count:0,captures_for_map:0,samples:[],truncated:false,last_error:null,qualification:{terrain:false,cutting:false,dead_reckoning:false}});
     if(path==='/api/terrain')return reply(terrain);
+    if(path==='/api/motion-replay-windows')return reply({...base,windows:[],truncated:false});
     if(path==='/api/coverage'){coverageReplies.push(coverage.recorded_activity?.cells.length??0);return reply(coverage);}
     if(path==='/api/fault-reports')return reply({...faults,messages_read_at:now});
     if(path==='/api/fault-episode-map')return reply({...base,status:'ready',cell_size_mm:2000,categories:[],episodes:[],truncated:false});
@@ -96,7 +97,8 @@ async(page,_baseUrl,artifactDir)=>{
     coverage.recorded_activity={status:'ready',sample_count:2,cells:[{x_mm:7000,y_mm:7000,observations:2,last_received_at:now}],note:'Recorded sample positions, not complete cut footprints.'};
     faults.native_reports=[{id:'wifi-lift',code:15,category:'lift',point:[12000,7000],first_received_at:now,last_received_at:now,source:'onboard_wifi',accuracy_mm:30}];
     await check.goto('http://127.0.0.1:8321/#/overview?layer=coverage');
-    await check.locator('[data-recorded-cut]').first().waitFor();
+    await check.locator('[data-cutting-unknown]').waitFor();
+    if(await check.locator('[data-cutting-age]').count())throw new Error('Undated blade points were presented as last-cut dates');
     const liveOverlays=check.getByLabel('Map overlays',{exact:true});
     await liveOverlays.getByRole('checkbox',{name:'Incidents',exact:true}).check();
     await check.locator('[data-native-fault="wifi-lift"]').waitFor();
@@ -108,10 +110,42 @@ async(page,_baseUrl,artifactDir)=>{
     coverage.recorded_activity.cells.push({x_mm:7500,y_mm:7000,observations:1,last_received_at:now});
     await check.clock.runFor(30_100);
     await check.clock.resume();
-    try{await check.waitForFunction(()=>document.querySelectorAll('[data-recorded-cut]').length===2)}catch{throw new Error('Refresh evidence: '+JSON.stringify({coverageReplies,view:await check.evaluate(()=>({hidden:document.hidden,visibility:document.visibilityState,cells:document.querySelectorAll('[data-recorded-cut]').length,status:document.querySelector('.map-overlay-status')?.textContent}))}))}
+    if(!coverageReplies.includes(2))throw new Error('Coverage did not refresh after new Wi-Fi files');
+    coverage.estimated_last_cut={status:'ready',estimated:true,cell_size_mm:250,subcell_size_mm:50,
+      cells:[{x_mm:7000,y_mm:7000,subcells:[[0,Date.now()-3600000],[1,Date.now()-2*86400000]]}],time_uncertainty_ms:4000,undated_samples:12,note:'Estimated strips.'};
+    await check.clock.runFor(30_100);await check.clock.resume();
+    await check.locator('[data-cutting-age="0"]').waitFor();
+    await check.locator('[data-cutting-age="1"]').waitFor();
+    if(await check.locator('[data-recorded-cut]').count())throw new Error('Timed strips still displayed as blade-on dots');
+    const target=await check.locator('svg.epos-canvas').evaluate(svg=>{
+      const p=new DOMPoint(7025,7025).matrixTransform(svg.getScreenCTM());return {x:p.x,y:p.y};
+    });
+    await check.mouse.move(target.x,target.y);
+    await check.getByText(/^Last cut \(estimated\):/).waitFor();
+    const beforeCut=await check.locator('[data-cutting-age="0"]').getAttribute('d');
+    coverage.estimated_last_cut.cells.push({x_mm:7500,y_mm:7000,subcells:[[0,Date.now()]]});
+    await check.clock.runFor(30_100);await check.clock.resume();
+    await check.waitForFunction(previous=>document.querySelector('[data-cutting-age="0"]')?.getAttribute('d')!==previous,beforeCut);
+    await check.screenshot({path:artifactDir+'/last-cut-estimate.png'});
+    await check.setViewportSize({width:390,height:844});
+    await check.locator('svg.epos-canvas').scrollIntoViewIfNeeded();
+    const phoneTarget=await check.locator('svg.epos-canvas').evaluate(svg=>{
+      const p=new DOMPoint(7025,7025).matrixTransform(svg.getScreenCTM());return {x:p.x,y:p.y};
+    });
+    await check.mouse.click(phoneTarget.x,phoneTarget.y);
+    await check.getByText(/^Last cut \(estimated\):/).waitFor();
+    terrain.direction_ready=true;
+    terrain.cells=[{x_mm:6000,y_mm:6000,slope_deg:45,observations:4,spread_deg:1,quality:'cross_heading',downhill:{bearing_deg:90,observations:4,spread_deg:2}},
+      {x_mm:7000,y_mm:6000,slope_deg:10,observations:1,spread_deg:0,quality:'single',downhill:null}];
+    await liveOverlays.getByRole('checkbox',{name:'Terrain / steepness',exact:true}).check();
+    await check.locator('[data-slope-direction="90"]').waitFor();
+    await check.locator('[data-slope-direction="unknown"]').waitFor();
+    const gradient=await check.locator('linearGradient').evaluateAll(all=>all.map(g=>({x1:Number(g.getAttribute('x1')),x2:Number(g.getAttribute('x2')),stops:[...g.querySelectorAll('stop')].map(s=>s.getAttribute('stop-color'))})));
+    if(!gradient.some(g=>g.x2>g.x1&&g.stops[0]==='#fff'&&g.stops[1]==='rgb(0 0 0)'))throw new Error('Missing east-downhill white-to-black terrain gradient');
+    if(await check.locator('[data-cutting-unknown]').getAttribute('fill')!=='#aeb4b8')throw new Error('Unknown cut ground is not gray');
     if(unexpected.length)throw new Error('Missing fixture handlers: '+unexpected.join(', '));
     if(errors.length)throw new Error(errors.join('; '));
     if(commands.length)throw new Error('Map display sent a mower command');
-    return {scope:'isolated synthetic API; no real mower controls',automaticPositionUpdates:true,automaticWifiCuttingSamples:true,independentIncidentCheckbox:true,commands:0,pageErrors:errors};
+    return {scope:'isolated synthetic API; no real mower controls',automaticPositionUpdates:true,automaticWifiCuttingSamples:true,automaticDatedStrips:true,pointReadout:true,grayUnknownGround:true,directionalGrayscaleTerrain:true,independentIncidentCheckbox:true,commands:0,pageErrors:errors};
   }finally{await check.close();}
 }

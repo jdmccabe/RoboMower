@@ -6,11 +6,21 @@ from statistics import median
 from .collector_cadence import interval_ms, within_interval
 from .map_locations import serial_number
 from .onboard_frame import verified_frame, frame_id
+from .terrain import direction_for_frame, downhill_bearing, grade, relative_angles
 
 
 CELL_MM = 1000
 POSITION_ACCURACY_LIMIT_MM = 250
 MAX_SAMPLES = 200000
+
+
+def direction_summary(samples):
+    bearings=[p['downhill'] for p in samples if p.get('downhill') is not None]
+    if not bearings:return None
+    offsets=relative_angles(bearings);spread=max(offsets)-min(offsets)
+    if spread>15:return None
+    return dict(bearing_deg=round((bearings[0]+median(offsets))%360,1)%360,
+                observations=len(bearings),spread_deg=round(spread,1),estimated=True)
 
 
 def _inside(point, polygon):
@@ -91,7 +101,7 @@ def _survey(counts, map_cells, work_areas, stay_outs):
         cross = any(450 <= _turn(a, b) <= 1350 for a in headings for b in headings)
         quality = 'cross_heading' if cross else 'repeated' if len(slopes) > 1 else 'single'
         measured[tile] = dict(slope_deg=round(median(slopes), 1), quality=quality,
-                              observations=len(slopes))
+                              observations=len(slopes),downhill=direction_summary(stable))
 
     def clear_segment(a, b):
         # Axial segments only. Reject any polygon edge contact, even a thin exclusion.
@@ -143,7 +153,7 @@ def _timed_samples(rows):
             yield sample, nominal
 
 
-def view(snapshot, site, registration, collector_store):
+def view(snapshot, site, registration, collector_store, calibration=None):
     mower = snapshot['mower']
     mower_id = mower['id']
     serial = serial_number(mower.get('serial_number'))
@@ -162,6 +172,7 @@ def view(snapshot, site, registration, collector_store):
     frame = verified_frame(snapshot, site, registration)
     if frame is None:
         return result
+    direction=direction_for_frame(calibration,frame)
 
     work_areas = _polygons(site, 'work_area')
     stay_outs = _polygons(site, 'stay_out')
@@ -213,6 +224,16 @@ def view(snapshot, site, registration, collector_store):
                        speed=(readings.get('motion') or {}).get('speed_mm_s'), x=x, y=y, accuracy=accuracy,
                        heading=position.get('heading_tenths'), uncertainty=position.get('accuracy_heading_tenths'),
                        slope=slope_deg, tile=low if low == high and low in map_cells else None)
+        current['downhill']=None
+        orientation=readings.get('orientation') or {}
+        roll,pitch=orientation.get('roll_tenths'),orientation.get('pitch_tenths')
+        if (direction and 3<=slope_deg<=calibration['reference_deg']+1.5
+            and all(type(v) is int for v in (roll,pitch,current['heading'],current['uncertainty']))
+            and max(abs(roll),abs(pitch))<=450 and 0<current['uncertainty']<=50):
+            components=grade((roll/10,pitch/10),calibration['zero_deg'])
+            calibrated_slope=math.degrees(math.atan(calibration['scale']*math.hypot(*components)))
+            if abs(calibrated_slope-slope_deg)<=2:
+                current['downhill']=downhill_bearing(current['heading']/10,components,direction)
         previous = current
         steady = _steady(prior, current, nominal)
         if steady and prior['tile'] is not None and not prior.get('used'):
@@ -221,11 +242,12 @@ def view(snapshot, site, registration, collector_store):
             continue
         # Only collector fields sampled in the same native record are paired.
         tile = low
-        entry = counts.setdefault(tile, {'slopes': [], 'stable': [], 'max_accuracy_mm': 0})
+        entry = counts.setdefault(tile, {'slopes': [], 'stable': [], 'directions':[], 'max_accuracy_mm': 0})
         if steady:
             entry['stable'].append(current)
             current['used'] = True
         entry['slopes'].append(slope_deg)
+        entry['directions'].append(current)
         entry['max_accuracy_mm'] = max(entry['max_accuracy_mm'], accuracy)
         accepted += 1
 
@@ -239,6 +261,7 @@ def view(snapshot, site, registration, collector_store):
             'slope_deg': None if quality == 'conflicting' else round(median(slopes), 1),
             'observations': len(slopes), 'spread_deg': round(spread, 1),
             'max_accuracy_mm': entry['max_accuracy_mm'], 'quality': quality,
+            'downhill':direction_summary(entry['directions']) if quality!='conflicting' else None,
         })
     survey = _survey(counts, map_cells, work_areas, stay_outs)
     direct = {(c['x_mm'] // CELL_MM, c['y_mm'] // CELL_MM) for c in survey['cells']
@@ -257,5 +280,7 @@ def view(snapshot, site, registration, collector_store):
         coverage={'map_cells': len(map_cells), 'covered_cells': len(counts),
                   'percent': round(100 * len(counts) / len(map_cells), 1) if map_cells else 0.0},
         rejected_origin_samples=rejected_origin,
+        downhill_direction_available=any(c.get('downhill') for c in survey['cells']),
+        direction_source=direction.get('source','owner_bearing') if direction else None,
     )
     return result

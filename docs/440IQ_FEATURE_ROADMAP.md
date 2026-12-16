@@ -1,7 +1,36 @@
 # 440 iQ improvement roadmap
 
-Updated November 23, 2026. The roadmap records requested improvements, implementation
+Updated December 16, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
+
+December 16 last-cut checkpoint: the PC app now derives estimated dated strips
+from timed native Wi-Fi samples, with automatic refresh and point/tap lookup.
+Read-only clock/dimension observations persist in the private inbox. Live map
+rendering, saved-log reconstruction and continuing delivery passed; physical
+per-square cutting accuracy remains unmeasured. Older unanchored recordings
+remain undated. No firmware or mower settings changed.
+[Implementation and verification limits](APP_LAST_CUT_MAP.md).
+Terrain now uses [directional grayscale tiles](APP_TERRAIN_GRADIENTS.md), with
+estimated downhill direction from the saved physical poses and checked native
+headings where available. Unknown directions remain explicit. This is PC
+display/planning evidence, not acceptance of autonomous terrain routing.
+
+December 7 offline checkpoint: the fixed framed7/23 diagnostic and exact restore
+still pass their byte, signature and signed-release checks. The supplemental
+owner-installer suite passes 22 fake-peer tests, including Paused with Require PIN
+enabled, preserving that preference and using normal owner authentication. The
+compiled reconnect state-machine suite passes 34 tests. The PC receiver/import
+suite passed 97 tests; its normally skipped compiled delivery integration also
+passed when run with matching `revision-02/native-build-01` and loopback access.
+The compiled HTTP client delivered two saved files (24 samples) through the
+actual local PC receiver into SQLite and app history, survived a simulated PC
+outage, and handled a lost acknowledgement without duplicate samples. The first
+sandboxed attempt was blocked by Windows `WinError 10013`. A separate attempt
+used reconnect-only `revision-05` and is invalid as uploader evidence. No mower
+was contacted and no firmware was installed. The smoke-test runner writes
+screenshots relative to its own checkout, verified from outside the repository.
+Browser UI checks could not reach the local preview in this execution context.
+All five onboard logging field criteria remain **UNPASSED**.
 
 November23 dependency checkpoint: eight backed-up obsolete signed test pairs
 were removed with full image/size/hash proof and per-file absence checks. Erased
@@ -95,7 +124,7 @@ Do not infer a completion percentage from its implementation-stage counts.
 | Continuous onboard logging and Wi-Fi upload beyond PC Bluetooth range | **Partial; not field-qualified** | Finite stationary recording, recording across a PC disconnect and one saved-file Wi-Fi copy passed. Unattended continuous mowing acquisition, PIN-free authenticated file transfer, bounded retention and automatic upload/reconnect remain incomplete. |
 | Terrain/tilt map and slope-aware routing | **Partial: PC map/calibration tools** | Independent sensor calibration, repeat moving surveys, reliable full-lawn acquisition and actual route execution/traction checks are missing. |
 | Stuck/obstacle and >10-minute satellite-loss heat maps, then avoidance | **Partial** | Archived fault-report density is verified. Episode/exposure calculations and detours exist on PC; continuous native incident capture, radar distinctions, reliable outage localization and field avoidance are unqualified. |
-| Real last-cut heat map | **Partial: PC footprint calculations** | Verify synchronized position and measured blade operation, cutter footprint and timing in field mowing. Nearby/sample data is not complete cutting coverage. |
+| Real last-cut heat map | **Estimated dated Wi-Fi strips available** | Live PC rendering and automatic updates verified. Independent strip/grass-removal accuracy remains unmeasured; old recordings without a clock reference remain undated. |
 | Preserve mowing progress after edits/charging and mow oldest grass first | **Partial: PC previews** | Retained PC history and priority previews exist. The mower does not yet execute that priority or prove correct resumption across edits, charge and restart. |
 | Mow narrow grass corridors / paths | **Partial: drafts and route models** | No modified path-mowing behavior is installed. Create and verify a real grass corridor, cutting permissions, turns and charge access, then qualify onboard execution. |
 | Dead reckoning during satellite loss, with boundary/terrain limits | **Research: PC replay only** | Calibrate motion, timing, slip and uncertainty; implement onboard estimation and bounded continuation; verify stopping clearance and GNSS reacquisition in field trials. |

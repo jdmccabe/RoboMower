@@ -128,7 +128,7 @@ class FramedObservedDataLink(ObservedDataLink):
         return dict(super().diagnostic(),last_receive=self.last_receive,receive_trace=list(self.receive_trace),
                     ignored_events=self.ignored_events)
 
-def _deliver_retained_backlog(link,serial,image,store,profiles):
+def _deliver_retained_backlog(link,serial,image,store,profiles,after_batch=None):
     """Drain up to the configured64-file window under one unchanged link budget.
 
     The protected legacy receiver retains its16-file policy. This dedicated
@@ -136,6 +136,7 @@ def _deliver_retained_backlog(link,serial,image,store,profiles):
     """
     link.handshake();link.verify(serial,image)
     result=dict(files=0,new_files=0,new_samples=0,duplicate_files=0,empty=False)
+    last_packet=None
     for _ in range(64):
         packet=link.packet()
         if packet is None:result['empty']=True;break
@@ -143,7 +144,10 @@ def _deliver_retained_backlog(link,serial,image,store,profiles):
         state=link.acknowledge(ack)
         require(state[5]==int.from_bytes(ack[32:40],'little'),'Collector ACK cursor differs.')
         result['files']+=1
+        last_packet=packet
         for name in ('new_files','new_samples','duplicate_files'):result[name]+=imported[name]
+    if result['files'] and after_batch is not None:
+        after_batch(link,last_packet)
     link.close()
     return result
 
@@ -160,6 +164,7 @@ class CollectorHttpListener(StatusBase):
     def __init__(self,root,*,protect=None):
         super().__init__(root,protect=protect)
         self.native_session_lock=threading.Lock()
+        self.clock_probe_disabled=False
         self.update(transport='native-http',connections=0,active_uploads=0,completed_connections=0,
             duplicate_files=0,rejected_peer_connections=0,rejected_uploads=0,
             image_attested=False,expected_image_sha256=None,last_wire_shape=None,last_wire_at=None,last_wire_metadata=None,
@@ -197,7 +202,25 @@ class CollectorHttpListener(StatusBase):
         try:
             with self.lock:self.snapshot['native_sessions']+=1
             link=FramedObservedDataLink(connection,seconds=120,stop=self.stop,defer_backend_registration=False)
-            result=_deliver_retained_backlog(link,profile.serial,image,_NativeInbox(store,self.observe),profiles)
+            def clock_probe(active,packet):
+                if self.clock_probe_disabled:return
+                try:
+                    reading=active.read_clock()
+                    cutter_offset=active.read_cutter_offset()
+                    from .collector_protocol import decode_file
+                    from .collector_decode import decode
+                    capture=decode(decode_file(packet,lambda device:profiles[device].key).raw)
+                    last=capture['samples'][-1]
+                    report=dict(reading=reading,source_tail=dict(boot=last['boot_identity'],cycle=last['cycle'],
+                        local_seconds=last['st_raw'],native_ms=last['ms_raw']),
+                        source_lag_seconds=reading['local_seconds']-last['st_raw'],cutter_offset=cutter_offset,
+                        anchored=store.record_clock(packet,profiles,reading,cutter_offset))
+                    self.update(clock_status='anchored' if report['anchored'] else 'waiting_for_recent_source')
+                    (self.root/'clock-probe.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+                except Exception as error:
+                    self.clock_probe_disabled=True
+                    self.update(clock_status='unavailable',clock_error=type(error).__name__)
+            result=_deliver_retained_backlog(link,profile.serial,image,_NativeInbox(store,self.observe),profiles,clock_probe)
             with self.lock:
                 self.snapshot['completed_connections']+=1
                 self.snapshot.update(native_completed=self.snapshot['native_completed']+1,

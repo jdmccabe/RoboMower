@@ -218,7 +218,9 @@ class DataLink:
                 and arguments[:4] == struct.pack('<I', TOKEN))
         ack = (self.image_verified and (major, minor) == (4826, 5) and len(arguments) == 148
                and arguments[:8] == struct.pack('<II', TOKEN, 140))
-        require(public or hashes or data or ack, 'Outside the fixed collector protocol.')
+        clock = self.image_verified and (major, minor) == (6746, 5) and arguments == b''
+        dimensions = self.image_verified and (major, minor) == (4796, 0) and arguments == b'\1'
+        require(public or hashes or data or ack or clock or dimensions, 'Outside the fixed collector protocol.')
         self.requests += 1
         require(self.requests <= 2048 and self.channel is not None, 'Native request budget exhausted.')
         self.transaction = self.transaction % 255 + 1
@@ -243,11 +245,40 @@ class DataLink:
                     'Collector firmware differs.')
         self.image_verified = True
 
+    def read_clock(self):
+        """Read the public local clock; never set time, offset or sync policy."""
+        started = time.time_ns() // 1_000_000
+        monotonic = time.monotonic()
+        code, raw = self._rpc(6746, 5, b'')
+        finished = time.time_ns() // 1_000_000
+        require(code == 0 and len(raw) == 4, 'Public local-clock read unavailable.')
+        require(0 <= finished-started <= 2000 and
+                abs((finished-started)/1000-(time.monotonic()-monotonic)) <= .1,
+                'Uncertain PC clock during source-clock observation.')
+        return dict(source='Clock.GetLocalTime', local_seconds=int.from_bytes(raw,'little'),
+                    started_utc_ms=started, finished_utc_ms=finished)
+
+    def read_cutter_offset(self):
+        code,raw=self._rpc(4796,0,b'\1')
+        require(code==0 and len(raw)==8,'Public cutting-disc dimension unavailable.')
+        x,y=struct.unpack('<ii',raw)
+        require(abs(x)<=1000 and abs(y)<=1000,'Cutting-disc offset outside mower bounds.')
+        return [x,y]
+
     def get(self, offset=0, maximum=240):
         require(self.image_verified, 'Verify the complete owner image before accessing collector data.')
         require(type(offset) is int and 0 <= offset <= MAX_PACKET and type(maximum) is int and 1 <= maximum <= 240,
                 'Invalid collector fragment.')
-        code, raw = self._rpc(4826, 4, struct.pack('<2I', TOKEN, offset | (maximum << 16)))
+        arguments = struct.pack('<2I', TOKEN, offset | (maximum << 16))
+        for attempt in range(3):
+            code, raw = self._rpc(4826, 4, arguments)
+            if (code, raw) != (1, b'') or attempt == 2:
+                break
+            # The native reader explicitly refuses a busy source lock with
+            # result1 and no payload. Retry only this completed read refusal;
+            # timeouts, malformed replies and ACKs are never replayed.
+            self.available()
+            time.sleep(0.03)
         require(len(raw) >= 4 and int.from_bytes(raw[:4], 'little') == len(raw)-4, 'Virtual file read length differs.')
         raw = raw[4:]
         require(code == 0 and 36 <= len(raw) <= 36 + maximum and struct.unpack_from('<I', raw, 32)[0] == offset,

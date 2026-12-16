@@ -87,6 +87,12 @@ class NativePeer:
             answer = struct.pack('<I', self.serial)
         elif operation == (4664, 0):
             answer = bytes([self.login])
+        elif operation == (6746, 5):
+            assert arguments == b''
+            answer = struct.pack('<I', 1797000000)
+        elif operation == (4796, 0):
+            assert arguments == b'\1'
+            answer=struct.pack('<ii',193,0)
         elif operation == (5826, 1):
             assert arguments.startswith(b'\1\1\0cxu-fw-sha256-') and arguments[-1] == 0
             offset = int(arguments[-7:-1], 16)
@@ -159,6 +165,20 @@ class CollectorLinkTests(unittest.TestCase):
             self.assertTrue(any(row['opcode'] == 0x15 for row in link.control_metadata))
             self.assertTrue(peer.remote_protocol_selected)
 
+    def test_clock_is_read_only_and_requires_verified_image(self):
+        peer=NativePeer(self.image,FileSource({}))
+        link=DataLink(peer)
+        link.handshake()
+        with self.assertRaises(ValueError):link.read_clock()
+        link.verify(SERIAL,self.image)
+        clock=link.read_clock()
+        self.assertEqual(clock['local_seconds'],1797000000)
+        self.assertLessEqual(clock['started_utc_ms'],clock['finished_utc_ms'])
+        self.assertEqual(link.read_cutter_offset(),[193,0])
+        with self.assertRaises(ValueError):link._rpc(6746,6,bytes(4))
+        self.assertFalse(any(op==(6746,6) for op,args in peer.operations))
+        link.close()
+
     def test_native_false_close_result_is_not_reported_as_success(self):
         peer = NativePeer(self.image,FileSource({})); peer.close_result = 0
         link = DataLink(peer); link.handshake()
@@ -214,6 +234,39 @@ class CollectorLinkTests(unittest.TestCase):
             self.assertEqual(sum(op == (5826,1) for op,_ in peer.operations),128)
             if kind == 'limit': self.assertTrue(link.packet_limit_replied)
             else: self.assertTrue(peer.remote_endpoint_accepted)
+
+    def test_busy_read_after_successful_ack_retries_only_the_read(self):
+        source = FileSource({12: native_file()})
+        operations=[];refusals=0
+        def busy_after_ack(operation, arguments):
+            nonlocal refusals
+            operations.append(operation)
+            if operation==(4826,4) and source.cursor==12 and refusals<2:
+                refusals+=1
+                return 1,b''
+            return source(operation, arguments)
+        result=deliver(DataLink(NativePeer(self.image,busy_after_ack)),SERIAL,self.image,self.store,self.profiles)
+        self.assertEqual(result['new_samples'],12)
+        self.assertEqual(refusals,2)
+        self.assertEqual(operations.count((4826,5)),1)
+        self.assertEqual(source.cursor,12)
+
+    def test_busy_read_has_a_fixed_bound_and_other_failures_do_not_retry(self):
+        for reply,expected in [((1,b''),3),((2,b''),1),((1,b'bad'),1)]:
+            calls=[]
+            def refused(operation, arguments):
+                calls.append(operation);return reply
+            link=DataLink(NativePeer(self.image,refused));link.handshake();link.image_verified=True
+            with self.assertRaises(ValueError):link.get()
+            self.assertEqual(calls,[(4826,4)]*expected)
+
+    def test_read_timeout_does_not_retry_or_repeat_an_ack(self):
+        calls=[]
+        def timeout(operation, arguments):
+            calls.append(operation);raise TimeoutError('No reply')
+        link=DataLink(NativePeer(self.image,timeout));link.handshake();link.image_verified=True
+        with self.assertRaises(TimeoutError):link.get()
+        self.assertEqual(calls,[(4826,4)])
 
     def test_fragmented_link_imports_multiple_files_and_closes_without_login(self):
         source = FileSource({12: native_file(), 13: native_file(range(12, 24))})

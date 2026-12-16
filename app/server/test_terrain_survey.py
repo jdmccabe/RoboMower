@@ -9,8 +9,9 @@ import cbor2
 from .collector_protocol import encode_file, verify_ack, decode_file
 from .collector_store import CollectorProfile, CollectorStore
 from .collector_runs import history
-from .collector_terrain import _steady, _survey, view
+from .collector_terrain import _steady, _survey, view, direction_summary
 from .map_locations import VERSION
+from .onboard_frame import frame_id
 from .test_collector_delivery import native_file, DEVICE, SERIAL, KEY, MID
 
 
@@ -19,6 +20,11 @@ def entry(*pairs):
 
 
 class TerrainSurveyTests(unittest.TestCase):
+    def test_direction_wraps_north_and_rejects_conflicting_samples(self):
+        value=direction_summary([dict(downhill=359),dict(downhill=1)])
+        self.assertEqual(value['bearing_deg'],0);self.assertTrue(value['estimated'])
+        self.assertIsNone(direction_summary([dict(downhill=0),dict(downhill=90)]))
+        self.assertIsNone(direction_summary([dict(downhill=None)]))
     def test_hour_at_double_rate_with_five_minute_receiver_outage(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'survey.db'
@@ -100,3 +106,17 @@ class TerrainSurveyTests(unittest.TestCase):
             self.assertEqual(result['survey']['measured'], 12)
             self.assertEqual(result['survey']['areas'][0]['missing'], 0)
             self.assertFalse(result['cutting_credit'])
+            calibration=dict(reference_deg=10,zero_deg=[0,0],scale=1,
+                direction=dict(frame_id=frame_id(450000000,-1000000000).hex(),heading_sign=-1,
+                    heading_reference_deg=90,reference_bearing_deg=0,tilt_sign=1,tilt_reference_deg=0))
+            # Use a separate copy with a known north-downhill body vector.
+            class DirectionRows:
+                def terrain_samples(self,*args):
+                    rows=store.terrain_samples(*args)
+                    for sample,at in rows:
+                        sample['readings']['orientation'].update(roll_tenths=0,pitch_tenths=80)
+                        sample['readings']['slope']['tenths']=80
+                    return rows
+            directed=view(snapshot,site,registration,DirectionRows(),calibration)
+            self.assertTrue(directed['downhill_direction_available'])
+            self.assertTrue(all(c.get('downhill',{}).get('bearing_deg')==0 for c in directed['survey']['cells']))

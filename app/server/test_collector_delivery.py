@@ -67,6 +67,24 @@ class CollectorDeliveryTests(unittest.TestCase):
                                                       dict(record=2,kind='native_clock_gap_or_reset')])
         self.assertFalse(data['terrain_qualified']);self.assertFalse(data['cutting_credit'])
 
+    def test_source_clock_anchor_survives_reopen_and_rejects_stale_or_foreign_tail(self):
+        packet=self.packet();self.store.accept(packet,self.profiles)
+        reading=dict(started_utc_ms=1700000000000,finished_utc_ms=1700000000010,local_seconds=100060)
+        self.assertTrue(self.store.record_clock(packet,self.profiles,reading,[193,0]))
+        anchors=CollectorStore(self.path).clock_anchors(MID,SERIAL)
+        self.assertEqual(len(anchors),1);self.assertEqual(anchors[0]['cycle'],11)
+        self.assertEqual(anchors[0]['cutter_offset'],[193,0])
+        dated,undated=self.store.last_cut_samples(MID,SERIAL)
+        self.assertEqual((len(dated),undated),(12,0))
+        self.assertEqual(self.store.last_cut_samples('another-mower',SERIAL),([],0))
+        self.assertEqual(anchors[0]['offset_lower_ms'],1700000000000-100060000-999)
+        self.store.record_clock(packet,self.profiles,reading,[193,0])
+        self.assertEqual(self.store.clock_anchors(MID,SERIAL),anchors)
+        self.assertEqual(self.store.clock_anchors('another-mower',SERIAL),[])
+        self.assertFalse(self.store.record_clock(packet,self.profiles,dict(reading,local_seconds=101000),[193,0]))
+        with self.assertRaises(AuthenticationError):
+            self.store.record_clock(packet,{DEVICE:CollectorProfile(MID,SERIAL+1,KEY)},reading,[193,0])
+
     def test_authenticated_packets_and_ack_bind_every_file_identity_field(self):
         raw = self.packet()
         parsed = decode_file(raw,lambda device:KEY)

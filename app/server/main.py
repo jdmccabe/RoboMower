@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr, StrictBool, StrictInt, model_validator
 
 from .service import CompanionService, ApiError
+from .receiver_diagnostics import diagnose_receiver
 from .store import Store
 from .site_map import MapError
 from .credentials import CredentialError
@@ -115,6 +116,7 @@ class TerrainCalibration(NativeRead):
     check_capture_id: UUID
     reference_deg: float = Field(ge=3, le=25, strict=True)
     downhill_bearing_deg: float | None = Field(default=None, ge=0, lt=360, strict=True)
+    native_heading_reference: bool = Field(default=False,strict=True)
     expected_revision: str | None = Field(pattern=r'^[0-9a-f]{64}$')
 
 class CoverageCalibration(NativeRead):
@@ -263,6 +265,7 @@ def create_app(service=None,phone=None,dist=None):
     async def lifespan(app):
         service.start()
         try:
+            diagnose_receiver(getattr(service, 'collector_listener', None))
             yield
         finally:
             phone.stop()
@@ -572,7 +575,7 @@ def create_app(service=None,phone=None,dist=None):
     def save_terrain_calibration(target: TerrainCalibration):
         ids = [str(target.level_capture_id),str(target.incline_capture_id),str(target.check_capture_id)]
         return service.terrain(target.expected_mower_id,target.expected_map_sha256,
-                               (ids,target.reference_deg,target.expected_revision,target.downhill_bearing_deg))
+                               (ids,target.reference_deg,target.expected_revision,target.downhill_bearing_deg,target.native_heading_reference))
 
     @app.get('/api/coverage')
     def cutting_coverage(expected_mower_id: str, expected_map_sha256: str):

@@ -1,0 +1,45 @@
+{
+  "scope": "PC last-cut estimates and terrain display; no firmware installation or mower settings changes",
+  "date_local": "2026-12-16",
+  "offline": {
+    "collector_and_last_cut_tests": {"run": 83, "passed": 82, "skipped": 1},
+    "terrain_and_native_service_tests": {"run": 30, "passed": 30},
+    "additional_directional_log_projection_test": "passed",
+    "frontend_tests": {"run": 139, "passed": 139},
+    "frontend_build": "passed; existing large bundle warning",
+    "lint": "passed with existing warnings",
+    "synthetic_browser": {
+      "automatic_position_updates": true,
+      "automatic_dated_strip_updates": true,
+      "desktop_and_phone_width_date_lookup": true,
+      "gray_unknown_cut_ground": true,
+      "directional_white_to_black_terrain": true,
+      "mower_commands": 0
+    }
+  },
+  "live_saved_data_and_receiver": {
+    "dated_tiles_at_check": 3912,
+    "dated_5cm_squares_at_check": 35491,
+    "estimated_covered_square_metres_at_check": 88.7275,
+    "qualified_samples_at_check": 2073,
+    "connecting_strips_at_check": 443,
+    "older_unanchored_samples_at_check": 52005,
+    "clock_reference_persisted_across_pc_restart": true,
+    "new_clock_references_and_files_arrived_automatically": true,
+    "real_map_date_lookup": true,
+    "terrain_native_reference_fit_error_deg": 9.9,
+    "terrain_direction_source": "native heading and owner-confirmed physical placements",
+    "directional_steady_travel_tiles_at_check": 441,
+    "real_browser_gradient_tiles_later_check": 445,
+    "real_browser_direction_or_white_stop_errors": 0,
+    "private_database_backups": "two consistent SQLite backups, quick_check passed, SHA-256 manifests saved on C drive; E backup unavailable"
+  },
+  "limits": [
+    "Strips and intermediate paths are estimates, not measurements of grass removal.",
+    "Older boots or discontinuous segments without a clock reference remain undated.",
+    "Native-heading terrain reference is not an independent compass validation.",
+    "Dynamic tilt accuracy and physical per-square cutting accuracy remain unmeasured.",
+    "Current grayscale display maximum is 45 degrees, not a claimed hardware sensor limit.",
+    "These PC layers do not grant autonomous routing or firmware control authority."
+  ]
+}

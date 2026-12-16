@@ -42,6 +42,19 @@ def stationary_tilt(capture):
     return median(rolls), median(pitches)
 
 
+def reported_slope(capture):
+    """Display the mower's slope getter as an estimate, without inventing a zero/scale."""
+    slopes=[]
+    for sample in capture['samples']:
+        sensor=sample['orientation']
+        value=sensor.get('slope_deg')
+        if (sample['state']['state'] not in (2,5,6) or sensor['sensor_ok'] is not True
+            or sensor['imu_ready'] is not True or not number(value,-45,45)):
+            return None
+        slopes.append(abs(value))
+    return median(slopes) if slopes and max(slopes)-min(slopes)<=1 else None
+
+
 def grade(tilt, zero):
     return tuple(math.tan(math.radians(value-offset)) for value, offset in zip(tilt, zero))
 
@@ -116,6 +129,24 @@ def fit_direction(frame, bearing, references, incline_grades):
             'check_error_deg':round(error,1)}
 
 
+def native_reference_bearing(references):
+    """Require observed cutter geometry to prove native heading's ENU sign."""
+    for reference in references:
+        offset=reference['decoded']['context'].get('cutter_offset') or {}
+        x,y=offset.get('x'),offset.get('y')
+        if not number(x,50,500) or not number(y,-10,10):
+            raise ValueError('Native heading reference needs a checked forward cutter offset.')
+        if direction_heading(reference) is None:
+            raise ValueError('Native heading reference needs reliable paired headings.')
+        for sample in reference['decoded']['samples']:
+            p=sample['position'];h=math.radians(p['heading_deg'])
+            actual=[p.get('cutter_x_mm'),p.get('cutter_y_mm')]
+            expected=[p['x_mm']+x*math.cos(h)-y*math.sin(h),p['y_mm']+x*math.sin(h)+y*math.cos(h)]
+            if any(not number(a,-10000000,10000000) or abs(a-b)>3 for a,b in zip(actual,expected)):
+                raise ValueError('Observed cutter positions do not establish the native heading convention.')
+    return (90-direction_heading(references[0]))%360
+
+
 def direction_for_frame(calibration, frame):
     direction = (calibration or {}).get('direction')
     return direction if frame is not None and direction and direction['frame_id']==frame.hex() else None
@@ -181,7 +212,7 @@ class TerrainSurvey:
             return row
         return None
 
-    def calibrate(self, snapshot, capture_ids, reference_deg, expected_revision, downhill_bearing_deg=None, *,
+    def calibrate(self, snapshot, capture_ids, reference_deg, expected_revision, downhill_bearing_deg=None, native_heading_reference=False, *,
                   site=None, registration=None):
         mower = snapshot['mower']
         serial = serial_number(mower.get('serial_number'))
@@ -218,6 +249,9 @@ class TerrainSurvey:
             'check_error_deg':round(error,3),
             'reference_through':max((reference['decoded']['observed_at'] for reference in references),key=timestamp),
         }
+        if native_heading_reference:
+            if downhill_bearing_deg is not None:raise ValueError('Choose native heading or a measured bearing, not both.')
+            downhill_bearing_deg=native_reference_bearing(references[1:])
         if downhill_bearing_deg is not None:
             frame = verified_frame(snapshot,site,registration)
             incline_references = references[1:]
@@ -225,6 +259,9 @@ class TerrainSurvey:
                                         for reference in incline_references):
                 raise ValueError('Both incline captures must match the current registered EPOS frame.')
             calibration['direction'] = fit_direction(frame,downhill_bearing_deg,incline_references,(a,b))
+            calibration['direction']['source']='native_heading_and_owner_placement' if native_heading_reference else 'owner_bearing'
+            if native_heading_reference and calibration['direction']['heading_sign']!=-1:
+                raise ValueError('The quarter-turn contradicts the observed native heading convention.')
         calibration['revision'] = fingerprint(calibration)
         self.store.save_detail(mower['id'], CALIBRATION_KIND, str(serial), calibration)
         return calibration
@@ -237,25 +274,32 @@ class TerrainSurvey:
         direction = direction_for_frame(calibration,frame)
         reference_through = timestamp(calibration['reference_through']) if calibration else None
         candidates, tiles = deque(maxlen=50), defaultdict(list)
+        capture_count=0
         bearings = defaultdict(list)
         for payload in self.native.iterate(mower['id']):
             if not capture_matches_mower(payload,serial):
                 continue
             capture = payload['decoded']
+            capture_count+=1
             tilt = stationary_tilt(capture)
-            if tilt is None:
+            if tilt is not None:
+                candidates.append({'id':capture['capture_id'],'observed_at':capture['observed_at'],
+                                   'roll_deg':tilt[0],'pitch_deg':tilt[1]})
+            if frame is None or not frame_matches(snapshot,site,registration,capture['context']):
                 continue
-            candidates.append({'id':capture['capture_id'],'observed_at':capture['observed_at'],
-                               'roll_deg':tilt[0],'pitch_deg':tilt[1]})
-            if (frame is None or not calibration or timestamp(capture['observed_at']) <= reference_through
-                or not frame_matches(snapshot,site,registration,capture['context'])):
-                continue
+            if calibration:
+                if tilt is None or timestamp(capture['observed_at']) <= reference_through:
+                    continue
+                components = grade(tilt,calibration['zero_deg'])
+                slope = angle_from_grade(calibration['scale']*math.hypot(*components))
+            else:
+                slope = reported_slope(capture)
+                if slope is None:
+                    continue
             tile = tile_for(capture,payload['record'],site['bounds'])
             if tile is None:
                 continue
-            components = grade(tilt,calibration['zero_deg'])
-            slope = angle_from_grade(calibration['scale']*math.hypot(*components))
-            if slope <= calibration['reference_deg'] + 1.5:
+            if not calibration or slope <= calibration['reference_deg'] + 1.5:
                 tiles[tile].append((slope,heading_for(capture)))
                 if direction and DIRECTION_MIN_SLOPE_DEG<=slope<=calibration['reference_deg']:
                     heading = direction_heading(payload)
@@ -281,7 +325,9 @@ class TerrainSurvey:
                 cell['downhill'] = repeat_downhill(bearings[(x,y)]) if quality!='conflicting' and slope>=DIRECTION_MIN_SLOPE_DEG else None
             cells.append(cell)
         return {
-            'status':'needs_calibration' if not calibration else 'ready' if frame else 'needs_registration',
+            'status':'ready' if frame else 'needs_registration',
+            'measurement_source':'reference_calibrated' if calibration else 'mower_reported',
+            'capture_count':capture_count,
             'mower_id':mower['id'],'map_sha256':site['source_sha256'] if site else None,'cell_size_mm':CELL_MM,
             'calibration':calibration,'direction_ready':direction is not None,'candidates':list(reversed(candidates)),'cells':cells,
             'registration_read_at':registration['native']['read_at'] if frame else None,

@@ -44,6 +44,12 @@ class CollectorStore:
             db.execute('CREATE TABLE IF NOT EXISTS collector_devices(device BLOB PRIMARY KEY,mower_id TEXT NOT NULL,serial INTEGER NOT NULL,profile BLOB NOT NULL)')
             db.execute('CREATE TABLE IF NOT EXISTS collector_files(device BLOB NOT NULL,digest BLOB NOT NULL,file_number TEXT NOT NULL,received_at TEXT NOT NULL,sample_count INTEGER NOT NULL,raw_ms_span INTEGER,raw BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,digest))')
             self._samples_schema(db)
+            db.execute('CREATE TABLE IF NOT EXISTS collector_clock_anchors('
+                       'device BLOB NOT NULL,boot INTEGER NOT NULL,reset INTEGER NOT NULL,epoch INTEGER NOT NULL,'
+                       'cycle INTEGER NOT NULL,ms_raw INTEGER NOT NULL,st_raw INTEGER NOT NULL,'
+                       'offset_lower_ms INTEGER NOT NULL,offset_upper_ms INTEGER NOT NULL,'
+                       'cutter_x INTEGER NOT NULL,cutter_y INTEGER NOT NULL,observed_at TEXT NOT NULL,'
+                       'PRIMARY KEY(device,boot,reset,epoch,cycle))')
 
     @staticmethod
     def _samples_schema(db):
@@ -195,6 +201,55 @@ class CollectorStore:
                               'ORDER BY cycle DESC LIMIT ?',
                               (*(chosen[:4] if modern else chosen[:3]), limit+1)).fetchall() if chosen else []
         return sessions, identifier(chosen) if chosen else None, [(json.loads(raw), at, digest.hex()) for raw, at, digest in reversed(rows)]
+
+    def record_clock(self, raw, profiles, reading, cutter_offset):
+        packet=decode_file(raw,lambda device:profiles[device].key)
+        profile=profiles[packet.device]
+        if (packet.serial,packet.profile_sha256)!=(profile.serial,profile.profile_sha256):
+            raise AuthenticationError('Clock observation belongs to another profile.')
+        start,end,local=(reading[k] for k in ('started_utc_ms','finished_utc_ms','local_seconds'))
+        if (not all(type(x) is int for x in (start,end,local)) or not 0<=end-start<=2000
+            or not 0<=local<2**32 or len(cutter_offset)!=2
+            or not all(type(x) is int and abs(x)<=1000 for x in cutter_offset)):
+            raise ValueError('Invalid source-clock observation.')
+        with self.connect() as db:
+            row=db.execute('SELECT boot,reset,epoch,cycle,payload FROM collector_samples '
+                           'WHERE device=? AND file_digest=? ORDER BY epoch DESC,cycle DESC LIMIT 1',
+                           (packet.device,packet.file_sha256)).fetchone()
+            if row is None:return False
+            sample=json.loads(row[4])
+            # Backlog files are retained, but only a recent tail can establish
+            # that the public clock and recorded source seconds share a scale.
+            if not 0<=local-sample['st_raw']<=300:return False
+            db.execute('INSERT OR IGNORE INTO collector_clock_anchors VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                       (packet.device,*row[:4],sample['ms_raw'],sample['st_raw'],start-local*1000-999,
+                        end-local*1000,*cutter_offset,datetime.now(timezone.utc).isoformat()))
+        return True
+
+    def clock_anchors(self,mower_id,serial):
+        if not self.available():return []
+        with self.connect() as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE name='collector_clock_anchors'").fetchone():return []
+            rows=db.execute('SELECT a.device,a.boot,a.reset,a.epoch,a.cycle,a.ms_raw,a.st_raw,'
+                            'a.offset_lower_ms,a.offset_upper_ms,a.cutter_x,a.cutter_y FROM collector_clock_anchors a '
+                            'JOIN collector_devices d USING(device) WHERE d.mower_id=? AND d.serial=?',
+                            (mower_id,serial)).fetchall()
+        return [dict(segment=(r[0],r[3]),boot_identity=[r[1],r[2]],cycle=r[4],ms_raw=r[5],st_raw=r[6],
+                     offset_lower_ms=r[7],offset_upper_ms=r[8],cutter_offset=[r[9],r[10]]) for r in rows]
+
+    def last_cut_samples(self,mower_id,serial):
+        """All dated recording segments, without the terrain preview's row cap."""
+        if not self.available():return [],0
+        with self.connect() as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE name='collector_clock_anchors'").fetchone():return [],0
+            total=db.execute('SELECT COUNT(*) FROM collector_samples s JOIN collector_devices d USING(device) '
+                             'WHERE d.mower_id=? AND d.serial=?',(mower_id,serial)).fetchone()[0]
+            rows=db.execute('SELECT s.payload,s.received_at,s.device,s.epoch FROM collector_samples s '
+                            'JOIN collector_devices d USING(device) WHERE d.mower_id=? AND d.serial=? '
+                            'AND EXISTS(SELECT 1 FROM collector_clock_anchors a WHERE a.device=s.device '
+                            'AND a.boot=s.boot AND a.reset=s.reset AND a.epoch=s.epoch) '
+                            'ORDER BY s.device,s.boot,s.reset,s.epoch,s.cycle',(mower_id,serial)).fetchall()
+        return [(dict(json.loads(p),segment=(device,epoch)),at) for p,at,device,epoch in rows],total-len(rows)
 
     def terrain_samples(self, mower_id, serial, limit=200000):
         """Read bounded decoded samples for the exact saved mower identity."""

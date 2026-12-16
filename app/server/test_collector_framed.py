@@ -64,6 +64,16 @@ class FramedDeliveryTests(unittest.TestCase):
     def source(self,key=None):
         return FileSource({12:native_file(),13:native_file(range(12,24))},
             device=self.profile.device,key=self.profile.secret if key is None else key)
+    def test_unavailable_clock_does_not_block_durable_log_delivery(self):
+        listener=self.listener();source=self.source()
+        with patch.object(module.FramedObservedDataLink,'read_clock',side_effect=ValueError('unsupported')) as read:
+            self.assertTrue(self.connect(source).closed)
+            self.wait(lambda:listener.status()['native_completed']==1)
+            self.assertEqual(listener.status()['session_samples'],24)
+            self.assertEqual(listener.status()['clock_status'],'unavailable')
+            self.assertTrue(self.connect(self.source()).closed)
+            self.wait(lambda:listener.status()['native_completed']==2)
+            self.assertEqual(read.call_count,1)
     def test_two_saved_files_and_pc_restart_keep_durable_duplicate_semantics(self):
         listener=self.listener();source=self.source()
         self.assertTrue(listener.status()['native_framed_enabled'])
@@ -101,6 +111,14 @@ class FramedDeliveryTests(unittest.TestCase):
         self.assertFalse(restarted.status()['configured'])
     def test_new_client_exact_image_is_admitted_with_all_existing_hash_and_hmac_gates(self):
         with patch.object(module,'FRAMED_IMAGE_SHA','0'*64),patch.object(module,'FRAMED_CLIENT_IMAGE_SHA',self.digest):
+            listener=fixtures.HttpReceiverTests.listener(self)
+        self.assertTrue(listener.status()['native_framed_enabled'])
+        peer=self.connect(self.source(),wrong_hash=0)
+        self.wait(lambda:listener.status()['last_native_failure'] is not None)
+        self.assertFalse(any(op[0] in ((4826,4),(4826,5)) for op in peer.operations))
+
+    def test_idle_notification_image_is_admitted_without_weakening_hash_checks(self):
+        with patch.object(module,'FRAMED_IMAGE_SHA','0'*64),patch.object(module,'FRAMED_CLIENT_IMAGE_SHA','f'*64),patch.object(module,'FRAMED_RECONNECT_IMAGE_SHA','e'*64),patch.object(module,'FRAMED_IDLE_IMAGE_SHA',self.digest):
             listener=fixtures.HttpReceiverTests.listener(self)
         self.assertTrue(listener.status()['native_framed_enabled'])
         peer=self.connect(self.source(),wrong_hash=0)
