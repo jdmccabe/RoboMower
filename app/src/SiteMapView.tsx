@@ -84,9 +84,14 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
   const positions=useMapLocations(snapshot.mower.id,map.source_sha256)
   const notes=useGroundNotes(snapshot.mower.id,map.source_sha256,map.bounds)
   const telemetry=useNativeTelemetry(snapshot.mower.id,map.source_sha256,showNativeTelemetry)
+  const [toolsOpen,setToolsOpen]=useState(initialToolsOpen)
+  // Initial position and capture responses used to launch three concurrent
+  // scans of the same archive, including layers hidden on the dashboard.
+  const layerReady=(!dashboard||!!(positions.data||positions.error)&&!!(telemetry.data||telemetry.error))
+  const preloadLayers=!dashboard||toolsOpen
   const faults=useFaultReports(snapshot.mower.id,map.source_sha256,showIncidents,positions.data?.captured_at??null)
-  const terrain=useTerrainSurvey(snapshot.mower.id,map.source_sha256,showTerrain,telemetry.data?.capture_count??0,positions.data?.captured_at??null,
-    !dashboard||initialLayer==='terrain')
+  const terrain=useTerrainSurvey(snapshot.mower.id,map.source_sha256,showTerrain&&layerReady,telemetry.data?.capture_count??0,positions.data?.captured_at??null,
+    !dashboard||initialLayer==='terrain',preloadLayers)
   const replayRegistration=positions.data?.captured_at??null
   const headingRevision=terrain.current && terrain.data?.direction_ready ? terrain.data.calibration?.revision??null : null
   const motion=useNativeMapLayer<MotionReplayView,never>('motion-replay-windows',snapshot.mower.id,map.source_sha256,
@@ -97,12 +102,11 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
   const faultEpisodes=useFaultEpisodeMap(snapshot.mower.id,map.source_sha256,showIncidents,
     telemetry.data?.capture_count??0,positions.data?.captured_at??null)
   const coverage=useNativeMapLayer<CoverageView,CoverageReference>('coverage',snapshot.mower.id,map.source_sha256,
-    showCoverage,telemetry.data?.capture_count??0,positions.data?.captured_at??null,'',!dashboard||initialLayer==='coverage')
+    showCoverage&&layerReady,telemetry.data?.capture_count??0,positions.data?.captured_at??null,'',!dashboard||initialLayer==='coverage',preloadLayers)
   const noteMarkers:LocationMarker[]=notes.visible.map(n=>({id:`note:${n.id}`,label:n.text,point:n.point,available:true,source:'ground_note',read_at:n.updated_at,accuracy_mm:null,radius_mm:n.radius_mm,stale:n.expired,note:n.text}))
   if(notes.draft.point)noteMarkers.push({id:'note-draft',label:'Unsaved ground note',point:notes.draft.point,available:true,source:'ground_note',read_at:null,accuracy_mm:null,radius_mm:notes.draft.radius_mm,stale:false,note:'Unsaved'})
   const [showCloud,setShowCloud]=useState(false)
   const [showLastRtk,setShowLastRtk]=useState(false)
-  const [toolsOpen,setToolsOpen]=useState(initialToolsOpen)
   type ToolSection='terrain'|'positions'|'coverage'|'sensors'
   const [toolsTarget,setToolsTarget]=useState<{section:ToolSection}|null>(null)
   const terrainTools=useRef<HTMLDivElement>(null),positionTools=useRef<HTMLDivElement>(null)
@@ -433,14 +437,14 @@ function MapCanvas({map, snapshot,compact,showTerrain,showCoverage,showNativeTel
     </div>}
     {dashboard&&<div className="map-overlay-status" role="status">
       {coverage.showCells&&(coverage.busy&&!coverage.data?<p>Loading cutting coverage…</p>:coverage.error?<p>{coverage.error}</p>:
-        <><p>Time since last mower visit · {coverage.data?.visitation?.cells.length.toLocaleString()??0} dated 25 cm tiles · automatic updates every 30 seconds. Gray means no dated visit.</p><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>)}
+        <><p>Time since last mower visit · {coverage.data?.visitation?.cells.length.toLocaleString()??0} dated 1 m tiles · automatic updates every 30 seconds. Gray means no dated visit.</p><CuttingAgeLegend/><CuttingDateReadout data={coverage.data} mapRef={svg}/></>)}
       {terrain.showCells&&<div>
         <p>Incline tiles: white high side → dark low side. At 45° the low side is black. Directions are estimated; dashed uniform-gray tiles have no qualified slope direction.</p>
         {coverage.showCells&&<p>Terrain is above the cut-age colors. Hide Terrain to inspect cutting coverage.</p>}
         {terrain.busy?<p>Loading terrain…</p>:terrain.error?<p>{terrain.error}</p>:
           terrain.data?.status==='needs_registration'?<p>Terrain needs verified installation positions for this map.</p>:
           terrain.data?.status==='needs_calibration'?<p>No app calibration is required for mower-reported slope. Refresh terrain in the details.</p>:
-          terrain.current&&terrain.data?.historical_tilt?.survey?<p>{terrain.data.historical_tilt.survey.measured} steady-travel cells · {terrain.data.historical_tilt.survey.gaps.length} missing. Open Terrain details for confidence and gaps.</p>:
+          terrain.current&&terrain.data?.historical_tilt?.survey?<p>{terrain.data.historical_tilt.survey.measured} steady-travel cells · {terrain.data.historical_tilt.survey.unsteady} unsteady · {terrain.data.historical_tilt.survey.conflicting} conflicting · {terrain.data.historical_tilt.survey.gaps.length} gaps before track estimates. Dashed tiles include provisional readings. Open Terrain details for confidence and gaps.</p>:
           terrain.data?.status==='ready'&&!terrain.data.cells.length?<p>{terrain.data.capture_count===0?
             'No usable terrain samples are saved yet. Calibration is not required.':
             'No saved readings have usable positions and stable slope for this map.'}</p>:

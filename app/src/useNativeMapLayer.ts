@@ -2,7 +2,7 @@ import {useCallback, useEffect, useRef, useState} from 'react'
 import {api} from './api'
 
 export function useNativeMapLayer<View extends {mower_id:string;map_sha256:string}, References extends object>(
-  endpoint:string,mowerId:string,mapSha:string,enabled:boolean,captureCount:number,positionReadAt:string|null,query='',initiallyShown=true,
+  endpoint:string,mowerId:string,mapSha:string,enabled:boolean,captureCount:number,positionReadAt:string|null,query='',initiallyShown=true,preload=true,
 ) {
   const [data,setData] = useState<View|null>(null)
   const [error,setError] = useState('')
@@ -29,12 +29,13 @@ export function useNativeMapLayer<View extends {mower_id:string;map_sha256:strin
       }
     } finally {state.pending--;if (state.version===version) setBusy(false)}
   },[endpoint,mowerId,mapSha,query])
+  const requested=enabled&&(showCells||preload)
   useEffect(() => {
-    if (!enabled) return
+    if (!requested) return
     const state = request.current
     const timer = setTimeout(() => void read(),0)
     const poll = setInterval(() => {if (showCells && !document.hidden && !state.pending) void read()},30_000)
     return () => {clearTimeout(timer);clearInterval(poll);state.version++}
-  },[enabled,read,captureCount,positionReadAt,showCells])
+  },[requested,read,captureCount,positionReadAt,showCells])
   return {data,error,busy,read,showCells,setShowCells}
 }

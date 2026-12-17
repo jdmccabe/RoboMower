@@ -6,10 +6,10 @@ from statistics import median
 from .collector_cadence import interval_ms, within_interval
 from .map_locations import serial_number
 from .onboard_frame import verified_frame, frame_id
+from .map_grid import CELL_MM, traversed
 from .terrain import direction_for_frame, downhill_bearing, grade, relative_angles
 
 
-CELL_MM = 1000
 POSITION_ACCURACY_LIMIT_MM = 250
 MAX_SAMPLES = 200000
 
@@ -23,8 +23,20 @@ def direction_summary(samples):
                 observations=len(bearings),spread_deg=round(spread,1),estimated=True)
 
 
+class _Polygon(list):
+    """Skip distant stay-out zones when replaying many fixes on one map."""
+    def __init__(self, points):
+        super().__init__(points)
+        xs, ys = zip(*points)
+        self.bounds = min(xs), min(ys), max(xs), max(ys)
+
+
 def _inside(point, polygon):
     x, y = point
+    if isinstance(polygon, _Polygon):
+        left, bottom, right, top = polygon.bounds
+        if not (left <= x <= right and bottom <= y <= top):
+            return False
     inside = False
     for index, first in enumerate(polygon):
         second = polygon[(index + 1) % len(polygon)]
@@ -36,7 +48,7 @@ def _inside(point, polygon):
 
 
 def _polygons(site, kind):
-    return [feature['points'] for feature in site.get('features', [])
+    return [_Polygon(feature['points']) for feature in site.get('features', [])
             if feature.get('kind') == kind and feature.get('shape') == 'polygon'
             and isinstance(feature.get('points'), list) and len(feature['points']) >= 3]
 
@@ -143,6 +155,53 @@ def _survey(counts, map_cells, work_areas, stay_outs):
                 unscreened=[[x * CELL_MM, y * CELL_MM] for x, y in sorted(counts.keys() - measured.keys() - conflicts)])
 
 
+def _clear_track(a, b, work, exclusions):
+    def side(p, q, r):
+        return (q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0])
+    if not any(_inside(a, poly) and _inside(b, poly) for poly in work):
+        return False
+    if any(_inside(a, poly) for poly in exclusions):
+        return False
+    for poly in work + exclusions:
+        if isinstance(poly, _Polygon):
+            left, bottom, right, top = poly.bounds
+            if max(a[0],b[0])<left or min(a[0],b[0])>right or max(a[1],b[1])<bottom or min(a[1],b[1])>top:
+                continue
+        for i, p in enumerate(poly):
+            q = poly[i-1]
+            if any(max(a[k],b[k]) < min(p[k],q[k]) or min(a[k],b[k]) > max(p[k],q[k]) for k in (0,1)):
+                continue
+            if side(a,b,p)*side(a,b,q) <= 0 and side(p,q,a)*side(p,q,b) <= 0:
+                return False
+    return True
+
+
+def _supplement(counts, tracks, survey):
+    """Separate display evidence. Never promote provisional data to measured."""
+    result = []
+    def add(tile, rows, quality):
+        if not rows:
+            return
+        centre = median(p['slope'] for p in rows)
+        agree = [p for p in rows if abs(p['slope'] - centre) <= 1]
+        if len(agree) < len(rows):
+            if len(agree) < 3 or 3 * len(agree) < 2 * len(rows):
+                return
+            quality = 'consensus' if quality != 'track' else quality
+        result.append(dict(x_mm=tile[0]*CELL_MM, y_mm=tile[1]*CELL_MM,
+                           quality=quality, slope_deg=round(median(p['slope'] for p in agree), 1),
+                           observations=len(agree) if quality != 'track' else 0,
+                           downhill=direction_summary(agree)))
+    for x, y in survey['unscreened'] + survey['conflicts']:
+        tile = x//CELL_MM, y//CELL_MM
+        entry = counts[tile]
+        add(tile, entry['stable'] or entry['directions'], 'provisional')
+    for x, y in survey['gaps']:
+        tile = x//CELL_MM, y//CELL_MM
+        add(tile, tracks.get(tile), 'track')
+    return result
+
+
 def _timed_samples(rows):
     def identity(row):
         return row[0].get('segment'), row[0].get('boot_identity')
@@ -178,6 +237,7 @@ def view(snapshot, site, registration, collector_store, calibration=None):
     stay_outs = _polygons(site, 'stay_out')
     map_cells = _map_cells(work_areas, stay_outs)
     counts = {}
+    tracks = {}
     accepted = 0
     rejected_origin = 0
     rows = collector_store.terrain_samples(mower_id, serial, MAX_SAMPLES)
@@ -236,6 +296,19 @@ def view(snapshot, site, registration, collector_store, calibration=None):
                 current['downhill']=downhill_bearing(current['heading']/10,components,direction)
         previous = current
         steady = _steady(prior, current, nominal)
+        # A fix can straddle a grid line, or a 2.5 s interval can skip
+        # a tile. Interpolate only agreeing, adjacent steady fixes within
+        # the same work area and entirely clear of exclusion boundaries.
+        if steady and abs(prior['slope']-slope_deg) <= 2:
+            start, end = (prior['x'], prior['y']), (x, y)
+            crossed = {(i,j) for i,j,_ in traversed(dict(prior,when=0),dict(current,when=1))
+                       if (i,j) in map_cells and (i,j) not in (prior['tile'],current['tile'])}
+            if crossed and _clear_track(start, end, work_areas, stay_outs):
+                direction_pair = direction_summary([prior,current]) if all(
+                    p['downhill'] is not None for p in (prior,current)) else None
+                for tile in crossed:
+                    tracks.setdefault(tile, []).append(dict(slope=(prior['slope']+slope_deg)/2,
+                        downhill=direction_pair['bearing_deg'] if direction_pair else None))
         if steady and prior['tile'] is not None and not prior.get('used'):
             counts[prior['tile']]['stable'].append(prior)
         if current['tile'] is None:
@@ -264,6 +337,7 @@ def view(snapshot, site, registration, collector_store, calibration=None):
             'downhill':direction_summary(entry['directions']) if quality!='conflicting' else None,
         })
     survey = _survey(counts, map_cells, work_areas, stay_outs)
+    survey['supplement'] = _supplement(counts, tracks, survey)
     direct = {(c['x_mm'] // CELL_MM, c['y_mm'] // CELL_MM) for c in survey['cells']
               if c['quality'] != 'estimated'}
     survey['areas'] = []

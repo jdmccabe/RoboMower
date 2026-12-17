@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr, StrictBool, StrictInt, model_validator
 
 from .service import CompanionService, ApiError
+from .simulation import mount_simulation
 from .receiver_diagnostics import diagnose_receiver
 from .store import Store
 from .site_map import MapError
@@ -552,6 +553,8 @@ def create_app(service=None,phone=None,dist=None):
 
     @app.post('/api/native-telemetry/read')
     def native_telemetry_read(target:NativeRead):return service.read_native_telemetry(target.expected_mower_id,target.expected_map_sha256)
+
+    mount_simulation(app, service)
 
     @app.get('/api/terrain')
     def terrain(expected_mower_id: str, expected_map_sha256: str):

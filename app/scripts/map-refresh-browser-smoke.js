@@ -112,7 +112,7 @@ async(page,_baseUrl,artifactDir)=>{
     await check.clock.resume();
     if(!coverageReplies.includes(2))throw new Error('Coverage did not refresh after new Wi-Fi files');
     coverage.estimated_last_cut={status:'ready',cells:[{x_mm:1000,y_mm:1000,subcells:[[0,Date.now()]]}]};
-    coverage.visitation={status:'ready',cell_size_mm:250,cells:[{x_mm:7000,y_mm:7000,last_visited_at:Date.now()-600000},{x_mm:7250,y_mm:7000,last_visited_at:Date.now()-7200000}],samples_used:2,undated_samples:12,note:'Tile visits, independent of blade state.'};
+    coverage.visitation={status:'ready',cell_size_mm:1000,cells:[{x_mm:7000,y_mm:7000,last_visited_at:Date.now()-600000},{x_mm:8000,y_mm:7000,last_visited_at:Date.now()-7200000}],samples_used:2,undated_samples:12,note:'Tile visits, independent of blade state.'};
     await check.clock.runFor(30_100);await check.clock.resume();
     await check.locator('[data-cutting-age="0"]').waitFor();
     await check.locator('[data-cutting-age="1"]').waitFor();
@@ -123,9 +123,9 @@ async(page,_baseUrl,artifactDir)=>{
     await check.mouse.move(target.x,target.y);
     await check.getByText(/^Last visit:/).waitFor();
     const visitPath=await check.locator('[data-cutting-age="0"]').getAttribute('d');
-    if(!visitPath.includes('h250v250h-250Z')||visitPath.includes('M1000 1000'))throw new Error('View must color whole visit tiles and ignore cutter footprints');
+    if(!visitPath.includes('h1000v1000h-1000Z')||visitPath.includes('M1000 1000'))throw new Error('View must color whole visit tiles and ignore cutter footprints');
     const beforeCut=await check.locator('[data-cutting-age="0"]').getAttribute('d');
-    coverage.visitation.cells.push({x_mm:7500,y_mm:7000,last_visited_at:Date.now()});
+    coverage.visitation.cells.push({x_mm:9000,y_mm:7000,last_visited_at:Date.now()});
     await check.clock.runFor(30_100);await check.clock.resume();
     await check.waitForFunction(previous=>document.querySelector('[data-cutting-age="0"]')?.getAttribute('d')!==previous,beforeCut);
     await check.screenshot({path:artifactDir+'/last-cut-estimate.png'});

@@ -21,7 +21,7 @@ export function TerrainTile({cell,size,kind,bearing=null,estimated=false}:{
       x={cell.x_mm} y={cell.y_mm} width={size} height={size} fill={fill}
       stroke="#737373" strokeWidth={.35} strokeDasharray={estimated||unknown||!gradient?'2 2':undefined}
       vectorEffect="non-scaling-stroke">
-      <title>{cell.slope_deg===null?'Conflicting tilt readings':`${cell.slope_deg}° incline`} · {cell.observations} readings · {direction?`downhill ${bearing}° from north`:gradient?.flat?'level':'slope direction unknown'}{estimated?' · estimated':''}</title>
+      <title>{cell.slope_deg===null?'Conflicting tilt readings':`${cell.slope_deg}° incline`} · {cell.observations} readings · {direction?`downhill ${bearing}° from north`:gradient?.flat?'level':'slope direction unknown'}{estimated?' · '+({provisional:'unsteady travel',consensus:'majority estimate',track:'track estimate'}[cell.quality]??'neighbour estimate'):''}</title>
     </rect>
   </g>
 }

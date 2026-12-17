@@ -1,6 +1,6 @@
 # Coverage: time since the mower last visited each tile
 
-The Coverage overlay colors **whole 25 cm tiles** by the latest mower visit.
+The Coverage overlay colors **whole 1 m tiles** by the latest mower visit.
 It does not display blade-on events, cutter discs, cut strips, or measured
 blade footprints. This follows the owner's December 16 clarification: use
 where the mower has been as the coverage proxy, regardless of blade state.
@@ -9,6 +9,22 @@ The visible scale distinguishes under one hour, 1-6 hours, 6-24 hours, 1-3 days,
 3-7 days and seven days or more. Gray means no dated visit. Hover or tap anywhere
 in a tile for elapsed time and the most recent visit date. All mowable ground
 is shown; work-area boundaries and stay-out zones clip the display exactly.
+
+## Shared terrain grid
+
+Visit and incline tiles share the same one-metre grid and origin. The newest
+dated position or crossing wins in each tile. This is a coarser display of the
+same stored positions and can hide small missed strips.
+
+Tilt needs a healthy sensor, a reliable position, the correct installation,
+a valid operating state and sufficient motion evidence. Acceleration and
+turns can bias the reading. The normal layer also shows dashed provisional
+tiles when steady evidence is unavailable. A conflicting group can supply a
+majority estimate only when at least three observations and at least two
+thirds of the group lie within one degree of the median. Short steady tracks
+can supply estimates between agreeing observations without crossing an
+area boundary or exclusion. The confidence view retains the original gaps
+and conflicts. These extras never count as steady measurements.
 
 ## Position history
 

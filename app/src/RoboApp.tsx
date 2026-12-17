@@ -29,6 +29,7 @@ const screens = catalogue.screens as Screen[]
 const icons:Record<string,typeof LayoutDashboard> = {overview:LayoutDashboard,schedule:CalendarDays,recovery:ShieldCheck,history:Activity,automations:Workflow,mower:Wrench,firmware:Cpu,connections:Radio,settings:Settings2}
 const stageName = { ready: 'Available', planned: 'Planned', research: 'Needs research' }
 const routeName: Record<string, string> = { app: 'App', cloud: 'Cloud', local: 'Nearby link', 'cloud-local': 'Cloud / nearby', firmware: 'Mower firmware' }
+const Simulation=lazy(()=>import('./Simulation'))
 const RecoveryDryRun=lazy(()=>import('./RecoveryDryRun'))
 const AutomationActivity=lazy(()=>import('./AutomationActivity'))
 const WeatherRulesPanel=lazy(()=>import('./WeatherRulesPanel'))
@@ -124,7 +125,7 @@ function AppShell() {
   const stale=live && (workspace?.status_refresh_failed || Date.now()-Date.parse(live.observed_at)>120000)
   const alert=serviceError || error
   return <div className="app-shell">{navOpen && <button className="nav-backdrop" aria-label="Close navigation" onClick={() => setNavOpen(false)}/>}
-    <aside className={`sidebar ${navOpen ? 'open' : ''}`}><NavLink to="/overview" className="brand" onClick={() => setNavOpen(false)}><span className="brand-symbol"><Leaf size={23}/></span><span>robo<span className="brand-light">mower</span></span></NavLink><span className="nav-label">WORKSPACE</span><nav aria-label="Main navigation">{screens.map(s => {const Icon=icons[s.id];return <NavLink key={s.id} to={`/${s.id}`} onClick={() => {setNavOpen(false);setSearch('')}}><Icon size={18}/><span>{s.title}</span>{s.id === 'recovery' && <i className="nav-dot"/>}</NavLink>})}</nav><div className="sidebar-footer"><Radio size={19}/><div><strong>PC companion</strong><small>PC service · cloud controls</small></div></div></aside>
+    <aside className={`sidebar ${navOpen ? 'open' : ''}`}><NavLink to="/overview" className="brand" onClick={() => setNavOpen(false)}><span className="brand-symbol"><Leaf size={23}/></span><span>robo<span className="brand-light">mower</span></span></NavLink><span className="nav-label">WORKSPACE</span><nav aria-label="Main navigation">{screens.map(s => {const Icon=icons[s.id];return <NavLink key={s.id} to={`/${s.id}`} onClick={() => {setNavOpen(false);setSearch('')}}><Icon size={18}/><span>{s.title}</span>{s.id === 'recovery' && <i className="nav-dot"/>}</NavLink>})}{workspace?.access_role!=='phone'&&<NavLink to="/simulation" onClick={()=>{setNavOpen(false);setSearch('')}}><Workflow size={18}/><span>Simulator</span></NavLink>}</nav><div className="sidebar-footer"><Radio size={19}/><div><strong>PC companion</strong><small>PC service · cloud controls</small></div></div></aside>
     <div className="main-shell"><header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="Open navigation" onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X size={21}/> : <Menu size={21}/>}</button><strong>{current.title}</strong></div><label className="global-search"><Search size={16}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a feature…" aria-label="Search feature plan"/>{search && <button onClick={() => setSearch('')} aria-label="Clear feature search"><X size={14}/></button>}</label><div className="topbar-end"><span className="bridge-label"><i className={`dot ${alert ? 'sand' : 'green'}`}/> PC service</span><button className={`icon-button ${busy ? 'spin' : ''}`} disabled={busy || !workspace} aria-label="Refresh observation" title="Refresh observation" onClick={() => void act('refresh',{})}><RefreshCw size={18}/></button><span className="avatar">RM</span>{workspace&&<NotificationBell key={`${workspace.snapshot.source}-${workspace.snapshot.mower.id}`} workspace={workspace}/>}</div></header>
     <main id="main-content" className={current.id==='overview'&&!query?'overview-page':undefined}>
       {current.id==='overview'&&!query?<h1 className="sr-only">Overview</h1>:<div className="page-heading"><h1>{query?'Find a feature':current.title}</h1></div>}
@@ -137,4 +138,4 @@ function AppShell() {
     </main></div></div>
 }
 
-export default function RoboApp() {return <PreferencesProvider><HashRouter><AppShell/></HashRouter></PreferencesProvider>}
+export default function RoboApp() {return <HashRouter><Routes><Route path="/simulation" element={<Suspense fallback={<p>Opening the local simulator…</p>}><Simulation/></Suspense>}/><Route path="*" element={<PreferencesProvider><AppShell/></PreferencesProvider>}/></Routes></HashRouter>}

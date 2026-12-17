@@ -1,0 +1,228 @@
+"""PC-only pattern lab. Reads saved observations, never opens a device or cloud link."""
+from collections import Counter
+import json
+import math
+from pathlib import Path
+from statistics import median
+import struct
+import subprocess
+import sys
+from threading import Lock
+import time
+
+from fastapi import HTTPException, Request
+from pydantic import BaseModel, Field, StrictInt
+
+from .collector_terrain import view as terrain_view, CELL_MM
+from .collector_visits import position
+from .onboard_frame import verified_frame
+from .onboard_protocol import parse_record
+from .phone_access import is_phone_request
+
+WORKER = Path(__file__).resolve().parents[2]/'firmware-research/simulation/run.py'
+LEG = struct.Struct('<iiiiIhhhhhHI')
+MAX_LEGS = 120000
+NEW_RUN, NO_TILT, NO_DIRECTION, ESTIMATE = 1, 2, 4, 8
+
+
+class Trial(BaseModel):
+    model_config = {'extra':'forbid'}
+    revision: StrictInt
+    runs: list[list[tuple[StrictInt,StrictInt]]] = Field(min_length=1,max_length=3000)
+    speed: StrictInt = Field(ge=100,le=800)
+    estimates: bool = False
+
+
+def recorded_tracks(rows, frame):
+    """Only join consecutive moving mowing fixes in the same recording."""
+    tracks, speeds = [], []
+    prev = None
+    for sample, _ in rows:
+        r = sample.get('readings') or {}
+        speed = (r.get('motion') or {}).get('speed_mm_s')
+        if ((r.get('activity') or {}).get('value') != 3 or (r.get('state') or {}).get('value') != 6
+                or (r.get('error') or {}).get('value') != 0 or type(speed) is not int
+                or not 0 < speed <= 1000 or type(sample.get('ms_raw')) is not int
+                or type(sample.get('cycle')) is not int or not sample.get('boot_identity')):
+            prev = None
+            continue
+        pt = position(sample, frame, lambda _:0)
+        if not pt:
+            prev = None
+            continue
+        identity = sample.get('segment'), sample['boot_identity']
+        if prev:
+            a, group = prev
+            dt = pt['ms']-a['ms']
+            if (group == identity and pt['cycle']==a['cycle']+1 and 0 < dt <= 6000
+                and math.hypot(pt['x']-a['x'],pt['y']-a['y']) <= 1.5*dt+500):
+                if not connected:
+                    tracks.append([[a['x'],a['y'],0]])
+                tracks[-1].append([pt['x'],pt['y'],tracks[-1][-1][2]+dt])
+                connected = True
+            else:
+                connected = False
+        else:
+            connected = False
+        speeds.append(speed)
+        prev = pt, identity
+    return tracks, max(100,min(800,round(median(speeds)))) if speeds else None
+
+
+def yard(service):
+    # Cold/offline PC startup may use a demo workspace. Only select an
+    # unambiguous registered installation from the local map cache.
+    maps = service.maps
+    mid = service.snapshot['mower']['id'] if service.snapshot.get('source')=='cloud' else None
+    if not mid:
+        files = list(maps.root.glob('*/latest.json'))
+        if len(files)!=1:
+            raise ValueError('Select a mower with a saved installation first.')
+        mid = json.loads(files[0].read_text(encoding='utf-8'))['mower_id']
+    site = maps.read(mid)
+    saved = service.locations.read(mid)
+    if not site or not saved:
+        raise ValueError('Save the EPOS map and installation positions first.')
+    serial = saved['serial_number']
+    snapshot = dict(source='cloud',mower=dict(id=mid,serial_number=serial))
+    registration = service.locations.for_site(snapshot,site)
+    frame = verified_frame(snapshot,site,registration)
+    if not frame:
+        raise ValueError('The saved map and position reference do not match.')
+    calibration = service.terrain_survey.calibration(snapshot['mower'])
+    rows = service.collector_uploads.terrain_samples(mid,serial)
+    class Frozen:
+        def terrain_samples(self,*args):
+            return rows
+    grid = terrain_view(snapshot,site,registration,Frozen(),calibration)['survey']
+    tracks,speed = recorded_tracks(rows,frame)
+    # No geographic origin, identifiers, network settings or credentials.
+    return dict(features=[{k:f[k] for k in ('kind','shape','points','id','label')} for f in site['features']
+                          if f['kind'] in ('work_area','stay_out','other_boundary')],
+                tiles=grid['cells']+grid['supplement'], cell_mm=CELL_MM,
+                tracks=tracks, speed=speed, samples=len(rows), revision=time.time_ns()//1000)
+
+
+def split_leg(a,b):
+    """Split exactly on grid crossings, so the sensor source changes per tile."""
+    cuts = {0.,1.}
+    for start,end in zip(a,b):
+        for k in range(min(start,end)//CELL_MM+1, math.ceil(max(start,end)/CELL_MM)):
+            cuts.add((k*CELL_MM-start)/(end-start))
+    last = a
+    for t in sorted(cuts)[1:]:
+        end = tuple(round(x+(y-x)*t) for x,y in zip(a,b))
+        if last != end:
+            yield last,end
+        last = end
+
+
+def legs(trial, terrain):
+    if sum(map(len,trial.runs))>MAX_LEGS:
+        raise ValueError('Too many waypoints. Increase spacing.')
+    for run in trial.runs:
+        previous = None
+        for a,b in zip(run,run[1:]):
+            if max(map(abs,(*a,*b))) > 10000000:
+                raise ValueError('Position outside simulator limits.')
+            if a==b:
+                continue
+            heading = round(math.degrees(math.atan2(b[0]-a[0], b[1]-a[1]))*10)
+            for p,q in split_leg(a,b):
+                key = tuple((x+y)//(2*CELL_MM)*CELL_MM for x,y in zip(p,q))
+                cell = terrain.get(key)
+                flags = NEW_RUN if previous is None else 0
+                turn = 0 if previous is None else (heading-previous+1800)%3600-1800
+                previous = heading
+                slope = roll = pitch = 0
+                if cell and cell['quality'] in ('estimated','consensus','provisional','track'):
+                    if trial.estimates:
+                        flags |= ESTIMATE
+                    else:
+                        cell = None
+                if cell is None:
+                    flags |= NO_TILT|NO_DIRECTION
+                else:
+                    slope = round(cell['slope_deg']*10)
+                    if cell.get('downhill'):
+                        delta = math.radians(cell['downhill']['bearing_deg']-heading/10)
+                        grade = math.tan(math.radians(slope/10))
+                        roll = round(10*math.degrees(math.atan(grade*math.sin(delta))))
+                        pitch = round(10*math.degrees(math.atan(grade*math.cos(delta))))
+                    elif slope:
+                        flags |= NO_DIRECTION
+                yield (*p,*q,round(math.dist(p,q)),heading,slope,roll,pitch,turn,trial.speed,flags)
+
+
+def emulate(data):
+    try:
+        return subprocess.run([sys.executable,'-I',str(WORKER)],input=data,capture_output=True,
+                              timeout=30,check=True).stdout
+    except (OSError,subprocess.SubprocessError) as exc:
+        raise ValueError('ARM simulation failed. Check Unicorn and rebuild the local core with firmware-research/simulation/build.py.') from exc
+
+
+def simulate(trial, snapshot):
+    if trial.revision != snapshot['revision']:
+        raise ValueError('The yard snapshot changed. Reload the simulator.')
+    terrain = {(c['x_mm'],c['y_mm']):c for c in snapshot['tiles']}
+    plan = []
+    for leg in legs(trial, terrain):
+        if len(plan)>=MAX_LEGS:
+            raise ValueError('Simulation too long. Increase spacing.')
+        plan.append(leg)
+    if not plan:
+        raise ValueError('No traversable paths at these settings.')
+    output = emulate(b''.join(LEG.pack(*leg) for leg in plan))
+    if len(output)!=len(plan)*96:
+        raise ValueError('Incomplete ARM trace.')
+    trace, totals = [], Counter()
+    now = 0
+    for i,leg in enumerate(plan):
+        r = parse_record(output[i*96:i*96+96])
+        start, end = r['imu_clock_raw'], r['monotonic_ms']
+        flags = r['flags']
+        if (r['sequence']!=i or not now<=start<end or (r['x_mm'],r['y_mm'])!=leg[2:4]
+                or r['heading_tenths']!=leg[5] or flags!=leg[-1]):
+            raise ValueError('ARM trace diverged from the simulated course.')
+        totals['distance_mm'] += leg[4]
+        totals['unknown_mm' if flags & NO_TILT else 'estimated_mm' if flags & ESTIMATE else 'measured_mm'] += leg[4]
+        totals['pivot_ms'] += start-now
+        totals['turn_tenths'] += abs(leg[9])
+        totals['runs'] += bool(flags & NEW_RUN)
+        now = end
+        trace.append([start,end,*leg[:4],r['heading_tenths'],r['wheel_left_mm_s'],
+                      None if flags & NO_TILT else r['slope_tenths'],flags])
+    return dict(trace=trace,duration_ms=now,**totals)
+
+
+def mount_simulation(app, service):
+    # No command handler, live state, scheduler or receiver writes in this API.
+    lock = Lock()
+    current = None
+
+    def acquire(request):
+        if is_phone_request(request.scope):
+            raise HTTPException(403,'Use the simulator on this PC.')
+        if not lock.acquire(blocking=False):
+            raise HTTPException(409,'A simulation is already running.')
+
+    @app.get('/api/simulation/yard')
+    def get_yard(request: Request):
+        nonlocal current
+        acquire(request)
+        try:
+            current = yard(service)
+            return current
+        finally:
+            lock.release()
+
+    @app.post('/api/simulation/run')
+    def run(request: Request, trial: Trial):
+        acquire(request)
+        try:
+            if not current:
+                raise ValueError('Load the saved yard first.')
+            return simulate(trial,current)
+        finally:
+            lock.release()

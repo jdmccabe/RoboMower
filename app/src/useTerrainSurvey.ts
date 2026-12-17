@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useState} from 'react'
 import {useNativeMapLayer} from './useNativeMapLayer'
 
 export type TerrainCell = {x_mm:number;y_mm:number;slope_deg:number|null;observations:number;spread_deg:number;
@@ -14,6 +14,7 @@ type Survey = {
   historical_tilt?:{status:'ready'|'needs_registration';cells:TerrainCell[];samples_used:number;
     survey?:{cells:{x_mm:number;y_mm:number;slope_deg:number;observations:number;downhill?:TerrainCell['downhill'];
       quality:'single'|'repeated'|'cross_heading'|'estimated'}[];
+      supplement?:{x_mm:number;y_mm:number;slope_deg:number;observations:number;downhill?:TerrainCell['downhill'];quality:'provisional'|'consensus'|'track'}[];
       measured:number;estimated:number;conflicting:number;unsteady:number;
       areas:{label:string;total:number;measured:number;missing:number}[];
       gaps:number[][];conflicts:number[][];unscreened:number[][]};
@@ -23,20 +24,12 @@ type Survey = {
 type References = {level_capture_id:string;incline_capture_id:string;check_capture_id:string;reference_deg:number;
   downhill_bearing_deg?:number;native_heading_reference?:boolean;expected_revision:string|null}
 
-export function useTerrainSurvey(mowerId:string,mapSha:string,enabled:boolean,captureCount:number,positionReadAt:string|null,initiallyShown=true) {
-  const layer=useNativeMapLayer<Survey,References>('terrain',mowerId,mapSha,enabled,captureCount,positionReadAt,'',initiallyShown)
+export function useTerrainSurvey(mowerId:string,mapSha:string,enabled:boolean,captureCount:number,positionReadAt:string|null,initiallyShown=true,preload=true) {
+  const layer=useNativeMapLayer<Survey,References>('terrain',mowerId,mapSha,enabled,captureCount,positionReadAt,'',initiallyShown,preload)
   const [showHistoricalCells,setShowHistoricalCells]=useState(true)
   const [surveyMode,setSurveyMode]=useState<'screened'|'confidence'|'raw'>('screened')
   const [showEstimates,setShowEstimates]=useState(true)
-  const {showCells,read,busy}=layer
-  useEffect(()=>{
-    if (!enabled || !showCells || busy) return
-    const timer=window.setInterval(()=>{
-      if (!document.hidden) void read()
-    },60000)
-    return ()=>window.clearInterval(timer)
-  },[enabled,showCells,busy,read])
-  const {data}=layer
+  const {data,busy}=layer
   const visible=!!positionReadAt&&data?.status==='ready'&&data.registration_read_at===positionReadAt
     && data.mower_id===mowerId&&data.map_sha256===mapSha
   return {...layer,visible,current:visible&&!busy,showHistoricalCells,setShowHistoricalCells,surveyMode,setSurveyMode,showEstimates,setShowEstimates}

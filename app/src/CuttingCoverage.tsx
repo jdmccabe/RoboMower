@@ -1,5 +1,6 @@
 import {useEffect,useId,useMemo,useState} from 'react'
 import type {RefObject} from 'react'
+import {day,ageBands} from './visitAge'
 import {RefreshCw} from 'lucide-react'
 import {useDisplay} from './preferenceContext'
 import type {useNativeMapLayer} from './useNativeMapLayer'
@@ -17,22 +18,12 @@ export type CoverageView = {
 export type CoverageReference = {capture_id:string;width_mm:number;margin_mm:number;expected_revision:string|null}
 type Controller = ReturnType<typeof useNativeMapLayer<CoverageView,CoverageReference>>
 
-const day = 86_400_000
-const ageBands = [
-  {limit:1/24,color:'#237d53',label:'Under 1 hour'},
-  {limit:6/24,color:'#71ab5b',label:'1–6 hours'},
-  {limit:1,color:'#b5cc75',label:'6–24 hours'},
-  {limit:3,color:'#d5b75d',label:'1–3 days'},
-  {limit:7,color:'#c89a3b',label:'3–7 days'},
-  {limit:Infinity,color:'#ae6a38',label:'7 days or more'},
-]
-
 function displayedCoverage(data:CoverageView|null|undefined) {
   if(!data)return null
   const visits=data.visitation
   // Never fall back to blade events, cut strips or calibrated footprints.
   return {...data,status:visits?.status==='ready'?'ready' as const:data.status,
-    cell_size_mm:visits?.cell_size_mm??250,subcell_size_mm:visits?.cell_size_mm??250,
+    cell_size_mm:visits?.cell_size_mm??1000,subcell_size_mm:visits?.cell_size_mm??1000,
     cells:visits?.status==='ready'?visits.cells.map(cell=>({...cell,subcells:[[0,cell.last_visited_at]] as [number,number][]})):[]}
 }
 
@@ -132,7 +123,7 @@ export function CuttingCoveragePanel({coverage}:{coverage:Controller;allowCalibr
   const latest=visits?.cells.reduce((last,cell)=>Math.max(last,cell.last_visited_at),0)??0
   return <section className="native-sensor-panel" aria-label="Mower visit map">
     <div className="panel-heading"><div><span className="eyebrow">COVERAGE · MOWER VISITS</span>
-      <h3>Time since last visit</h3><p>Every 25 cm tile shows when the mower was last there. Blade state is not used.</p>
+      <h3>Time since last visit</h3><p>Every 1 m tile shows when the mower was last there. Blade state is not used.</p>
     </div><button className="button secondary" disabled={busy} onClick={()=>void read()}>
       <RefreshCw size={14}/>Refresh visit map
     </button></div>

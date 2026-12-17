@@ -28,6 +28,9 @@ export function TerrainLayer({survey}:{survey:Controller}) {
         <path data-survey="motion" d={paths(screened.unscreened)} fill="#606672" fillOpacity=".65"/>
       </>}
       <path data-survey="conflict" d={paths(screened.conflicts)} fill={confidence?'#8845ad':'#aeb4b8'} fillOpacity=".8"/>
+      {!confidence&&survey.showEstimates&&screened.supplement?.map(cell=>
+        <TerrainTile key={`extra:${cell.x_mm}:${cell.y_mm}`} cell={cell} size={size}
+          kind="logged" estimated bearing={cell.downhill?.bearing_deg??null}/>)}
       {screened.cells.map(cell=>{
         const estimated=cell.quality==='estimated'
         if(estimated&&!survey.showEstimates)return null
@@ -105,13 +108,16 @@ export function TerrainPanel({survey,allowCalibration=true,onShowSensors}:{surve
           onChange={e=>survey.setShowHistoricalCells(e.target.checked)}/>Show historical onboard tilt</label>
         {grid && survey.showHistoricalCells && <>
           <label>Survey view<select value={survey.surveyMode} onChange={e=>survey.setSurveyMode(e.target.value as Controller['surveyMode'])}>
-            <option value="screened">Steady travel · incline</option>
+            <option value="screened">Incline and survey estimates</option>
             <option value="confidence">Confidence and gaps</option>
             <option value="raw">All position-qualified readings</option>
           </select></label>
           {survey.surveyMode!=='raw' && <>
-            <p><strong>{grid.measured} measured</strong> · {grid.estimated} estimated · {grid.conflicting} conflicting · {grid.unsteady} without steady travel · {grid.gaps.length} missing</p>
-            <label><input type="checkbox" checked={survey.showEstimates} onChange={e=>survey.setShowEstimates(e.target.checked)}/>Show estimates between agreeing neighbours</label>
+            <p><strong>{grid.measured} measured</strong> · {grid.estimated} estimated · {grid.conflicting} conflicting · {grid.unsteady} without steady travel · {grid.gaps.length} gaps before track estimates</p>
+            <label><input type="checkbox" checked={survey.showEstimates} onChange={e=>survey.setShowEstimates(e.target.checked)}/>Show estimates and provisional readings</label>
+            {survey.surveyMode==='screened'&&survey.showEstimates&&!!grid.supplement?.length&&<p>
+              {grid.supplement.filter(c=>c.quality==='provisional').length} tiles without steady travel · {grid.supplement.filter(c=>c.quality==='consensus').length} with a majority of agreeing readings · {grid.supplement.filter(c=>c.quality==='track').length} estimated along short tracks. Turn and acceleration can distort tilt.
+            </p>}
             <p>{survey.surveyMode==='confidence'?'Blue darkens from single to repeated to cross-heading readings. Grey marks gaps, dark grey marks uncertain motion. Gold marks estimates. Purple marks conflicting readings.':'White-to-dark gradients point downhill where direction is available. Uniform gray means direction is unknown or conflicting; dashed outlines also mark estimates.'}</p>
             <p className="small-note">Speed, travel distance and heading changes screen for steady travel. Confidence describes repeatability. Estimates never count as measurements.</p>
             <details><summary>Survey coverage by work area</summary>

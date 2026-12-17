@@ -9,7 +9,7 @@ import cbor2
 from .collector_protocol import encode_file, verify_ack, decode_file
 from .collector_store import CollectorProfile, CollectorStore
 from .collector_runs import history
-from .collector_terrain import _steady, _survey, view, direction_summary
+from .collector_terrain import _clear_track, _supplement, _steady, _survey, view, direction_summary
 from .map_locations import VERSION
 from .onboard_frame import frame_id
 from .test_collector_delivery import native_file, DEVICE, SERIAL, KEY, MID
@@ -20,6 +20,20 @@ def entry(*pairs):
 
 
 class TerrainSurveyTests(unittest.TestCase):
+    def test_display_only_estimates_preserve_uncertainty(self):
+        work = [[(0,0),(5000,0),(5000,2000),(0,2000)]]
+        thin = [[(900,0),(905,0),(905,2000),(900,2000)]]
+        self.assertFalse(_clear_track((500,500),(2200,750),work,thin))
+        self.assertTrue(_clear_track((500,500),(2200,750),work,[]))
+        counts = {(0,0):entry((0,3),(0,3),(0,4),(0,10)), (1,0):entry((0,2),(0,10)),
+                  (2,0):dict(stable=[],directions=[dict(slope=6)])}
+        grid = _survey(counts,{(i,0) for i in range(4)},work,[])
+        extra = _supplement(counts,{(3,0):[dict(slope=5)]},grid)
+        self.assertEqual([(p['quality'],p['slope_deg']) for p in extra],
+                         [('provisional',6),('consensus',3),('track',5)])
+        self.assertEqual(grid['measured'],0)
+        self.assertEqual(grid['conflicting'],2)
+
     def test_direction_wraps_north_and_rejects_conflicting_samples(self):
         value=direction_summary([dict(downhill=359),dict(downhill=1)])
         self.assertEqual(value['bearing_deg'],0);self.assertTrue(value['estimated'])

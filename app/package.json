@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test tests/calendar.test.ts tests/mowingTime.test.ts tests/scheduleException.test.ts tests/mapGeometry.test.ts tests/mapObjects.test.ts tests/time.test.ts tests/display.test.ts tests/diagnosticReplay.test.ts tests/faultReports.test.ts tests/contourPreview.test.ts tests/patternComparison.test.ts tests/resumePriority.test.ts tests/coverageComparison.test.ts tests/detourPreview.test.ts tests/grassCorridor.test.ts tests/deadReckoningReplay.test.ts tests/wheelDirectionCheck.test.ts tests/recoveryPreview.test.ts tests/telemetryChart.test.ts tests/terrainGradient.test.ts",
+    "test": "node --test tests/calendar.test.ts tests/mowingTime.test.ts tests/scheduleException.test.ts tests/mapGeometry.test.ts tests/mapObjects.test.ts tests/time.test.ts tests/display.test.ts tests/diagnosticReplay.test.ts tests/faultReports.test.ts tests/contourPreview.test.ts tests/patternComparison.test.ts tests/resumePriority.test.ts tests/coverageComparison.test.ts tests/detourPreview.test.ts tests/grassCorridor.test.ts tests/deadReckoningReplay.test.ts tests/wheelDirectionCheck.test.ts tests/recoveryPreview.test.ts tests/telemetryChart.test.ts tests/terrainGradient.test.ts tests/yardSimulation.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

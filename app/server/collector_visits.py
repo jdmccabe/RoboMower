@@ -6,8 +6,7 @@ from .collector_last_cut import identity, timing
 from .collector_terrain import _mowable, _polygons
 from .map_locations import serial_number
 from .onboard_frame import frame_id, verified_frame
-
-CELL_MM=250
+from .map_grid import CELL_MM, traversed
 
 
 def monotonic_groups(rows):
@@ -56,23 +55,6 @@ def position(sample,frame,offset):
                 when=round(sample['ms_raw']+offset(sample)))
 
 
-def traversed(a,b):
-    """Grid traversal with latest visit time in every crossed tile."""
-    dx,dy=b['x']-a['x'],b['y']-a['y']
-    cuts={0.,1.}
-    for start,end,delta in ((a['x'],b['x'],dx),(a['y'],b['y'],dy)):
-        if delta:
-            for line in range(math.floor(min(start,end)/CELL_MM)+1,math.ceil(max(start,end)/CELL_MM)):
-                t=(line*CELL_MM-start)/delta
-                if 0<t<1:cuts.add(t)
-    ordered=sorted(cuts)
-    for left,right in zip(ordered,ordered[1:]):
-        t=(left+right)/2
-        yield (math.floor((a['x']+t*dx)/CELL_MM),math.floor((a['y']+t*dy)/CELL_MM),
-               round(a['when']+right*(b['when']-a['when'])))
-    yield math.floor(b['x']/CELL_MM),math.floor(b['y']/CELL_MM),b['when']
-
-
 def view(snapshot,site,registration,store):
     result=dict(status='needs_registration',cell_size_mm=CELL_MM,cells=[],samples_used=0,
                 connected_pairs=0,undated_samples=0,source='native_position_visits',
@@ -91,7 +73,7 @@ def view(snapshot,site,registration,store):
     if hasattr(store,'last_cut_samples'):rows,result['undated_samples']=store.last_cut_samples(mid,serial)
     else:rows=store.terrain_samples(mid,serial)
     work,excluded=_polygons(site,'work_area'),_polygons(site,'stay_out')
-    visits={};dated=False
+    visits={};dated=False;centres={}
     def save(x,y,when):visits[x,y]=max(visits.get((x,y),when),when)
     for group in monotonic_groups(rows):
         clocks=[a for a in anchors[identity(group[0])] if group[0]['cycle']<=a['cycle']<=group[-1]['cycle']]
@@ -114,7 +96,9 @@ def view(snapshot,site,registration,store):
                         for x,y,when in traversed(previous,current):
                             # Full cells are clipped again by the SVG to exact
                             # work-area/exclusion boundaries, including edge tiles.
-                            if _mowable(((x+.5)*CELL_MM,(y+.5)*CELL_MM),work,excluded):save(x,y,when)
+                            if (x,y) not in centres:
+                                centres[x,y]=_mowable(((x+.5)*CELL_MM,(y+.5)*CELL_MM),work,excluded)
+                            if centres[x,y]:save(x,y,when)
                 previous=current
     result.update(status='ready' if dated else 'needs_time_reference',
                   cells=[dict(x_mm=x*CELL_MM,y_mm=y*CELL_MM,last_visited_at=when)

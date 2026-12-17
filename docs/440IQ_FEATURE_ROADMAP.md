@@ -3,10 +3,15 @@
 Updated December 16, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
+The [yard simulator](YARD_SIMULATOR.md) runs local pattern experiments on
+the saved map. Playback and virtual visit ages use a separate clock. The next
+physical comparison needs matched runs to validate turn time, traction and
+transfer costs. Full production navigation emulation remains open.
+
 December 16 coverage correction: the owner clarified that coverage should show
 **whole-tile last mower visits**, regardless of blade state. The Coverage overlay
 now uses reliable position history, fills crossed tiles along short continuous
-tracks, colors every dated 25 cm tile, and leaves undated tiles gray. It does
+tracks, colors every dated 1 m tile, and leaves undated tiles gray. It does
 not display blade events or cutter footprints. Hour/day age bands and elapsed
 hover/tap labels replace the narrow strip display. The earlier strip-engine
 checkpoint below is historical, not the current overlay's behavior.
