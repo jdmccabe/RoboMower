@@ -8,11 +8,13 @@ import struct
 import subprocess
 import sys
 from threading import Lock
+from typing import Literal
 import time
 
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field, StrictInt
 
+from .continuous_route import compile_route, TRANSIT, MISSION, PATH_START, measure
 from .collector_terrain import view as terrain_view, CELL_MM
 from .collector_visits import position
 from .onboard_frame import verified_frame
@@ -30,6 +32,8 @@ class Trial(BaseModel):
     revision: StrictInt
     runs: list[list[tuple[StrictInt,StrictInt]]] = Field(min_length=1,max_length=3000)
     speed: StrictInt = Field(ge=100,le=800)
+    area: str | None = None
+    pattern: Literal["stripes","contours"] | None = None
     estimates: bool = False
 
 
@@ -98,7 +102,8 @@ def yard(service):
     tracks,speed = recorded_tracks(rows,frame)
     # No geographic origin, identifiers, network settings or credentials.
     return dict(features=[{k:f[k] for k in ('kind','shape','points','id','label')} for f in site['features']
-                          if f['kind'] in ('work_area','stay_out','other_boundary')],
+                          if f['kind'] in ('work_area','stay_out','other_boundary','connection','transport_path')],
+                dock=registration['native']['tower'],entry=registration['native']['entry'],
                 tiles=grid['cells']+grid['supplement'], cell_mm=CELL_MM,
                 tracks=tracks, speed=speed, samples=len(rows), revision=time.time_ns()//1000)
 
@@ -117,11 +122,14 @@ def split_leg(a,b):
         last = end
 
 
-def legs(trial, terrain):
+def legs(trial, terrain, paths=None):
     if sum(map(len,trial.runs))>MAX_LEGS:
         raise ValueError('Too many waypoints. Increase spacing.')
-    for run in trial.runs:
-        previous = None
+    previous = None
+    for mode,run in paths if paths is not None else ((0,r) for r in trial.runs):
+        if paths is None:
+            previous = None
+        first = True
         for a,b in zip(run,run[1:]):
             if max(map(abs,(*a,*b))) > 10000000:
                 raise ValueError('Position outside simulator limits.')
@@ -132,6 +140,9 @@ def legs(trial, terrain):
                 key = tuple((x+y)//(2*CELL_MM)*CELL_MM for x,y in zip(p,q))
                 cell = terrain.get(key)
                 flags = NEW_RUN if previous is None else 0
+                if paths is not None:
+                    flags |= MISSION | mode | (PATH_START if first else 0)
+                first = False
                 turn = 0 if previous is None else (heading-previous+1800)%3600-1800
                 previous = heading
                 slope = roll = pitch = 0
@@ -154,10 +165,10 @@ def legs(trial, terrain):
                 yield (*p,*q,round(math.dist(p,q)),heading,slope,roll,pitch,turn,trial.speed,flags)
 
 
-def emulate(data):
+def emulate(data, *, order=False):
     try:
-        return subprocess.run([sys.executable,'-I',str(WORKER)],input=data,capture_output=True,
-                              timeout=30,check=True).stdout
+        return subprocess.run([sys.executable,'-I',str(WORKER)]+(['--order'] if order else []),input=data,capture_output=True,
+                              timeout=80,check=True).stdout
     except (OSError,subprocess.SubprocessError) as exc:
         raise ValueError('ARM simulation failed. Check Unicorn and rebuild the local core with firmware-research/simulation/build.py.') from exc
 
@@ -166,8 +177,16 @@ def simulate(trial, snapshot):
     if trial.revision != snapshot['revision']:
         raise ValueError('The yard snapshot changed. Reload the simulator.')
     terrain = {(c['x_mm'],c['y_mm']):c for c in snapshot['tiles']}
+    if 'features' not in snapshot or not trial.area:
+        raise ValueError('Select a registered work area.')
+    mission = compile_route(snapshot,trial,emulate)
+    return execute(trial,terrain,mission)
+
+
+def execute(trial,terrain,mission=None):
+    """Run a compiled mission. Bare leg batches are for controller unit tests only."""
     plan = []
-    for leg in legs(trial, terrain):
+    for leg in legs(trial, terrain, mission.paths if mission else None):
         if len(plan)>=MAX_LEGS:
             raise ValueError('Simulation too long. Increase spacing.')
         plan.append(leg)
@@ -183,9 +202,13 @@ def simulate(trial, snapshot):
         start, end = r['imu_clock_raw'], r['monotonic_ms']
         flags = r['flags']
         if (r['sequence']!=i or not now<=start<end or (r['x_mm'],r['y_mm'])!=leg[2:4]
-                or r['heading_tenths']!=leg[5] or flags!=leg[-1]):
+                or r['heading_tenths']!=leg[5] or flags!=leg[-1] or r['yaw_tenths']!=leg[9]
+                or r['blade_state']!=(0 if flags & TRANSIT else 2)
+                or r['mower_state']!=(7 if mission and i==len(plan)-1 else 6)):
             raise ValueError('ARM trace diverged from the simulated course.')
         totals['distance_mm'] += leg[4]
+        totals['travel_mm' if flags & TRANSIT else 'cut_mm'] += leg[4]
+        totals['turns'] += abs(leg[9])>=300
         totals['unknown_mm' if flags & NO_TILT else 'estimated_mm' if flags & ESTIMATE else 'measured_mm'] += leg[4]
         totals['pivot_ms'] += start-now
         totals['turn_tenths'] += abs(leg[9])
@@ -193,7 +216,8 @@ def simulate(trial, snapshot):
         now = end
         trace.append([start,end,*leg[:4],r['heading_tenths'],r['wheel_left_mm_s'],
                       None if flags & NO_TILT else r['slope_tenths'],flags])
-    return dict(trace=trace,duration_ms=now,**totals)
+    metrics = measure(mission, plan) if mission else {}
+    return dict(trace=trace,duration_ms=now,**totals,**metrics)
 
 
 def mount_simulation(app, service):

@@ -4,39 +4,17 @@
  * All distances are mm, all angles tenths of degrees and all times ms. */
 #include "logger.h"
 
-typedef struct {
-    int32_t x, y, end_x, end_y;
-    uint32_t length;
-    int16_t heading, slope, roll, pitch, turn;
-    uint16_t cruise;
-    uint32_t flags;
-} leg;
+#include "route.h"
+typedef rm_leg leg;
 _Static_assert(sizeof(leg) == 36, "leg ABI");
 
 typedef struct {
     rml_buffer log;
     rml_record ring[128];
-    uint32_t now, next;
+    uint32_t now;
+    rm_cursor cursor;
 } world;
 _Static_assert(sizeof(world) < 16384, "world RAM");
-
-enum { NEW_RUN = 1, NO_TILT = 2, NO_DIRECTION = 4, ESTIMATE = 8 };
-
-static int magnitude(int a) { return a < 0 ? -a : a; }
-
-/* Replace this policy to compare candidate firmware on identical inputs. */
-static unsigned demand(const leg *p) {
-    unsigned speed = p->cruise;
-    if (!(p->flags & NO_TILT)) {
-        /* Illustrative derating, not a measured traction model. */
-        unsigned load = (p->flags & NO_DIRECTION) ? p->slope :
-                        magnitude(p->roll) + magnitude(p->pitch) / 2;
-        if (load > 200) load = 200;
-        speed = speed * (400 - load) / 400;
-    }
-    if (magnitude(p->turn) > 50 && speed > 200) speed = 200;
-    return speed;
-}
 
 /* A virtual differential drive pivots at up to 60 degrees/s and follows
  * each straight chord exactly. Logging uses the portable onboard ARM core. */
@@ -46,10 +24,9 @@ unsigned simulate(world *w, const leg *legs, unsigned count, rml_record *out) {
     if (!count || count > 128) return 0;
     for (unsigned i=0; i<count; ++i) {
         const leg *p = legs+i;
-        if (!p->length || p->length > 1500 || p->cruise < 100 || p->cruise > 800) return 0;
-        unsigned speed = demand(p);
-        unsigned pivot = (magnitude(p->turn)*1000u + 599u) / 600u;
-        unsigned travel = (p->length*1000u + speed-1u)/speed;
+        rm_step step;
+        if (!rm_advance(&w->cursor,p,&step)) return 0;
+        unsigned speed=step.speed, pivot=step.pivot_ms, travel=step.travel_ms;
         if (w->now > 604800000u) return 0;
         unsigned start = w->now + pivot;
         w->now = start + travel;
@@ -67,7 +44,10 @@ unsigned simulate(world *w, const leg *legs, unsigned count, rml_record *out) {
         r.wheel_right_mm_s = r.wheel_left_mm_s = (int16_t)speed;
         r.flags = p->flags;
         r.mower_state = 6;
-        r.activity = 3;
+        r.activity = step.cutting ? 3 : 1;
+        r.blade_state = step.cutting ? 2 : 0;
+        r.yaw_tenths = (int16_t)step.turn;
+        if (rm_at_home(&w->cursor)) r.mower_state = 7;
         r.imu_clock_raw = start;
         if (rml_push(&w->log, &r)) return 0;
     }

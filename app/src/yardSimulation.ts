@@ -8,21 +8,31 @@ import type {MapFeature} from './SiteMapView'
 type Point=[number,number]
 export type Pattern='recorded'|'contours'|'stripes'
 export type Yard={
-  revision:number; features:MapFeature[]; speed:number|null; samples:number
+  dock?:Point;entry?:Point;revision:number; features:MapFeature[]; speed:number|null; samples:number
   tiles:{x_mm:number;y_mm:number;slope_deg:number;quality:string;observations:number;downhill?:{bearing_deg:number}|null}[]
   cell_mm:number;tracks:[number,number,number][][]
 }
 // Travel start (after pivot), end, endpoints, heading, speed, slope and source flags.
 export type Leg=[number,number,number,number,number,number,number,number,number|null,number]
 export type Trial={trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
-  runs:number;pivot_ms:number;turn_tenths:number}
+  runs:number;pivot_ms:number;turn_tenths:number;turns?:number;travel_mm?:number;cut_mm?:number
+  returned?:boolean;passes?:number;cleanup_passes?:number;isolated_passes?:number;dock_overlap_mm?:number
+  reachable_m2?:number;inaccessible_m2?:number;disconnected_m2?:number;missed_m2?:number;repeated_m2?:number}
+export const transit=16,docking=32,cleanup=64,returning=128
+export function phase(flags:number,done=false){
+  if(done)return 'At charger'
+  if(flags&returning)return flags&docking?'Docking':'Returning'
+  if(flags&docking)return 'Undocking'
+  if(flags&transit)return 'Travelling'
+  return flags&cleanup?'Finishing passes':'Mowing'
+}
 export const supplemental=(quality:string)=>['track','consensus','estimated','provisional'].includes(quality)
 
 export function patternRuns(area:MapFeature,features:MapFeature[],pattern:Exclude<Pattern,'recorded'>,spacing:number,bearing:number) {
   if(!Number.isInteger(spacing)||spacing<150||spacing>1000||!Number.isFinite(bearing)||bearing<0||bearing>180)
     throw new Error('Choose 150–1000 mm spacing and a bearing between 0° and 180°.')
   if(pattern==='contours'){
-    // Closed offset rings allow pivot turns. Disconnected paths are separate trials.
+    // Closed offset rings allow pivot turns. The host connects these passes with the blade off.
     const preview=buildContourPreview(area,features,400,spacing)
     if(preview.limited)throw new Error('Contour limit reached. Increase the spacing.')
     return {runs:preview.loops.map(loop=>[...loop,loop[0]]),skipped:0}
@@ -104,11 +114,15 @@ export function virtualVisits(trace:Leg[],size:number) {
   return [...visits.values()]
 }
 
-export function trackPath(trace:Leg[],end=trace.length) {
+export function trackPath(trace:Leg[],end=trace.length,mode?:'cut'|'travel'|'home') {
+  let pen=false
   let path=''
   for(let i=0;i<end;i++){
     const leg=trace[i]
-    if((leg[9]&1)||!i)path+='M'+leg[2]+' '+leg[3]
+    const kind=leg[9]&returning?'home':leg[9]&transit?'travel':'cut'
+    if(mode&&mode!==kind){pen=false;continue}
+    if((leg[9]&1)||!pen)path+='M'+leg[2]+' '+leg[3]
+    pen=true
     path+='L'+leg[4]+' '+leg[5]
   }
   return path

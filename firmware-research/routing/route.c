@@ -1,0 +1,81 @@
+#include "route.h"
+
+static int magnitude(int a) { return a < 0 ? -a : a; }
+
+static uint64_t distance2(rm_point p,int32_t x,int32_t y) {
+    int64_t dx=(int64_t)p.x-x, dy=(int64_t)p.y-y;
+    uint64_t x2=(uint64_t)dx*dx, y2=(uint64_t)dy*dy;
+    return UINT64_MAX-x2<y2 ? UINT64_MAX : x2+y2;
+}
+
+unsigned rm_order(rm_point *at, rm_pass *passes, unsigned count) {
+    if (!at || !passes || !count || count>128) return 0;
+    for (unsigned i=0; i<count; ++i) {
+        uint64_t best=UINT64_MAX;
+        unsigned chosen=i, reverse=0;
+        for (unsigned j=i; j<count; ++j) {
+            rm_pass p=passes[j];
+            uint64_t a=distance2(*at,p.x,p.y), b=distance2(*at,p.end_x,p.end_y);
+            if (a<best) { best=a; chosen=j; reverse=0; }
+            if (b<best) { best=b; chosen=j; reverse=1; }
+        }
+        rm_pass p=passes[chosen];
+        passes[chosen]=passes[i];
+        passes[i]=p;
+        if (reverse) passes[i].index |= 0x80000000u;
+        at->x=reverse?p.x:p.end_x;
+        at->y=reverse?p.y:p.end_y;
+    }
+    return count;
+}
+
+enum { COLD, LEAVING, OUT, WORK, RETURNING, ARRIVING };
+int rm_at_home(const rm_cursor *c) {
+    return c && c->phase==ARRIVING && c->x==c->origin_x && c->y==c->origin_y;
+}
+
+int rm_advance(rm_cursor *c, const rm_leg *p, rm_step *s) {
+    if (!p || !c || !s || !p->length || p->length>1500 || p->cruise<100 || p->cruise>800) return 0;
+    unsigned f=p->flags;
+    if (p->heading < -1800 || p->heading > 1800 || (c->phase && !(f&RM_MISSION))) return 0;
+    if (p->x==p->end_x && p->y==p->end_y) return 0;
+    int turn=p->turn;
+    if (f & RM_MISSION) {
+        const unsigned transit=f&RM_TRANSIT, dock=f&RM_DOCK, home=f&RM_HOME;
+        if ((dock || home) && !transit) return 0;
+        if (transit && (f&RM_CLEANUP)) return 0;
+        if (!c->phase) {
+            if (!(f&RM_NEW) || !dock || home) return 0;
+            c->origin_x=p->x; c->origin_y=p->y;
+            turn=0;
+        } else {
+            if ((f&RM_NEW) || c->x!=p->x || c->y!=p->y || rm_at_home(c)) return 0;
+            turn=(p->heading-c->heading+5400)%3600-1800;
+        }
+        if (home) {
+            if (c->phase<WORK || (!dock && c->phase==ARRIVING)) return 0;
+            c->phase=dock?ARRIVING:RETURNING;
+        } else if (c->phase>=RETURNING) return 0;
+        else if (dock) {
+            if (c->phase>LEAVING) return 0;
+            c->phase=LEAVING;
+        } else if (!transit) c->phase=WORK;
+        else if (c->phase<WORK) c->phase=OUT;
+        c->heading=p->heading;
+        c->x=p->end_x; c->y=p->end_y;
+    }
+    unsigned speed=p->cruise;
+    if (!(f&RM_NO_TILT)) {
+        unsigned load=(f&RM_NO_DIRECTION)?magnitude(p->slope):
+                      magnitude(p->roll)+magnitude(p->pitch)/2;
+        if (load>200) load=200;
+        speed=speed*(400-load)/400;
+    }
+    if ((magnitude(turn)>50 || (f&RM_DOCK)) && speed>200) speed=200;
+    s->speed=speed;
+    s->turn=turn;
+    s->pivot_ms=(magnitude(turn)*1000u+599u)/600u;
+    s->travel_ms=(p->length*1000u+speed-1u)/speed;
+    s->cutting=!(f&RM_TRANSIT);
+    return 1;
+}

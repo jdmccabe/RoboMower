@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {patternRuns,recordedTrial,sampleAt,trackPath,virtualVisits} from '../src/yardSimulation.ts'
+import {phase,transit,docking,returning,cleanup,patternRuns,recordedTrial,sampleAt,trackPath,virtualVisits} from '../src/yardSimulation.ts'
 import type {Leg,Yard} from '../src/yardSimulation.ts'
 import type {MapFeature} from '../src/SiteMapView'
 
@@ -25,6 +25,22 @@ test('simulated time covers pivots, negative cells and run breaks',()=>{
   assert.equal(sampleAt(trace,7750).y,700)
   assert.equal(sampleAt(trace,9800).x,6580)
   assert.deepEqual(virtualVisits(trace,1000).map(t=>[t.x,t.y]),[[-2000,0],[-1000,0],[-1000,1000],[6000,0]])
+})
+
+test('one continuous trip has no false links between cutting strokes',()=>{
+  const trace:Leg[]=[
+    [0,1000,0,0,250,0,900,250,null,1|transit|docking],
+    [1000,2000,250,0,500,0,900,250,null,0],
+    [2000,3000,500,0,750,0,900,250,null,transit],
+    [3000,4000,750,0,1000,0,900,250,null,cleanup],
+    [7000,11000,1000,0,0,0,-900,250,null,transit|returning|docking]]
+  assert.equal(trackPath(trace,5,'cut'),'M250 0L500 0M750 0L1000 0')
+  assert.equal(trackPath(trace,5,'home'),'M1000 0L0 0')
+  assert.equal(phase(sampleAt(trace,5500).flags),'Docking')
+  assert.equal(sampleAt(trace,5500).speed,0)
+  assert.equal(sampleAt(trace,11000).x,0)
+  assert.equal(phase(trace[4][9],true),'At charger')
+  assert.equal(virtualVisits(trace,250).find(c=>c.x===0)?.times.at(-1),11000)
 })
 
 test('both pattern planners respect an offset origin and keep paths outside the hole',()=>{

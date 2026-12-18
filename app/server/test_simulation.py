@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from .simulation import WORKER, Trial, legs, simulate, recorded_tracks
+from .simulation import WORKER, Trial, legs, simulate, execute, recorded_tracks
 from .test_collector_map_activity import sample
 from .onboard_frame import frame_id
 
@@ -50,8 +50,9 @@ class SimulationTests(unittest.TestCase):
     @unittest.skipUnless((WORKER.parents[2]/'app/private/simulation/core.json').exists(),'Build ARM simulator first')
     def test_compiled_arm_determinism_turns_ring_wrap_and_slope(self):
         self.trial.runs=[[(0,500),(300000,500),(300000,1500)],[(50,50),(200,50)]]
-        result=simulate(self.trial,self.yard)
-        self.assertEqual(result,simulate(self.trial,self.yard))
+        cells={(0,0):self.tile}
+        result=execute(self.trial,cells)
+        self.assertEqual(result,execute(self.trial,cells))
         self.assertEqual(len(result['trace']),303)
         self.assertEqual(result['distance_mm'],301150)
         self.assertEqual(result['runs'],2)

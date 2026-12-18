@@ -24,14 +24,16 @@ def build():
             return subprocess.check_output(command, cwd=tmp, timeout=30, text=True)
         run([tool('gcc'), '-std=c11', '-mcpu=cortex-m4', '-mthumb', '-Os', '-Wall', '-Wextra',
              '-Werror', '-ffreestanding', '-fno-builtin', '-nostdlib', '-I', str(LOGGER),
+             '-I', str(HERE.parent/'routing'), str(HERE.parent/'routing/route.c'),
              str(HERE/'pattern.c'), str(LOGGER/'logger.c'), '-Wl,-Ttext=0x100000,-e,simulate',
              '-o', 'core.elf'])
         run([tool('objcopy'), '-O', 'binary', '-j', '.text', '-j', '.rodata', 'core.elf', 'core.bin'])
         symbols = run([tool('nm'), 'core.elf']).splitlines()
         entry = next(int(s.split()[0],16) for s in symbols if s.endswith(' T simulate'))
         code = (Path(tmp)/'core.bin').read_bytes()
-        paths = [HERE/'pattern.c', LOGGER/'logger.c', LOGGER/'logger.h']
-        info = dict(entry=entry, code=code.hex(), sources=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths])
+        paths = [HERE/'pattern.c', LOGGER/'logger.c', LOGGER/'logger.h',HERE.parent/'routing/route.c',HERE.parent/'routing/route.h']
+        order = next(int(s.split()[0],16) for s in symbols if s.endswith(' T rm_order'))
+        info = dict(entry=entry, order=order, code=code.hex(), sources=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths])
         artifact = Path(tmp)/'core.json'
         artifact.write_text(json.dumps(info),encoding='utf-8')
         artifact.replace(DEST/'core.json')

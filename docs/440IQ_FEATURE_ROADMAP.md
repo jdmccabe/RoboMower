@@ -1,10 +1,15 @@
 # 440 iQ improvement roadmap
 
-Updated December 16, 2026. The roadmap records requested improvements, implementation
+Updated December 17, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
 The [yard simulator](YARD_SIMULATOR.md) runs local pattern experiments on
-the saved map. Playback and virtual visit ages use a separate clock. The next
+the saved map. The first continuous route milestone passed in simulation
+for both patterns across three work areas. All six trips used the registered
+blade-off docking line, returned to the charger and covered the modeled
+reachable grass. The station itself overlaps a stay-out, so each result
+reports that exception. The app shows disconnected grass and unavailable
+edges separately. Playback and virtual visit ages use a separate clock. The next
 physical comparison needs matched runs to validate turn time, traction and
 transfer costs. Full production navigation emulation remains open.
 

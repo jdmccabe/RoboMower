@@ -3,6 +3,9 @@
 Open **Simulator** in the PC app, or go to [the local simulator](http://127.0.0.1:8321/#/simulation).
 Choose the same work area, spacing, target speed and terrain policy for each comparison.
 Run parallel stripes at different bearings and compare them with concentric contours.
+Each planned trial starts at the saved charger, drives to the selected work area,
+cuts, finishes remaining strips and returns to the same charger. Green shows
+cutting, purple shows transfers with the blade off, and orange shows the return.
 **Recorded tracks** replays moving mowing segments across saved sessions for context.
 **Play** runs from 1× through 3,600×. Scrub to a time, press **Finish** to see the
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
@@ -11,7 +14,8 @@ reads newer saved data and starts a fresh comparison. Results stay in memory.
 ## Scope
 
 The PC executes Cortex-M4 machine code compiled from the project's portable
-[logger](../firmware-research/onboard_logger/logger.c) and the experimental
+[logger](../firmware-research/onboard_logger/logger.c), the shared
+[route policy](../firmware-research/routing/route.h) and the experimental
 [pattern controller](../firmware-research/simulation/pattern.c). It does not
 boot the production mower image or run Husqvarna's navigation algorithm.
 The recorded track is evidence of past movement. The two planned patterns
@@ -23,7 +27,69 @@ command queue, credentials, phone connection, Bluetooth, updater or live inbox
 write path. Synthetic samples remain outside real observations. The API accepts
 geometry and settings, never an executable, file name or device command.
 
-## How it works
+## One continuous route
+
+The saved tower and docking entry must match a two-point installation
+connection to within 1 mm. The route uses that line to leave and return,
+always with the blade off. If the station itself is inside a stay-out zone,
+the simulator reports the length of that crossing in the results. This
+exception applies only to the continuous overlap at the tower. A second
+zone obstructing the line, ambiguous overlap or missing entry fails the run.
+A strictly zero-crossing route is impossible from inside an exclusion.
+
+Transfers use the connected part of the union of mapped work areas minus
+all stay-outs. Saved transport lines never override exclusions. The PC finds
+a corridor through adjacent triangles, then checks shortcuts against the
+inset surface. It does not run a straight line through a barrier or
+teleport between passes. An area with no route from the entry fails.
+A disconnected island in an otherwise reachable work area is reported separately.
+
+The PC uses TypeScript to fit stripe or contour geometry, and Shapely to
+clip and connect the passes, find gaps and audit the executed route. A
+perimeter pass and 200 mm finishing grid target gaps left by the first pattern.
+A large pass spacing can therefore produce many short finishing strokes.
+The result measures the entire strategy, including those strokes.
+
+### Shared firmware code
+
+The same freestanding C11 sources can be linked into an embedded build.
+They have no operating system, peripheral, heap or simulator dependency.
+The simulator executes the compiled ARM routines, including the pass
+ordering routine, rather than using a second implementation of those rules.
+
+- `rm_order` receives an origin and up to 128 clipped pass descriptors at
+  a time. It selects the nearest endpoint and direction, carrying the cursor
+  across batches. The high bit of the returned index means reverse the pass.
+- `rm_advance` takes a zero-initialized cursor for a new mission, then the
+  same cursor across all batches. It consumes one bounded leg with coordinates,
+  speed and sensor inputs, verifies phase and continuity, and computes
+  steering change, travel time, speed and cutting state. A rejected leg
+  invalidates the mission. `rm_at_home` requires the return phase and an
+  exact match to the starting coordinates.
+- An embedded implementation would need the PC-prepared paths, a sensor
+  adapter and closed-loop tracking under the existing mower safety controls.
+  The geometric planner is PC-side. The shared library does not authorize
+  physical motion. There is no firmware upload or hardware acceptance here.
+
+### Measurements
+
+- Reachable grass is fixed before generating passes. The model insets the
+  selected area minus exclusions by 400 mm, keeps connected center regions
+  and expands them by a centered 120 mm cutter radius. The 395 mm minimum
+  clearance gives a small rounding and finishing allowance. The final
+  checks include every rounded segment after terrain grid splitting.
+- Missed area is reachable grass minus the union of blade-on swaths.
+  The app separately reports remaining grass outside the modeled reach,
+  including disconnected islands. Stay-outs count toward neither.
+  Repeat cut integrates the 240 mm swath over cutting distance, adds a disk
+  at each blade-on start and subtracts unique swept area. Each extra pass
+  counts again. These are geometric estimates with polygonal disk approximations.
+- Elapsed time includes travel, pivots and docking. Pivot count includes
+  individual heading changes of at least 30°. Total turning includes smaller
+  changes, including those around curves. These are different quantities.
+  Visit age retains the separate mower-position definition, even in transit.
+
+## Inputs and timing
 
 - The yard snapshot uses the saved EPOS work areas and exclusions, checked
   installation frame, and the same terrain processing as the app. The terrain
@@ -36,7 +102,7 @@ geometry and settings, never an executable, file name or device command.
   can be present. The default cruise speed uses the median of moving mowing
   records, or 300 mm/s without those records.
 - The existing TypeScript geometry planners handle work areas, holes, inset
-  rings and fitted stripe turns. Each closed contour is independent. Stripes
+  rings and fitted stripe turns. Stripes
   use 395 mm clearance and a 250 mm turn radius. Contour inset starts at
   400 mm. Spacing and speed are adjustable. Unfitted spans are reported.
 - The host divides paths at one-metre grid lines, projects downhill bearings
@@ -45,7 +111,7 @@ geometry and settings, never an executable, file name or device command.
   sets speed for each leg, advances a virtual clock and logs each endpoint.
   Rotations are charged at 60°/s, including small changes between chords.
   Slope derating is experimental. The model follows the path exactly.
-  No slip, dynamic avoidance, charging or transfer time is simulated.
+  The model excludes slip, dynamic avoidance, battery limits and recharge time.
 - The existing PC record parser checks every 96-byte logger record, including
   sequence and CRC validation by the simulation adapter and parser. Playback
   interpolates position and heading on this timeline. Virtual visit colors use
@@ -60,13 +126,22 @@ With the PC app dependencies, Arm GNU Toolchain on PATH and Python Unicorn
 from the repository root in PowerShell.
 
 ```powershell
+.\app\server\.venv\Scripts\python.exe -m pip install -r app\server\requirements.txt
 python firmware-research/simulation/build.py
 Set-Location app
-.\server\.venv\Scripts\python.exe -m unittest server.test_simulation
+.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route
 npm.cmd test
 npm.cmd run build
 .\start.ps1 -NoOpen
+node scripts/run-browser-check.mjs scripts/simulation-browser-smoke.js
 ```
+
+For the full saved-yard check on a PC with recorded tracks in each area,
+run `node scripts/verify-saved-routes.mjs` from the app directory with the
+updated service on port 8321. This checks both patterns in each area at
+the defaults and plays recorded tracks. It blocks requests outside the local
+static app and the two simulation endpoints. Compare the printed trace
+digests only when geometry, terrain data and settings are unchanged.
 
 Restart an already running PC service after changing Python endpoints.
 The build creates only a private emulator artifact. After editing the controller

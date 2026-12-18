@@ -25,6 +25,8 @@
 .sim-hint, .sim-play { padding: 14px 20px; }
 .sim-play input { width: 100%; margin: 15px 0; }
 .sim-results { overflow: auto; margin-top: 16px; }
+.sim-summary { background: #f0f6f4; padding: 14px; border-radius: 8px; font-size: 14px; }
+.sim-summary .sim-dock { color: #8a410c; margin-bottom: 0; }
 .sim-results table { width: 100%; text-align: left; font-size: 13px; border-collapse: collapse; }
 .sim-results th,.sim-results td { padding: 12px 9px; white-space: nowrap; border-bottom: 1px solid #d8e1dc; }
 .sim-results tr[aria-current=true] { background: #e6f5ef; }

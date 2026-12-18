@@ -11,7 +11,7 @@ async(page)=>{
     if(path==='/api/simulation/yard'&&request.method()==='GET')return route.fulfill({json:yard});
     if(path==='/api/simulation/run'&&request.method()==='POST'){
       const data=request.postDataJSON();
-      if(data.revision===7&&data.runs.length>0&&data.speed===250&&data.estimates===false)runs++;
+      if(data.area==='a'&&['stripes','contours'].includes(data.pattern)&&data.revision===7&&data.runs.length>0&&data.speed===250&&data.estimates===false)runs++;
       return route.fulfill({json:{trace:[[0,4000,400,400,1400,400,900,250,null,7]],duration_ms:4000,distance_mm:1000,
         unknown_mm:1000,runs:1,pivot_ms:0,turn_tenths:0}});
     }
