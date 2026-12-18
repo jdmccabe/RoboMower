@@ -8,7 +8,7 @@ import type {MapFeature} from './SiteMapView'
 type Point=[number,number]
 export type Pattern='recorded'|'contours'|'stripes'
 export type Yard={
-  dock?:Point;entry?:Point;revision:number; features:MapFeature[]; speed:number|null; samples:number
+  progress?:number;dock?:Point;entry?:Point;revision:number; features:MapFeature[]; speed:number|null; samples:number
   tiles:{x_mm:number;y_mm:number;slope_deg:number;quality:string;observations:number;downhill?:{bearing_deg:number}|null}[]
   cell_mm:number;tracks:[number,number,number][][]
 }
@@ -16,8 +16,18 @@ export type Yard={
 export type Leg=[number,number,number,number,number,number,number,number,number|null,number]
 export type Trial={trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
   runs:number;pivot_ms:number;turn_tenths:number;turns?:number;travel_mm?:number;cut_mm?:number
+  trial_id?:string;complete?:boolean;saved_m2?:number;recut_m2?:number
+  steep_turns?:number;unknown_turns?:number;steep_turn_tenths?:number
   returned?:boolean;passes?:number;cleanup_passes?:number;isolated_passes?:number;dock_overlap_mm?:number
   reachable_m2?:number;inaccessible_m2?:number;disconnected_m2?:number;missed_m2?:number;repeated_m2?:number}
+export function testMap(yard:Yard,box:[number,number]|null):Yard {
+  if(!box)return yard
+  const [x,y]=box
+  const zone:MapFeature={kind:'stay_out',id:'trial-box',label:'Test keep-out',shape:'polygon',
+    points:[[x-1000,y-1000],[x+1000,y-1000],[x+1000,y+1000],[x-1000,y+1000]]}
+  return {...yard,features:[...yard.features,zone]}
+}
+
 export const transit=16,docking=32,cleanup=64,returning=128
 export function phase(flags:number,done=false){
   if(done)return 'At charger'

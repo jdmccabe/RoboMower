@@ -11,6 +11,43 @@ cutting, purple shows transfers with the blade off, and orange shows the return.
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
 reads newer saved data and starts a fresh comparison. Results stay in memory.
 
+## Optimize and continue after map edits
+
+**Optimized · fresh trial** uses the new route policy. **Original route**
+keeps the previous algorithm available for direct comparisons. Leave the
+area, pattern, spacing, bearing, target speed and terrain policy unchanged
+when comparing them. The table includes sharp pivots on grades of at least
+10° and pivots with no terrain evidence. This is a comparison threshold,
+not a physical operating limit. With provisional terrain off, only measured
+tiles count as known. Classification uses the pivot position itself.
+
+1. Pause playback or scrub to an interruption. Choose **Save progress here**.
+   This explicitly saves the simulated cut through that instant. Comparing
+   hypothetical results without saving leaves the active history alone.
+2. Switch work areas, reload a revised installation or use **Place test
+   keep-out** and click the map. The test square is 2 m on each side and
+   exists only on the simulator page. Removing it restores the saved map.
+3. **Continue saved cut** plans a new trip from the charger. It subtracts
+   the saved cutter swaths from the revised reachable surface. Blade-off
+   transit and future portions of the previous plan get no credit. Saving
+   a continuation extends the same cut. Once coverage is complete no new
+   trip is generated. An edited edge can still require some overlap.
+4. **New cycle · oldest first** keeps the age history but deliberately
+   cuts the entire reachable area again. Saving a new cycle or a fresh
+   comparison replaces the active cut. The simulator retains age evidence
+   by location even when a patch is temporarily excluded.
+
+The PC keeps the simulated centerlines and virtual last-cut times in
+`app/private/simulation`, keyed by the registered coordinate frame. A
+different origin cannot inherit credit. This is independent of real visits.
+There is no assumption that passing through a tile proves it was cut. The
+one-metre last-cut index orders passes. The actual swept disks determine
+coverage. The oldest tile along each pass sets its priority. Never-cut passes
+come first, then the oldest dated passes, then the remaining passes grouped
+in four-hour bands to limit backtracking. Within each band nearby passes
+are grouped spatially and ranked by the embedded controller. The simulator
+does not move a physical mower, save EPOS edits or resume from a live pose.
+
 ## Scope
 
 The PC executes Cortex-M4 machine code compiled from the project's portable
@@ -47,6 +84,8 @@ A disconnected island in an otherwise reachable work area is reported separately
 The PC uses TypeScript to fit stripe or contour geometry, and Shapely to
 clip and connect the passes, find gaps and audit the executed route. A
 perimeter pass and 200 mm finishing grid target gaps left by the first pattern.
+The optimized compiler avoids duplicate outer contours and fits a single
+short cutting stroke to narrow gaps before using the grid on larger ones.
 A large pass spacing can therefore produce many short finishing strokes.
 The result measures the entire strategy, including those strokes.
 
@@ -57,7 +96,13 @@ They have no operating system, peripheral, heap or simulator dependency.
 The simulator executes the compiled ARM routines, including the pass
 ordering routine, rather than using a second implementation of those rules.
 
-- `rm_order` receives an origin and up to 128 clipped pass descriptors at
+- `rm_rank` ranks alternative directions using a bounded integer score for
+  distance and the two transition pivots. Steep pivot costs are higher than
+  unknown costs, which exceed level costs. Age rank takes precedence over
+  travel cost. The PC checks the permutation and age order, routes the
+  actual transfers around obstacles and checks the result. The score is
+  a local heuristic, not a global shortest-path guarantee.
+- `rm_order` (original route) receives an origin and up to 128 clipped pass descriptors at
   a time. It selects the nearest endpoint and direction, carrying the cursor
   across batches. The high bit of the returned index means reverse the pass.
 - `rm_advance` takes a zero-initialized cursor for a new mission, then the
@@ -129,7 +174,7 @@ from the repository root in PowerShell.
 .\app\server\.venv\Scripts\python.exe -m pip install -r app\server\requirements.txt
 python firmware-research/simulation/build.py
 Set-Location app
-.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route
+.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route server.test_route_optimizer
 npm.cmd test
 npm.cmd run build
 .\start.ps1 -NoOpen
@@ -137,9 +182,13 @@ node scripts/run-browser-check.mjs scripts/simulation-browser-smoke.js
 ```
 
 For the full saved-yard check on a PC with recorded tracks in each area,
-run `node scripts/verify-saved-routes.mjs` from the app directory with the
+run `node scripts/verify-saved-routes.mjs --compare` from the app directory with the
 updated service on port 8321. This checks both patterns in each area at
-the defaults and plays recorded tracks. It blocks requests outside the local
+the defaults against the original planner and plays recorded tracks. It
+requires full reachable coverage and improvements in pivot count, summed
+steering, repeated cutting, distance, transfers and elapsed time per pair.
+Steep pivots must fall or remain zero and unknown pivots must not increase.
+This is a regression gate for the reference yard, not a guarantee for all maps. It blocks requests outside the local
 static app and the two simulation endpoints. Compare the printed trace
 digests only when geometry, terrain data and settings are unchanged.
 

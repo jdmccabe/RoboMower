@@ -22,6 +22,18 @@ typedef struct { int32_t x,y,end_x,end_y; uint32_t index; } rm_pass;
 typedef struct { int32_t x,y; } rm_point;
 typedef struct { uint32_t speed, pivot_ms, travel_ms, cutting; int32_t turn; } rm_step;
 
+/* Angles in degrees clockwise from north, slope in whole degrees (255
+ * unknown). Lower age ranks are more urgent. Input is sorted by rank before
+ * batching so adjacent batches cannot invert the priority. */
+typedef struct {
+    rm_pass line;
+    int16_t in_heading, out_heading;
+    uint8_t in_grade, out_grade;
+    uint16_t rank;
+} rm_candidate;
+typedef struct { rm_point at; int16_t heading; uint8_t grade, reserved; } rm_origin;
+unsigned rm_rank(rm_origin *cursor, rm_candidate *passes, unsigned count);
+
 /* Order up to 128 clipped passes in place. High bit marks reverse travel. */
 unsigned rm_order(rm_point *at, rm_pass *passes, unsigned count);
 /* Consume one continuous leg. A zero result invalidates the entire plan. */

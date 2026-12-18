@@ -14,8 +14,11 @@ import time
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field, StrictInt
 
-from .continuous_route import compile_route, TRANSIT, MISSION, PATH_START, measure
-from .collector_terrain import view as terrain_view, CELL_MM
+from .continuous_route import Domain, compile_route, TRANSIT, MISSION, PATH_START, measure
+from .route_optimizer import optimize, terrain_grades, STEEP
+from .simulation_progress import Progress, coverage
+from .collector_terrain import view as terrain_view
+from .map_grid import split_leg, CELL_MM
 from .collector_visits import position
 from .onboard_frame import verified_frame
 from .onboard_protocol import parse_record
@@ -35,6 +38,16 @@ class Trial(BaseModel):
     area: str | None = None
     pattern: Literal["stripes","contours"] | None = None
     estimates: bool = False
+    optimized: bool = False
+    progress: StrictInt = 0
+    history: Literal['fresh','resume','next'] = 'fresh'
+    keepout: tuple[StrictInt,StrictInt] | None = None
+
+
+class SaveProgress(BaseModel):
+    model_config = {'extra':'forbid'}
+    trial_id: str = Field(max_length=40)
+    until_ms: StrictInt
 
 
 def recorded_tracks(rows, frame):
@@ -73,7 +86,7 @@ def recorded_tracks(rows, frame):
     return tracks, max(100,min(800,round(median(speeds)))) if speeds else None
 
 
-def yard(service):
+def yard(service, *, with_frame=False):
     # Cold/offline PC startup may use a demo workspace. Only select an
     # unambiguous registered installation from the local map cache.
     maps = service.maps
@@ -101,25 +114,12 @@ def yard(service):
     grid = terrain_view(snapshot,site,registration,Frozen(),calibration)['survey']
     tracks,speed = recorded_tracks(rows,frame)
     # No geographic origin, identifiers, network settings or credentials.
-    return dict(features=[{k:f[k] for k in ('kind','shape','points','id','label')} for f in site['features']
+    data = dict(features=[{k:f[k] for k in ('kind','shape','points','id','label')} for f in site['features']
                           if f['kind'] in ('work_area','stay_out','other_boundary','connection','transport_path')],
                 dock=registration['native']['tower'],entry=registration['native']['entry'],
                 tiles=grid['cells']+grid['supplement'], cell_mm=CELL_MM,
                 tracks=tracks, speed=speed, samples=len(rows), revision=time.time_ns()//1000)
-
-
-def split_leg(a,b):
-    """Split exactly on grid crossings, so the sensor source changes per tile."""
-    cuts = {0.,1.}
-    for start,end in zip(a,b):
-        for k in range(min(start,end)//CELL_MM+1, math.ceil(max(start,end)/CELL_MM)):
-            cuts.add((k*CELL_MM-start)/(end-start))
-    last = a
-    for t in sorted(cuts)[1:]:
-        end = tuple(round(x+(y-x)*t) for x,y in zip(a,b))
-        if last != end:
-            yield last,end
-        last = end
+    return (data,frame) if with_frame else data
 
 
 def legs(trial, terrain, paths=None):
@@ -167,23 +167,44 @@ def legs(trial, terrain, paths=None):
 
 def emulate(data, *, order=False):
     try:
-        return subprocess.run([sys.executable,'-I',str(WORKER)]+(['--order'] if order else []),input=data,capture_output=True,
+        return subprocess.run([sys.executable,'-I',str(WORKER)]+(['--rank'] if order=='rank' else ['--order'] if order else []),input=data,capture_output=True,
                               timeout=80,check=True).stdout
     except (OSError,subprocess.SubprocessError) as exc:
         raise ValueError('ARM simulation failed. Check Unicorn and rebuild the local core with firmware-research/simulation/build.py.') from exc
 
 
-def simulate(trial, snapshot):
+def simulate(trial, snapshot, saved=None):
     if trial.revision != snapshot['revision']:
         raise ValueError('The yard snapshot changed. Reload the simulator.')
     terrain = {(c['x_mm'],c['y_mm']):c for c in snapshot['tiles']}
     if 'features' not in snapshot or not trial.area:
         raise ValueError('Select a registered work area.')
-    mission = compile_route(snapshot,trial,emulate)
-    return execute(trial,terrain,mission)
+    if sum(map(len,trial.runs))>MAX_LEGS:
+        raise ValueError('Too many waypoints. Increase spacing.')
+    if trial.keepout is not None:
+        x,y=trial.keepout
+        if max(abs(x),abs(y))>10000000:
+            raise ValueError('Keep-out outside simulation limits.')
+        box=dict(kind='stay_out',shape='polygon',id='trial-box',
+                 points=[(x-1000,y-1000),(x+1000,y-1000),(x+1000,y+1000),(x-1000,y+1000)])
+        snapshot={**snapshot,'features':[*snapshot['features'],box]}
+    if trial.history!='fresh' and (not trial.optimized or not saved or not saved['version']
+                                   or saved['version']!=trial.progress):
+        raise ValueError('Saved cut changed. Reload the yard before resuming.')
+    if trial.optimized:
+        domain=Domain(snapshot,trial.area)
+        prior=coverage(saved) if trial.history=='resume' else None
+        ages={(x,y):stamp for x,y,stamp in saved['ages']} if trial.history!='fresh' else {}
+        mission=optimize(domain,trial,snapshot,emulate,prior,ages)
+        if mission is None:
+            return dict(complete=True,trace=[],duration_ms=0,distance_mm=0,runs=0,
+                        saved_m2=domain.target.area/1e6,missed_m2=0)
+    else:
+        mission=compile_route(snapshot,trial,emulate)
+    return execute(trial,terrain,mission,terrain_grades(snapshot,trial.estimates))
 
 
-def execute(trial,terrain,mission=None):
+def execute(trial,terrain,mission=None,grades=None):
     """Run a compiled mission. Bare leg batches are for controller unit tests only."""
     plan = []
     for leg in legs(trial, terrain, mission.paths if mission else None):
@@ -195,7 +216,7 @@ def execute(trial,terrain,mission=None):
     output = emulate(b''.join(LEG.pack(*leg) for leg in plan))
     if len(output)!=len(plan)*96:
         raise ValueError('Incomplete ARM trace.')
-    trace, totals = [], Counter()
+    trace, totals = [], Counter(steep_turns=0,unknown_turns=0,steep_turn_tenths=0)
     now = 0
     for i,leg in enumerate(plan):
         r = parse_record(output[i*96:i*96+96])
@@ -208,7 +229,14 @@ def execute(trial,terrain,mission=None):
             raise ValueError('ARM trace diverged from the simulated course.')
         totals['distance_mm'] += leg[4]
         totals['travel_mm' if flags & TRANSIT else 'cut_mm'] += leg[4]
-        totals['turns'] += abs(leg[9])>=300
+        angle = abs(leg[9])
+        totals['turns'] += angle>=300
+        slope = (grades or {}).get((leg[0]//CELL_MM,leg[1]//CELL_MM))
+        if slope is None:
+            totals['unknown_turns'] += angle>=300
+        elif slope>=STEEP:
+            totals['steep_turns'] += angle>=300
+            totals['steep_turn_tenths'] += angle
         totals['unknown_mm' if flags & NO_TILT else 'estimated_mm' if flags & ESTIMATE else 'measured_mm'] += leg[4]
         totals['pivot_ms'] += start-now
         totals['turn_tenths'] += abs(leg[9])
@@ -223,7 +251,7 @@ def execute(trial,terrain,mission=None):
 def mount_simulation(app, service):
     # No command handler, live state, scheduler or receiver writes in this API.
     lock = Lock()
-    current = None
+    current = progress = None
 
     def acquire(request):
         if is_phone_request(request.scope):
@@ -233,10 +261,13 @@ def mount_simulation(app, service):
 
     @app.get('/api/simulation/yard')
     def get_yard(request: Request):
-        nonlocal current
+        nonlocal current,progress
         acquire(request)
         try:
-            current = yard(service)
+            data,frame = yard(service,with_frame=True)
+            progress = Progress(service.maps.root.parent/'simulation',frame)
+            data['progress'] = progress.read()['version']
+            current = data
             return current
         finally:
             lock.release()
@@ -247,6 +278,19 @@ def mount_simulation(app, service):
         try:
             if not current:
                 raise ValueError('Load the saved yard first.')
-            return simulate(trial,current)
+            history=progress.read()
+            result=simulate(trial,current,history)
+            progress.remember(result,history['version'],trial.history)
+            return result
+        finally:
+            lock.release()
+
+    @app.post('/api/simulation/save')
+    def save(request: Request, body: SaveProgress):
+        acquire(request)
+        try:
+            if not progress:
+                raise ValueError('Load the saved yard first.')
+            return progress.save(body.trial_id,body.until_ms)
         finally:
             lock.release()

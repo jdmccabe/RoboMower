@@ -29,6 +29,68 @@ unsigned rm_order(rm_point *at, rm_pass *passes, unsigned count) {
     return count;
 }
 
+_Static_assert(sizeof(rm_candidate)==28 && sizeof(rm_origin)==12, "rank ABI");
+
+/* Cheap octant interpolation is only used to compare candidate transitions.
+ * The actual heading and time are evaluated on every routed leg below. */
+static int bearing(int dx, int dy) {
+    int x=magnitude(dx), y=magnitude(dy);
+    if (!x && !y) return 0;
+    int angle=x>y ? 90-45*y/x : 45*x/y;
+    if (dy<0) angle=180-angle;
+    return dx<0 ? -angle : angle;
+}
+
+static unsigned pivot(int delta, unsigned grade) {
+    unsigned angle=magnitude((delta+900)%360-180);
+    unsigned cost=grade==255 ? 110 : grade>=10 ? 750 : 70;
+    return (angle*cost)/90 + (angle>=30 ? cost/2 : 0);
+}
+
+static unsigned transition(const rm_origin *cur,const rm_candidate *p,int rev) {
+    int x=(rev?p->line.end_x:p->line.x)-cur->at.x;
+    int y=(rev?p->line.end_y:p->line.y)-cur->at.y;
+    int next=rev?p->out_heading+180:p->in_heading;
+    unsigned grade=rev?p->out_grade:p->in_grade;
+    if (!x && !y) return pivot(next-cur->heading,grade);
+    int angle=bearing(x,y), ax=magnitude(x), ay=magnitude(y);
+    unsigned length=ax>ay ? ax+ay*3/8 : ay+ax*3/8;
+    return length+pivot(angle-cur->heading,cur->grade)+pivot(next-angle,grade);
+}
+
+static int in_map(int32_t x,int32_t y) {
+    return x>=-10000000 && x<=10000000 && y>=-10000000 && y<=10000000;
+}
+
+unsigned rm_rank(rm_origin *cur, rm_candidate *passes, unsigned count) {
+    if (!cur || !passes || !count || count>128 || !in_map(cur->at.x,cur->at.y)) return 0;
+    for (unsigned i=0;i<count;++i) {
+        rm_pass *p=&passes[i].line;
+        if (!in_map(p->x,p->y) || !in_map(p->end_x,p->end_y)) return 0;
+    }
+    for (unsigned i=0;i<count;++i) {
+        unsigned best=UINT32_MAX, chosen=i, rank=UINT16_MAX, reverse=0;
+        for (unsigned j=i;j<count;++j) {
+            const rm_candidate *p=&passes[j];
+            if (p->rank>rank) continue;
+            unsigned a=transition(cur,p,0), b=transition(cur,p,1);
+            unsigned cost=a<b?a:b;
+            if (p->rank<rank || cost<best) {
+                best=cost; rank=p->rank; chosen=j; reverse=b<a;
+            }
+        }
+        rm_candidate p=passes[chosen];
+        passes[chosen]=passes[i];
+        passes[i]=p;
+        if (reverse) passes[i].line.index|=0x80000000u;
+        cur->at.x=reverse?p.line.x:p.line.end_x;
+        cur->at.y=reverse?p.line.y:p.line.end_y;
+        cur->heading=reverse?p.in_heading+180:p.out_heading;
+        cur->grade=reverse?p.in_grade:p.out_grade;
+    }
+    return count;
+}
+
 enum { COLD, LEAVING, OUT, WORK, RETURNING, ARRIVING };
 int rm_at_home(const rm_cursor *c) {
     return c && c->phase==ARRIVING && c->x==c->origin_x && c->y==c->origin_y;

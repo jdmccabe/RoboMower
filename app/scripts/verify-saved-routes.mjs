@@ -19,15 +19,21 @@ try{
   await page.goto('http://127.0.0.1:8321/#/simulation')
   const yard=await (await ready).json()
   const areas=page.locator('form select').first()
-  await areas.waitFor()
+  await areas.waitFor({timeout:12000})
+  console.log('Saved installation loaded.')
   const total=await areas.locator('option').count()
   assert.ok(total>0&&total===yard.features.filter(f=>f.kind==='work_area').length)
+  const compare=process.argv.includes('--compare')
+  const patterns=compare?['stripes','stripes','contours','contours','recorded']:['stripes','contours','recorded']
   for(let i=0;i<total;i++){
     await areas.selectOption({index:i})
-    for(const [j,pattern] of ['stripes','contours','recorded'].entries()){
+    let baseline
+    for(const [j,pattern] of patterns.entries()){
+      const original=compare&&j%2===0
       await page.locator('form select').nth(1).selectOption(pattern)
+      if(pattern!=='recorded')await page.getByRole('combobox',{name:'Route',exact:true}).selectOption(original?'baseline':'fresh')
       const response=pattern==='recorded'?null:page.waitForResponse(r=>r.url().endsWith('/simulation/run'))
-      await page.locator('form button').click()
+      await page.locator('form button[type=submit]').click()
       await page.waitForFunction(n=>document.querySelectorAll('tbody tr').length===n||document.querySelector('[role=alert]'),j+1)
       if(await page.locator('[role=alert]').count())throw Error(await page.locator('[role=alert]').innerText())
       if(response){
@@ -42,7 +48,17 @@ try{
           x=u;y=v;now=end
         }
         assert.ok(x===yard.dock[0]&&y===yard.dock[1]&&now===duration_ms)
-        console.log({area:i,pattern,legs:trace.length,missed_m2,turns,distance_mm,duration_ms,
+        if(original)baseline=result
+        else if(compare){
+          assert.equal(baseline.reachable_m2,reachable_m2)
+          for(const key of ['turns','turn_tenths','repeated_m2','distance_mm','travel_mm','duration_ms']){
+            assert.ok(result[key]<baseline[key],key+' did not improve')
+          }
+          assert.ok(result.steep_turns<baseline.steep_turns||(result.steep_turns===0&&baseline.steep_turns===0))
+          assert.ok(result.unknown_turns<=baseline.unknown_turns)
+        }
+        console.log({area:i,pattern,original,legs:trace.length,missed_m2,turns,distance_mm,duration_ms,
+          steep:result.steep_turns,unknown:result.unknown_turns,travel_mm,repeated_m2,
           traceDigest:createHash('sha256').update(JSON.stringify(trace)).digest('hex').slice(0,16)})
       }
       await page.getByLabel('Playback speed').selectOption('3600')

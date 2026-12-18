@@ -201,9 +201,8 @@ def sweep(lines, radius=CUT):
     return geo.buffer(lines,radius,quad_segs=16)
 
 
-def passes(domain, runs):
-    # Preserve order from the planner, including its fitted turns. Disconnected
-    # islands are reported separately and never reached by a direct jump.
+def validated_lines(domain,runs):
+    # Preserve fitted turns. Isolated islands get no mowing credit.
     primary = []
     isolated = 0
     for run in runs:
@@ -221,6 +220,11 @@ def passes(domain, runs):
         else:
             raise ValueError('A planned pass leaves the navigable surface.')
 
+    return primary,isolated
+
+
+def passes(domain, runs):
+    primary,isolated = validated_lines(domain,runs)
     # A perimeter pass covers the outer strip and the edges of exclusions.
     # The 1.9 mm finishing offset covers rounding error on the 400 mm inset.
     perimeter = parts(domain.core.buffer(1.9,quad_segs=4).boundary)
@@ -252,6 +256,7 @@ class Plan:
     paths: list
     isolated: int
     cleanup: int
+    prior: object = None
 
 
 def compile_route(yard, trial, emulator):
@@ -314,7 +319,12 @@ def measure(mission, legs):
                       or geo.dwithin(allowed.boundary,lines,CLEARANCE-1e-6).any()):
             raise ValueError('Executed path violates boundary clearance.')
     swept = geo.union_all(sweep(cut))
-    missed = domain.target-swept
+    goal = domain.target
+    overlap = 0
+    if mission.prior is not None:
+        goal = goal-mission.prior
+        overlap = swept.intersection(mission.prior).area
+    missed = goal-swept
     # Integrate a disk moving along each continuous blade-on stroke. Each
     # extra crossing counts again. Do not count a cap per grid split.
     length = sum(line.length for line in cut)
@@ -323,6 +333,7 @@ def measure(mission, legs):
     repeated = length*CUT*2+math.pi*CUT**2*strokes-swept.area
     return dict(returned=True,passes=len(cut),cleanup_passes=mission.cleanup,
                 isolated_passes=mission.isolated,dock_overlap_mm=round(domain.dock_overlap_mm),
+                saved_m2=(domain.target.area-goal.area)/1e6,recut_m2=overlap/1e6,
                 reachable_m2=domain.target.area/1e6,missed_m2=missed.area/1e6,
                 inaccessible_m2=(domain.work.area-domain.target.area)/1e6,
-                disconnected_m2=domain.disconnected/1e6,repeated_m2=max(0,repeated)/1e6)
+                disconnected_m2=domain.disconnected/1e6,repeated_m2=(max(0,repeated)+overlap)/1e6)

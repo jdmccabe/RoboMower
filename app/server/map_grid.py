@@ -3,6 +3,20 @@ import math
 from .terrain import CELL_MM
 
 
+def split_leg(a,b):
+    """Split exactly on grid crossings, so the sensor source changes per tile."""
+    cuts = {0.,1.}
+    for start,end in zip(a,b):
+        for k in range(min(start,end)//CELL_MM+1, math.ceil(max(start,end)/CELL_MM)):
+            cuts.add((k*CELL_MM-start)/(end-start))
+    last = a
+    for t in sorted(cuts)[1:]:
+        end = tuple(round(x+(y-x)*t) for x,y in zip(a,b))
+        if last != end:
+            yield last,end
+        last = end
+
+
 def traversed(a,b):
     """Grid traversal with latest visit time in every crossed tile."""
     dx,dy=b['x']-a['x'],b['y']-a['y']

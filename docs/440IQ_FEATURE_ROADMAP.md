@@ -1,7 +1,16 @@
 # 440 iQ improvement roadmap
 
-Updated December 17, 2026. The roadmap records requested improvements, implementation
+Updated December 18, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
+
+December 18 route optimization passed offline on the three saved work areas.
+The two patterns retained full modeled coverage. Across the six paired trials,
+sharp pivots fell 29%, measured steep pivots fell 40%, blade-off distance fell
+43% and extra cutting fell 32%. These are pooled comparisons of alternate
+plans, not actual lawn performance. Simulated cuts can be saved partway,
+replanned after area or exclusion changes and resumed by age. The tests
+included adding and removing a keep-out and expanding the work area.
+Physical tracking, traction and costs remain unverified.
 
 The [yard simulator](YARD_SIMULATOR.md) runs local pattern experiments on
 the saved map. The first continuous route milestone passed in simulation

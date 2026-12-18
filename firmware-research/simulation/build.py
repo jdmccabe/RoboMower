@@ -33,7 +33,8 @@ def build():
         code = (Path(tmp)/'core.bin').read_bytes()
         paths = [HERE/'pattern.c', LOGGER/'logger.c', LOGGER/'logger.h',HERE.parent/'routing/route.c',HERE.parent/'routing/route.h']
         order = next(int(s.split()[0],16) for s in symbols if s.endswith(' T rm_order'))
-        info = dict(entry=entry, order=order, code=code.hex(), sources=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths])
+        rank = next(int(s.split()[0],16) for s in symbols if s.endswith(' T rm_rank'))
+        info = dict(entry=entry, order=order, rank=rank, code=code.hex(), sources=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths])
         artifact = Path(tmp)/'core.json'
         artifact.write_text(json.dumps(info),encoding='utf-8')
         artifact.replace(DEST/'core.json')

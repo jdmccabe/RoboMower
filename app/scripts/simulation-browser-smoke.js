@@ -5,14 +5,23 @@ async(page)=>{
   const yard={features:[{kind:'work_area',shape:'polygon',label:'Fixture',id:'a',
     points:[[0,0],[20000,0],[20000,12000],[0,12000]]}],revision:7,speed:250,samples:2,cell_mm:1000,
     tracks:[[[400,400,0],[1100,400,2500]]],tiles:[]};
-  let runs=0;
+  let runs=0,saved=false,resumed=false;
   await lab.route('**/api/**',route=>{
     const request=route.request(),path=new URL(request.url()).pathname;
     if(path==='/api/simulation/yard'&&request.method()==='GET')return route.fulfill({json:yard});
+    if(path==='/api/simulation/save'){
+      const data=request.postDataJSON();
+      saved=data.trial_id==='trial'&&data.until_ms===2000;
+      return route.fulfill({json:{progress:1}});
+    }
     if(path==='/api/simulation/run'&&request.method()==='POST'){
       const data=request.postDataJSON();
-      if(data.area==='a'&&['stripes','contours'].includes(data.pattern)&&data.revision===7&&data.runs.length>0&&data.speed===250&&data.estimates===false)runs++;
-      return route.fulfill({json:{trace:[[0,4000,400,400,1400,400,900,250,null,7]],duration_ms:4000,distance_mm:1000,
+      if(data.history==='fresh'&&data.area==='a'&&['stripes','contours'].includes(data.pattern)&&data.revision===7&&data.runs.length>0&&data.speed===250&&data.estimates===false)runs++;
+      if(data.history==='resume'){
+        resumed=saved&&data.progress===1&&data.keepout?.length===2&&data.optimized;
+        return route.fulfill({json:{complete:true,trace:[],saved_m2:42}});
+      }
+      return route.fulfill({json:{trial_id:'trial',trace:[[0,4000,400,400,1400,400,900,250,null,7]],duration_ms:4000,distance_mm:1000,
         unknown_mm:1000,runs:1,pivot_ms:0,turn_tenths:0}});
     }
     unexpected.push(path);
@@ -20,9 +29,10 @@ async(page)=>{
   });
   try{
     await lab.goto('http://127.0.0.1:8321/#/simulation');
+    if(await lab.getByRole('combobox',{name:'Route',exact:true}).inputValue()!=='fresh')throw Error('Wrong default route')
     for(const [i,kind] of ['stripes','contours','recorded'].entries()){
       await lab.locator('form select').nth(1).selectOption(kind);
-      await lab.locator('form button').click();
+      await lab.locator('form button[type=submit]').click();
       await lab.locator('tbody tr').nth(i).waitFor();
       await lab.getByLabel('Playback speed').selectOption('3600');
       await lab.getByRole('button',{name:'Play',exact:true}).click();
@@ -32,7 +42,19 @@ async(page)=>{
       await lab.getByRole('button',{name:'Reset'}).click();
       if(await lab.locator('input[type=range]').inputValue()!=='0')throw Error('Reset failed');
     }
-    if(runs!==2||errors.length||unexpected.length)throw Error(JSON.stringify({runs,errors,unexpected}));
-    return {planned:runs,recorded:1,speed:3600,unexpected,errors};
+    await lab.locator('form select').nth(1).selectOption('contours');
+    await lab.locator('tbody button').nth(1).click();
+    await lab.getByLabel('Simulation time').press('Home');
+    for(let i=0;i<5;i++)await lab.getByLabel('Simulation time').press('PageUp');
+    await lab.getByText('Save progress here').click();
+    await lab.getByText(/Saved through/).waitFor();
+    await lab.getByText('Place test keep-out').click();
+    await lab.getByLabel('Simulated yard').click();
+    await lab.getByText('Remove test keep-out').waitFor();
+    await lab.locator('form button[type=submit]').click();
+    await lab.getByText(/No new trip needed/).waitFor();
+    await lab.getByText('Remove test keep-out').click();
+    if(!resumed||runs!==2||errors.length||unexpected.length)throw Error(JSON.stringify({runs,errors,unexpected}));
+    return {planned:runs,saved,resumed,recorded:1,speed:3600,unexpected,errors};
   }finally{await lab.close()}
 }
