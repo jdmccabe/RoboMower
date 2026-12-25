@@ -279,7 +279,7 @@ def compile_route(yard, trial, emulator):
     return Plan(domain,paths,isolated,len(extra))
 
 
-def measure(mission, legs):
+def measure(mission, legs, completed=None):
     """Audit rounded ARM motion, including the intermediate grid crossings."""
     domain = mission.domain
     paths = []
@@ -318,6 +318,16 @@ def measure(mission, legs):
         if lines and (not geo.covers(allowed,lines).all()
                       or geo.dwithin(allowed.boundary,lines,CLEARANCE-1e-6).any()):
             raise ValueError('Executed path violates boundary clearance.')
+    # Validate the full proposed path above, but award credit only for
+    # the prefix reached on the simulated ground.
+    returned=completed is None or completed==len(legs)
+    if not returned:
+        paths=[]
+        for leg in legs[:completed]:
+            if leg[-1] & PATH_START:
+                paths.append((leg[-1],[leg[:2]]))
+            paths[-1][1].append(leg[2:4])
+        cut=[LineString(points) for flags,points in paths if not flags & TRANSIT]
     swept = geo.union_all(sweep(cut))
     goal = domain.target
     overlap = 0
@@ -331,7 +341,7 @@ def measure(mission, legs):
     strokes = sum(not flags & TRANSIT and bool(paths[i-1][0] & TRANSIT)
                   for i,(flags,_) in enumerate(paths))
     repeated = length*CUT*2+math.pi*CUT**2*strokes-swept.area
-    return dict(returned=True,passes=len(cut),cleanup_passes=mission.cleanup,
+    return dict(returned=returned,passes=len(cut),cleanup_passes=sum(bool(f & CLEANUP) for f,_ in paths),
                 isolated_passes=mission.isolated,dock_overlap_mm=round(domain.dock_overlap_mm),
                 saved_m2=(domain.target.area-goal.area)/1e6,recut_m2=overlap/1e6,
                 reachable_m2=domain.target.area/1e6,missed_m2=missed.area/1e6,

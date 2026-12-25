@@ -14,7 +14,15 @@ export type Yard={
 }
 // Travel start (after pivot), end, endpoints, heading, speed, slope and source flags.
 export type Leg=[number,number,number,number,number,number,number,number,number|null,number]
-export type Trial={trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
+export type GripEvent={x:number;y:number;time:number;phase:'drive'|'pivot';source:'measured'|'estimated'|'unknown'
+  slope:number;load:number;command:number;requested:number;slip:number}
+type Traction={
+  ground:string;control:boolean;mu:number;unknown_slope:number;limited_pivots:number;limited_drives:number
+  slip_pivots:number;slip_drives:number;peak_loss:number;slip_ms:number;slip_mm:number;slip_degrees:number
+  spin_risk_pivots:number;spin_risk_drives:number;steep_spin_risks:number;unknown_spin_risks:number
+  hotspots:GripEvent[];halt:null|GripEvent&({reason:'spin'}|{reason:'hold';hazard_x:number;hazard_y:number;lead_mm:number})
+}
+export type Trial={traction?:Traction|null;trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
   runs:number;pivot_ms:number;turn_tenths:number;turns?:number;travel_mm?:number;cut_mm?:number
   trial_id?:string;complete?:boolean;saved_m2?:number;recut_m2?:number
   steep_turns?:number;unknown_turns?:number;steep_turn_tenths?:number

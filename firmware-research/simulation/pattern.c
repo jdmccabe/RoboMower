@@ -5,6 +5,14 @@
 #include "logger.h"
 
 #include "route.h"
+_Static_assert(sizeof(rm_grip_input)==10 && sizeof(rm_grip_output)==4, "grip ABI");
+unsigned simulate_grip(void *unused,const rm_grip_input *in,unsigned n,rm_grip_output *out) {
+    (void)unused;
+    if (!n || n>128) return 0;
+    for (unsigned i=0;i<n;i++) if (!rm_limit_grip(in+i,out+i)) return 0;
+    return n;
+}
+
 typedef rm_leg leg;
 _Static_assert(sizeof(leg) == 36, "leg ABI");
 

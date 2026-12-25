@@ -24,6 +24,8 @@
 .sim-tools button { padding: 5px 10px; background: white; border: 1px solid #c7d2d0; border-radius: 6px; min-width: 32px; color: inherit; }
 .sim-hint, .sim-play { padding: 14px 20px; }
 .sim-play input { width: 100%; margin: 15px 0; }
+.sim-grip { background: #edf5f1; border-left: 3px solid #126c59; border-radius: 5px; padding: 12px; font-size: 14px; }
+.sim-grip .button { white-space: normal; height: auto; text-align: left; font-size: 13px; }
 .sim-results { overflow: auto; margin-top: 16px; }
 .sim-summary { background: #f0f6f4; padding: 14px; border-radius: 8px; font-size: 14px; }
 .sim-summary .sim-dock { color: #8a410c; margin-bottom: 0; }

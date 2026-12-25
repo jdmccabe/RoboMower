@@ -3,6 +3,18 @@
 Updated December 18, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
+The [traction milestone](YARD_SIMULATOR.md#traction-and-slip) passed in
+simulation. In six paired damp trials with the same optimized courses,
+four uncontrolled trips stalled while pivoting on measured slopes of 10°
+or more. All six controlled trips covered the modeled reachable grass and
+returned to the charger. Partial slip remained on the steepest terrain.
+The slick stress test held before a near-stall and reported the unfinished
+cut. A separate replay of six routes under slick assumptions had four
+holds and two completions. The next field comparison needs independent
+wheel motion and ground motion on matched turns. Grip is assumed and
+the simulation does not yet model sideways sliding or detours around
+unmanageable grades. No controller was installed.
+
 December 18 route optimization passed offline on the three saved work areas.
 The two patterns retained full modeled coverage. Across the six paired trials,
 sharp pivots fell 29%, measured steep pivots fell 40%, blade-off distance fell

@@ -3,13 +3,65 @@
 Open **Simulator** in the PC app, or go to [the local simulator](http://127.0.0.1:8321/#/simulation).
 Choose the same work area, spacing, target speed and terrain policy for each comparison.
 Run parallel stripes at different bearings and compare them with concentric contours.
-Each planned trial starts at the saved charger, drives to the selected work area,
-cuts, finishes remaining strips and returns to the same charger. Green shows
+Each planned trial starts at the saved charger. A complete trip reaches
+the work area, cuts the planned passes, finishes remaining strips and
+returns to the same charger. Green shows
 cutting, purple shows transfers with the blade off, and orange shows the return.
 **Recorded tracks** replays moving mowing segments across saved sessions for context.
 **Play** runs from 1× through 3,600×. Scrub to a time, press **Finish** to see the
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
 reads newer saved data and starts a fresh comparison. Results stay in memory.
+
+## Traction and slip
+
+Choose **Ground grip** and run a fresh optimized trial. Switch **Traction
+control** off and repeat with the same pattern and settings to compare.
+The PC screen starts with Damp and control on. Ideal preserves the earlier
+no-slip experiment and remains the default for callers that omit the field.
+Recorded tracks always replay the original observations.
+
+- **Traction** marks reduced commands in amber and simulated slip in red.
+  Select a marker to jump there. The layer summarizes the whole executed
+  trip with one example per tile and phase, preferring the largest loss.
+  The ring shows the blocking segment. **Show stop** goes to the position
+  reached. A hold can be upstream of the ring.
+- A spin or hold ends the trip with the blade off. Only completed movements
+  earn distance or coverage. Save the reached cut to continue from the charger
+  under different conditions. The simulator does not retry or drive around
+  the hazard. A hold counts as incomplete even when it avoids getting stuck.
+- The table compares achieved motion. Potential stalls are separate counts
+  over the complete proposed plan at unrestricted rates. They describe
+  locations to investigate, not an observed number of real incidents.
+  Slip delay excludes intentional slowing. Peak loss covers moving phases.
+
+The [ground model](../app/server/traction.py) uses measured one-metre slopes
+at each pivot and in each traversed grid segment. A missing downhill bearing
+uses the least favorable direction. Missing slopes use an adjustable 8°
+assumption by default and retain their unknown status. Provisional terrain
+requires opt-in. The survey lacks independent wheel speeds and labeled
+traction failures, so these are stress scenarios. Their force ratios,
+slip curve and thresholds need field calibration.
+
+| Assumed surface | Grip relative to normal load |
+|---|---:|
+| Firm | 0.60 |
+| Damp | 0.46 |
+| Slick | 0.30 |
+
+Drive demand combines the grade vector with rolling resistance and a
+speed-squared load. A pivot uses the worst cross-slope heading swept,
+the turn angle and the square of yaw rate. Loss grows quadratically above
+86% utilization. Below 1% progress the model treats the motion as stalled.
+Otherwise the endpoint stays fixed and the clock advances by the time
+needed to cover the segment or finish the rotation at reduced ground speed.
+
+The portable ARM rate limiter targets 84% utilization. When necessary
+it tries a crawl of 50 mm/s or a pivot at 12°/s. If either exceeds 98%
+utilization, the PC stops at a preceding leg boundary at least 600 mm
+upstream along the route, or at the start if closer. This avoids counting
+near-total wheel spin as useful forward motion. The PC supplies terrain
+loads, integrates motion and implements lookahead. The ARM controller
+selects rates independently for the two phases.
 
 ## Optimize and continue after map edits
 
@@ -154,9 +206,11 @@ ordering routine, rather than using a second implementation of those rules.
   onto the mower axes and supplies position, heading, slope, roll, pitch and
   target speed. Missing direction uses magnitude only. The ARM controller
   sets speed for each leg, advances a virtual clock and logs each endpoint.
-  Rotations are charged at 60°/s, including small changes between chords.
-  Slope derating is experimental. The model follows the path exactly.
-  The model excludes slip, dynamic avoidance, battery limits and recharge time.
+  Nominal pivots run at 60°/s, including small changes between chords.
+  The traction pass retimes or truncates the checked ARM trace before
+  playback and coverage accounting. The model follows a fixed centerline
+  and excludes lateral drift, rut formation, dynamic avoidance, battery
+  limits and recharge time.
 - The existing PC record parser checks every 96-byte logger record, including
   sequence and CRC validation by the simulation adapter and parser. Playback
   interpolates position and heading on this timeline. Virtual visit colors use
@@ -174,7 +228,7 @@ from the repository root in PowerShell.
 .\app\server\.venv\Scripts\python.exe -m pip install -r app\server\requirements.txt
 python firmware-research/simulation/build.py
 Set-Location app
-.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route server.test_route_optimizer
+.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route server.test_route_optimizer server.test_traction
 npm.cmd test
 npm.cmd run build
 .\start.ps1 -NoOpen
@@ -183,7 +237,7 @@ node scripts/run-browser-check.mjs scripts/simulation-browser-smoke.js
 
 For the full saved-yard check on a PC with recorded tracks in each area,
 run `node scripts/verify-saved-routes.mjs --compare` from the app directory with the
-updated service on port 8321. This checks both patterns in each area at
+updated service on port 8321. This uses ideal grip and checks both patterns in each area at
 the defaults against the original planner and plays recorded tracks. It
 requires full reachable coverage and improvements in pivot count, summed
 steering, repeated cutting, distance, transfers and elapsed time per pair.
@@ -191,6 +245,14 @@ Steep pivots must fall or remain zero and unknown pivots must not increase.
 This is a regression gate for the reference yard, not a guarantee for all maps. It blocks requests outside the local
 static app and the two simulation endpoints. Compare the printed trace
 digests only when geometry, terrain data and settings are unchanged.
+
+Run `node scripts/verify-saved-routes.mjs --traction` for the reference
+yard traction gate. The damp trials use the same optimized routes in
+pairs. At least one uncontrolled run must stall on a measured steep pivot.
+Every controlled run must return with zero missed reachable area and
+less than 75% peak moving loss. A separate slick trial must hold before
+the difficult grade and report missed grass. Both modes check trace continuity,
+playback and visits. The traction gate also exercises marker navigation.
 
 Restart an already running PC service after changing Python endpoints.
 The build creates only a private emulator artifact. After editing the controller

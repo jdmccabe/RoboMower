@@ -34,6 +34,14 @@ typedef struct {
 typedef struct { rm_point at; int16_t heading; uint8_t grade, reserved; } rm_origin;
 unsigned rm_rank(rm_origin *cursor, rm_candidate *passes, unsigned count);
 
+/* Optional traction policy. Demand and available grip are normalized to
+ * normal load, in thousandths. A zero command means hold, never retry. */
+typedef struct {
+    uint16_t speed, turn, drive_load, pivot_load, grip;
+} rm_grip_input;
+typedef struct { uint16_t speed, yaw_rate; } rm_grip_output;
+int rm_limit_grip(const rm_grip_input *in, rm_grip_output *out);
+
 /* Order up to 128 clipped passes in place. High bit marks reverse travel. */
 unsigned rm_order(rm_point *at, rm_pass *passes, unsigned count);
 /* Consume one continuous leg. A zero result invalidates the entire plan. */

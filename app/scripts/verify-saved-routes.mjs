@@ -24,14 +24,24 @@ try{
   const total=await areas.locator('option').count()
   assert.ok(total>0&&total===yard.features.filter(f=>f.kind==='work_area').length)
   const compare=process.argv.includes('--compare')
-  const patterns=compare?['stripes','stripes','contours','contours','recorded']:['stripes','contours','recorded']
+  const traction=process.argv.includes('--traction')
+  assert.ok(!traction||!compare)
+  let stalls=0,risks=0
+  const patterns=compare||traction?['stripes','stripes','contours','contours','recorded']:['stripes','contours','recorded']
   for(let i=0;i<total;i++){
     await areas.selectOption({index:i})
     let baseline
-    for(const [j,pattern] of patterns.entries()){
+    const tests=traction&&i===0?[...patterns.slice(0,4),'stripes','recorded']:patterns
+    for(const [j,pattern] of tests.entries()){
+      const off=traction&&j<4&&j%2===0,slick=traction&&j===4
+      let halt
       const original=compare&&j%2===0
       await page.locator('form select').nth(1).selectOption(pattern)
       if(pattern!=='recorded')await page.getByRole('combobox',{name:'Route',exact:true}).selectOption(original?'baseline':'fresh')
+      if(pattern!=='recorded'){
+        await page.getByLabel('Ground grip').selectOption(traction?(slick?'slick':'damp'):'ideal')
+        if(traction)await page.getByLabel('Traction control').setChecked(!off)
+      }
       const response=pattern==='recorded'?null:page.waitForResponse(r=>r.url().endsWith('/simulation/run'))
       await page.locator('form button[type=submit]').click()
       await page.waitForFunction(n=>document.querySelectorAll('tbody tr').length===n||document.querySelector('[role=alert]'),j+1)
@@ -39,15 +49,59 @@ try{
       if(response){
         const result=await (await response).json()
         const {trace,returned,runs,missed_m2,reachable_m2,repeated_m2,travel_mm,cut_mm,distance_mm,duration_ms,turns}=result
-        assert.ok(returned&&runs===1&&reachable_m2>0&&repeated_m2>0&&missed_m2===0)
-        assert.ok(travel_mm>0&&cut_mm>0&&travel_mm+cut_mm===distance_mm&&turns>0)
+        assert.ok(runs===1&&reachable_m2>0&&travel_mm+cut_mm===distance_mm)
+        if(traction){
+          const g=result.traction
+          halt=g.halt
+          assert.equal(g.control,!off)
+          assert.equal(g.ground,slick?'slick':'damp')
+          assert.equal(returned,!halt)
+          if(!off)assert.ok(g.peak_loss<.75,'Near-stall in protected motion')
+          if(slick){
+            assert.equal(halt?.reason,'hold')
+            assert.ok(halt.lead_mm>=600&&halt.command===0)
+          }else if(off){
+            baseline=result
+            if(halt){
+              stalls++
+              assert.equal(halt.reason,'spin')
+              assert.equal(halt.phase,'pivot')
+              assert.equal(halt.source,'measured')
+              assert.ok(halt.slope>=10&&halt.load>=.999)
+            }
+          }else{
+            assert.ok(returned&&missed_m2===0)
+            assert.equal(baseline.reachable_m2,reachable_m2)
+            assert.equal(g.spin_risk_pivots,baseline.traction.spin_risk_pivots)
+            assert.equal(g.spin_risk_drives,0)
+            assert.ok(g.limited_pivots>=g.spin_risk_pivots)
+            risks+=g.steep_spin_risks
+            // The controlled run follows the same course up to the baseline stop.
+            const prefix=baseline.trace.length-(baseline.traction.halt?1:0)
+            for(let k=0;k<prefix;k++)assert.deepEqual(trace[k].slice(2,7),baseline.trace[k].slice(2,7))
+          }
+          if(halt){
+            assert.ok(missed_m2>0&&trace.at(-1)[9]&16)
+            assert.deepEqual(trace.at(-1).slice(2,6),[halt.x,halt.y,halt.x,halt.y])
+          }
+          if(halt||g.hotspots.length){
+            assert.ok(await page.locator('[data-grip]').count()>0)
+            await page.getByRole('button',{name:halt?/Show stop/:/Show highest demand/}).click()
+            assert.equal(+await page.locator('input[type=range]').inputValue(),(halt??g.hotspots[0]).time+1)
+            await page.getByRole('button',{name:'Reset'}).click()
+          }
+          console.log({ground:g.ground,control:g.control,stop:halt?.reason??'none',steepRisks:g.steep_spin_risks,
+            limited:g.limited_pivots,slipPivots:g.slip_pivots,slipDrives:g.slip_drives,slip_ms:g.slip_ms})
+        }
+        if(!halt)assert.ok(returned&&repeated_m2>0&&missed_m2===0&&travel_mm>0&&cut_mm>0&&turns>0)
         let [x,y]=yard.dock,now=0
         for(const [start,end,a,b,u,v,,,,flags] of trace){
           assert.ok(x===a&&y===b&&now<=start&&start<end)
           assert.ok(!(flags&(32|128))||flags&16)
           x=u;y=v;now=end
         }
-        assert.ok(x===yard.dock[0]&&y===yard.dock[1]&&now===duration_ms)
+        assert.equal(now,duration_ms)
+        if(!halt)assert.ok(x===yard.dock[0]&&y===yard.dock[1])
         if(original)baseline=result
         else if(compare){
           assert.equal(baseline.reachable_m2,reachable_m2)
@@ -65,7 +119,9 @@ try{
       await page.getByRole('button',{name:'Play',exact:true}).click()
       await page.waitForFunction(()=>+document.querySelector('input[type=range]').value>0)
       await page.getByRole('button',{name:'Finish'}).click()
-      if(response){
+      if(halt){
+        await page.getByText(halt.reason==='spin'?/Wheel spin · blade off/:/Held before hazard · blade off/).waitFor()
+      }else if(response){
         await page.getByText(/Finished · At charger · blade off/).waitFor()
         for(const mode of ['cut','travel','home']){
           assert.ok(await page.locator('[data-sim-progress="'+mode+'"] path').evaluateAll(
@@ -77,6 +133,10 @@ try{
       await page.getByRole('button',{name:'Reset'}).click()
       assert.equal(await page.locator('input[type=range]').inputValue(),'0')
     }
+  }
+  if(traction){
+    console.log({stalls,risks,protectedTrips:total*2})
+    assert.ok(stalls>0&&risks>=stalls,'Reference yard must challenge the controller')
   }
   assert.deepEqual(errors,[])
   console.log('Saved yard browser checks passed across',total,'areas.')

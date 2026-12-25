@@ -91,6 +91,37 @@ unsigned rm_rank(rm_origin *cur, rm_candidate *passes, unsigned count) {
     return count;
 }
 
+/* Reserve part of the available grip for speed-dependent wheel demand.
+ * Solve for the highest feasible command in a bounded integer search.
+ * Ratios are assumptions for a virtual drive, not measured tire constants. */
+static unsigned limit_rate(unsigned requested,unsigned minimum,unsigned load,
+                           unsigned dynamic,unsigned reference,unsigned mu) {
+    unsigned target=mu*84/100;
+    unsigned lo=minimum, hi=requested;
+    /* At crawl, retain at least 2% headroom. Above 98% demand the
+     * ground model loses over 73% of wheel motion. Compare in fiftieths
+     * to preserve fractional demand without a 64-bit product. */
+    unsigned ref2=reference*reference;
+    unsigned extra=(50*dynamic*minimum*minimum+ref2-1)/ref2;
+    if (50*load+extra>49*mu) return 0;
+    if (load>=target) return minimum;
+    while (lo<hi) {
+        unsigned mid=(lo+hi+1)/2;
+        if (dynamic*mid*mid <= (target-load)*reference*reference) lo=mid;
+        else hi=mid-1;
+    }
+    return lo;
+}
+
+int rm_limit_grip(const rm_grip_input *in, rm_grip_output *out) {
+    if (!in || !out || in->speed<50 || in->speed>800 || in->turn>1800 ||
+        in->grip<100 || in->grip>1000) return 0;
+    unsigned scrub=(210*(in->turn>900?900:in->turn)+899)/900;
+    out->yaw_rate=in->turn ? limit_rate(600,120,in->pivot_load,scrub,600,in->grip) : 600;
+    out->speed=limit_rate(in->speed,50,in->drive_load,60,300,in->grip);
+    return 1;
+}
+
 enum { COLD, LEAVING, OUT, WORK, RETURNING, ARRIVING };
 int rm_at_home(const rm_cursor *c) {
     return c && c->phase==ARRIVING && c->x==c->origin_x && c->y==c->origin_y;

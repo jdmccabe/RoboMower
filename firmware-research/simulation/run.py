@@ -15,9 +15,10 @@ STATE, INPUT, OUTPUT, STACK = 0x20000000, 0x20004000, 0x20006000, 0x20010000
 
 
 def run(raw, order=False):
-    stride = 28 if order=='rank' else 20 if order else 36
-    header = 12 if order=='rank' else 8
-    point, raw = (raw[:header],raw[header:]) if order else (None,raw)
+    mode = 'order' if order is True else order or 'entry'
+    stride,header,result = {'entry':(36,0,96),'grip':(10,0,4),
+                            'rank':(28,12,28),'order':(20,8,20)}[mode]
+    point, raw = raw[:header],raw[header:]
     if not 0 < len(raw) <= 120000*stride or len(raw)%stride:
         raise ValueError('Invalid simulation input')
     info = json.loads((ROOT/'app/private/simulation/core.json').read_text(encoding='utf-8'))
@@ -30,7 +31,7 @@ def run(raw, order=False):
     cpu.mem_map(FLASH, 65536, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
     cpu.mem_write(FLASH, bytes.fromhex(info['code']))
     cpu.mem_map(STATE, 65536, uc.UC_PROT_READ | uc.UC_PROT_WRITE)
-    if order: cpu.mem_write(STATE,point)
+    if header: cpu.mem_write(STATE,point)
     for i in range(0,len(raw),128*stride):
         batch = raw[i:i+128*stride]
         n = len(batch)//stride
@@ -39,12 +40,13 @@ def run(raw, order=False):
                            (arm.UC_ARM_REG_R0,STATE),(arm.UC_ARM_REG_R1,INPUT),
                            (arm.UC_ARM_REG_R2,n),(arm.UC_ARM_REG_R3,OUTPUT)):
             cpu.reg_write(reg,value)
-        cpu.emu_start(info['rank' if order=='rank' else 'order' if order else 'entry']|1, RETURN, timeout=1500000, count=7500000)
+        cpu.emu_start(info[mode]|1, RETURN, timeout=1500000, count=7500000)
         if cpu.reg_read(arm.UC_ARM_REG_PC)!=RETURN or cpu.reg_read(arm.UC_ARM_REG_R0)!=n:
             raise ValueError('ARM simulation exceeded its limits')
-        yield cpu.mem_read(INPUT,n*stride) if order else cpu.mem_read(OUTPUT,n*96)
+        yield cpu.mem_read(INPUT if header else OUTPUT,n*result)
 
 
 if __name__ == '__main__':
-    for records in run(sys.stdin.buffer.read(120000*36+1),'rank' if sys.argv[1:]==['--rank'] else sys.argv[1:]==['--order']):
+    mode = {():'entry',('--rank',):'rank',('--order',):'order',('--grip',):'grip'}[tuple(sys.argv[1:])]
+    for records in run(sys.stdin.buffer.read(120000*36+1),mode):
         sys.stdout.buffer.write(records)

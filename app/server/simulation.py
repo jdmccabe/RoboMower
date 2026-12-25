@@ -14,6 +14,7 @@ import time
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field, StrictInt
 
+from . import traction
 from .continuous_route import Domain, compile_route, TRANSIT, MISSION, PATH_START, measure
 from .route_optimizer import optimize, terrain_grades, STEEP
 from .simulation_progress import Progress, coverage
@@ -38,6 +39,9 @@ class Trial(BaseModel):
     area: str | None = None
     pattern: Literal["stripes","contours"] | None = None
     estimates: bool = False
+    ground: Literal['ideal','firm','damp','slick'] = 'ideal'
+    grip_control: bool = True
+    unknown_slope: StrictInt = Field(default=8,ge=0,le=30)
     optimized: bool = False
     progress: StrictInt = 0
     history: Literal['fresh','resume','next'] = 'fresh'
@@ -166,8 +170,9 @@ def legs(trial, terrain, paths=None):
 
 
 def emulate(data, *, order=False):
+    args={True:['--order'],False:[],'rank':['--rank'],'grip':['--grip']}[order]
     try:
-        return subprocess.run([sys.executable,'-I',str(WORKER)]+(['--rank'] if order=='rank' else ['--order'] if order else []),input=data,capture_output=True,
+        return subprocess.run([sys.executable,'-I',str(WORKER),*args],input=data,capture_output=True,
                               timeout=80,check=True).stdout
     except (OSError,subprocess.SubprocessError) as exc:
         raise ValueError('ARM simulation failed. Check Unicorn and rebuild the local core with firmware-research/simulation/build.py.') from exc
@@ -216,7 +221,7 @@ def execute(trial,terrain,mission=None,grades=None):
     output = emulate(b''.join(LEG.pack(*leg) for leg in plan))
     if len(output)!=len(plan)*96:
         raise ValueError('Incomplete ARM trace.')
-    trace, totals = [], Counter(steep_turns=0,unknown_turns=0,steep_turn_tenths=0)
+    trace=[]
     now = 0
     for i,leg in enumerate(plan):
         r = parse_record(output[i*96:i*96+96])
@@ -227,8 +232,27 @@ def execute(trial,terrain,mission=None,grades=None):
                 or r['blade_state']!=(0 if flags & TRANSIT else 2)
                 or r['mower_state']!=(7 if mission and i==len(plan)-1 else 6)):
             raise ValueError('ARM trace diverged from the simulated course.')
-        totals['distance_mm'] += leg[4]
-        totals['travel_mm' if flags & TRANSIT else 'cut_mm'] += leg[4]
+        now = end
+        trace.append([start,end,*leg[:4],r['heading_tenths'],r['wheel_left_mm_s'],
+                      None if flags & NO_TILT else r['slope_tenths'],flags])
+    grip=None
+    completed=len(plan)
+    if trial.ground!='ideal':
+        trace,completed,grip=traction.run(plan,trace,terrain,trial,emulate)
+    metrics = measure(mission, plan, completed) if mission else {}
+    totals = Counter(distance_mm=0,cut_mm=0,travel_mm=0,pivot_ms=0,turns=0,
+                     runs=0,turn_tenths=0,steep_turns=0,unknown_turns=0,steep_turn_tenths=0)
+    now=0
+    for i,(leg,row) in enumerate(zip(plan,trace)):
+        start,end=row[:2]
+        flags=leg[-1]
+        if i==completed:
+            if grip['halt']['phase']=='pivot' or grip['halt']['reason']=='hold':
+                break
+        else:
+            totals['distance_mm'] += leg[4]
+            totals['travel_mm' if flags & TRANSIT else 'cut_mm'] += leg[4]
+            totals['unknown_mm' if flags & NO_TILT else 'estimated_mm' if flags & ESTIMATE else 'measured_mm'] += leg[4]
         angle = abs(leg[9])
         totals['turns'] += angle>=300
         slope = (grades or {}).get((leg[0]//CELL_MM,leg[1]//CELL_MM))
@@ -237,15 +261,11 @@ def execute(trial,terrain,mission=None,grades=None):
         elif slope>=STEEP:
             totals['steep_turns'] += angle>=300
             totals['steep_turn_tenths'] += angle
-        totals['unknown_mm' if flags & NO_TILT else 'estimated_mm' if flags & ESTIMATE else 'measured_mm'] += leg[4]
         totals['pivot_ms'] += start-now
         totals['turn_tenths'] += abs(leg[9])
         totals['runs'] += bool(flags & NEW_RUN)
-        now = end
-        trace.append([start,end,*leg[:4],r['heading_tenths'],r['wheel_left_mm_s'],
-                      None if flags & NO_TILT else r['slope_tenths'],flags])
-    metrics = measure(mission, plan) if mission else {}
-    return dict(trace=trace,duration_ms=now,**totals,**metrics)
+        now=end
+    return dict(trace=trace,duration_ms=trace[-1][1],traction=grip,**totals,**metrics)
 
 
 def mount_simulation(app, service):
