@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 enum { RM_NEW=1, RM_NO_TILT=2, RM_NO_DIRECTION=4, RM_ESTIMATE=8,
-       RM_TRANSIT=16, RM_DOCK=32, RM_CLEANUP=64, RM_HOME=128, RM_MISSION=256, RM_PATH_START=512 };
+       RM_TRANSIT=16, RM_DOCK=32, RM_CLEANUP=64, RM_HOME=128, RM_MISSION=256, RM_PATH_START=512, RM_BACKING=1024 };
 typedef struct {
     int32_t x, y, end_x, end_y;
     uint32_t length;

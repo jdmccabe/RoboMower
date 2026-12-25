@@ -4,6 +4,7 @@ import struct
 import shapely as g
 from shapely.geometry import LineString, MultiLineString
 
+from . import detours
 from .map_grid import CELL_MM, split_leg
 from .continuous_route import (parts, line_points, sweep, CUT, TRANSIT, HOME, DOCK,
                                CLEANUP, Plan, Navigator, validated_lines)
@@ -156,13 +157,17 @@ def urgency(line,ages):
     return oldest
 
 
-def optimize(d,t,yard,emulator,prior=None,ages=None):
+def optimize(d,t,yard,emulator,prior=None,ages=None,terrain=None):
     main,extra,isolated=optimized_lines(d,t,prior)
     if not main and not extra:
         if prior is not None and (d.target-prior).is_empty:
             return None
         raise ValueError('No cutting passes for the remaining grass.')
-    nav=Navigator(d)
+    surface=d.nav
+    info=None
+    if t.detours and t.grip_control and t.ground!='ideal':
+        surface,main,extra,info=detours.divert(d,main,extra,terrain,t,prior)
+    nav=Navigator(d,surface)
     pos=d.entry
     paths=[(TRANSIT|DOCK,[d.dock,pos])]
     grades=terrain_grades(yard,t.estimates)
@@ -174,4 +179,11 @@ def optimize(d,t,yard,emulator,prior=None,ages=None):
     if pos!=d.entry:
         paths.append((TRANSIT|HOME,nav.path(pos,d.entry)))
     paths.append((TRANSIT|HOME|DOCK,[d.entry,d.dock]))
-    return Plan(d,paths,isolated,len(extra),prior)
+    if info is not None:
+        if surface is not d.nav:
+            info['diversions']=sum(bool(flags & TRANSIT and not flags & DOCK)
+                                   and not surface.covers(LineString([line[0],line[-1]]))
+                                   and d.nav.covers(LineString([line[0],line[-1]]))
+                                   for flags,line in paths)
+        paths=detours.relocate(paths,surface,grades,info)
+    return Plan(d,paths,isolated,len(extra),prior,info)

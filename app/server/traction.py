@@ -3,7 +3,7 @@ import math
 import struct
 from collections import Counter
 
-from .continuous_route import TRANSIT
+from .continuous_route import TRANSIT, BACKING
 from .map_grid import CELL_MM
 
 # Hypothetical available force / normal load, in thousandths.
@@ -62,7 +62,8 @@ def inputs(plan,trace,terrain,estimates,fallback):
         pivot=surface(terrain.get((x//CELL_MM*CELL_MM,y//CELL_MM*CELL_MM)),estimates,fallback)
         drive=surface(terrain.get(tuple(n//(2*CELL_MM)*CELL_MM for n in (x+u,y+v))),estimates,fallback)
         angle=leg[9]
-        yield (row[7],abs(angle),load(drive,leg[5]),load(pivot,leg[5],angle) if angle else 0,
+        travel_heading=leg[5]+(1800 if leg[-1] & BACKING else 0)
+        yield (abs(row[7]),abs(angle),load(drive,travel_heading),load(pivot,leg[5],angle) if angle else 0,
                drive,pivot)
 
 
@@ -150,7 +151,8 @@ def run(plan,trace,terrain,trial,emulator):
             if turn:
                 start=now
         if not halt:
-            executed.append([start,now,*row[2:7],round(drive_rate*progress,1),*row[8:]])
+            velocity=drive_rate*progress*(-1 if leg[-1] & BACKING else 1)
+            executed.append([start,now,*row[2:7],round(velocity,1),*row[8:]])
     completed=len(executed)
     if halt:
         # One stationary frame makes the hold visible even on the first leg.

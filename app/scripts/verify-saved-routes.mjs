@@ -25,11 +25,71 @@ try{
   assert.ok(total>0&&total===yard.features.filter(f=>f.kind==='work_area').length)
   const compare=process.argv.includes('--compare')
   const traction=process.argv.includes('--traction')
-  assert.ok(!traction||!compare)
+  const detours=process.argv.includes('--detours')
+  assert.ok([traction,compare,detours].filter(Boolean).length<=1)
+  let moved=0,deferred=0
   let stalls=0,risks=0
   const patterns=compare||traction?['stripes','stripes','contours','contours','recorded']:['stripes','contours','recorded']
   for(let i=0;i<total;i++){
     await areas.selectOption({index:i})
+    if(detours){
+      for(const pattern of ['stripes','contours']){
+        await page.locator('form select').nth(1).selectOption(pattern)
+        await page.getByRole('combobox',{name:'Route',exact:true}).selectOption('fresh')
+        const run=async(ground,enabled)=>{
+          await page.getByLabel('Ground grip').selectOption(ground)
+          await page.getByLabel('Automatic detours').setChecked(enabled)
+          if(ground==='slick')await page.getByLabel(/Finish remaining grass/).check()
+          const pending=page.waitForResponse(r=>r.url().endsWith('/simulation/run'))
+          await page.locator('form button[type=submit]').click()
+          const response=await pending
+          assert.equal(response.status(),200)
+          const result=await response.json()
+          await page.getByRole('button',{name:'Run simulation'}).waitFor()
+          assert.equal(await page.locator('[role=alert]').count(),0)
+          if(enabled)await page.locator('[data-sim-detours]').waitFor({state:'attached'})
+          return result
+        }
+        const original=await run('damp',false)
+        const damp=await run('damp',true)
+        const slick=await run('slick',true)
+        for(const r of [original,damp,slick,slick.followup].filter(Boolean)){
+          assert.ok(r.returned&&r.runs===1&&!r.traction.halt&&r.traction.peak_loss<.75)
+          assert.equal(r.reachable_m2,original.reachable_m2)
+          let [x,y]=yard.dock,now=0
+          for(const [start,end,a,b,u,v,,speed,,flags] of r.trace){
+            assert.ok(x===a&&y===b&&now<=start&&start<end)
+            assert.equal(speed<0,!!(flags&1024))
+            if(flags&1024)assert.ok((flags&16)&&!(flags&32)&&speed>=-150)
+            x=u;y=v;now=end
+          }
+          assert.deepEqual([x,y,now],[...yard.dock,r.duration_ms])
+        }
+        assert.equal(original.missed_m2,0)
+        assert.equal(damp.missed_m2,0)
+        assert.equal(damp.cut_mm,original.cut_mm)
+        assert.ok(damp.steep_turns<=original.steep_turns&&damp.unknown_turns<=original.unknown_turns)
+        assert.ok(damp.turns<=original.turns&&damp.travel_mm<=original.travel_mm*1.01)
+        moved+=original.steep_turns-damp.steep_turns
+        if(slick.missed_m2){
+          deferred++
+          assert.ok(slick.detours.diversions>0&&slick.missed_m2<.02*original.reachable_m2)
+          await page.locator('[data-deferred]').waitFor({state:'attached'})
+          const next=slick.followup
+          assert.equal(next.traction.ground,'damp')
+          assert.equal(next.missed_m2,0)
+          assert.ok(Math.abs(next.saved_m2+slick.missed_m2-original.reachable_m2)<1e-6)
+          assert.ok(next.cut_mm<.03*original.cut_mm)
+          await page.locator('tbody button').nth(1).click()
+          await page.locator('.sim-play strong').filter({hasText:'second trip'}).waitFor()
+        }else assert.equal(slick.followup,undefined)
+        await page.getByRole('button',{name:'Finish',exact:true}).click()
+        await page.getByText(/Finished · At charger · blade off/).waitFor()
+        console.log({area:i,pattern,steep:[original.steep_turns,damp.steep_turns],diversions:slick.detours.diversions,
+          leftAfterSlick:slick.missed_m2,finalMissed:slick.followup?.missed_m2??slick.missed_m2})
+      }
+      continue
+    }
     let baseline
     const tests=traction&&i===0?[...patterns.slice(0,4),'stripes','recorded']:patterns
     for(const [j,pattern] of tests.entries()){
@@ -41,6 +101,7 @@ try{
       if(pattern!=='recorded'){
         await page.getByLabel('Ground grip').selectOption(traction?(slick?'slick':'damp'):'ideal')
         if(traction)await page.getByLabel('Traction control').setChecked(!off)
+        if(traction&&!off)await page.getByLabel('Automatic detours').uncheck()
       }
       const response=pattern==='recorded'?null:page.waitForResponse(r=>r.url().endsWith('/simulation/run'))
       await page.locator('form button[type=submit]').click()
@@ -138,6 +199,7 @@ try{
     console.log({stalls,risks,protectedTrips:total*2})
     assert.ok(stalls>0&&risks>=stalls,'Reference yard must challenge the controller')
   }
+  if(detours)assert.ok(moved>0&&deferred>0,'Reference yard must exercise alternatives and deferrals')
   assert.deepEqual(errors,[])
   console.log('Saved yard browser checks passed across',total,'areas.')
 }finally{await browser.close()}

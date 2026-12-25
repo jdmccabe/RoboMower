@@ -49,7 +49,7 @@ unsigned simulate(world *w, const leg *legs, unsigned count, rml_record *out) {
         r.slope_tenths = p->slope;
         r.roll_tenths = p->roll;
         r.pitch_tenths = p->pitch;
-        r.wheel_right_mm_s = r.wheel_left_mm_s = (int16_t)speed;
+        r.wheel_right_mm_s = r.wheel_left_mm_s = (p->flags&RM_BACKING) ? -(int16_t)speed : (int16_t)speed;
         r.flags = p->flags;
         r.mower_state = 6;
         r.activity = step.cutting ? 3 : 1;

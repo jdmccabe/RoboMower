@@ -22,7 +22,9 @@ type Traction={
   spin_risk_pivots:number;spin_risk_drives:number;steep_spin_risks:number;unknown_spin_risks:number
   hotspots:GripEvent[];halt:null|GripEvent&({reason:'spin'}|{reason:'hold';hazard_x:number;hazard_y:number;lead_mm:number})
 }
-export type Trial={traction?:Traction|null;trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
+export type Detours={tiles:[number,number,'blocked'|'straight'][];shifted:[number,number,number,number][]
+  diversions:number;backouts:number;crossings:number;deferred?:Point[][]}
+export type Trial={detours?:Detours;followup?:Trial;deferred_only?:boolean;traction?:Traction|null;trace:Leg[];duration_ms:number;distance_mm:number;measured_mm?:number;estimated_mm?:number;unknown_mm?:number;
   runs:number;pivot_ms:number;turn_tenths:number;turns?:number;travel_mm?:number;cut_mm?:number
   trial_id?:string;complete?:boolean;saved_m2?:number;recut_m2?:number
   steep_turns?:number;unknown_turns?:number;steep_turn_tenths?:number
@@ -36,9 +38,10 @@ export function testMap(yard:Yard,box:[number,number]|null):Yard {
   return {...yard,features:[...yard.features,zone]}
 }
 
-export const transit=16,docking=32,cleanup=64,returning=128
+export const transit=16,docking=32,cleanup=64,returning=128,backing=1024
 export function phase(flags:number,done=false){
   if(done)return 'At charger'
+  if(flags&backing)return 'Backing up'
   if(flags&returning)return flags&docking?'Docking':'Returning'
   if(flags&docking)return 'Undocking'
   if(flags&transit)return 'Travelling'

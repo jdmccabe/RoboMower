@@ -3,6 +3,16 @@
 Updated December 18, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
+[Automatic detours and turn sites](YARD_SIMULATOR.md#automatic-detours-and-turn-sites)
+passed the saved-yard simulation. In six damp comparisons the planner
+reduced sharp pivots on measured slopes of at least 10° from 419 to
+380. Each trip retained full modeled coverage and added under 0.4%
+blade-off travel. Under constant slick assumptions all six returned
+without stalls. Two covered everything. Four deferred up to 1.09% of
+the original target. An explicit damp follow-up finished each remaining
+cut. Some tiles exceed available grip even in a straight line. Full
+constant-slick coverage remains infeasible under these assumptions.
+
 The [traction milestone](YARD_SIMULATOR.md#traction-and-slip) passed in
 simulation. In six paired damp trials with the same optimized courses,
 four uncontrolled trips stalled while pivoting on measured slopes of 10°
@@ -12,8 +22,7 @@ The slick stress test held before a near-stall and reported the unfinished
 cut. A separate replay of six routes under slick assumptions had four
 holds and two completions. The next field comparison needs independent
 wheel motion and ground motion on matched turns. Grip is assumed and
-the simulation does not yet model sideways sliding or detours around
-unmanageable grades. No controller was installed.
+the simulation does not yet model sideways sliding. No controller was installed.
 
 December 18 route optimization passed offline on the three saved work areas.
 The two patterns retained full modeled coverage. Across the six paired trials,

@@ -59,7 +59,7 @@ const detail=(p:GripEvent)=>{
 }
 
 function Course({area,yard,trial,now,estimates,place,jump}:Edit&{jump:(time:number)=>void;area:MapFeature;yard:Yard;trial?:Trial;now:number;estimates:boolean}){
-  const grip=trial?.traction,halt=grip?.halt
+  const grip=trial?.traction,halt=grip?.halt,reroute=trial?.detours
   const [layer,setLayer]=useState(grip?'traction':'terrain')
   const tilt=layer==='terrain'||layer==='traction'
   const home=useMemo(()=>{
@@ -117,6 +117,12 @@ function Course({area,yard,trial,now,estimates,place,jump}:Edit&{jump:(time:numb
           <SimVisits trial={trial} now={now} size={yard.cell_mm}/>
           <g clipPath="url(#sim-lawn)">{yard.features.filter(f=>f.kind==='stay_out').map(f=><path key={f.id} d={terrainPath(f)} fill="#f6f8f8"/>)}</g>
         </>}
+        {layer==='traction'&&reroute&&<g pointerEvents="none" data-sim-detours="">
+          {reroute.tiles.map(([x,y,type])=><rect key={x+','+y} x={x} y={y} width={yard.cell_mm} height={yard.cell_mm}
+            fill={type==='blocked'?'#c83543':'#008786'} opacity=".25"/>)}
+          {!!reroute.deferred?.length&&<path data-deferred="" fill="#9f1655" fillRule="evenodd"
+            d={reroute.deferred.map(ring=>'M'+ring.map(p=>p.join(' ')).join('L')+'Z').join(' ')}/>}
+        </g>}
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           <path d={path} stroke="#65879e" opacity=".56" strokeWidth="1" vectorEffect="non-scaling-stroke"/>
           {past.map(({mode,d})=><g key={mode} data-sim-progress={mode} stroke={inks[mode]} opacity={layer==='visits' ? .18 : 1}>
@@ -132,6 +138,9 @@ function Course({area,yard,trial,now,estimates,place,jump}:Edit&{jump:(time:numb
             cy={halt.reason==='hold'?halt.hazard_y:halt.y} r={radius*1.8} stroke="#ad1c33" strokeWidth={radius*.44}
             fill="none"><title>{detail(halt)}</title></circle>}
         </g>}
+        {layer==='traction'&&reroute?.shifted.map(([x,y,u,v],i)=><g key={i} stroke="#1645c2" strokeWidth={radius*.15} pointerEvents="none">
+          <line x1={x} y1={y} x2={u} y2={v}/><circle cx={u} cy={v} r={radius*.55} fill="white"/>
+        </g>)}
         {yard.dock&&<g transform={`translate(${yard.dock.join(' ')}) scale(${radius})`} aria-label="Charging station">
           <rect x="-1.55" y="-1.55" width="3.1" height="3.1" rx=".5" fill="#24374d" stroke="#fff" strokeWidth=".2"/>
           <path d="M.2 1.1 L-.8 -.2 H-.1 L-.2 -1.1 L.8 .2 H.1Z" fill="white"/>
@@ -143,6 +152,11 @@ function Course({area,yard,trial,now,estimates,place,jump}:Edit&{jump:(time:numb
       </g>
     </svg>
     {layer==='traction'&&<div className="sim-key"><b>{grip?.hotspots.length?'Click a marker to jump':'No slowed or slipping segments'}</b><span style={{color:'#985500'}}>● Slowed</span><span style={{color:'#b52638'}}>● Slip</span>{halt&&<span>◯ Blocking grade</span>}</div>}
+    {layer==='traction'&&reroute&&<div className="sim-key">
+      {!!reroute.shifted.length&&<span style={{color:'#1645c2'}}>○ Relocated turn</span>}
+      {!!reroute.tiles.length&&<><span>Pink · bypass</span><span>Teal · straight only</span></>}
+      {!!reroute.deferred?.length&&<strong style={{color:'#9f1655'}}>Berry · still uncut after return</strong>}
+    </div>}
     {layer==='visits'&&<div className="sim-key"><CuttingAgeLegend/>Virtual visits sampled every 2.5 s and at run endpoints</div>}
     <div className="sim-key"><span>North ↑</span><span>Gray blue · remaining</span>{trial?.returned!==undefined?<><span style={{color:inks.cut}}>Green · cutting</span><span style={{color:inks.travel}}>Purple · blade off</span><span style={{color:inks.home}}>Orange · return</span></>:<span>Green · travelled</span>}{tilt&&<span>Gray · unknown terrain</span>}</div>
   </div>
@@ -186,6 +200,7 @@ function Playback({result,area,yard,estimates,place,save}:Edit&{save?:(key:strin
         {!result.recorded&&(' · '+(pose.slope===null?'Unknown tilt':pose.slope+'° '+(pose.flags&8?'estimated':'measured')+' incline'))}</p>
       {grip&&<div className="sim-grip">
         <strong>{halt?halt.reason==='spin'?'Stalled during '+halt.phase:'Held '+(halt.lead_mm/1000).toFixed(2)+' m before '+halt.phase:'Returned to charger'} · {sqm(trial.missed_m2)} missed</strong>
+        {trial.detours&&<p>{trial.detours.diversions} transfer detours · {trial.detours.crossings} straight crossings · {trial.detours.shifted.length} relocated turns · {trial.detours.backouts} backing maneuvers</p>}
         <p>{grip.limited_pivots} turns slowed · {grip.limited_drives} drive segments slowed · Slip affected {grip.slip_pivots} turns and {grip.slip_drives} drive segments. Peak loss while moving was {(grip.peak_loss*100).toFixed(1)}%.</p>
         {worst&&<button type="button" className="button secondary" onClick={()=>jump(worst.time+1)}>{halt?'Show stop':'Show highest demand'} · {detail(worst)}</button>}
       </div>}
@@ -205,6 +220,8 @@ function Lab({yard:source}:{yard:Yard}){
   const [pattern,setPattern]=useState<Pattern>('stripes')
   const [bearing,setBearing]=useState(0),[spacing,setSpacing]=useState(220),[speed,setSpeed]=useState(yard.speed??300)
   const [ground,setGround]=useState('damp'),[control,setControl]=useState(true),[unknown,setUnknown]=useState(8)
+  const [detours,setDetours]=useState(true),[follow,setFollow]=useState(false)
+  const reroute=detours&&control&&ground!=='ideal'&&strategy!=='baseline'
   const [estimates,setEstimates]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('')
   const [results,setResults]=useState<Result[]>([]),[selected,setSelected]=useState(0)
   const [version,setVersion]=useState(0)
@@ -229,7 +246,12 @@ function Lab({yard:source}:{yard:Yard}){
       const plan=pattern==='recorded'?null:patternRuns(target,yard.features,pattern,spacing,bearing)
       if(plan&&!plan.runs.length)throw new Error('No fitted paths. Try another pattern.')
       const trial=plan?await api<Trial>('simulation/run',{revision:yard.revision,area:target.id,pattern,runs:plan.runs,speed,estimates,
-        ground,grip_control:control,unknown_slope:unknown,optimized:strategy!=='baseline',history:strategy==='baseline'?'fresh':strategy,progress,keepout:box}):recordedTrial(target,yard)
+        ground,grip_control:control,unknown_slope:unknown,detours:reroute,finish_on_damp:reroute&&ground==='slick'&&follow,
+        optimized:strategy!=='baseline',history:strategy==='baseline'?'fresh':strategy,progress,keepout:box}):recordedTrial(target,yard)
+      if(trial.deferred_only){
+        setResults([]);setNotice('No new grass reachable on this plan. '+sqm(trial.missed_m2)+' remains. Try better grip or a different pattern.')
+        return
+      }
       if(trial.complete){
         setResults([]);setNotice('All '+sqm(trial.saved_m2)+' of reachable grass is already cut. No new trip needed.')
         return
@@ -237,7 +259,14 @@ function Lab({yard:source}:{yard:Yard}){
       const method=strategy==='baseline'?'Baseline':strategy==='fresh'?'Optimized':strategy==='resume'?'Resumed':'Oldest first'
       const label=(recorded?'':method+' · ')+names[pattern]+(recorded?'':(pattern==='stripes'?' '+bearing+'°':'')+' · '+spacing+' mm · '+speed+' mm/s'+(estimates?' · estimates':'')
         +' · '+ground+(ground==='ideal'?'':(control?' controlled':' uncontrolled')+' · gaps '+unknown+'°'))
-      setResults(prev=>[{label,trial,recorded,estimates,skipped:plan?.skipped??0},...prev].slice(0,6))
+      const first={label:label+(trial.detours?' · detours':''),trial,recorded,estimates,skipped:plan?.skipped??0}
+      const entries=[first]
+      if(trial.followup){
+        entries.push({...first,label:first.label.replace(' · slick',' · damp')+' · second trip',trial:trial.followup})
+        setNotice('Slick trip left '+sqm(trial.missed_m2)+'. The simulated damp trip left '+sqm(trial.followup.missed_m2)+
+          '. Combined driving time '+clock(trial.duration_ms+trial.followup.duration_ms)+'. Select either trip below. Saving the second includes the first.')
+      }
+      setResults(prev=>[...entries,...prev].slice(0,6))
       setSelected(0);setVersion(v=>v+1)
     }catch(e){setError(e instanceof Error?e.message:'Simulation failed.')}
     finally{setBusy(false)}
@@ -266,8 +295,10 @@ function Lab({yard:source}:{yard:Yard}){
             </select></label>
             {ground!=='ideal'&&<>
               <label className="sim-check"><input type="checkbox" checked={control} onChange={e=>setControl(e.target.checked)}/> Traction control</label>
+              {control&&strategy!=='baseline'&&<label className="sim-check"><input type="checkbox" checked={detours} onChange={e=>setDetours(e.target.checked)}/> Automatic detours</label>}
+              {reroute&&ground==='slick'&&<label className="sim-check"><input type="checkbox" checked={follow} onChange={e=>setFollow(e.target.checked)}/> Finish remaining grass on a second, damp trip</label>}
               <label>Assumed slope in gaps (°)<input type="number" required min={0} max={30} value={unknown} onChange={e=>setUnknown(+e.target.value)}/></label>
-              <p>Grip is hypothetical. The model slows travel and pivots along a fixed path. It excludes sideways drift.</p>
+              <p>Grip is hypothetical. Detours use saved slopes to choose turns and avoid poor grip. Sideways drift is excluded.</p>
             </>}
             <label className="sim-check"><input type="checkbox" checked={estimates} onChange={e=>setEstimates(e.target.checked)}/> Use provisional terrain</label>
             <button type="button" className="button secondary" onClick={()=>box?changeBox(null):setPlacing(!placing)}>
@@ -275,7 +306,7 @@ function Lab({yard:source}:{yard:Yard}){
             {placing&&<p>Click the map to center a 2 × 2 m keep-out. This only affects simulation.</p>}
             <p>{strategy==='resume'?'A new trip from the charger skips saved swaths and prioritizes the oldest remaining passes.':
               strategy==='next'?'Cut the whole area again, prioritizing never-cut and then older grass.':
-              'One trip from the charger and back. Save progress during playback to test a map edit.'}
+              'Trips start at the charger. Save progress during playback to test a map edit.'}
               {' '}Saving a fresh trial or new cycle replaces the active cut. Battery stops are excluded.</p>
           </>:<p>Moving observations only. Gaps and time between recordings are skipped. Each segment stays inside this work area.</p>}
           <button className="button primary" disabled={placing&&pattern!=='recorded'} type="submit">{busy?'Calculating…':pattern==='recorded'?'Load recorded tracks':'Run simulation'}</button>
@@ -304,7 +335,7 @@ function Lab({yard:source}:{yard:Yard}){
       <table><thead><tr>{['Trial','Outcome','Slowed turns','Slip delay','Elapsed','Total','Blade off','Missed','Repeat cut','Pivots ≥30°','On ≥10°','On unknown','Total turning','Measured','Estimated','Unknown'].map(t=><th key={t}>{t}</th>)}</tr></thead>
         <tbody>{results.map(({label,trial:t,skipped,recorded},i)=><tr key={i} aria-current={i===selected}>
           <td><button onClick={()=>setSelected(i)}>{label}</button>{skipped>0&&<small> · {skipped} initial spans unfitted</small>}</td>
-          <td>{recorded?'Replay':t.returned?'Returned':t.traction?.halt?.reason==='hold'?'Held':'Stalled'}</td>
+          <td>{recorded?'Replay':t.returned?(t.missed_m2?'Grass deferred':'Returned'):t.traction?.halt?.reason==='hold'?'Held':'Stalled'}</td>
           <td>{t.traction?.limited_pivots??'—'}</td><td>{t.traction?(t.traction.slip_ms/1000).toFixed(1)+' s':'—'}</td>
           <td>{clock(t.duration_ms)}</td><td>{distance(t.distance_mm)}</td><td>{t.travel_mm===undefined?'—':distance(t.travel_mm)}</td>
           <td>{sqm(t.missed_m2)}</td><td>{sqm(t.repeated_m2)}</td><td>{t.turns?.toLocaleString()??'—'}</td><td>{t.steep_turns??'—'}</td><td>{t.unknown_turns??'—'}</td><td>{Math.round(t.turn_tenths/10).toLocaleString()}°</td>

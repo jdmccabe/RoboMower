@@ -13,7 +13,7 @@ from shapely.geometry import Point, LineString, Polygon, MultiLineString
 CLEARANCE = 395
 INSET = 400
 CUT = 120
-TRANSIT, DOCK, CLEANUP, HOME, MISSION, PATH_START = 16, 32, 64, 128, 256, 512
+TRANSIT, DOCK, CLEANUP, HOME, MISSION, PATH_START, BACKING = 16, 32, 64, 128, 256, 512, 1024
 DESCRIPTOR = struct.Struct('<iiiiI')
 
 
@@ -98,8 +98,8 @@ class Domain:
 
 class Navigator:
     """Constrained triangle adjacency with collision-checked shortcuts."""
-    def __init__(self, domain):
-        self.nav = domain.nav
+    def __init__(self, domain, surface=None):
+        self.nav = domain.nav if surface is None else surface
         self.cache = {}
         triangles = parts(geo.constrained_delaunay_triangles(self.nav))
         self.tree = geo.STRtree(triangles)
@@ -257,6 +257,7 @@ class Plan:
     isolated: int
     cleanup: int
     prior: object = None
+    detours: dict | None = None
 
 
 def compile_route(yard, trial, emulator):
@@ -290,7 +291,7 @@ def measure(mission, legs, completed=None):
             raise ValueError('Discontinuous mission trace.')
         if flags & PATH_START:
             paths.append((flags,[prior]))
-        if not paths or (flags ^ paths[-1][0]) & (TRANSIT|CLEANUP|DOCK|HOME):
+        if not paths or (flags ^ paths[-1][0]) & (TRANSIT|CLEANUP|DOCK|HOME|BACKING):
             raise ValueError('Unexpected motion phase.')
         prior = leg[2:4]
         paths[-1][1].append(prior)
@@ -300,7 +301,7 @@ def measure(mission, legs, completed=None):
     for i,(flags,points) in enumerate(paths):
         line = LineString(points)
         expected_mode,expected_points = mission.paths[i]
-        if ((flags & (TRANSIT|DOCK|CLEANUP|HOME)) != expected_mode
+        if ((flags & (TRANSIT|DOCK|CLEANUP|HOME|BACKING)) != expected_mode
                 or points[0]!=expected_points[0] or points[-1]!=expected_points[-1]):
             raise ValueError('Unexpected path endpoints or mode.')
         if flags & DOCK:
@@ -309,6 +310,8 @@ def measure(mission, legs, completed=None):
                     or abs(line.length-domain.lane.length)>1):
                 raise ValueError('Unregistered station crossing.')
         elif flags & TRANSIT:
+            if flags & BACKING and line.length>1501:
+                raise ValueError('Backing exceeds the transfer limit.')
             travel.append(line)
         else:
             cut.append(line)
@@ -335,6 +338,12 @@ def measure(mission, legs, completed=None):
         goal = goal-mission.prior
         overlap = swept.intersection(mission.prior).area
     missed = goal-swept
+    if returned and mission.detours is not None:
+        # Display only. Numerical coverage always uses the original polygons.
+        outline=missed.simplify(4,preserve_topology=True)
+        mission.detours['deferred']=[line_points(ring) for poly in parts(outline)
+                                     if poly.geom_type=='Polygon'
+                                     for ring in (poly.exterior,*poly.interiors)]
     # Integrate a disk moving along each continuous blade-on stroke. Each
     # extra crossing counts again. Do not count a cap per grid split.
     length = sum(line.length for line in cut)

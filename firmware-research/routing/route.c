@@ -130,6 +130,8 @@ int rm_at_home(const rm_cursor *c) {
 int rm_advance(rm_cursor *c, const rm_leg *p, rm_step *s) {
     if (!p || !c || !s || !p->length || p->length>1500 || p->cruise<100 || p->cruise>800) return 0;
     unsigned f=p->flags;
+    /* Backing is restricted to blade-off transfers away from the dock rail. */
+    if ((f&RM_BACKING) && (!(f&RM_TRANSIT) || (f&RM_DOCK) || !(f&RM_MISSION))) return 0;
     if (p->heading < -1800 || p->heading > 1800 || (c->phase && !(f&RM_MISSION))) return 0;
     if (p->x==p->end_x && p->y==p->end_y) return 0;
     int turn=p->turn;
@@ -165,6 +167,7 @@ int rm_advance(rm_cursor *c, const rm_leg *p, rm_step *s) {
         speed=speed*(400-load)/400;
     }
     if ((magnitude(turn)>50 || (f&RM_DOCK)) && speed>200) speed=200;
+    if ((f&RM_BACKING) && speed>150) speed=150;
     s->speed=speed;
     s->turn=turn;
     s->pivot_ms=(magnitude(turn)*1000u+599u)/600u;

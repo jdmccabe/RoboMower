@@ -15,9 +15,9 @@ from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field, StrictInt
 
 from . import traction
-from .continuous_route import Domain, compile_route, TRANSIT, MISSION, PATH_START, measure
+from .continuous_route import Domain, compile_route, TRANSIT, MISSION, PATH_START, BACKING, measure
 from .route_optimizer import optimize, terrain_grades, STEEP
-from .simulation_progress import Progress, coverage
+from .simulation_progress import Progress, advanced, coverage
 from .collector_terrain import view as terrain_view
 from .map_grid import split_leg, CELL_MM
 from .collector_visits import position
@@ -41,6 +41,8 @@ class Trial(BaseModel):
     estimates: bool = False
     ground: Literal['ideal','firm','damp','slick'] = 'ideal'
     grip_control: bool = True
+    detours: bool = False
+    finish_on_damp: bool = False
     unknown_slope: StrictInt = Field(default=8,ge=0,le=30)
     optimized: bool = False
     progress: StrictInt = 0
@@ -140,6 +142,8 @@ def legs(trial, terrain, paths=None):
             if a==b:
                 continue
             heading = round(math.degrees(math.atan2(b[0]-a[0], b[1]-a[1]))*10)
+            if mode & BACKING:
+                heading=(heading+3600)%3600-1800
             for p,q in split_leg(a,b):
                 key = tuple((x+y)//(2*CELL_MM)*CELL_MM for x,y in zip(p,q))
                 cell = terrain.get(key)
@@ -181,6 +185,9 @@ def emulate(data, *, order=False):
 def simulate(trial, snapshot, saved=None):
     if trial.revision != snapshot['revision']:
         raise ValueError('The yard snapshot changed. Reload the simulator.')
+    if trial.finish_on_damp and not (trial.detours and trial.optimized and trial.grip_control
+                                     and trial.ground=='slick'):
+        raise ValueError('A damp follow-up requires a controlled slick detour trial.')
     terrain = {(c['x_mm'],c['y_mm']):c for c in snapshot['tiles']}
     if 'features' not in snapshot or not trial.area:
         raise ValueError('Select a registered work area.')
@@ -200,13 +207,32 @@ def simulate(trial, snapshot, saved=None):
         domain=Domain(snapshot,trial.area)
         prior=coverage(saved) if trial.history=='resume' else None
         ages={(x,y):stamp for x,y,stamp in saved['ages']} if trial.history!='fresh' else {}
-        mission=optimize(domain,trial,snapshot,emulate,prior,ages)
+        mission=optimize(domain,trial,snapshot,emulate,prior,ages,terrain)
         if mission is None:
             return dict(complete=True,trace=[],duration_ms=0,distance_mm=0,runs=0,
                         saved_m2=domain.target.area/1e6,missed_m2=0)
     else:
         mission=compile_route(snapshot,trial,emulate)
-    return execute(trial,terrain,mission,terrain_grades(snapshot,trial.estimates))
+    grades=terrain_grades(snapshot,trial.estimates)
+    result=execute(trial,terrain,mission,grades)
+    if (trial.history=='resume' and result.get('detours') and result['returned']
+            and result['missed_m2']>0 and
+            result['reachable_m2']-result['saved_m2']-result['missed_m2']<1e-6):
+        # The same slick conditions can otherwise schedule the very same rim
+        # again on every resume without gaining even one square millimetre.
+        return dict(deferred_only=True,trace=[],duration_ms=0,distance_mm=0,runs=0,
+                    saved_m2=result['saved_m2'],missed_m2=result['missed_m2'])
+    # A second explicit scenario starts only after a verified station return.
+    # The first trip retains its original target, missed area and trace.
+    if trial.finish_on_damp and result['returned'] and result['missed_m2']>0:
+        interim=advanced(saved,trial.history,result['trace'],result['duration_ms'])
+        continuation=trial.model_copy(update=dict(ground='damp',finish_on_damp=False,
+                                                  history='resume',progress=interim['version']))
+        ages={(x,y):stamp for x,y,stamp in interim['ages']}
+        second=optimize(domain,continuation,snapshot,emulate,coverage(interim),ages,terrain)
+        if second is not None:
+            result['followup']=execute(continuation,terrain,second,grades)
+    return result
 
 
 def execute(trial,terrain,mission=None,grades=None):
@@ -229,6 +255,8 @@ def execute(trial,terrain,mission=None,grades=None):
         flags = r['flags']
         if (r['sequence']!=i or not now<=start<end or (r['x_mm'],r['y_mm'])!=leg[2:4]
                 or r['heading_tenths']!=leg[5] or flags!=leg[-1] or r['yaw_tenths']!=leg[9]
+                or (r['wheel_left_mm_s']<0)!=bool(flags & BACKING)
+                or r['wheel_left_mm_s']!=r['wheel_right_mm_s']
                 or r['blade_state']!=(0 if flags & TRANSIT else 2)
                 or r['mower_state']!=(7 if mission and i==len(plan)-1 else 6)):
             raise ValueError('ARM trace diverged from the simulated course.')
@@ -240,6 +268,8 @@ def execute(trial,terrain,mission=None,grades=None):
     if trial.ground!='ideal':
         trace,completed,grip=traction.run(plan,trace,terrain,trial,emulate)
     metrics = measure(mission, plan, completed) if mission else {}
+    if mission and mission.detours is not None:
+        metrics['detours']=mission.detours
     totals = Counter(distance_mm=0,cut_mm=0,travel_mm=0,pivot_ms=0,turns=0,
                      runs=0,turn_tenths=0,steep_turns=0,unknown_turns=0,steep_turn_tenths=0)
     now=0

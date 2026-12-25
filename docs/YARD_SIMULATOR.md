@@ -12,6 +12,48 @@ cutting, purple shows transfers with the blade off, and orange shows the return.
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
 reads newer saved data and starts a fresh comparison. Results stay in memory.
 
+## Automatic detours and turn sites
+
+Use an optimized route with **Traction control** and **Automatic detours**
+enabled. Compare the same area, grip and pattern with just the detour
+box cleared. The browser enables detours by default. API callers opt in
+with `detours: true`. Recorded tracks and ideal-grip comparisons stay unchanged.
+
+The [PC planner](../app/server/detours.py) checks the current grip budget
+before ordering passes. It tests the minimum drive speed uphill and the
+minimum pivot speed across the slope. This is deliberately conservative
+because the same pass may run in either direction.
+
+- **Pink** marks tiles excluded from travel at this grip. The planner clips
+  strokes, follows the accessible rim and reconnects them through the
+  remaining navigation surface. A transfer detour counts when a previously
+  clear straight link now needs a bypass. The registered dock rail stays fixed.
+- **Teal** marks ground where the mower can drive but cannot count on making
+  a turn. The planner tries straight passes spaced 200 mm apart with both
+  ends on ground suitable for turning. A confined tile may lack such a pass.
+- **Blue circles** show alternative turns at transfer endpoints. The search
+  considers short forward and backing extensions on known terrain at least
+  2° gentler and below 10°. It checks the adjacent turn, added distance and
+  clearance. A short blade-off reverse transfer can also eliminate two
+  near reversals. The ARM controller rejects backing while cutting or on
+  the station rail and caps backing speed at 150 mm/s. The PC bounds each
+  backing maneuver at 1.5 m and uses travel direction for uphill demand.
+- **Berry** outlines the actual grass left after a return. These polygons
+  are simplified for display only. Coverage still uses the original work
+  area, exclusions and every executed blade-on swath. A return with
+  deferred grass is incomplete. Costs can rise when slopes split passes.
+
+Select **Slick** to stress the planner. To simulate later improvement, check
+**Finish remaining grass on a second, damp trip** (`finish_on_damp: true`).
+Only a completed station return with missed grass triggers that second trip.
+The simulator carries forward the first cut and tile ages and plans against
+the original target. Each trip has its own playback row. The combined time
+excludes waiting and charging. Saving the second trip includes the first
+and the played portion of the second. Just running the comparison leaves
+saved progress unchanged. Without this option grip stays constant. Resuming
+a saved cut with no new reachable grass reports the remainder without
+replaying the same rim.
+
 ## Traction and slip
 
 Choose **Ground grip** and run a fresh optimized trial. Switch **Traction
@@ -27,8 +69,8 @@ Recorded tracks always replay the original observations.
   reached. A hold can be upstream of the ring.
 - A spin or hold ends the trip with the blade off. Only completed movements
   earn distance or coverage. Save the reached cut to continue from the charger
-  under different conditions. The simulator does not retry or drive around
-  the hazard. A hold counts as incomplete even when it avoids getting stuck.
+  under different conditions. Detours are computed before motion. A hold
+  on the resulting route ends that trial without a retry.
 - The table compares achieved motion. Potential stalls are separate counts
   over the complete proposed plan at unrestricted rates. They describe
   locations to investigate, not an observed number of real incidents.
@@ -228,7 +270,7 @@ from the repository root in PowerShell.
 .\app\server\.venv\Scripts\python.exe -m pip install -r app\server\requirements.txt
 python firmware-research/simulation/build.py
 Set-Location app
-.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route server.test_route_optimizer server.test_traction
+.\server\.venv\Scripts\python.exe -m unittest server.test_simulation server.test_continuous_route server.test_route_optimizer server.test_traction server.test_detours
 npm.cmd test
 npm.cmd run build
 .\start.ps1 -NoOpen
@@ -247,12 +289,23 @@ static app and the two simulation endpoints. Compare the printed trace
 digests only when geometry, terrain data and settings are unchanged.
 
 Run `node scripts/verify-saved-routes.mjs --traction` for the reference
-yard traction gate. The damp trials use the same optimized routes in
+yard traction gate with detours disabled. The damp trials use the same optimized routes in
 pairs. At least one uncontrolled run must stall on a measured steep pivot.
 Every controlled run must return with zero missed reachable area and
 less than 75% peak moving loss. A separate slick trial must hold before
 the difficult grade and report missed grass. Both modes check trace continuity,
 playback and visits. The traction gate also exercises marker navigation.
+
+Run `node scripts/verify-saved-routes.mjs --detours` to compare damp
+trips with and without detours and exercise slick trips with an explicit
+damp follow-up. Both patterns must return continuously, with no grip
+halts or near-stalls. Damp comparisons require zero missed grass, unchanged
+cut distance, no additional sharp, steep or unknown turns, at most 1%
+extra blade-off distance per trip and fewer steep turns overall. The
+reference slick trips must leave less than 2% after the first return
+and zero after the optional follow-up. A second trip must cut less than
+3% of the original cutting distance. The browser checks the return,
+signed backing speeds, deferred overlay and separate trip playback.
 
 Restart an already running PC service after changing Python endpoints.
 The build creates only a private emulator artifact. After editing the controller
