@@ -4,7 +4,7 @@ November 24, 2026. Catalogue scope: the previously captured Android app and Main
 
 ## Satellite search near a wall, December 28
 
-**REC-GNSS-01 · Requested autonomous recovery, open.** Trigger on a
+**REC-GNSS-01 · PC simulation available. Field recovery open.** Trigger on a
 prolonged satellite search or repeated loss of trusted positioning in a
 known poor-reception area. This can happen with error code zero. Include
 startup, mowing, maintenance parking and the trip home. A heat-map reporting
@@ -34,14 +34,20 @@ the cause of this wait. Reflections are plausible and unconfirmed.
    success requires confirmed charging. A cleared search message alone
    is insufficient.
 
-Test a clear retreat to better reception, a false fix near the wall, a
-blocked rear track, wheel spin, a keep-out zone, no usable history, a
-failed reacquisition and a low-battery return. Compare against waiting in
-place in simulation before supervised field trials. Record time without
-trust, clearance, energy, reacquisition error and final task outcome.
-The [PC replay](440IQ_NATIVE_TELEMETRY.md#dead-reckoning-replay) and
-wheel/IMU sensor reads provide inputs for testing. No autonomous recovery
-controller has been deployed.
+The [PC recovery simulation](YARD_SIMULATOR.md#satellite-loss-and-recovery)
+tests the retreat against waiting, including false fixes, wheel spin, a
+blocked track, exclusions, missing history, failed reacquisition and low
+reserve. It can act early in a short outage. It holds after the observed
+22-minute wait because no trustworthy recent track is available.
+
+In the separate 42-pair moving study, median receipt intervals were 737 ms
+for the left wheel and 735 ms for the right wheel and orientation. All 41
+intervals on each stream exceeded the trial's 250 ms limit. Orientation
+arrived a median 345 ms after the left wheel. Yaw was present but the IMU
+sample time and reliability fields were missing throughout. These are PC
+receipt timings. Onboard acquisition speed is unknown. The next check needs
+synchronized onboard readings with demonstrated timing and independent
+motion evidence. No recovery controller has been deployed.
 
 ## Natural failed-start incident, November24
 

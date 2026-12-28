@@ -24,6 +24,7 @@ const reason = {
   telemetry_gap:'The trace has a gap or non-advancing timestamp.',
   motion_unavailable:'A required motion reading is missing or outside the replay limits.',
   inconsistent_motion:'Wheel speeds and the independent speed reading disagree.',
+  heading_conflict:'The wheel and inertial turn rates disagree.',
   time_limit:'The replay reached its time limit.', distance_limit:'The replay reached its distance limit.',
   uncertainty_limit:'Position or heading uncertainty reached the replay limit.',
   fix_consistent:'The restored fix agrees with the last estimate.', fix_inconsistent:'The restored fix disagrees with the last estimate.',

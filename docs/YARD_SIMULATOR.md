@@ -12,6 +12,51 @@ cutting, purple shows transfers with the blade off, and orange shows the return.
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
 reads newer saved data and starts a fresh comparison. Results stay in memory.
 
+## Satellite loss and recovery
+
+Open **Satellite loss and recovery** to compare a single retreat with waiting
+up to 60 seconds. Select the interrupted task, the fault and the distance
+travelled past the last trusted position. The shaded band shows the estimated
+position error. Clearance includes the footprint, uncertainty and stopping
+allowance. Energy uses an illustrative 50 Wh pack, 30 W in motion and 8 W
+stationary. Compare elapsed times alongside energy because each trial ends
+at its own outcome.
+
+This is a synthetic straight lane with a known clear approach. Positive
+distance leads toward the wall. The good side includes 10 cm of previously
+traversed track beyond the last trustworthy fix. The known-shadow case
+chooses the clear side before entry. The simulator assumes that route is
+available. It does not learn a radio map or reconstruct the real excursion.
+
+1. Integrate signed wheel speeds and clockwise inertial heading increments
+   at 100 ms intervals. Grow error with time, turning, slip and disagreement.
+   Stop on a missing reading, a gap over 250 ms or inconsistent sensors.
+2. Stop with blades off and check for signal recovery for 1.5 seconds.
+   If unsuccessful, check the entire retreat and verification interval
+   before reversing once. Keep checking during travel. Reject an expired
+   track, uncertain rear path, insufficient reserve or active interlock.
+3. Require three fresh, mutually consistent fixes while stopped in the same
+   coordinate frame. Each must agree with the estimated position and heading.
+   Mow and Maintenance end at handoff. Home checks the lane between fresh
+   fixes and requires a separate simulated charging indication.
+
+For a 40 cm loss, the clear trial reverses 50 cm, confirms position at
+7.5 seconds and confirms charging at 17 seconds. Waiting stays unresolved
+at 60 seconds. In the 10–100 cm sweep at 2 cm intervals, the clear trial
+succeeds through 52 cm and holds before retreat from 54 cm onward.
+These thresholds depend on the fixture. **Do not use them as field limits.**
+
+Try **Undetected common wheel spin**. A faulty ground reference that follows
+both spinning wheels can let the estimate drift outside its own bound.
+The virtual receiver still sees the stationary mower in the shadow and
+the trial ends without resuming. An inertial turn reading alone cannot
+detect this failure. Repeated, similarly biased satellite fixes can also
+agree with one another. Field use needs independent validation of ground
+motion, sensor timing, reception quality, braking and rear clearance.
+
+Run `node --test tests/deadReckoningReplay.test.ts tests/satelliteRecovery.test.ts`
+from `app`. No live mower connection is used.
+
 ## Automatic detours and turn sites
 
 Use an optimized route with **Traction control** and **Automatic detours**

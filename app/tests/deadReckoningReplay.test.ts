@@ -86,3 +86,30 @@ test('a restored fix is checked without replacing the estimated position',()=>{
   assert.equal(contradicted.reason,'fix_inconsistent')
   assert.deepEqual(contradicted.last.point,[6040,5000])
 })
+
+test('clockwise inertial increments fuse with either wheel turn across north',()=>{
+  const model={...base.model,imu:{maxResidualDegS:10,driftDegS:1}}
+  for(const sign of [1,-1]){
+    const motion=steps(1,300+sign*100,300-sign*100).map(s=>({...s,imuTurnDeg:sign*3}))
+    const run=replayDeadReckoning({...base,model,anchor:{...base.anchor,headingDeg:0},steps:motion})
+    assert.equal(run.reason,'trace_complete')
+    const fused=(30+.5*180/Math.PI)/2
+    assert.ok(Math.abs(run.last.headingDeg-(sign===1?fused:360-fused))<1e-6)
+    assert.ok((run.last.point[0]-6000)*sign>0)
+    assert.ok(run.last.point[1]>5000)
+  }
+  const check=(imuTurnDeg?:number)=>replayDeadReckoning({...base,model,steps:[{...base.steps[0],imuTurnDeg}]})
+  assert.equal(check().reason,'motion_unavailable')
+  assert.equal(check(NaN).reason,'motion_unavailable')
+  assert.equal(check(3).reason,'heading_conflict')
+  assert.equal(check(3).last.travelMm,0)
+  assert.ok(check(.5).last.headingErrorDeg>check(0).last.headingErrorDeg)
+})
+
+test('accepted speed disagreement beyond expected slip grows both location and braking margins',()=>{
+  const nominal=replayDeadReckoning({...base,steps:steps(1)})
+  const slipping=replayDeadReckoning({...base,steps:steps(1).map(s=>({...s,driverMmS:300}))})
+  assert.equal(slipping.reason,'trace_complete')
+  assert.ok(slipping.last.positionErrorMm-nominal.last.positionErrorMm>=83.99)
+  assert.ok(slipping.last.stopRadiusMm-nominal.last.stopRadiusMm>84)
+})

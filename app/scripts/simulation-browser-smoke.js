@@ -29,21 +29,33 @@ async(page)=>{
   });
   try{
     await lab.goto('http://127.0.0.1:8321/#/simulation');
+    const signal=lab.locator('.recovery-lab')
+    await signal.locator('summary').click()
+    await signal.getByText('Charging confirmed',{exact:true}).first().waitFor()
+    await signal.getByText('Still searching',{exact:true}).waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('blindSpin')
+    await signal.getByText(/No verified fix/).first().waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('clear')
+    await signal.getByLabel('Interrupted task').selectOption('Mow')
+    await signal.getByText('Ready to resume Mow',{exact:true}).first().waitFor()
+    await signal.getByRole('slider').press('End')
+    await signal.getByText(/position or heading too uncertain/).first().waitFor()
+    await signal.locator('summary').click()
     if(await lab.getByRole('combobox',{name:'Route',exact:true}).inputValue()!=='fresh')throw Error('Wrong default route')
     for(const [i,kind] of ['stripes','contours','recorded'].entries()){
       await lab.locator('form select').nth(1).selectOption(kind);
       await lab.locator('form button[type=submit]').click();
-      await lab.locator('tbody tr').nth(i).waitFor();
+      await lab.locator('tbody tr:visible').nth(i).waitFor();
       await lab.getByLabel('Playback speed').selectOption('3600');
       await lab.getByRole('button',{name:'Play',exact:true}).click();
       await lab.getByText(/^Finished/).waitFor();
       await lab.getByLabel('Simulation layer').selectOption('visits');
       await lab.locator('[data-sim-age]').first().waitFor({state:'attached'});
       await lab.getByRole('button',{name:'Reset'}).click();
-      if(await lab.locator('input[type=range]').inputValue()!=='0')throw Error('Reset failed');
+      if(await lab.getByLabel('Simulation time').inputValue()!=='0')throw Error('Reset failed');
     }
     await lab.locator('form select').nth(1).selectOption('contours');
-    await lab.locator('tbody button').nth(1).click();
+    await lab.locator('tbody button:visible').nth(1).click();
     await lab.getByLabel('Simulation time').press('Home');
     for(let i=0;i<5;i++)await lab.getByLabel('Simulation time').press('PageUp');
     await lab.getByText('Save progress here').click();
