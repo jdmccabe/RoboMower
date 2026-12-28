@@ -74,7 +74,8 @@ def document(raw):
         raise ValueError('Invalid collector gzip/CBOR.') from error
 
 
-def decode(raw, *, wheels=False):
+def recording_rows(raw, maximum=MAX_SAMPLES):
+    """Validate the common native envelope before a profile interprets its own fields."""
     data = document(raw)
     require(type(data) is dict and set(data) == {'swPkgVersion','cfgPkgVersion','nodes','recordings'}, 'Unknown collector envelope.')
     nodes = data['nodes']
@@ -84,8 +85,7 @@ def decode(raw, *, wheels=False):
             and type(node['type']) is int and (node['name'],node['type'],node['swVersionString']) == ('Main',40,VERSION),
             'Unsupported collector Main identity/version.')
     records = data['recordings']
-    require(type(records) is list and 0 < len(records) <= MAX_SAMPLES, 'Invalid collector recording count.')
-    samples, breaks, steps = [], [], []
+    require(type(records) is list and 0 < len(records) <= maximum, 'Invalid collector recording count.')
     sequence_present = 'sc' in records[0] if type(records[0]) is dict else False
     for index, record in enumerate(records):
         fields = {'sc','st','ms','rsp'} if sequence_present else {'st','ms','rsp'}
@@ -93,12 +93,21 @@ def decode(raw, *, wheels=False):
                 and (not sequence_present or uint(record['sc'])), 'Invalid collector source clocks.')
         responses = record['rsp']
         require(type(responses) is list and len(responses) <= 1, 'Invalid collector node responses.')
-        readings, problems, original = {}, [], {}
         if responses:
             response = responses[0]
             require(type(response) is dict and set(response) == {'ni','a'} and type(response['ni']) is int
                     and response['ni'] == node['ni'] and type(response['a']) is dict
                     and set(response['a']) <= {'s','fl'}, 'Invalid collector response envelope.')
+    return records, sequence_present
+
+
+def decode(raw, *, wheels=False):
+    records, sequence_present = recording_rows(raw)
+    samples, breaks, steps = [], [], []
+    for index, record in enumerate(records):
+        readings, problems, original = {}, [], {}
+        if record['rsp']:
+            response = record['rsp'][0]
             for section, group in response['a'].items():
                 require(type(group) is dict and len(group) <= 32, 'Invalid collector response group.')
                 for command, value in group.items():

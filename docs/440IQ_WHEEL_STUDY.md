@@ -5,6 +5,64 @@ coincided with changes in heading and orientation. The next field check
 needs repeatable firm-ground turns to calibrate the model. The suspected
 tall grass incident remains unlabelled.
 
+## Wheel and IMU timing, December 28
+
+The earlier moving study received left wheel speed and orientation a median
+345 ms apart. The fixed wheel speed getters return signed mm/s without a
+timestamp. The local IMU reports yaw and a 16-bit millisecond counter.
+The built-in wheel and IMU odometry reports a separate 32-bit time field.
+Its increments look consistent with milliseconds in these trials. Its units,
+heading scale and absolute clock relationship still need calibration.
+
+Two read-only studies of the parked mower used the same four public getters
+after serial and Main version verification. The blade and both wheels were
+stationary. IMU readiness, sensor status and the raw reliability flag were
+checked before and after each burst. The link closed normally in both runs.
+
+| Read order | Frames | Median IMU interval | Median left / right receipt relative to IMU | Longest accepted segment at capture |
+|---|---:|---:|---:|---:|
+| IMU, left, right, odometry | 48 | 179 ms | +30 / +90 ms | 8.067 s |
+| Left, IMU, right, odometry | 48 | 159 ms | −31.5 / +31 ms | 5.365 s |
+
+Each original run excluded one interval. The first compared two clock
+increments directly. The IMU and odometry advanced by 140 and 220 ticks
+while the respective receipt intervals were 135 and 196 ms. The second
+analysis accounts for this difference by checking each clock against its
+own receipts. It still splits on residuals over 60 ms, gaps over 250 ms,
+repeated timestamps, readiness failures or session changes. These are
+experimental timing checks. Neither study establishes wheel acquisition
+times. The stored raw evidence remains separate from driving and map data.
+
+* `firmware-research/capture_wheel_sync.py` checks the schema offline by
+  default. With `--execute` it checks the selected parked mower and reads
+  48 frames. Adding `--observe-return` requires a fresh trip home and
+  observes up to 30 seconds, splitting at periodic reference checks. It
+  sends no movement command. Incomplete evidence stays in the private
+  telemetry directory. A missed connection is never retried automatically.
+* `firmware-research/wheel_sync_profile.py` builds an isolated 100-cycle
+  recording at a requested 100 ms period. The 13 fixed reads retain both
+  wheel selectors, IMU and odometry clocks, sensor status, aggregate speed,
+  blade RPM and positioning references. Manual start only, one file,
+  no overwrite or automatic activation. The PC decoder
+  `server.wheel_sync_log.decode_study` keeps this outside survey history.
+  When sequence numbers are absent it splits at collector intervals outside
+  75–150 ms. The existing survey remains installed. This experiment has
+  no live channel assignment, onboard timing proof or upload qualification.
+* `firmware-research/onboard_logger/wheel_sync.c` aligns two wheel streams
+  at the middle IMU sample using three frames of source timestamps.
+  It needs a shared monotonic clock and independent evidence of sample
+  times. It refuses missing quality flags, session breaks, excessive skew,
+  gaps and extrapolation. It cannot infer sensor time from a file timestamp.
+  The output lags by one frame and requires a separate latency budget.
+
+Run `check_wheel_sync.py --toolchain <ARM GCC bin directory>` from the
+onboard logger directory with the local ARM emulator dependencies installed.
+The isolated Cortex-M4 test covered 188 cases. A synthetic variable turn
+with wheel samples 20 ms early and 18 ms late reduced mean absolute yaw-rate
+error from 1.272 to 0.138 degrees/s after alignment. This evaluates timing
+on known inputs. Physical slip, sensor delays and wheel calibration remain
+unverified. No recovery movement is enabled.
+
 ## Rock border by the house
 
 The owner found the mower roughly one foot beyond the lawn on rocks near
