@@ -63,6 +63,23 @@ error from 1.272 to 0.138 degrees/s after alignment. This evaluates timing
 on known inputs. Physical slip, sensor delays and wheel calibration remain
 unverified. No recovery movement is enabled.
 
+## Return to the charger, December 28
+
+Use an ordinary trip home as a baseline for straight travel and turns.
+Compare wheel speeds, heading changes and displacement during actual
+motion. There is no particular reason to expect slip on this route.
+Record any independently observed slip separately. Absence of an
+observation leaves traction unlabelled.
+
+The afternoon return attempt ended with error 12 (empty battery) at a
+reported 5%. Both wheels read zero in all 176 samples and the odometry
+pose stayed fixed. The owner carried the mower to the dock. Keep this
+capture for stationary timing only. Exclude the manual transfer from
+odometry, slip and autonomous docking results.
+
+Before another moving study, check the charge again when the observer
+is ready. Minimize time parked away from the dock between tests.
+
 ## Rock border by the house
 
 The owner found the mower roughly one foot beyond the lawn on rocks near
