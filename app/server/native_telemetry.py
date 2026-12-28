@@ -152,8 +152,23 @@ class NativeTelemetry:
         with self.store.connect() as db:
             counts=db.execute('SELECT COUNT(*),COALESCE(SUM(sample_count),0) FROM native_telemetry WHERE mower_id=?',(mid,)).fetchone()
             rows=db.execute('SELECT payload FROM native_telemetry WHERE mower_id=? AND map_sha256=? ORDER BY observed_at DESC,rowid DESC LIMIT 50',(mid,map_sha)).fetchall()
+            wheel=db.execute("""SELECT payload FROM native_telemetry WHERE mower_id=? AND map_sha256=?
+                AND json_extract(payload,'$.record.format')=? ORDER BY observed_at DESC,rowid DESC LIMIT 1""",
+                (mid,map_sha,wheel_study.FORMAT)).fetchone()
         captures=[json.loads(r[0])['decoded'] for r in rows];samples=[s for c in captures for s in reversed(c['samples'])]
+        # A normal sensor read must not hide the last study or change its rows.
+        # Re-evaluate saved samples with the current detector without rewriting evidence.
+        study=None
+        if wheel:
+            decoded=json.loads(wheel[0])['decoded']
+            measurements=decoded['samples']
+            study=dict(observed_at=decoded['observed_at'],status=decoded['status'],
+                       summary=wheel_study.summarize(measurements),
+                       rows=[{k:s[k] for k in ('id','observed_at','motion','position','orientation')} for s in measurements])
+            if captures[0]['capture_id']==decoded['capture_id']:
+                captures[0]['wheel_study']=study['summary']
         return {'status':'ready' if samples else 'needs_read','source':'native_ble','mower_id':mid,'map_sha256':map_sha,
+            'last_wheel_study':study,
             'capture_count':counts[0],'sample_count':counts[1],'captures_for_map':len(captures),'samples':samples[:150],
             'truncated':counts[0]>len(captures) or len(samples)>150,'latest_capture':{k:v for k,v in captures[0].items() if k!='samples'} if captures else None,
             'qualification':{'terrain':False,'cutting':False,'dead_reckoning':False},

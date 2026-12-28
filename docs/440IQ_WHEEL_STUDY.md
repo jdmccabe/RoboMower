@@ -1,10 +1,9 @@
 # Wheel traction study
 
-The next field check is to measure the timing and sign of each wheel against
-independent position and heading. Confirm that a real pivot produces heading
-change before using any result to change a route. The suspected tall grass
-incident remains unlabelled. Neither its cause nor a successful reverse was
-observed.
+Stationary Bluetooth capture passed. The next field check is to measure the
+sign of each wheel against independent position and heading in motion.
+Confirm that a real pivot produces heading change before using any result to
+change a route. The suspected tall grass incident remains unlabelled.
 
 ## What runs now
 
@@ -19,11 +18,21 @@ observed.
   single read-only Bluetooth capture, at most 60 sequential samples. Check
   actual period and pair timing. The wheel counters remain in raw units.
   A missing reading, poor fix or long gap must never count as zero movement.
-* A candidate needs at least four qualifying observations over three seconds,
-  wheel speed magnitude of 150–1,500 mm/s on at least one side, position
-  spread at most 180 mm and heading spread at most 12 degrees. This misses
-  some sliding turns. It flags low progress for review and cannot distinguish
-  contact, bogging and tread slip on its own.
+* The last wheel capture for this mower and map stays visible across routine
+  sensor reads. The app recomputes the screen from saved observations without
+  changing the recorded evidence. Speed thresholds are 150–1,500 mm/s on at
+  least one side, or opposing wheels both at least 100 mm/s and balanced to
+  within 20% of peak speed. Gaps, poor fixes and reversals break the window.
+* Low progress requires four qualifying observations over at least three
+  seconds with position spread at most 180 mm and heading spread at most
+  12 degrees. A balanced pivot moving farther than 180 mm plus both endpoint
+  accuracies with little yaw is marked for possible drift.
+* A separate slow-turn screen integrates differential wheel speed during
+  balanced pivots. It needs at least three samples and 45 degrees of expected
+  yaw. It highlights measured heading travel plus a six-degree allowance
+  below 70% of the model prediction. The assumed 400 mm track needs field
+  calibration. Spin, contact, a poor heading estimate and wheel speed errors
+  can look alike. None of these screens issues motion commands.
 * In **Simulation → Downhill turns and escape maneuvers**, compare the same
   starting pose across five maneuvers. Vary the left and right tread loading
   separately. Check nose-down turns, retreat, rut growth and boundary holds.
@@ -41,9 +50,17 @@ the live PC workspace before asking anyone to move it. If proximity is
 needed and travel is allowed, use the normal maintenance-point command once.
 Check actual arrival. Never repeat an uncertain movement request.
 
-The initial request was accepted, then fault 62 appeared with zero speed
-near the dock. Battery temperature must return to range. Avoid assuming
-which temperature limit was reached. A watch started from the app directory
+The initial request was accepted. Fault 62 cleared and the mower travelled
+and reported parking. The PC captured 36 speed pairs with 35 usable for
+position and timing. Median period was 810 ms. The first sample took about
+2.5 seconds. Both wheels read zero, one raw counter varied by one count and
+the qualified pose spread was about 2 mm and 0.5 degrees. A subsequent
+start lost reliable positioning and reported fault 161, no charging station
+signal. A direct read confirmed stationary wheels and no reliable fix.
+The signal fault requires checking the station and recovering charge before
+supervised motion. These observations do not establish a slip event.
+
+A watch started from the app directory
 with `python -m server.parked_wheel_study` only observes the existing request
 for up to 12 hours from its submission. It needs an awake PC and running
 service. It can request one read after a fresh, fault-free maintenance
@@ -51,7 +68,7 @@ parking report. See `app/private/runtime/parked-wheel-study.json` locally.
 A claimed read is never resubmitted. This observer sends no movement,
 authentication or update commands.
 
-Next qualify a stationary baseline, straight travel and normal turns under
+Next qualify straight travel and normal turns under
 supervision. Compare video or timed observations with pose, wheel changes,
 tread condition and contact. Keep uncertain causes separate. Stop the
 experiment for a physical fault, digging, or a risk of crossing a boundary.
@@ -63,11 +80,20 @@ both selectors and counter semantics on hardware, recording size and timing,
 separate profile storage, delivery and exact rollback. Do not replace the
 current survey profile in place. No field recovery maneuver is enabled.
 
+At the observed sampling cadence a simulation sweep of 900 maneuvers
+flagged 86 slow turns. All had modeled spin and 12 still cleared. In the
+11.4-degree tall grass example, pivoting immediately reached the boundary
+hold and reversing before the turn cleared. Fast holds can finish before
+three samples arrive. This tests the detector on the simulation's assumptions,
+including wheel speed following its setpoint. It does not measure field
+sensitivity or demonstrate that reversing would have resolved the incident.
+
 ## Repeatable offline checks
 
 From `app`, run `node --test tests/*.test.ts`, `npm run build` and
 `python -m unittest server.test_wheel_study server.test_parked_wheel_study server.test_wheel_delivery server.test_collector_delivery server.test_collector_http`
-using the app Python environment. The optional compiled HTTP test needs
+using the app Python environment. The wheel suite uses Node's TypeScript
+support to replay the simulator with sequential wheel reads. The optional compiled HTTP test needs
 `RML_NATIVE_BUILD` pointing to the matching local HTTP build containing
 `http_native.c` (revision 02). The later reconnect client has a different
 status layout. Do not substitute it for this fixture.

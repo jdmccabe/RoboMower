@@ -5,10 +5,11 @@ export type Scene={slope:number;left:number;right:number;patch:Patch;margin:numb
 export const tactics=['Pivot left','Pivot right','Back then left','Back then right','Rock then back'] as const
 type Tactic=typeof tactics[number]
 type Wheel={fill:number;spin:number;rut:number}
+export type SimulatedReading={seconds:number;x:number;y:number;yawDegrees:number;left:number;right:number}
 const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const dt=.05,track=.4,rad=Math.PI/180
 
-export function compareEscape(scene:Scene,tactic:Tactic){
+export function compareEscape(scene:Scene,tactic:Tactic,observe?:(row:SimulatedReading)=>void){
   const {slope,left,right,patch,margin}=scene
   if(![slope,left,right,margin].every(Number.isFinite)||slope<0||slope>30||
      left!==clamp(left)||right!==clamp(right)||margin<0||margin>1)throw Error('Invalid wheel experiment')
@@ -54,6 +55,9 @@ export function compareEscape(scene:Scene,tactic:Tactic){
     const mid=yaw+dyaw/2
     x+=v*dt*Math.cos(mid)+drift;y+=v*dt*Math.sin(mid);yaw+=dyaw
     sliding+=drift;time+=dt;phaseTime+=dt;path.push([x,y])
+    // Here the wheel rims follow the setpoints even if the chassis stalls.
+    // The observer can replay this assumption without reading ground-truth spin.
+    observe?.({seconds:time,x,y,yawDegrees:yaw/rad,left:a,right:b})
     if(x>=margin)return finish('Boundary hold')
     if(Math.abs(y)>.35)return finish('Side drift hold')
     if(Math.max(L.rut,R.rut)>.065)return finish('Digging hold')

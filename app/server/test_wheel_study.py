@@ -1,4 +1,7 @@
 from datetime import timedelta
+import json
+from pathlib import Path
+import subprocess
 import unittest
 from unittest.mock import patch
 from fastapi.testclient import TestClient
@@ -40,6 +43,94 @@ def report(r):
 
 
 class WheelStudy(unittest.TestCase):
+    def test_replay_simulator_with_sequential_wheel_reads(self):
+        # Round the measured BLE period to 810 ms. Read the two wheels at
+        # different instants. No internal spin, traction or rut data goes
+        # into the detector. Rim speed follows the setpoint in this model.
+        code="""
+        import {compareEscape} from './src/wheelExperiment.ts'
+        for(const patch of ['grass','firm','hung'])
+          for(const turn of ['Pivot left','Pivot right','Back then left','Back then right']){
+            const rows=[]
+            const result=compareEscape({patch,slope:11.4,margin:.25,left:0,right:0},turn,
+              v=>rows.push([v.x,v.y,v.yawDegrees,v.left,v.right]))
+            console.log(JSON.stringify({patch,turn,outcome:result.outcome,rows}))
+          }
+        """
+        lines=subprocess.check_output(['node','--input-type=module','-e',code],
+                                      cwd=Path(__file__).resolve().parents[1],timeout=20).splitlines()
+        self.assertEqual(len(lines),12)
+        for line in lines:
+            case=json.loads(line)
+            rows=case['rows']
+            times=range(0,len(rows)*50-100,810)
+            record=trace(count=len(times),period=810)
+            for sample,ms in zip(record['samples'],times):
+                readings={q['key']:q['values'] for q in sample['queries']}
+                for key,delay in [('pose_before',0),('pose_after',100)]:
+                    x,y,yaw,*_=rows[(ms+delay)//50]
+                    for channel,value in [('x',x*1000),('y',y*1000),('heading',yaw*10)]:
+                        readings[key][channel]['value']=round(value)
+                readings['wheel_left_speed']['speed']['value']=round(rows[(ms+30)//50][3]*1000)
+                readings['wheel_right_speed']['speed']['value']=round(rows[(ms+75)//50][4]*1000)
+            view=report(record)
+            with self.subTest(ground=case['patch'],turn=case['turn']):
+                if case['patch']=='grass' and case['turn'].startswith('Pivot'):
+                    self.assertEqual(case['outcome'],'Boundary hold')
+                    self.assertTrue(view['weak_turns'])
+                elif case['patch']=='hung':
+                    self.assertEqual(case['outcome'],'No progress')
+                    self.assertLess(view['longest_run_ms'],3000)
+                    self.assertFalse(view['weak_turns'])
+                else:
+                    self.assertEqual(case['outcome'],'Cleared')
+                    self.assertFalse(view['weak_turns'] or view['candidates'] or view['pivot_drift'])
+
+    def test_pivot_at_simulated_speed_and_observed_sampling_period(self):
+        for sign in (-1,1):
+            setup=dict(left=120*sign,right=-120*sign,period=810)
+            stalled=report(trace(**setup))
+            self.assertEqual(stalled['pivots'],9)
+            self.assertEqual(stalled['candidates'],[dict(start=0,flag=4,end=8)])
+            self.assertEqual(stalled['pivot_drift'],[])
+            sliding=report(trace(dx=100,**setup))
+            self.assertEqual(sliding['pivot_drift'],[dict(start=0,flag=4,end=8)])
+            self.assertFalse(sliding['candidates'])
+            for dx in (0,100):
+                turning=report(trace(dx=dx,angle=278*sign,**setup))
+                self.assertFalse(turning['candidates'] or turning['pivot_drift'])
+        self.assertEqual(report(trace(left=120,right=120))['moving'],0)
+        self.assertFalse(report(trace(left=-240,right=130,dx=100))['pivot_drift'])
+
+    def test_switchbacks_and_bad_fixes_break_the_window(self):
+        for key in ('switch','fix'):
+            r=trace(left=-120,right=120,period=810,dx=120,count=8)
+            for i,s in enumerate(r['samples']):
+                rows={q['key']:q for q in s['queries']}
+                if key=='switch' and i>=4:
+                    for side in ('left','right'):
+                        rows[f'wheel_{side}_speed']['values']['speed']['value']*=-1
+                if key=='fix' and i==3:rows['reliable_after']['values']['isReliable']['value']=False
+            result=report(r)
+            self.assertLess(result['longest_run_ms'],3000)
+            self.assertFalse(result['candidates'] or result['pivot_drift'])
+
+    def test_weak_turn_with_progress_and_noisy_stationary_counters(self):
+        for sign in (-1,1):
+            setup=dict(count=3,period=810,left=120*sign,right=-120*sign)
+            slow=report(trace(dx=50,angle=140*sign,**setup))
+            self.assertEqual(slow['weak_turns'],[dict(start=0,flag=2,end=2,
+                             yaw_deg=28,model_deg=55.7,differential_mm=389)])
+            self.assertEqual(slow['candidates'],[])
+            self.assertEqual(report(trace(angle=278*sign,**setup))['weak_turns'],[])
+            broken=trace(**setup)
+            next(q for q in broken['samples'][1]['queries'] if q['key']=='wheel_right_speed').update(result=1,values=None)
+            self.assertEqual(report(broken)['weak_turns'],[])
+        idle=trace(left=0,right=0)
+        for i,s in enumerate(idle['samples']):
+            next(q for q in s['queries'] if q['key']=='wheel_right_rotation')['values']['counter']['value']=i%2
+        self.assertFalse(report(idle)['weak_turns'])
+
     def test_low_progress_and_normal_maneuvers(self):
         for left,right in [(240,240),(-240,-240),(0,240),(-240,240)]:
             view=report(trace(left=left,right=right))
@@ -85,8 +176,16 @@ class WheelStudy(unittest.TestCase):
             response=client.post(path,json=req)
             self.assertEqual(response.status_code,200,response.text[:200])
             self.assertEqual(response.json()['latest_capture']['wheel_study']['moving'],9)
+            study=response.json()['last_wheel_study']
+            self.assertEqual(study['status'],'partial')
+            self.assertEqual(len(study['rows']),9)
             self.assertIn('early',response.json()['last_error'])
             self.assertEqual(read.call_count,1)
             self.assertEqual(read.call_args.kwargs,{'wheels':True})
             self.assertEqual(fixture.service.store.commands('location-fixture'),[])
             self.assertIn(b'wheel_left_rotation',client.get('/api/native-telemetry/export?expected_mower_id=location-fixture').content)
+            read.return_value=dict(capture(start_at=record['finished_at']),capture_id='ace56a1d-c1aa-4c44-9eec-7f8c12000002')
+            later=client.post('/api/native-telemetry/read',json=req).json()
+            self.assertNotIn('wheel_study',later['latest_capture'])
+            self.assertEqual(later['last_wheel_study'],study)
+            self.assertIsNone(fixture.service.native_telemetry.view('location-fixture','different')['last_wheel_study'])

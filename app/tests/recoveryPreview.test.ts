@@ -45,6 +45,13 @@ test('battery temperature faults stay blocked even with otherwise clear evidence
   }
 })
 
+test('missing station signal blocks remote acknowledgement',()=>{
+  const result=evaluateRecovery({...scenario,snapshot:{...snapshot,status:{...snapshot.status,error_code:161}}})
+  assert.equal(result.condition,'No charging station signal')
+  assert.equal(result.decision,'blocked')
+  assert.match(result.checks.find(check=>check.id==='cause')?.detail??'',/charging station light/)
+})
+
 test('requires current identity, connection and two valid clocks',()=>{
   const invalid:Partial<RecoveryScenario>[]=[
     {selectedMowerId:'another'}, {snapshot:{...snapshot,source:'demo'}}, {snapshot:{...snapshot,connected:null}},
