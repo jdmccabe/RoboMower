@@ -1,6 +1,6 @@
 # RoboMower app: complete screen feature list
 
-Updated December 2, 2026. Platform: responsive React/TypeScript progressive web app,
+Updated December 28, 2026. Platform: responsive React/TypeScript progressive web app,
 with a Python/FastAPI service and SQLite observation storage on the PC.
 Windows is the first target; the same interface adapts to Android.
 
@@ -138,6 +138,7 @@ Understand stops and remove unnecessary visits to the mower.
 | Acknowledge a cleared error | Acknowledge only the same currently confirmable error; it does not also start mowing. | Available in this starter | Cloud |
 | Resume without local acknowledgement (upgrade) | Remove unnecessary local-only start requirements after the blocking condition has cleared. | Needs protocol/firmware research | Firmware |
 | Per-fault automatic recovery (upgrade) | Independent policy toggles, cooldowns, bounded retries and clear reasons when recovery is refused. | Needs protocol/firmware research | Firmware |
+| Recover from satellite loss and known poor reception (upgrade) | Plan a short blade-off retreat to a recent good fix using wheel motion and inertial heading. Stop if the path or position is uncertain. Verify reception before resuming the original task, including return to charge. | Planned. PC replay and sensor comparisons are available. Autonomous movement is untested and disabled. | Firmware |
 | Native start requirements (upgrade) | Read physical inputs, software latches and ownership to distinguish a missing acknowledgement from an active fault. | Public report verified on owner Main 112.3. Restricted readings require service access. | Local bridge |
 | Saved STOP and Start comparison (upgrade) | Compare witnessed stopped and post-Start captures with original time windows, separate STOP inputs and latches, and individual start gates. | Historical comparison available. Current gate reads pending | PC archive |
 | Preserve a failed state (upgrade) | Preserve a fresh cloud status and message report before resetting or acknowledging a failure; retain partial captures and the original clock meanings. Native logs remain separate. | Available in this starter | Cloud/local bridge |

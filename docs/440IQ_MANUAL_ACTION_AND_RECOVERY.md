@@ -2,6 +2,47 @@
 
 November 24, 2026. Catalogue scope: the previously captured Android app and Main firmware `40.16_Main-App-P21NA_112.3`, owner-enabled image `0ec500`. The complete condition list below refers to that inspected app renderer and the native lookup table, not every physical event on every model. **The owner reported a natural recurrence on November24; retained native logs captured repeated Pending Start → Stopped transitions after a Lifted error cleared. A later local Start released the latches and reached In Operation/searching for satellites. Root cause and a lasting fix remain unverified. No recovery firmware patch is installed.**
 
+## Satellite search near a wall, December 28
+
+**REC-GNSS-01 · Requested autonomous recovery, open.** Trigger on a
+prolonged satellite search or repeated loss of trusted positioning in a
+known poor-reception area. This can happen with error code zero. Include
+startup, mowing, maintenance parking and the trip home. A heat-map reporting
+threshold of ten minutes should not dictate how long to wait before recovery.
+
+After the owner rescued the mower from the rock border, it reported going
+home and searching for satellites with 12% battery. More than 22 minutes of
+consecutive Wi-Fi samples reported zero speed, with position trust absent.
+The earlier [rock-border excursion](440IQ_WHEEL_STUDY.md#rock-border-by-the-house)
+and station-signal fault 161 are related observations. Neither establishes
+the cause of this wait. Reflections are plausible and unconfirmed.
+
+1. Prefer routes and waiting points with a history of good fixes. Check
+   battery reserve for recovery and docking before entering a weak spot.
+2. If stranded, compare the last trusted pose and recent clear inbound
+   track with nearby known good reception. Evaluate a short straight reverse
+   first when it moves away from the wall. A reception map alone cannot
+   establish clearance or the current pose.
+3. Keep blades off. Fuse calibrated wheel motion and inertial heading,
+   and grow uncertainty with time, turns, slip and gaps. Require the swept
+   body, uncertainty and stopping margin to fit the verified corridor.
+   Hold on an unknown startup pose, lost history after restart, obstruction,
+   interlock, excessive slip or insufficient reserve. Bound time, travel
+   and attempts. Report why the mower stopped.
+4. Stop and require repeated trustworthy fixes consistent with the estimate
+   before resuming. Preserve the original objective. On a Home request,
+   success requires confirmed charging. A cleared search message alone
+   is insufficient.
+
+Test a clear retreat to better reception, a false fix near the wall, a
+blocked rear track, wheel spin, a keep-out zone, no usable history, a
+failed reacquisition and a low-battery return. Compare against waiting in
+place in simulation before supervised field trials. Record time without
+trust, clearance, energy, reacquisition error and final task outcome.
+The [PC replay](440IQ_NATIVE_TELEMETRY.md#dead-reckoning-replay) and
+wheel/IMU sensor reads provide inputs for testing. No autonomous recovery
+controller has been deployed.
+
 ## Natural failed-start incident, November24
 
 **REC-START-04 — owner-reported recurrence; failed native transitions captured;

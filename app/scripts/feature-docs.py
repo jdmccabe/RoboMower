@@ -9,7 +9,7 @@ stages = {'ready': 'Available in this starter', 'planned': 'Planned', 'research'
 routes = {'app': 'App', 'cloud': 'Cloud', 'local': 'Local bridge', 'cloud-local': 'Cloud/local bridge', 'firmware': 'Firmware'}
 lines = [
     '# RoboMower app: complete screen feature list', '',
-    'Updated December 2, 2026. Platform: responsive React/TypeScript progressive web app,',
+    'Updated December 28, 2026. Platform: responsive React/TypeScript progressive web app,',
     'with a Python/FastAPI service and SQLite observation storage on the PC.',
     'Windows is the first target; the same interface adapts to Android.', '',
     'This is the target inventory for the 440 iQ, including capability-dependent',
@@ -67,6 +67,10 @@ for screen in catalogue['screens']:
     for f in screen['features']:
         name = f['title'] + (' (upgrade)' if f['kind'] == 'upgrade' else '')
         stage = f.get('stage_detail', stages[f['stage']])
+        if f.get('doc'):
+            name = f"[{name}]({f['doc']})"
+        if f.get('details_doc'):
+            stage += f" [Details]({f['details_doc']})"
         route = f.get('route_detail', routes[f['route']])
         lines.append(f"| {name} | {f['description']} | {stage} | {route} |")
     lines += ['']
