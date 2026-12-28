@@ -10,7 +10,7 @@ import {TerrainTile} from './TerrainTile'
 import {testMap,phase,transit,returning,patternRuns,recordedTrial,sampleAt,supplemental,trackPath,virtualVisits} from './yardSimulation'
 import type {Trial,Yard,Pattern,GripEvent} from './yardSimulation'
 import './simulation.css'
-import {WheelExperimentPanel} from './WheelExperimentPanel'
+import {BorderExperimentPanel,WheelExperimentPanel} from './WheelExperimentPanel'
 
 const names={recorded:'Recorded tracks',stripes:'Parallel stripes',contours:'Concentric contours'}
 const clock=(ms:number)=>[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':')
@@ -360,6 +360,7 @@ export default function Simulation(){
       <button className="button secondary" disabled={!yard&&!error} onClick={()=>{setYard(null);setError('');setGeneration(n=>n+1)}}><RefreshCw size={15}/>Reload yard</button></div>
     <p>Saved EPOS geometry and tilt · Experimental ARM pattern controller and logger · Husqvarna navigation is not emulated.</p>
     <WheelExperimentPanel/>
+    <BorderExperimentPanel/>
     {error?<p role="alert">{error}</p>:yard?<Lab yard={yard}/>:<p role="status">Reading saved tracks and terrain…</p>}
   </main>
 }

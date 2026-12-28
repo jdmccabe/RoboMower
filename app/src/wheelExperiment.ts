@@ -10,6 +10,11 @@ const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const dt=.05,track=.4,rad=Math.PI/180
 
 export function compareEscape(scene:Scene,tactic:Tactic,observe?:(row:SimulatedReading)=>void){
+  return runDrive(scene,tactic,observe)
+}
+
+function runDrive(scene:Scene,tactic:Tactic|'Straight retreat',observe?:(row:SimulatedReading)=>void,
+                  stopRetreat?:(x:number,y:number)=>string|undefined){
   const {slope,left,right,patch,margin}=scene
   if(![slope,left,right,margin].every(Number.isFinite)||slope<0||slope>30||
      left!==clamp(left)||right!==clamp(right)||margin<0||margin>1)throw Error('Invalid wheel experiment')
@@ -61,10 +66,48 @@ export function compareEscape(scene:Scene,tactic:Tactic,observe?:(row:SimulatedR
     if(x>=margin)return finish('Boundary hold')
     if(Math.abs(y)>.35)return finish('Side drift hold')
     if(Math.max(L.rut,R.rut)>.065)return finish('Digging hold')
+    if(stopRetreat){
+      const reason=stopRetreat(x,y)
+      if(reason)return finish(reason)
+      if(step>=79||x<=-.55+.15*dt)return finish('Retreat limit')
+    }
     if(phase==='depart'&&x<=-.75&&Math.cos(yaw)<-.95)return finish('Cleared')
     const progress=pivot?side*dyaw:Math.sign(request)*(v*dt+drift*c)
     stagnant=progress<(pivot?.004:.001)?stagnant+dt:0
     if(stagnant>=1)return finish('No progress')
   }
   return finish('Time limit')
+}
+
+// Counterfactual only. Signed distance measures the leading edge of a
+// conservative circular footprint. Positive distances are on the rock side.
+export type BorderCase={
+  overrun:number;angle:number;uncertainty:number|null;clearTrack:boolean
+  patch:Patch;slope:number;left:number;right:number
+}
+export function borderRetreat(input:BorderCase){
+  const {overrun,angle,uncertainty,clearTrack,patch,slope,left,right}=input
+  if(!Number.isFinite(overrun)||overrun<0||overrun>.6||!Number.isFinite(angle)||Math.abs(angle)>180||
+     (uncertainty!==null&&(!Number.isFinite(uncertainty)||uncertainty<0||uncertainty>.5)))
+    throw Error('Invalid boundary experiment')
+  const path=[[overrun,0]]
+  const hold=(outcome:string)=>({path,outcome,travel:0,seconds:0})
+  if(uncertainty===null)return hold('Hold · position unbounded')
+  if(clearTrack!==true)return hold('Hold · rear path unverified')
+  if(uncertainty>=.2)return hold('Hold · outside verified track')
+  if(Math.abs(angle)>=90)return hold('Hold · reverse points away from grass')
+  const normal=Math.cos(angle*rad),along=Math.sin(angle*rad)
+  let previous=overrun,travel=0
+  const result=runDrive({patch,slope,left,right,margin:.25},'Straight retreat',undefined,(x,y)=>{
+    const edge=overrun+x*normal-y*along,side=x*along+y*normal
+    const last=path[path.length-1]
+    travel+=Math.hypot(edge-last[0],side-last[1])
+    path.push([edge,side])
+    const bound=uncertainty+.1*travel
+    if(edge>previous+1e-6)return 'Hold · drifting toward wall'
+    previous=edge
+    if(Math.abs(y)+bound>.2)return 'Hold · outside verified track'
+    if(edge+bound<=-.05)return 'Inside · stop and verify position'
+  })
+  return {path,outcome:result.outcome,travel,seconds:result.time}
 }

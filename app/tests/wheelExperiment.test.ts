@@ -1,8 +1,39 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compareEscape,tactics,type Scene} from '../src/wheelExperiment.ts'
+import {borderRetreat,compareEscape,tactics,type Scene} from '../src/wheelExperiment.ts'
 
 const base:Scene={slope:11.4,margin:.25,patch:'firm',left:0,right:0}
+const border={...base,slope:2,angle:0,overrun:.305,uncertainty:.05,clearTrack:true}
+test('the rock border example stops inside with margin, without a pivot',()=>{
+  const result=borderRetreat(border)
+  assert.equal(result.outcome,'Inside · stop and verify position')
+  assert.ok(Math.abs(result.travel-.45)<.001)
+  assert.ok(result.path.every(([x,y],i)=>y===0&&(!i||x<result.path[i-1][0])))
+  assert.ok(result.path.at(-1)![0]+.05+.1*result.travel<=-.05)
+  assert.equal(borderRetreat({...border,patch:'hung'}).outcome,'No progress')
+  assert.equal(borderRetreat({...border,angle:60}).outcome,'Retreat limit')
+})
+test('no speculative retreat with bad localization, a blocked track or the wrong heading',()=>{
+  for(const delta of [{uncertainty:null},{uncertainty:.22},{clearTrack:false},{angle:90},{angle:-120}]){
+    const r=borderRetreat({...border,...delta})
+    assert.equal(r.travel,0)
+    assert.equal(r.path.length,1)
+    assert.match(r.outcome,/^Hold/)
+  }
+  assert.throws(()=>borderRetreat({...border,angle:NaN}))
+  assert.throws(()=>borderRetreat({...border,uncertainty:-.1}))
+})
+test('no credit for reaching the edge without clearance across terrain cases',()=>{
+  for(const patch of ['firm','mud','hung'] as const)for(const angle of [-70,-25,0,30,75])
+    for(const overrun of [.1,.305,.55])for(const slope of [0,2,11,20])for(const left of [0,1]){
+      const r=borderRetreat({...border,patch,angle,overrun,slope,left})
+      assert.ok(r.seconds<=4.0001)
+      if(r.outcome.startsWith('Inside')){
+        assert.ok(r.path.at(-1)![0]+.05+.1*r.travel<=-.05)
+        assert.ok(r.path.every(([x],i)=>!i||x<=r.path[i-1][0]+1e-6))
+      }
+    }
+})
 test('a firm symmetric patch allows both turns and straight retreat',()=>{
   for(const t of tactics){
     const result=compareEscape(base,t)

@@ -61,6 +61,7 @@ async(page,baseUrl='http://127.0.0.1:8321')=>{
   if(b.expected_mower_id!=='fixture'||b.expected_map_sha256!==sha||Object.keys(b).length!==2)throw new Error('Study lacks target/map guard')
   data={...data,last_wheel_study:{observed_at:now,status:'ready',rows:[...data.samples].reverse(),
     summary:{samples:3,paired:3,moving:3,qualified:3,median_period_ms:810,max_pair_span_ms:85,candidates:[],pivots:3,usable_motion:3,longest_run_ms:0,pivot_drift:[],
+     turns:[{start:0,end:2,model_deg:55.7,heading_deg:28,orientation_deg:29,review:true}],
      weak_turns:[{start:0,flag:2,end:2,yaw_deg:28,model_deg:55.7,differential_mm:389}],model_track_mm:400}}}
   return r.fulfill({json:data})
  })
@@ -82,6 +83,7 @@ async(page,baseUrl='http://127.0.0.1:8321')=>{
  await panel.getByRole('button',{name:'Record wheel motion for 30 seconds'}).click()
  await panel.getByText('Wheel study · 3 of 3 speed pairs').waitFor()
  await panel.getByText('Slow turn at samples 1–3.',{exact:false}).waitFor()
+ await panel.getByRole('table',{name:'Turns with opposing wheel speeds'}).getByText('Review shortfall').waitFor()
  await panel.getByText('Compare wheels in time order').click()
  if(studies!==1||await panel.locator('details[open] tbody tr').count()!==3)throw new Error('Missing wheel rows or repeated read')
  fail=true;await panel.getByRole('button',{name:'Capture 3 sensor samples',exact:true}).click();await panel.getByRole('alert').getByText('Synthetic sensor timeout; no retry.',{exact:false}).waitFor();

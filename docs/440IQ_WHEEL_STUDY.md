@@ -1,9 +1,43 @@
 # Wheel traction study
 
-Stationary Bluetooth capture passed. The next field check is to measure the
-sign of each wheel against independent position and heading in motion.
-Confirm that a real pivot produces heading change before using any result to
-change a route. The suspected tall grass incident remains unlabelled.
+Stationary and moving Bluetooth captures passed. Opposing wheel speeds
+coincided with changes in heading and orientation. The next field check
+needs repeatable firm-ground turns to calibrate the model. The suspected
+tall grass incident remains unlabelled.
+
+## Rock border by the house
+
+The owner found the mower roughly one foot beyond the lawn on rocks near
+a wall. They returned it to the lawn and sent it home. The earlier log
+showed an intervening change of boot identity after parking. Three samples
+reported motion with the blade at zero RPM and positioning marked unreliable.
+Fault 161 appeared approximately 95 seconds after the last of the three.
+The station light was steady green when checked later. A fault about the
+station signal does not diagnose a satellite reflection or a boundary
+crossing. The original reason for movement, exact track and heading are
+unknown. Preserve the owner's account separately from the sensor evidence.
+
+The PC simulator tests a straight retreat with blades off. The default
+assumes an overrun of 30.5 cm, a clear inbound track, a perpendicular
+heading, firm ground, a 2° slope and a 5 cm position bound. The model
+adds 10% of distance travelled to the bound and asks for 5 cm of additional
+inside clearance. It stops after 45 cm in that case. This is an assumed
+geometry, not a reconstructed track. The model holds if the bound or rear
+path is unknown. It never turns, credits cutting, assumes a recovered fix
+or commands the mower. Real use would require independent evidence of
+rear clearance, a trace that remains valid across any restart, measured
+motion and fresh reliable positioning before continuing. Do not reproduce
+the excursion by driving onto rocks.
+
+The owner's subsequent trip home yielded a separate moving study with
+42 wheel pairs, 41 usable for position and timing. The detector compares
+continuous runs of three or more opposing wheel pairs, including uneven
+turns. It integrates each wheel with its own receipt times and compares
+the signed model turn to both heading and orientation changes. The two
+reported angles may share underlying sensors. One turn showed about 58°
+of heading change, 63° of orientation change and 140° from the wheel model.
+This merits review, not a slip label. No paired wheel data was recorded
+during the original excursion.
 
 ## What runs now
 
@@ -68,7 +102,7 @@ parking report. See `app/private/runtime/parked-wheel-study.json` locally.
 A claimed read is never resubmitted. This observer sends no movement,
 authentication or update commands.
 
-Next qualify straight travel and normal turns under
+Next qualify repeated straight travel and normal turns under
 supervision. Compare video or timed observations with pose, wheel changes,
 tread condition and contact. Keep uncertain causes separate. Stop the
 experiment for a physical fault, digging, or a risk of crossing a boundary.

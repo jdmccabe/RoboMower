@@ -22,7 +22,12 @@ export function NativeSensorPanel({telemetry:t,mowerId,allowCapture=true}:{telem
   </div>}
   {saved&&study&&<div className="notice" role="status"><Activity size={17}/><div><strong>Wheel study · {study.paired} of {study.samples} speed pairs</strong>
     <p>Saved {new Date(saved.observed_at).toLocaleString()}{saved.status==='partial'?' · Partial capture':''}. {study.qualified} usable position and timing samples. Median interval {value(study.median_period_ms,' ms')} · longest pair read {value(study.max_pair_span_ms,' ms')}.</p>
-    <p>{study.usable_motion} usable drive samples · {study.pivots} opposing wheel pairs · longest comparable drive {value(study.longest_run_ms/1000,' s')}.</p>
+    <p>{study.usable_motion} usable drive samples · {study.pivots} balanced pivot pairs · longest comparable drive {value(study.longest_run_ms/1000,' s')}.</p>
+    {!!study.turns?.length&&<>
+      <div className="table-scroll"><table aria-label="Turns with opposing wheel speeds"><thead><tr><th>Samples</th><th>Wheel model</th><th>Heading change</th><th>Orientation change</th><th>Comparison</th></tr></thead>
+      <tbody>{study.turns.map(c=><tr key={c.start}><td>{c.start+1}–{c.end+1}</td><td>{value(c.model_deg,'°')}</td><td>{value(c.heading_deg,'°')}</td><td>{value(c.orientation_deg,'°')}</td><td>{c.review?'Review shortfall':c.orientation_deg===null?'Missing orientation':'Observed'}</td></tr>)}</tbody></table></div>
+      <p>Includes slower and uneven turns. The model uses {study.model_track_mm} mm wheel spacing. Sampling delays, wheel spacing and slip can all affect the comparison.</p>
+    </>}
     {study.weak_turns.map(c=><p key={c.start}>Slow turn at samples {c.start+1}–{c.end+1}. Heading changed {value(c.yaw_deg,'°')} over {value(c.differential_mm,' mm')} of differential wheel travel. The simulation predicts {value(c.model_deg,'°')} assuming {study.model_track_mm} mm between wheels. Verify on firm ground before inferring slip.</p>)}
     {!!study.pivot_drift.length&&<p>Possible drift during a turn from sample {study.pivot_drift.map(c=>c.start+1).join(', ')}. Position changed with little heading change.</p>}
     <p>{study.candidates.length?`Review low movement starting at sample ${study.candidates.map(c=>c.start+1).join(', ')}. Wheel spin and a physical obstruction can look alike.`:

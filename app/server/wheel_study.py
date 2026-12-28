@@ -39,6 +39,33 @@ def angle_distance(a,b):
     return abs((a-b+180)%360-180)
 
 
+def turn_comparison(samples,start,end):
+    """Compare continuous opposing wheels with pose and orientation yaw.
+
+    Each channel uses its own receipt times. These are sequential observations,
+    not synchronized sensors. A mismatch with assumed track width is not a
+    diagnosis of spin. Keep signed angles so direction reversals are visible.
+    """
+    rows=samples[start:end+1]
+    def travel(side):
+        key=f'wheel_{side}_speed'
+        def time(s):return s['read_windows'][key]['observed_at']
+        def speed(s):return s['motion'][side+'_mm_s']
+        return sum((speed(a)+speed(b))*milliseconds(time(b),time(a))/2000
+                   for a,b in zip(rows,rows[1:]))
+    def angle(group,key):
+        values=[s[group][key] for s in rows]
+        if None in values:return None
+        return sum((b-a+180)%360-180 for a,b in zip(values,values[1:]))
+    model=math.degrees((travel('right')-travel('left'))/MODEL_TRACK_MM)
+    heading=angle('position','heading_deg')
+    imu=angle('orientation','yaw_deg') if all(s['orientation']['sensor_ok'] for s in rows) else None
+    review=(imu is not None and abs(heading-imu)<=12 and abs(model)>=45
+            and max(abs(heading),abs(imu))+6<.70*abs(model))
+    return dict(start=start,end=end,model_deg=round(model,1),heading_deg=round(heading,1),
+                orientation_deg=None if imu is None else round(imu,1),review=review)
+
+
 def summarize(samples):
     """Screen for sustained wheel motion with little translation AND little yaw.
 
@@ -50,6 +77,8 @@ def summarize(samples):
     moving = paired = qualified = pivot = usable_motion = 0
     previous = last_mode = None
     run = []
+    turns=[]
+    turn_start=None
     differential = 0.
     yaw_travel = 0.
     longest = 0
@@ -69,6 +98,7 @@ def summarize(samples):
         if left is None or right is None:
             streak.clear()
             run.clear()
+            turn_start=None
             continue
         paired += 1
         span = milliseconds(reads['wheel_right_speed']['observed_at'],reads['wheel_left_speed']['started_at'])
@@ -82,6 +112,19 @@ def summarize(samples):
               and 0 < (pose['heading_accuracy_deg'] or 0) <= 3 and 0 < span <= 200
               and abs(milliseconds(s['observed_at'],s['started_at'])-s['duration_ms']) <= 20)
         qualified += bool(ok)
+        # A real turn can alternate fast and slow wheel speeds without a
+        # direction change. Preserve it separately from the balanced-pivot test.
+        if ok and left*right<0 and max(abs(left),abs(right))<=1500:
+            if (turn_start is None or not 0<dt<=1500 or
+                left*samples[index-1]['motion']['left_mm_s']<=0 or
+                any(not 0<milliseconds(reads[k]['observed_at'],samples[index-1]['read_windows'][k]['observed_at'])<=1500
+                    for k in ('wheel_left_speed','wheel_right_speed','orientation'))):
+                turn_start=index
+                turns.append([index,index])
+            else:
+                turns[-1][1]=index
+        else:
+            turn_start=None
         if dt is None or not 0 < dt <= 1500 or not ok or not mode or direction!=last_mode:
             streak.clear()
             run.clear()
@@ -124,6 +167,7 @@ def summarize(samples):
         if len(streak)>=4 and milliseconds(t,then)>=3000:
             flag(candidates,start,index)
     return dict(samples=len(samples),paired=paired,moving=moving,qualified=qualified,
+                turns=[turn_comparison(samples,a,b) for a,b in turns if b-a>=2],
                 pivots=pivot,usable_motion=usable_motion,longest_run_ms=round(longest,1),pivot_drift=drift,
                 weak_turns=weak_turns,model_track_mm=MODEL_TRACK_MM,
                 median_period_ms=round(median(periods),1) if periods else None,

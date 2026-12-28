@@ -131,6 +131,26 @@ class WheelStudy(unittest.TestCase):
             next(q for q in s['queries'] if q['key']=='wheel_right_rotation')['values']['counter']['value']=i%2
         self.assertFalse(report(idle)['weak_turns'])
 
+    def test_opposing_wheels_keep_uneven_turns_separate_from_balanced_pivots(self):
+        r=trace(count=7,left=120,right=-60,angle=-90,period=750)
+        def data(i,key):
+            return next(q for q in r['samples'][i]['queries'] if q['key']==key)['values']
+        for i in range(7):
+            data(i,'orientation')['yaw']['value']=(-1790-i*100+1800)%3600-1800
+        view=report(r)
+        self.assertEqual(view['pivots'],0)
+        self.assertEqual(view['turns'],[dict(start=0,end=6,model_deg=-116.,heading_deg=-54.,
+                                             orientation_deg=-60.,review=True)])
+        data(2,'sensor_ok')['isOk']['value']=False
+        turn=report(r)['turns'][0]
+        self.assertIsNone(turn['orientation_deg'])
+        self.assertFalse(turn['review'])
+        data(3,'reliable_before')['isReliable']['value']=False
+        self.assertEqual([(t['start'],t['end']) for t in report(r)['turns']],[(0,2),(4,6)])
+        data(1,'wheel_left_speed')['speed']['value']=-120
+        data(1,'wheel_right_speed')['speed']['value']=60
+        self.assertEqual([t['start'] for t in report(r)['turns']],[4])
+
     def test_low_progress_and_normal_maneuvers(self):
         for left,right in [(240,240),(-240,-240),(0,240),(-240,240)]:
             view=report(trace(left=left,right=right))

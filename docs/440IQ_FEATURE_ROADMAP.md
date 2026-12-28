@@ -1,6 +1,6 @@
 # 440 iQ improvement roadmap
 
-Updated December 18, 2026. The roadmap records requested improvements, implementation
+Updated December 28, 2026. The roadmap records requested improvements, implementation
 progress and the remaining acceptance tests.
 
 [Automatic detours and turn sites](YARD_SIMULATOR.md#automatic-detours-and-turn-sites)
@@ -176,6 +176,7 @@ Do not infer a completion percentage from its implementation-stage counts.
 | Preserve mowing progress after edits/charging and mow oldest grass first | **Partial: PC previews** | Retained PC history and priority previews exist. The mower does not yet execute that priority or prove correct resumption across edits, charge and restart. |
 | Mow narrow grass corridors / paths | **Partial: drafts and route models** | No modified path-mowing behavior is installed. Create and verify a real grass corridor, cutting permissions, turns and charge access, then qualify onboard execution. |
 | Dead reckoning during satellite loss, with boundary/terrain limits | **Research: PC replay only** | Calibrate motion, timing, slip and uncertainty; implement onboard estimation and bounded continuation; verify stopping clearance and GNSS reacquisition in field trials. |
+| [Recover at a rock border near a wall](440IQ_WHEEL_STUDY.md#rock-border-by-the-house) | **Simulation only** | Prevent departure on an unreliable fix. Evaluate one blade-off retreat along a verified clear inbound track, then stop and reacquire. Verify whole-body clearance, traction, heading and location before resuming the return to charge. No physical recovery is enabled. |
 | Concentric contour mowing pattern | **Partial: PC preview/comparison** | No mower executes the preview. Qualify full-area coverage, turns, transitions and return to charge, then measure turn/stuck counts against stripes. |
 | Send to the maintenance point from our app over Wi-Fi | **Implemented; live maintenance parking reported** | Existing account cloud request, serial-bound backend identity, normal mower checks and distinct status display. One normal request produced POI mode, Leaving, then Stopped in garden with no error. Physical destination remains a separate confirmation. See [maintenance parking](440IQ_MAINTENANCE_POINT.md). |
 | Share a reproducible toolkit; initial custom install without soldering | **Partial** | Protocols/source and local commits exist. No public release/general installer is established. Initial bootstrap used physical SWD; no stock software-only bootstrap or solderless fixture is qualified. |

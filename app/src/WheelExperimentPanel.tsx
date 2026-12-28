@@ -1,5 +1,40 @@
 import {useState} from 'react'
-import {compareEscape,tactics,type Patch} from './wheelExperiment'
+import {borderRetreat,compareEscape,tactics,type Patch} from './wheelExperiment'
+
+export function BorderExperimentPanel(){
+  const [angle,setAngle]=useState(0),[overrun,setOverrun]=useState(30.5)
+  const [evidence,setEvidence]=useState('clear'),[patch,setPatch]=useState<Patch>('firm')
+  const result=borderRetreat({overrun:overrun/100,angle,clearTrack:evidence==='clear',
+    uncertainty:evidence==='unknown'?null:.05,patch,slope:2,left:0,right:0})
+  const end=result.path[result.path.length-1]
+  return <details className="panel sim-results border-trial">
+    <summary><strong>Rock border by the house</strong> · Straight reverse</summary>
+    <p>The mower was found about a foot beyond the grass. Logged positions were unreliable. This trial assumes the mower faces the wall and the blades are off. The actual heading and rear clearance are unknown.</p>
+    <div className="sim-line">
+      <label>Evidence<select value={evidence} onChange={e=>setEvidence(e.target.value)}>
+        <option value="clear">Assume clear track and ±5 cm</option>
+        <option value="unknown">No reliable position bound</option>
+        <option value="blocked">Rear path unknown or blocked</option>
+      </select></label>
+      <label>Grip<select value={patch} onChange={e=>setPatch(e.target.value as Patch)}>
+        <option value="firm">Firm</option><option value="mud">Soft mud</option><option value="hung">Chassis caught</option>
+      </select></label>
+      <label>Beyond grass · {overrun} cm<input aria-label="Beyond grass in cm" type="range" min="0" max="60" step=".5" value={overrun} onChange={e=>setOverrun(+e.target.value)}/></label>
+      <label>Angle from wall normal · {angle}°<input aria-label="Angle from wall normal" type="range" min="-120" max="120" step="5" value={angle} onChange={e=>setAngle(+e.target.value)}/></label>
+    </div>
+    <svg viewBox="-70 -70 140 140" style={{width:'100%',maxHeight:260}} role="img" aria-label="Simulated front edge track across the grass and rock border">
+      <rect x="-70" y="-70" width="70" height="140" fill="#cde9d4"/>
+      <rect x="0" y="-70" width="70" height="140" fill="#e6dfd2"/>
+      <path d="M0 -70V70" stroke="#6b5636" strokeDasharray="3 2"/>
+      <g fill="#19342c" fontSize="7" textAnchor="middle"><text x="-35" y="-60">Grass</text><text x="35" y="-60">Rock border</text></g>
+      <polyline fill="none" stroke="#145c79" strokeWidth="2" points={result.path.map(([x,y])=>[x*100,y*100].join(',')).join(' ')}/>
+      <circle cx={overrun} r="3" stroke="#145c79" fill="white"/>
+      <circle cx={end[0]*100} cy={end[1]*100} r="2" fill="#103747"/>
+    </svg>
+    <p role="status"><strong>{result.outcome}</strong> · {Math.round(result.travel*100)} cm travelled · {result.seconds.toFixed(1)} s</p>
+    <p>Open dot marks the starting edge of the mower. The model assumes a 2° slope and adds 1 cm of uncertainty per 10 cm travelled. It stops after at most 55 cm of reverse or 4 seconds. Reaching the grass does not guarantee signal recovery. No restart is simulated.</p>
+  </details>
+}
 
 export function WheelExperimentPanel(){
   const [scene,setScene]=useState({slope:11.4,left:0,right:0,patch:'grass' as Patch,margin:.25})

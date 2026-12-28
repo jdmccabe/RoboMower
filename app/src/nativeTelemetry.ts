@@ -11,6 +11,7 @@ type WheelStudy={
  samples:number;paired:number;moving:number;qualified:number;median_period_ms:number|null;max_pair_span_ms:number|null;
  candidates:WheelEvent[];pivots:number;usable_motion:number;longest_run_ms:number;pivot_drift:WheelEvent[];
  weak_turns:(WheelEvent&{yaw_deg:number;model_deg:number;differential_mm:number})[];model_track_mm:number
+ turns?:{start:number;end:number;model_deg:number;heading_deg:number;orientation_deg:number|null;review:boolean}[]
 }
 export type NativeTelemetryData={status:'ready'|'needs_read'|'not_connected';mower_id:string;map_sha256:string;configured:boolean;busy:boolean;last_error:string|null;onboard_uploads?:OnboardUploads;
  last_wheel_study?:{observed_at:string;status:string;summary:WheelStudy;rows:Pick<NativeSample,'id'|'observed_at'|'motion'|'position'|'orientation'>[]}|null;
