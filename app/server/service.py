@@ -1089,7 +1089,7 @@ class CompanionService:
             result['onboard_uploads'] = {'status':'unavailable'}
         return result
 
-    def read_native_telemetry(self,expected_mower_id,expected_map_sha256):
+    def read_native_telemetry(self,expected_mower_id,expected_map_sha256,*,wheels=False):
         with self.lock:
             if not self.client:raise ValueError('Connect the mower account first.')
             snapshot=self.snapshot;mid=snapshot['mower']['id']
@@ -1097,7 +1097,7 @@ class CompanionService:
         site=self._current_site_map(mid)
         if not site or site['source_sha256']!=expected_map_sha256:raise ValueError('The saved map changed. Refresh before reading sensors.')
         try:
-            record=self.telemetry_bridge.capture(snapshot)
+            record=self.telemetry_bridge.capture(snapshot,wheels=True) if wheels else self.telemetry_bridge.capture(snapshot)
             with self.lock:
                 if not self.client or self.snapshot['mower']['id']!=mid:raise ValueError('The selected mower changed during capture. No samples were imported.')
                 current=self.snapshot
@@ -1184,6 +1184,7 @@ class CompanionService:
             if serial is None:
                 raise ValueError('The selected mower has no verified serial in the account.')
             return {'mower_id': mid, 'delivery': self.collector_listener.status(mid),
+                    'capacity_percent':self.collector_uploads.capacity_percent(),
                     **saved_logs(self.store, serial, file_sha256, uploads=self.collector_uploads, mower_id=mid)}
 
     def saved_recovery_reference(self, expected_mower_id):

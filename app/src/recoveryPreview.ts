@@ -33,6 +33,7 @@ const localConditions:Record<number,string> = {
   10:'Upside down',14:'Temporary lifted',15:'Lifted',18:'Rear collision sensor',19:'Front collision sensor',
   20:'Right wheel motor blocked',21:'Left wheel motor blocked',24:'Cutting motor drive defect',25:'Cutting means blocked',
   29:'Too steep slope',31:'Failed Start/Stop button',32:'Failed tilt sensor',33:'Maximum tilt angle reached',148:'Chassis collision',
+  62:'Battery A temperature outside operating range',63:'Battery B temperature outside operating range',78:'Slipped',
 }
 
 export function faultName(code:number) { return inspectedCauses[code]?.name??localConditions[code]??(code===93||code===111?'Positioning problem':`Error ${code}`) }
@@ -86,6 +87,7 @@ function stateCheck(state:string|null,activity:string|null,code:number|null) {
 }
 
 function causeCheck(code:number|null,evidence:ScenarioEvidence,battery:number|null) {
+  if (code===62 || code===63) return check('cause','blocked','Wait for the battery temperature to return to its operating range. The mower may resume automatically.')
   if (code!==null && localConditions[code]) return check('cause','blocked','This condition requires local inspection.')
   if (code===93 || code===111) return check('cause','pending','Review reliable positioning and the reference signal for this condition.')
   const policy=code===null?undefined:inspectedCauses[code]

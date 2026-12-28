@@ -119,6 +119,22 @@ class CollectorDeliveryTests(unittest.TestCase):
         self.assertEqual(self.store.boot_window(MID,SERIAL)[0][0]['samples'],12)
         self.assertEqual(len(self.store.saved_logs(MID,SERIAL)['files']),1)
 
+    def test_quota_counters_survive_reopen_duplicate_and_rollback(self):
+        first=self.packet()
+        self.store.accept(first,self.profiles)
+        with self.store.connect() as db:
+            size=db.execute('SELECT SUM(length(raw)+length(payload)) FROM collector_files').fetchone()[0]
+            size+=db.execute('SELECT SUM(length(payload)) FROM collector_samples').fetchone()[0]
+        full=CollectorStore(self.path,max_bytes=size)
+        self.assertEqual(full.capacity_percent(),100)
+        full.accept(first,self.profiles)
+        second=self.packet(1,range(12,24))
+        with self.assertRaises(OnboardFull):full.accept(second,self.profiles)
+        with full.connect() as db:
+            self.assertEqual(db.execute('SELECT files,samples,bytes FROM collector_usage').fetchone(),(1,12,size))
+        self.store.accept(second,self.profiles)
+        self.assertEqual(CollectorStore(self.path,max_files=4).capacity_percent(),50)
+
     def test_precommit_failure_has_no_ack_and_retry_can_import_all_samples(self):
         original=self.store.connect
         @contextmanager

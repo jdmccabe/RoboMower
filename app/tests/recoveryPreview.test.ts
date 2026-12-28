@@ -37,6 +37,14 @@ test('stopped without an error and fatal safety conditions stay separate',()=>{
   assert.match(fatal.checks.find(check=>check.id==='cause')?.detail??'',/local inspection/)
 })
 
+test('battery temperature faults stay blocked even with otherwise clear evidence',()=>{
+  for (const error_code of [62,63]) {
+    const result=evaluateRecovery({...scenario,snapshot:{...snapshot,status:{...snapshot.status,error_code}}})
+    assert.equal(result.decision,'blocked')
+    assert.match(result.checks.find(check=>check.id==='cause')?.detail??'',/battery temperature/)
+  }
+})
+
 test('requires current identity, connection and two valid clocks',()=>{
   const invalid:Partial<RecoveryScenario>[]=[
     {selectedMowerId:'another'}, {snapshot:{...snapshot,source:'demo'}}, {snapshot:{...snapshot,connected:null}},

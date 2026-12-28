@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
 import time
 from uuid import uuid4
 from bleak import BleakClient
@@ -15,6 +16,8 @@ from ble_status import Session,READ,frame
 from capture_map_locations import VERSION,MODEL,IDENTITY,decode,require
 
 ROOT=Path(__file__).resolve().parent
+sys.path.append(str(ROOT.parent/'app'))
+from server import wheel_study
 SCHEMA_SHA256='ec94f821f22655486646fea398dafb1627bc122f1624316e3c1be5479fc6d175'
 
 def now():return datetime.now(timezone.utc).isoformat()
@@ -94,12 +97,19 @@ async def capture(record,path,address,serial,samples,interval):
             record.update(identity_verified=True,identity={'serial_number':serial,'version':VERSION})
             declared=definitions()
             for row in declared['context']:record['context'].append(await session.getter(row))
-            for index in range(samples):
+            wheels=record['format']==wheel_study.FORMAT
+            rows=wheel_study.profile(declared) if wheels else declared['sample']
+            deadline=time.monotonic()+wheel_study.SECONDS
+            for index in range(wheel_study.MAX_SAMPLES if wheels else samples):
+                if wheels and index and time.monotonic()>=deadline:break
                 sample={'index':index,'started_at':now(),'queries':[]};start=time.monotonic_ns()
-                for row in declared['sample']:sample['queries'].append(await session.getter(row))
+                for row in rows:sample['queries'].append(await session.getter(row))
                 sample.update(finished_at=now(),elapsed_ms=round((time.monotonic_ns()-start)/1e6,3))
                 record['samples'].append(sample);path.write_text(json.dumps(record,indent=2),encoding='utf-8')
-                if index+1<samples:await asyncio.sleep(interval)
+                if wheels:
+                    require(all(q['result']==0 for q in sample['queries']),'Wheel study stopped after a failed getter')
+                    await asyncio.sleep(max(0,.5-(time.monotonic_ns()-start)/1e9))
+                elif index+1<samples:await asyncio.sleep(interval)
             record['status']='NATIVE_TELEMETRY_CAPTURED'
         finally:
             await session.close_link()
@@ -109,13 +119,16 @@ async def capture(record,path,address,serial,samples,interval):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute',action='store_true');p.add_argument('--check-model',action='store_true')
     p.add_argument('--address');p.add_argument('--serial',type=int);p.add_argument('--samples',type=int,choices=range(1,11),default=3);p.add_argument('--interval',type=int,choices=range(1,11),default=1)
+    p.add_argument('--wheel-study',action='store_true',help='One bounded read-only wheel capture')
     args=p.parse_args();d=definitions()
+    if args.wheel_study:d['sample']=wheel_study.profile(d)
     if args.check_model:audit_metadata()
     if not args.execute:print(json.dumps({'status':'OFFLINE_NATIVE_GETTERS_VALIDATED','context':len(d['context']),'per_sample':len(d['sample'])}));return 0
     require(args.address is not None and re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',args.address) is not None and args.serial is not None and 0<args.serial<=0xffffffff,'Execution needs the configured Bluetooth address and expected serial')
     root=ROOT.parent/'app/private/telemetry';root.mkdir(parents=True,exist_ok=True);path=root/(datetime.now(timezone.utc).strftime('native-%Y%m%dT%H%M%S%fZ')+'.json')
     record={'format':'robomower-native-telemetry-v1','capture_id':str(uuid4()),'captured_at':now(),'status':'PREPARED','identity_verified':False,
             'schema_sha256':SCHEMA_SHA256,'context':[],'samples':[],'scope':'Fixed public sensor getters only; no authentication, motion, setting, clear, file or firmware requests.'}
+    if args.wheel_study:record['format']=wheel_study.FORMAT
     try:asyncio.run(asyncio.wait_for(capture(record,path,args.address,args.serial,args.samples,args.interval),timeout=55));code=0
     except Exception as error:
         record.update(status='NATIVE_TELEMETRY_PARTIAL' if record['samples'] else 'NATIVE_TELEMETRY_STOPPED_NO_RETRY',error=type(error).__name__+': '+str(error));code=1

@@ -554,6 +554,9 @@ def create_app(service=None,phone=None,dist=None):
     @app.post('/api/native-telemetry/read')
     def native_telemetry_read(target:NativeRead):return service.read_native_telemetry(target.expected_mower_id,target.expected_map_sha256)
 
+    @app.post('/api/native-telemetry/wheel-study')
+    def wheel_study(target:NativeRead):return service.read_native_telemetry(target.expected_mower_id,target.expected_map_sha256,wheels=True)
+
     mount_simulation(app, service)
 
     @app.get('/api/terrain')

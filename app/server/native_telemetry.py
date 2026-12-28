@@ -11,6 +11,7 @@ from uuid import UUID
 from .map_locations import NativeLocationBridge,LocationError,VERSION,ROOT,serial_number,timestamp
 from .onboard_frame import frame_id
 from .validation import fingerprint
+from . import wheel_study
 
 SCHEMA_SHA256='ec94f821f22655486646fea398dafb1627bc122f1624316e3c1be5479fc6d175'
 MAX_CAPTURE_BYTES=2*1024*1024
@@ -82,7 +83,9 @@ def decode_capture(record,snapshot,site,registered):
     require(isinstance(record,dict),'Malformed native capture.')
     require(snapshot.get('source')=='cloud','Native readings require the selected real-mower workspace.')
     declared=contract();identity=record.get('identity') or {}
-    require(record.get('format')=='robomower-native-telemetry-v1' and record.get('status') in ('NATIVE_TELEMETRY_CAPTURED','NATIVE_TELEMETRY_PARTIAL')
+    wheels=record.get('format')==wheel_study.FORMAT
+    if wheels:declared['sample']=wheel_study.profile(declared)
+    require((wheels or record.get('format')=='robomower-native-telemetry-v1') and record.get('status') in ('NATIVE_TELEMETRY_CAPTURED','NATIVE_TELEMETRY_PARTIAL')
         and record.get('identity_verified') is True and type(identity.get('serial_number')) is int
         and identity['serial_number']==serial_number(snapshot['mower'].get('serial_number')) and identity.get('version')==VERSION
         and record.get('schema_sha256')==SCHEMA_SHA256,'Native telemetry identity, version or schema does not match this mower.')
@@ -91,7 +94,7 @@ def decode_capture(record,snapshot,site,registered):
     except (ValueError,AttributeError,TypeError):raise ValueError('Invalid native capture ID.') from None
     start=timestamp(record.get('captured_at'));finish=timestamp(record.get('finished_at'));require(start<=finish,'Invalid capture timing.')
     context,context_times=decode_rows(record.get('context'),declared['context'],start,finish)
-    samples=record.get('samples');require(isinstance(samples,list) and 1<=len(samples)<=10,'No complete bounded native samples.')
+    samples=record.get('samples');require(isinstance(samples,list) and 1<=len(samples)<=(wheel_study.MAX_SAMPLES if wheels else 10),'No complete bounded native samples.')
     framed=frame_matches(snapshot,site,registered,context);normalized=[];previous=max(timestamp(t['observed_at']) for t in context_times.values())
     for index,sample in enumerate(samples):
         began=timestamp(sample.get('started_at'));at=timestamp(sample.get('finished_at'))
@@ -126,7 +129,8 @@ def decode_capture(record,snapshot,site,registered):
             'quality':{'frame_matches':framed,'position_available':position_ok,'within_pairing_window':timing_ok,'unavailable_getters':missing,
                 'terrain_qualified':False,'cutting_credit':False,'terrain_note':'Mounting, angle signs and dynamic effects need independent calibration.',
                 'cutting_note':'Blade-off sample; no cutting credit.' if rpm==0 else 'Cutter footprint, timing and position errors need qualification.'},'read_windows':times})
-    return {'capture_id':cid,'observed_at':finish.isoformat(),'status':'partial' if record['status'].endswith('PARTIAL') else 'ready',
+    return {**({'wheel_study':wheel_study.summarize(normalized)} if wheels else {}),
+        'capture_id':cid,'observed_at':finish.isoformat(),'status':'partial' if record['status'].endswith('PARTIAL') else 'ready',
         'map_sha256':site.get('source_sha256') if site else None,'frame_matches':framed,'context':context,'samples':normalized}
 
 class NativeTelemetry:
@@ -151,7 +155,7 @@ class NativeTelemetry:
         captures=[json.loads(r[0])['decoded'] for r in rows];samples=[s for c in captures for s in reversed(c['samples'])]
         return {'status':'ready' if samples else 'needs_read','source':'native_ble','mower_id':mid,'map_sha256':map_sha,
             'capture_count':counts[0],'sample_count':counts[1],'captures_for_map':len(captures),'samples':samples[:150],
-            'truncated':counts[0]>len(captures),'latest_capture':{k:v for k,v in captures[0].items() if k!='samples'} if captures else None,
+            'truncated':counts[0]>len(captures) or len(samples)>150,'latest_capture':{k:v for k,v in captures[0].items() if k!='samples'} if captures else None,
             'qualification':{'terrain':False,'cutting':False,'dead_reckoning':False},
             'note':'Raw sensor observations with sequential receipt windows. No terrain calibration, cutting credit or navigation change.'}
 
@@ -187,13 +191,13 @@ class NativeTelemetryBridge(NativeLocationBridge):
         self.script=self.root/'firmware-research/capture_native_telemetry.py'
         self.capture_root=self.root/'app/private/telemetry'
 
-    def capture(self,snapshot):
+    def capture(self,snapshot,*,wheels=False):
         config=self.configuration(snapshot)
         if config is None:raise LocationError('The native sensor reader is not configured for this mower.')
         if not self.lock.acquire(blocking=False):raise LocationError('A nearby sensor or position read is already running.')
         try:
             serial,address=config
-            result=subprocess.run([str(self.python),str(self.script),'--execute','--samples','3','--address',address,'--serial',str(serial)],
+            result=subprocess.run([str(self.python),str(self.script),'--execute',*(['--wheel-study'] if wheels else ['--samples','3']),'--address',address,'--serial',str(serial)],
                 cwd=self.script.parent,capture_output=True,text=True,encoding='utf-8',timeout=70,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
             summary=json.loads(result.stdout.strip().splitlines()[-1])
@@ -201,7 +205,9 @@ class NativeTelemetryBridge(NativeLocationBridge):
                 raise LocationError('The native sensor read did not reach a complete sample. Keep the mower awake and nearby; nothing was retried.')
             path=Path(summary['output']).resolve()
             if not path.is_relative_to(self.capture_root.resolve()) or path.suffix!='.json' or path.stat().st_size>MAX_CAPTURE_BYTES:raise ValueError()
-            return json.loads(path.read_text(encoding='utf-8'))
+            record=json.loads(path.read_text(encoding='utf-8'))
+            if (record.get('format')==wheel_study.FORMAT)!=wheels:raise ValueError()
+            return record
         except (subprocess.SubprocessError,OSError,ValueError,KeyError,IndexError):
             raise LocationError('The native sensor reader did not complete; earlier samples remain saved.') from None
         finally:self.lock.release()

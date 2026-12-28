@@ -12,10 +12,21 @@ export function NativeSensorLayer({telemetry:t,camera}:{telemetry:Controller;cam
  return <g pointerEvents="none" aria-label="Native sensor observation positions">{t.located.map(s=><circle key={s.id} data-native-sample={s.id} cx={s.point![0]} cy={s.point![1]} r={r} fill="white" stroke="#466b91" strokeWidth="2" vectorEffect="non-scaling-stroke"><title>Sensor observation only; no cutting credit</title></circle>)}</g>
 }
 export function NativeSensorPanel({telemetry:t,mowerId,allowCapture=true}:{telemetry:Controller;mowerId:string;allowCapture?:boolean}){
- const display=useDisplay(),data=t.data,sample=data?.samples[0],error=t.error||data?.last_error,uploads=data?.onboard_uploads
+ const display=useDisplay(),data=t.data,sample=data?.samples[0],error=t.error||data?.last_error,uploads=data?.onboard_uploads,study=data?.latest_capture?.wheel_study
  return <section className="native-sensor-panel" aria-label="Nearby native sensor telemetry"><div className="panel-heading"><div><span className="eyebrow">MEASURE BEFORE MAPPING</span><h3>Nearby sensor telemetry</h3><p>{data?`${data.sample_count.toLocaleString()} saved native samples · ${data.capture_count.toLocaleString()} captures`:'Reading saved sensor history…'}</p></div><div className="toolbar-actions"><button className="button secondary" disabled={t.busy} onClick={()=>void t.read()}><RefreshCw size={14}/>Refresh saved sensors</button>{allowCapture&&<button className="button secondary" disabled={t.busy||!data?.configured||data.busy} onClick={()=>void t.read(true)}><Radio size={14}/>{t.busy?'Reading sensors…':'Capture 3 sensor samples'}</button>}</div></div>
   {allowCapture?<p>Reads the awake mower over Bluetooth without a PIN, Pico or mower-control command. Each capture is bounded and stops on connection failure. It does not start continuous recording.</p>:
     <p>Capture new nearby sensor samples from the PC app.</p>}
+  {allowCapture&&<div className="toolbar-actions">
+    <button className="button secondary" disabled={t.busy||!data?.configured||data.busy} onClick={()=>void t.read('wheels')}><Radio size={14}/>Record wheel motion for 30 seconds</button>
+    <p className="small-note">Reads both wheel speeds, raw counters, position, heading and tilt. The mower stays under normal control. Keep the PC in Bluetooth range.</p>
+  </div>}
+  {study&&<div className="notice" role="status"><Activity size={17}/><div><strong>Wheel study · {study.paired} of {study.samples} speed pairs</strong>
+    <p>{study.moving} with wheel speed at least 150 mm/s · {study.qualified} with usable position and timing. Median interval {value(study.median_period_ms,' ms')} · longest pair read {value(study.max_pair_span_ms,' ms')}.</p>
+    <p>{study.candidates.length?`Review low movement starting at sample ${study.candidates.map(c=>c.start+1).join(', ')}. Wheel spin and a physical obstruction can look alike.`:
+      !study.moving?'No sustained drive evidence. A stationary capture checks sensors only.':!study.qualified?'Position or timing is insufficient to compare motion.':'No sustained low movement flagged. Brief slips may go undetected.'}</p>
+    <details><summary>Compare wheels in time order</summary><div className="table-scroll"><table><thead><tr><th>Sample</th><th>Left mm/s</th><th>Right mm/s</th><th>Left count</th><th>Right count</th><th>Heading</th><th>Slope</th></tr></thead>
+    <tbody>{data.samples.slice(0,study.samples).reverse().map((s,i)=><tr key={s.id}><td>{i+1}</td><td>{value(s.motion.left_mm_s)}</td><td>{value(s.motion.right_mm_s)}</td><td>{value(s.motion.left_rotation_raw)}</td><td>{value(s.motion.right_rotation_raw)}</td><td>{value(s.position.heading_deg,'°')}</td><td>{value(s.orientation.slope_deg,'°')}</td></tr>)}</tbody></table></div></details>
+  </div></div>}
   {error&&<div className="notice error" role="alert">{error} Earlier saved samples remain available.</div>}
   {t.busy&&<p role="status">The sensor capture can take up to a minute. No failed request will be retried automatically.</p>}
   {data&&!data.configured&&<div className="notice">The fixed native reader needs this mower's Bluetooth configuration and supported Main firmware.</div>}

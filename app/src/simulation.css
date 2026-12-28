@@ -32,5 +32,8 @@
 .sim-results table { width: 100%; text-align: left; font-size: 13px; border-collapse: collapse; }
 .sim-results th,.sim-results td { padding: 12px 9px; white-space: nowrap; border-bottom: 1px solid #d8e1dc; }
 .sim-results tr[aria-current=true] { background: #e6f5ef; }
+.wheel-lab summary { cursor:pointer; padding:4px 0; }
+.wheel-lab label { display:grid; gap:7px; font-size:14px; font-weight:600; padding:6px 0; }
+.wheel-lab svg { display:block; border-radius:10px; }
 .sim-results button { padding: 0; background: transparent; border: 0; text-align: left; }
 @media(max-width:760px) { .sim-grid { grid-template-columns: minmax(0,1fr); } .simulator .eyebrow { font-size: 10px; } }

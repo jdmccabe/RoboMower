@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from .collector_decode import decode
+from .collector_decode import decode, WHEEL_PROFILE
 from .collector_protocol import PROFILE_SHA256, decode_file, encode_ack
 from .onboard_protocol import AuthenticationError, ProtocolError
 from .onboard_store import OnboardConflict, OnboardFull
@@ -30,7 +30,7 @@ def canonical(value):
 
 
 class CollectorStore:
-    def __init__(self, path, *, readonly=False, max_bytes=256*1024*1024, max_files=10000, max_samples=1000000):
+    def __init__(self, path, *, readonly=False, max_bytes=4*1024**3, max_files=200000, max_samples=2000000):
         self.path = Path(path)
         self.readonly = readonly
         self.max_bytes, self.max_files, self.max_samples = max_bytes, max_files, max_samples
@@ -44,12 +44,29 @@ class CollectorStore:
             db.execute('CREATE TABLE IF NOT EXISTS collector_devices(device BLOB PRIMARY KEY,mower_id TEXT NOT NULL,serial INTEGER NOT NULL,profile BLOB NOT NULL)')
             db.execute('CREATE TABLE IF NOT EXISTS collector_files(device BLOB NOT NULL,digest BLOB NOT NULL,file_number TEXT NOT NULL,received_at TEXT NOT NULL,sample_count INTEGER NOT NULL,raw_ms_span INTEGER,raw BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,digest))')
             self._samples_schema(db)
+            self._accounting(db)
             db.execute('CREATE TABLE IF NOT EXISTS collector_clock_anchors('
                        'device BLOB NOT NULL,boot INTEGER NOT NULL,reset INTEGER NOT NULL,epoch INTEGER NOT NULL,'
                        'cycle INTEGER NOT NULL,ms_raw INTEGER NOT NULL,st_raw INTEGER NOT NULL,'
                        'offset_lower_ms INTEGER NOT NULL,offset_upper_ms INTEGER NOT NULL,'
                        'cutter_x INTEGER NOT NULL,cutter_y INTEGER NOT NULL,observed_at TEXT NOT NULL,'
                        'PRIMARY KEY(device,boot,reset,epoch,cycle))')
+
+    @staticmethod
+    def _accounting(db):
+        # Reconcile once per writer startup. Each subsequent transaction pays
+        # only for the records it adds. SQLite rolls back counters with data.
+        db.execute('CREATE TABLE IF NOT EXISTS collector_usage(id INTEGER PRIMARY KEY CHECK(id=1),files INTEGER,samples INTEGER,bytes INTEGER)')
+        files,size=db.execute('SELECT COUNT(*),COALESCE(SUM(length(raw)+length(payload)),0) FROM collector_files').fetchone()
+        samples,extra=db.execute('SELECT COUNT(*),COALESCE(SUM(length(payload)),0) FROM collector_samples').fetchone()
+        db.execute('INSERT OR REPLACE INTO collector_usage VALUES(1,?,?,?)',(files,samples,size+extra))
+        for name in ('files','samples'):
+            def cost(row):
+                return f'length({row}.payload)' + (f'+length({row}.raw)' if name=='files' else '')
+            for event,delta,expr in [('INSERT',1,cost('NEW')),('DELETE',-1,'-('+cost('OLD')+')'),
+                                     ('UPDATE',0,cost('NEW')+'-('+cost('OLD')+')')]:
+                db.execute(f'CREATE TRIGGER IF NOT EXISTS collector_usage_{name}_{event} AFTER {event} ON collector_{name} '
+                           f'BEGIN UPDATE collector_usage SET {name}={name}+({delta}),bytes=bytes+({expr}) WHERE id=1; END')
 
     @staticmethod
     def _samples_schema(db):
@@ -124,7 +141,7 @@ class CollectorStore:
         profile = profiles[packet.device]
         if (packet.serial, packet.profile_sha256) != (profile.serial, profile.profile_sha256):
             raise AuthenticationError('File belongs to a different mower or collector profile.')
-        capture = decode(packet.raw)
+        capture = decode(packet.raw,wheels=packet.profile_sha256==WHEEL_PROFILE)
         now = datetime.now(timezone.utc).isoformat()
         payload = canonical(capture)
         with self.connect() as db:
@@ -147,9 +164,8 @@ class CollectorStore:
                 db.execute('INSERT INTO collector_files VALUES(?,?,?,?,?,?,?,?)',
                            (packet.device, packet.file_sha256, f'{packet.file_number:016x}', now,
                             len(capture['samples']), capture['raw_ms_span'], packet.raw, payload))
-                files, size = db.execute('SELECT COUNT(*),COALESCE(SUM(length(raw)+length(payload)),0) FROM collector_files').fetchone()
-                samples, sample_size = db.execute('SELECT COUNT(*),COALESCE(SUM(length(payload)),0) FROM collector_samples').fetchone()
-                if files > self.max_files or samples > self.max_samples or size + sample_size > self.max_bytes:
+                files,samples,size = db.execute('SELECT files,samples,bytes FROM collector_usage WHERE id=1').fetchone()
+                if files > self.max_files or samples > self.max_samples or size > self.max_bytes:
                     raise OnboardFull('Native inbox quota reached; this file was not acknowledged.')
         return encode_ack(packet, profile.key), dict(new_files=int(prior is None), new_samples=new_samples,
                                                      duplicate_files=int(prior is not None))
@@ -176,6 +192,14 @@ class CollectorStore:
             return dict(sha256=row[0].hex(), imported_at=row[1], sample_count=row[2], raw_ms_span=row[3], source='authenticated_native_wifi')
         return dict(files=[info(row) for row in rows[:50]], truncated=len(rows)>50,
                     file={**json.loads(row[4]), **info(row)} if row else None)
+
+    def capacity_percent(self):
+        if not self.available():return None
+        with self.connect() as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='collector_usage'").fetchone():return None
+            count=db.execute('SELECT files,samples,bytes FROM collector_usage WHERE id=1').fetchone()
+            limits=(self.max_files,self.max_samples,self.max_bytes)
+            return round(100*max(a/b for a,b in zip(count,limits)),2) if count else None
 
     def boot_window(self, mower_id, serial, selected=None, limit=512):
         if not self.available():

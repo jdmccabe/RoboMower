@@ -10,6 +10,7 @@ type Sample = {ms_raw:number; sc_raw:number|null; roll_deg:number|null; pitch_de
 type SavedFiles = {
   mower_id:string; files:FileInfo[]; truncated:boolean;
   delivery?:DeliveryStatus;
+  capacity_percent?:number|null;
   file:(FileInfo & {
     main_version:string; samples:Sample[]; native_sequence_counter_present:boolean;
     source?:string;
@@ -56,6 +57,8 @@ export function SavedCollectorPanel({mowerId}:{mowerId:string}) {
     {data?.delivery && <p role="status">{data.delivery.message}
       {data.delivery.last_received_at && ` Last successful transfer ${display.date(data.delivery.last_received_at)}.`}</p>}
     {data?.delivery&&<CollectorDeliveryDiagnostics status={data.delivery}/>}
+    {data?.delivery?.last_native_failure==='OnboardFull'?<p className="notice error" role="alert">PC log archive full. The last upload was refused. Preserve the archive before making room.</p>:
+      typeof data?.capacity_percent==='number'&&<p className={data.capacity_percent>=85?'notice error':'small-note'}>PC log archive · {data.capacity_percent}% of capacity used.{data.capacity_percent>=85?' Back up the archive and plan additional space before uploads stop.':''}</p>}
     {busy && <p role="status">Reading files saved on this PC…</p>}
     {data && !file && <p>No verified Wi-Fi collector files are saved for this mower.</p>}
     {file && data && <>

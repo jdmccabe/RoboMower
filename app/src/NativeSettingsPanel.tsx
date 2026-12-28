@@ -6,6 +6,7 @@ import {CommandResult,type Action} from './CommandPanel'
 import type {Workspace} from './types'
 import type {NativeSetting,NativeSettingsReport} from './nativeSettingsTypes'
 import {operatorSettingLabels} from './nativeSettingLabels'
+import {OwnerSessionNotice,useOwnerSession} from './OwnerSessionNotice'
 
 function ScalarSettingEditor({field,busy,blocked,credentialsReady=true,spot=false,onSave}:{field:NativeSetting;
   busy:boolean;blocked:boolean;credentialsReady?:boolean;spot?:boolean;onSave:(value:number|boolean)=>Promise<unknown>}) {
@@ -41,7 +42,8 @@ export default function NativeSettingsPanel({workspace:w,act,busy:commandBusy}:{
   const pending=latest&&['preparing','submitting'].includes(latest.status)
   const needsRead=latest?.native_verification?.requires_read===true&&(!sample||
     !(Date.parse(sample.capture.started_at)>Date.parse(latest.native_verification.completed_at)))
-  const credentialsReady=pin.length>0?/^[0-9]{4}$/.test(pin):!!w.native_owner_pin?.saved
+  const session=useOwnerSession(w)
+  const credentialsReady=session!=='pending'&&(pin.length>0?/^[0-9]{4}$/.test(pin):session==='verified'||!!w.native_owner_pin?.saved)
   const hasOperatorFields=sample?.groups.some(group=>group.available===true&&group.settings.some(field=>field.id in operatorSettingLabels))
   async function changeOperator(field:NativeSetting,value:number|boolean) {
     const secret=pin||null,remember=pin.length>0&&rememberPin
@@ -66,6 +68,7 @@ export default function NativeSettingsPanel({workspace:w,act,busy:commandBusy}:{
         <p className="small-note">Nearby snapshot · {sample.main_version}. Changes are checked against a fresh mower read.</p>
         {hasOperatorFields&&w.access_role!=='phone'&&<fieldset className="native-owner-pin" disabled={busy||commandBusy||!!nearby?.busy}>
           <legend>Owner settings access</legend>
+          <OwnerSessionNotice workspace={w}/>
           <p className="small-note">Lighting, automatic timer and charging-station settings use the mower PIN over nearby Bluetooth.</p>
           <label>Mower PIN<input type="password" inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}"
             value={pin} onChange={event=>setPin(event.target.value)} placeholder={w.native_owner_pin?.saved?'Leave empty to use the saved PIN':'Four digits'}/></label>

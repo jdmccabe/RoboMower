@@ -15,6 +15,8 @@ from .collector_protocol import MAX_FILE, require
 VERSION = '40.16_Main-App-P21NA_112.3'
 MAX_EXPANDED = 1024 * 1024
 MAX_SAMPLES = 1024
+WHEEL_PROFILE = bytes.fromhex('a453cab3b47081d3600dd4f938530c6fd72cd880aa404b407b6bf7cc8fcfc597')
+WHEEL_SCHEMA = {(4338,3):('speed','<h',('speed_mm_s',)), (4338,14):('rotation','<Bi',('index','counter_raw'))}
 # Little-endian response fields, not a dump of the vendor's metadata database.
 SCHEMA = {
     (5242, 5): ('position', '<iiihiih', ('x_mm','y_mm','z_mm','heading_tenths','accuracy_xy_mm','accuracy_z_mm','accuracy_heading_tenths')),
@@ -72,7 +74,7 @@ def document(raw):
         raise ValueError('Invalid collector gzip/CBOR.') from error
 
 
-def decode(raw):
+def decode(raw, *, wheels=False):
     data = document(raw)
     require(type(data) is dict and set(data) == {'swPkgVersion','cfgPkgVersion','nodes','recordings'}, 'Unknown collector envelope.')
     nodes = data['nodes']
@@ -111,6 +113,21 @@ def decode(raw):
                         require(type(payload) is bytes and len(payload) <= 256, 'Invalid collector response width.')
                         label = f'{section}:{command}:{selector}'
                         original[label] = payload.hex()
+                        if wheels and operation in WHEEL_SCHEMA:
+                            if section!='fl' or not uint(selector) or selector not in (0,1):
+                                problems.append('unexpected_wheel_selector:'+label)
+                                continue
+                            kind,fmt,names=WHEEL_SCHEMA[operation]
+                            name='wheel_'+('right','left')[selector]+'_'+kind
+                            if len(payload)!=struct.calcsize(fmt):
+                                problems.append('response_width:'+name)
+                                continue
+                            fields=dict(zip(names,struct.unpack(fmt,payload)))
+                            if fields.get('index',selector)!=selector:
+                                problems.append('unexpected_wheel_index:'+name)
+                                continue
+                            readings[name]=fields
+                            continue
                         if operation not in SCHEMA or (section == 'fl' and
                             (not uint(selector) or operation not in ((5318,7),(5318,12),(4804,3)) or
                              operation[0] == 5318 and selector != 0)):
@@ -135,6 +152,11 @@ def decode(raw):
                             continue
                         readings[name] = values
         problems.extend('missing_response:' + name for name, _, _ in SCHEMA.values() if name not in readings)
+        if wheels:
+            for side in ('left','right'):
+                for kind in ('speed','rotation'):
+                    name='wheel_'+side+'_'+kind
+                    if name not in readings:problems.append('missing_response:'+name)
         maintenance = readings.get('maintenance')
         sample = dict(ms_raw=record['ms'], st_raw=record['st'], sc_raw=record.get('sc'),
                       boot_identity=[maintenance['application_restarts'], maintenance['counter_reset_time_raw']] if maintenance else None,

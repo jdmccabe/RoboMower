@@ -7,6 +7,7 @@ import {Activity,ArrowDownToLine,ArrowRight,CalendarDays,Check,ChevronDown,Circl
 import catalogue from '../feature-catalogue.json'
 import {faultName} from './recoveryPreview'
 import { api } from './api'
+import {ownerSession} from './ownerSession'
 import {PreferencesProvider,PreferencesPanel} from './Preferences'
 import {useDisplay} from './preferenceContext'
 import {ActivityPanel,JobHistory,NotificationBell} from './Activity'
@@ -119,7 +120,22 @@ function AppShell() {
   const workspaceGeneration=useRef(0)
   const load=useCallback(async () => {const generation=workspaceGeneration.current;try{const next=await api<Workspace>('workspace');if(generation===workspaceGeneration.current){setWorkspace(next);setServiceError('')}}catch{if(generation===workspaceGeneration.current)setServiceError('The PC service is unavailable. Any values still shown are from the last observation. No action was retried.')}},[])
   useEffect(() => {const first=window.setTimeout(() => void load(),0);const id=window.setInterval(() => void load(),10000);return () => {window.clearTimeout(first);window.clearInterval(id)}},[load])
-  const act:Action=async (endpoint,body) => {workspaceGeneration.current++;setBusy(true);setError('');try{const next=await api<Workspace>(endpoint,body);workspaceGeneration.current++;setWorkspace(previous=>previous?.access_role==='phone'?{...next,access_role:'phone',phone_device:previous.phone_device,phone_access:'enabled'}:next);return true}catch(e){workspaceGeneration.current++;setError(e instanceof Error ? e.message : 'Request failed.');await load();return false}finally{setBusy(false)}}
+  useEffect(()=>{if(workspace)ownerSession.sync(workspace)},[workspace])
+  const act:Action=async (endpoint,body) => {
+    workspaceGeneration.current++;setBusy(true);setError('')
+    const request=endpoint==='native-settings/operator-setting'?(body as {request_id:string;pin:string|null;remember_pin:boolean}):null
+    try{
+      if(endpoint==='native-settings/operator-pin/forget')ownerSession.forget()
+      if(request&&workspace)body={...request,pin:ownerSession.begin(workspace,'setting',request.request_id,request.pin||'',request.remember_pin)}
+      const next=await api<Workspace>(endpoint,body)
+      if(request)ownerSession.setting(next,request.request_id)
+      workspaceGeneration.current++;setWorkspace(previous=>previous?.access_role==='phone'?{...next,access_role:'phone',phone_device:previous.phone_device,phone_access:'enabled'}:next)
+      return true
+    }catch(e){
+      if(request)ownerSession.failed(request.request_id)
+      workspaceGeneration.current++;setError(e instanceof Error ? e.message : 'Request failed.');await load();return false
+    }finally{setBusy(false)}
+  }
   const query=search.trim().toLowerCase(), matches=screens.map(s => ({...s,features:s.features.filter(f => `${s.title} ${f.title} ${f.description}`.toLowerCase().includes(query))})).filter(s => s.features.length)
   const live=workspace?.mode==='live'?workspace.snapshot:null
   const stale=live && (workspace?.status_refresh_failed || Date.now()-Date.parse(live.observed_at)>120000)

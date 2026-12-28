@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {api} from './api'
+import {OwnerSessionNotice,useOwnerSession} from './OwnerSessionNotice'
+import {ownerSession} from './ownerSession'
 import {useNearbyReport} from './useNearbyReport'
 import {useDisplay} from './preferenceContext'
 import FirmwareInspectionReport,{type FirmwareInspectionHistory} from './FirmwareInspectionReport'
@@ -33,12 +35,16 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
   useEffect(()=>{selectedMower.current=w.snapshot.mower.id},[w.snapshot.mower.id])
   const sample=report?.status==='ready'&&report.mower_id===w.snapshot.mower.id?report:null
   const pc=w.access_role!=='phone',review=sample?.jobs.find(job=>job.id===reviewId&&job.status==='review')
+  const session=useOwnerSession(w)
+  useEffect(()=>{if(sample)ownerSession.delivery(w,sample.jobs)},[w,sample])
   async function send(kind:'review'|'review-wifi'|'start'|'start-wifi'|'cancel-unstarted'|'inspect'|'close-before-activation',body:Record<string,unknown>) {
     if(sending.current||!pc||w.mode!=='live')return
     sending.current=true;setBusy(true);setError('');setNotice('')
     if(kind==='start'||kind==='start-wifi')setReviewId(null)
     try{
+      if(kind==='start-wifi')body={...body,pin:ownerSession.begin(w,'wifi',String(body.job_id),pin,rememberPin&&!!pin),remember_pin:rememberPin&&!!pin}
       const result=await api<Report>(`firmware-jobs/${kind}`,{...body,expected_mower_id:w.snapshot.mower.id})
+      if(kind==='start-wifi'&&(result.status!=='ready'||result.handoff_uncertain||result.mower_id!==w.snapshot.mower.id))ownerSession.failed(String(body.job_id))
       if(selectedMower.current!==w.snapshot.mower.id)return
       if(result.status!=='ready'||result.mower_id!==w.snapshot.mower.id)throw new Error('The selected mower changed. Reload its firmware jobs.')
       acceptReport(result)
@@ -49,8 +55,8 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
         'Installation requested. The saved steps and complete-image proof determine the outcome; this response does not mean installation finished.')
       if(kind==='start-wifi')setNotice(result.handoff_uncertain?'The delivery handoff is uncertain. Inspect the saved job before another request.':
         'Package delivery requested. Watch for Windows administrator approval. The saved steps and independent readback determine the outcome; no installation was requested.')
-    }catch(cause){setError(cause instanceof Error?cause.message:'The firmware request did not complete.')}
-    finally{setPin('');sending.current=false;setBusy(false)}
+    }catch(cause){if(kind==='start-wifi')ownerSession.failed(String(body.job_id));setError(cause instanceof Error?cause.message:'The firmware request did not complete.')}
+    finally{setPin('');setRememberPin(false);sending.current=false;setBusy(false)}
   }
   return <section className="panel firmware-inventory" aria-label="Firmware installation jobs">
     <h3>Firmware installation jobs</h3>
@@ -84,8 +90,9 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
             <p>Keep the mower within Bluetooth range and on Wi-Fi. This uploads files only. It verifies the complete unchanged firmware and signed files; installation requires its own later review.</p>
             <p>PC {review.network?.bind}:{review.network?.port} · mower {review.network?.client_ip}</p>
             <label>Mower PIN for the Wi-Fi connection<input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></label>
-            <p className="small-note">{sample.saved_pin?.saved?'A PIN saved with Windows encryption will be used if this field is empty.':
-              'Enter four digits if files need uploading. No PIN is sent when the exact files are already cached.'} This protocol login is separate from the mower’s keypad PIN setting.</p>
+            <OwnerSessionNotice workspace={w}/>
+            {session==='empty'&&<p className="small-note">{sample.saved_pin?.saved?'A PIN saved with Windows encryption will be used if this field is empty.':
+              'Enter four digits if files need uploading. No PIN is sent when the exact files are already cached.'} This protocol login is separate from the mower’s keypad PIN setting.</p>}
             {sample.saved_pin?.error&&<p className="notice error">{sample.saved_pin.error}</p>}
             <label className="native-pin-checkbox"><input type="checkbox" checked={rememberPin} onChange={e=>setRememberPin(e.target.checked)}/>Save this PIN with Windows encryption after a verified login and logout.</label>
           </>:<p>Keep the mower within Bluetooth range. The worker repeats its identity, battery, stopped-state, signed-file and complete-image checks before activation. No PIN or Pico is used.</p>}
@@ -95,7 +102,7 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.safe_space} onChange={e=>setChecks({...checks,safe_space:e.target.checked})}/>The mower is in a safe space; wheel and blade motion is permitted.</label>
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.pico_detached} onChange={e=>setChecks({...checks,pico_detached:e.target.checked})}/>The Pico and its signal leads are completely disconnected.</label>
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.keep_stopped} onChange={e=>setChecks({...checks,keep_stopped:e.target.checked})}/>I will keep the mower stopped and preserve power during the test.</label>
-          <button className="button" disabled={busy||!Object.values(checks).every(Boolean)||sample.native_busy||(review.operation==='wifi_delivery'&&pin.length>0&&pin.length!==4)}
+          <button className="button" disabled={busy||!Object.values(checks).every(Boolean)||sample.native_busy||(review.operation==='wifi_delivery'&&(session==='pending'||pin.length>0&&pin.length!==4))}
             onClick={()=>void send(review.operation==='wifi_delivery'?'start-wifi':'start',{job_id:review.id,expected_revision:review.revision,...checks,
               ...(review.operation==='wifi_delivery'?{pin:pin||null,remember_pin:rememberPin}:{})})}>{review.operation==='wifi_delivery'?'Deliver and verify signed files':review.mode==='diagnostic'?'Install diagnostic text patch':'Restore exact baseline'}</button>
         </fieldset>}

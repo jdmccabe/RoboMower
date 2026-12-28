@@ -55,6 +55,13 @@ async(page,baseUrl='http://127.0.0.1:8321')=>{
  });
  await check.route('**/api/ground-notes',r=>r.fulfill({json:{source:'cloud',mower_id:'fixture',map_sha256:sha,entries:[]}}));
  await check.route('**/api/native-telemetry',r=>r.fulfill({json:data}));
+ let studies=0
+ await check.route('**/api/native-telemetry/wheel-study',r=>{
+  studies++;const b=r.request().postDataJSON()
+  if(b.expected_mower_id!=='fixture'||b.expected_map_sha256!==sha||Object.keys(b).length!==2)throw new Error('Study lacks target/map guard')
+  data={...data,latest_capture:{observed_at:now,wheel_study:{samples:3,paired:3,moving:0,qualified:1,median_period_ms:530,max_pair_span_ms:85,candidates:[]}}}
+  return r.fulfill({json:data})
+ })
  await check.route('**/api/native-telemetry/read',r=>{
   captures++;const b=r.request().postDataJSON();if(b.expected_mower_id!=='fixture'||b.expected_map_sha256!==sha||Object.keys(b).length!==2)throw new Error('Sensor read lacks exact target/map guard');
   if(fail)return r.fulfill({status:502,json:{detail:'Synthetic sensor timeout; no retry.'}});
@@ -69,6 +76,11 @@ async(page,baseUrl='http://127.0.0.1:8321')=>{
  await panel.getByLabel('Show sensor observation locations',{exact:true}).check();
  if(await check.locator('[data-native-sample]').count()!==1)throw new Error('Unreliable/slow sample became a plotted point or zero was dropped');
  await panel.getByRole('button',{name:'Refresh saved sensors',exact:true}).click();if(captures!==1)throw new Error('Cache refresh sent another sensor request');
+ if(studies)throw new Error('Study launched implicitly')
+ await panel.getByRole('button',{name:'Record wheel motion for 30 seconds'}).click()
+ await panel.getByText('Wheel study · 3 of 3 speed pairs').waitFor()
+ await panel.getByText('Compare wheels in time order').click()
+ if(studies!==1||await panel.locator('details[open] tbody tr').count()!==3)throw new Error('Missing wheel rows or repeated read')
  fail=true;await panel.getByRole('button',{name:'Capture 3 sensor samples',exact:true}).click();await panel.getByRole('alert').getByText('Synthetic sensor timeout; no retry.',{exact:false}).waitFor();
  if(await check.locator('[data-native-sample]').count()!==1||await check.locator('[data-native-blade-rpm]').innerText()!=='0 RPM')throw new Error('Failed capture discarded accepted readings');
  const href=await panel.getByRole('link',{name:'Export native sensor history',exact:true}).getAttribute('href');if(!href.includes('expected_mower_id=fixture'))throw new Error('Native export lacks mower guard');

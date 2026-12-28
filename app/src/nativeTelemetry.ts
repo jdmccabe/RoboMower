@@ -7,4 +7,5 @@ export type NativeSample={id:string;observed_at:string;started_at:string;duratio
  read_windows:Record<string,{started_at:string;observed_at:string;elapsed_ms:number;result:number}>}
 export type OnboardUploads={status:'unavailable'|'waiting_for_upload'}|{status:'received';records:number;sessions:number;last_new_record_received_at:string;sessions_with_uncertain_source_counters:number;map_frame_ready?:boolean;frame_matched_records?:number}
 export type NativeTelemetryData={status:'ready'|'needs_read'|'not_connected';mower_id:string;map_sha256:string;configured:boolean;busy:boolean;last_error:string|null;onboard_uploads?:OnboardUploads;
+ latest_capture?:{observed_at:string;wheel_study?:{samples:number;paired:number;moving:number;qualified:number;median_period_ms:number|null;max_pair_span_ms:number|null;candidates:{start:number;flag:number;end:number}[]}}|null;
  capture_count:number;sample_count:number;captures_for_map:number;samples:NativeSample[];truncated:boolean;note:string;qualification:{terrain:false;cutting:false;dead_reckoning:false}}
