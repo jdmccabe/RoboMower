@@ -35,7 +35,7 @@ try {
   })
   await page.goto('http://127.0.0.1:8321/#/firmware')
   const panel=page.getByRole('region',{name:'Firmware installation jobs'})
-  await panel.getByText('Review logger timing update',{exact:true}).click()
+  await panel.getByLabel('Mower PIN for this installation').waitFor()
   const button=panel.getByText('Install logger timing update',{exact:true})
   assert.ok(await button.isDisabled())
   await panel.getByLabel('Mower PIN for this installation').fill('0123')

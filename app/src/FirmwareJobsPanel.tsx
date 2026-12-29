@@ -34,7 +34,10 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
   const selectedMower=useRef(w.snapshot.mower.id)
   useEffect(()=>{selectedMower.current=w.snapshot.mower.id},[w.snapshot.mower.id])
   const sample=report?.status==='ready'&&report.mower_id===w.snapshot.mower.id?report:null
-  const pc=w.access_role!=='phone',review=sample?.jobs.find(job=>job.id===reviewId&&job.status==='review')
+  const pc=w.access_role!=='phone'
+  const pending=pc&&sample&&!sample.native_busy?sample.jobs.find(job=>job.operation==='logger'&&job.status==='review'&&Date.parse(job.review_expires_at??'')>Date.now()):undefined
+  const review=pending??sample?.jobs.find(job=>job.id===reviewId&&job.status==='review')
+  useEffect(()=>{setPin('');setRememberPin(false);setChecks({safe_space:false,pico_detached:false,keep_stopped:false})},[pending?.id])
   const session=useOwnerSession(w)
   useEffect(()=>{if(sample)ownerSession.delivery(w,sample.jobs)},[w,sample])
   async function send(kind:'review'|'review-wifi'|'start'|'start-wifi'|'start-logger'|'cancel-unstarted'|'inspect'|'close-before-activation',body:Record<string,unknown>) {
@@ -66,10 +69,8 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
       {notice&&<p className="notice" role="status">{notice}</p>}
       {sample?.native_busy&&<p className="notice">A firmware job owns the nearby connection. Interactive Pause remains available.</p>}
       {pc&&sample?.execution_available&&<>
-        <p>Open a prepared logger update below. The diagnostic text patch and its restore use an older firmware version.</p>
-        {sample.jobs.filter(job=>job.operation==='logger'&&job.status==='review'&&job.id!==reviewId&&Date.parse(job.review_expires_at??'')>Date.now()).map(job=>
-          <button key={job.id} className="button" disabled={busy||sample.native_busy}
-            onClick={()=>{setReviewId(job.id);setPin('');setRememberPin(false);setChecks({safe_space:false,pico_detached:false,keep_stopped:false})}}>Review logger timing update</button>)}
+        {!pending&&!sample.native_busy&&<>
+        <p>The diagnostic text patch and its restore use an older firmware version.</p>
         <div className="toolbar-actions">
           <button className="button secondary" disabled={busy||sample.native_busy} onClick={()=>void send('review',{request_id:crypto.randomUUID(),mode:'diagnostic'})}>Review diagnostic install</button>
           <button className="button secondary" disabled={busy||sample.native_busy} onClick={()=>void send('review',{request_id:crypto.randomUUID(),mode:'restore'})}>Review baseline restore</button>
@@ -86,11 +87,11 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
             disabled={busy||sample.native_busy||!network.bind.trim()||!network.client_ip.trim()||!/^\d+$/.test(network.port)||Number(network.port)<1024||Number(network.port)>65535}
             onClick={()=>void send('review-wifi',{request_id:crypto.randomUUID(),mode,network:{bind:network.bind.trim(),client_ip:network.client_ip.trim(),port:Number(network.port)}})}>
             {mode==='diagnostic'?'Review diagnostic file delivery':'Review restore file delivery'}</button>)}</div>
-        </details>}
+        </details>}</>}
         {review&&<fieldset disabled={busy} className="native-owner-pin firmware-reference">
           <legend>{review.operation==='logger'?'Logger timing update':review.operation==='wifi_delivery'?'Signed file delivery review':review.mode==='diagnostic'?'Diagnostic install review':'Baseline restore review'}</legend>
           {review.operation==='logger'?<>
-            <p>Keep the mower stopped near this PC with phone Bluetooth off. The app checks the retained restore and its signature, transfers the signed timing update over Bluetooth, restarts once and verifies the running firmware. Sampling stays at 2.5 seconds.</p>
+            <p>Keep the mower nearby with phone Bluetooth off. The app checks the restore, installs the signed update over Bluetooth and restarts the mower once.</p>
             <label>Mower PIN for this installation<input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></label>
             <p className="small-note">The PIN is used once and discarded. No movement is requested.</p>
           </>:review.operation==='wifi_delivery'?<>
@@ -103,8 +104,9 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
             {sample.saved_pin?.error&&<p className="notice error">{sample.saved_pin.error}</p>}
             <label className="native-pin-checkbox"><input type="checkbox" checked={rememberPin} onChange={e=>setRememberPin(e.target.checked)}/>Save this PIN with Windows encryption after a verified login and logout.</label>
           </>:<p>Keep the mower within Bluetooth range. The worker repeats its identity, battery, stopped-state, signed-file and complete-image checks before activation. No PIN or Pico is used.</p>}
-          <dl className="definition-list"><dt>Required before image</dt><dd><code>{review.expected_before_sha256}</code></dd>
-            <dt>Target image</dt><dd><code>{review.expected_after_sha256}</code></dd></dl>
+          <details open={review.operation!=='logger'}><summary>Firmware fingerprints</summary>
+            <dl className="definition-list"><dt>Required before image</dt><dd><code>{review.expected_before_sha256}</code></dd>
+              <dt>Target image</dt><dd><code>{review.expected_after_sha256}</code></dd></dl></details>
           {review.review_expires_at&&<p className="small-note">Review expires {display.date(review.review_expires_at)}</p>}
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.safe_space} onChange={e=>setChecks({...checks,safe_space:e.target.checked})}/>The mower is in a safe space; wheel and blade motion is permitted.</label>
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.pico_detached} onChange={e=>setChecks({...checks,pico_detached:e.target.checked})}/>The Pico and its signal leads are completely disconnected.</label>

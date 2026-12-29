@@ -101,9 +101,9 @@ function PlannedPage({screen}: {screen:Screen}) {
 function ScreenPage({screen,workspace:w,act,busy}: {screen:Screen;workspace:Workspace;act:Action;busy:boolean}) {
   const installationKey=`${w.snapshot.mower.id}:${w.installation_revision??''}`
   const content=screen.id==='firmware'?<Suspense fallback={<section className="panel">Loading firmware information…</section>}>
+    <FirmwareJobsPanel key={`firmware-jobs-${w.snapshot.source}-${w.snapshot.mower.id}`} workspace={w}/>
     <FirmwareInventoryPanel key={`${w.snapshot.source}-${w.snapshot.mower.id}`} workspace={w}/>
-    <FirmwarePreflightPanel key={`preflight-${w.snapshot.source}-${w.snapshot.mower.id}`} workspace={w}/>
-    <FirmwareJobsPanel key={`firmware-jobs-${w.snapshot.source}-${w.snapshot.mower.id}`} workspace={w}/></Suspense>:
+    <FirmwarePreflightPanel key={`preflight-${w.snapshot.source}-${w.snapshot.mower.id}`} workspace={w}/></Suspense>:
     screen.id==='automations' ? <Suspense fallback={<section className="panel">Loading automations…</section>}>
     <AutomationActivity key={`${w.snapshot.source}:${w.snapshot.mower.id}`} workspace={w}/>
     <WeatherRulesPanel key={`weather:${w.snapshot.mower.id}`} workspace={w}/>
