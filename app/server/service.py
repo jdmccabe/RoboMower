@@ -732,7 +732,9 @@ class CompanionService:
                 snapshot=self._firmware_snapshot(expected_mower_id)
                 self._firmware_job(expected_mower_id,job_id)
                 if not self.firmware_launcher.configured(snapshot):raise ValueError('The fixed firmware worker is not configured on this PC.')
-                if operation=='wifi_delivery':
+                if operation=='logger':
+                    validate_pin(pin)
+                elif operation=='wifi_delivery':
                     if not self.firmware_launcher.wifi_configured(snapshot):raise ValueError('The Wi-Fi delivery worker is not configured on this PC.')
                     if type(remember_pin) is not bool:raise ValueError('Choose whether to save the mower PIN.')
                     if pin is None:pin=self.owner_pin_vault.load(snapshot)
@@ -741,7 +743,8 @@ class CompanionService:
                     pico_detached=pico_detached,keep_stopped=keep_stopped)
         if claim['claimed']:
             try:
-                if operation=='wifi_delivery':self.firmware_launcher.launch_wifi(claim['job'],claim['lease'],pin,remember_pin)
+                if operation=='logger':self.firmware_launcher.launch_logger(claim['job'],claim['lease'],pin)
+                elif operation=='wifi_delivery':self.firmware_launcher.launch_wifi(claim['job'],claim['lease'],pin,remember_pin)
                 else:self.firmware_launcher.launch(claim['job'],claim['lease'])
             except (OSError,RuntimeError):
                 # The child may have received its lease. Never infer that no
@@ -756,6 +759,8 @@ class CompanionService:
 
     def inspect_firmware_job(self,expected_mower_id,job_id,revision,nonce):
         snapshot=self._firmware_snapshot(expected_mower_id);job=self._firmware_job(expected_mower_id,job_id)
+        if job.get('operation')=='logger':
+            raise ValueError('Use the independent logger image check for this update.')
         with self.store.connect() as db:old=db.execute('SELECT 1 FROM firmware_inspections WHERE id=?',(nonce,)).fetchone()
         if old:
             previous=self.firmware_inspections.get(nonce)

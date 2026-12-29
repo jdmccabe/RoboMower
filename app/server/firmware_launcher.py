@@ -37,6 +37,11 @@ class FirmwareLauncher:
         return self._launch(job,lease,self.script.parent/'app_wifi_delivery_worker.py',
             {'lease':lease,'pin':pin,'remember_pin':remember_pin})
 
+    def launch_logger(self,job,lease,pin):
+        require(job.get('operation')=='logger','A reviewed logger job is required.')
+        validate_pin(pin)
+        return self._launch(job,lease,self.script.parent/'app_pull_worker.py',{'lease':lease,'pin':pin})
+
     def _launch(self,job,lease,script,document):
         request_id(job['id']);current_contract(job)
         require(job['status']=='reserved' and isinstance(lease,str) and 32<=len(lease)<=128,

@@ -10,9 +10,9 @@ import type {Workspace} from './types'
 
 type Status='review'|'reserved'|'running'|'verified'|'not_activated'|'uncertain'
 type Job={id:string;mode:'diagnostic'|'restore';status:Status;revision:number;created_at:string;phase:string|null;
-  operation?:'install'|'wifi_delivery';network?:{bind:string;client_ip:string;port:number};delivery?:'wifi_uploaded'|'already_cached';
+  operation?:'install'|'wifi_delivery'|'logger';network?:{bind:string;client_ip:string;port:number};delivery?:'wifi_uploaded'|'already_cached';
   expected_before_sha256:string;expected_after_sha256:string;verified_image_sha256?:string;
-  worker_attempts:number;worker_pid?:number|null;review_expires_at?:string;last_error:string|null;steps:Record<string,{status:'claimed'|'completed';attempts:number}>;
+  worker_attempts:number;worker_pid?:number|null;review_expires_at?:string;last_error:string|null;steps:Record<string,{status:'claimed'|'completed';attempts:number;written?:number;checked?:number}>;
   inspections?:FirmwareInspectionHistory;can_close_before_activation?:boolean;closed_at?:string;transfer_diagnostics?:TransferDiagnostics}
 type Report={status:'not_connected'}|{status:'ready';mower_id:string;jobs:Job[];native_busy:boolean;execution_available:boolean;inspection_available?:boolean;handoff_uncertain?:boolean;
   wifi_delivery_available?:boolean;saved_pin?:{saved:boolean;error:string|null}}
@@ -37,10 +37,10 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
   const pc=w.access_role!=='phone',review=sample?.jobs.find(job=>job.id===reviewId&&job.status==='review')
   const session=useOwnerSession(w)
   useEffect(()=>{if(sample)ownerSession.delivery(w,sample.jobs)},[w,sample])
-  async function send(kind:'review'|'review-wifi'|'start'|'start-wifi'|'cancel-unstarted'|'inspect'|'close-before-activation',body:Record<string,unknown>) {
+  async function send(kind:'review'|'review-wifi'|'start'|'start-wifi'|'start-logger'|'cancel-unstarted'|'inspect'|'close-before-activation',body:Record<string,unknown>) {
     if(sending.current||!pc||w.mode!=='live')return
     sending.current=true;setBusy(true);setError('');setNotice('')
-    if(kind==='start'||kind==='start-wifi')setReviewId(null)
+    if(kind==='start'||kind==='start-wifi'||kind==='start-logger'){setReviewId(null);setPin('')}
     try{
       if(kind==='start-wifi')body={...body,pin:ownerSession.begin(w,'wifi',String(body.job_id),pin,rememberPin&&!!pin),remember_pin:rememberPin&&!!pin}
       const result=await api<Report>(`firmware-jobs/${kind}`,{...body,expected_mower_id:w.snapshot.mower.id})
@@ -51,7 +51,7 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
       if(kind==='review'||kind==='review-wifi'){setReviewId(body.request_id as string);setPin('');setChecks({safe_space:false,pico_detached:false,keep_stopped:false})}
       if(kind==='inspect')setNotice('Inspection request finished. The saved report shows whether a complete read was obtained. The job remains unresolved.')
       if(kind==='close-before-activation')setNotice('Job closed before activation. Other app operations can resume.')
-      if(kind==='start')setNotice(result.handoff_uncertain?'The process handoff is uncertain. Do not submit another installation; inspect the saved job.':
+      if(kind==='start'||kind==='start-logger')setNotice(result.handoff_uncertain?'The process handoff is uncertain. Do not submit another installation; inspect the saved job.':
         'Installation requested. The saved steps and complete-image proof determine the outcome; this response does not mean installation finished.')
       if(kind==='start-wifi')setNotice(result.handoff_uncertain?'The delivery handoff is uncertain. Inspect the saved job before another request.':
         'Package delivery requested. Watch for Windows administrator approval. The saved steps and independent readback determine the outcome; no installation was requested.')
@@ -66,7 +66,10 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
       {notice&&<p className="notice" role="status">{notice}</p>}
       {sample?.native_busy&&<p className="notice">A firmware job owns the nearby connection. Interactive Pause remains available.</p>}
       {pc&&sample?.execution_available&&<>
-        <p>Only the qualified diagnostic text patch and exact baseline restore are supported. They do not fix mowing behavior. Check nearby firmware above before preparing a review.</p>
+        <p>Open a prepared logger update below. The diagnostic text patch and its restore use an older firmware version.</p>
+        {sample.jobs.filter(job=>job.operation==='logger'&&job.status==='review'&&job.id!==reviewId&&Date.parse(job.review_expires_at??'')>Date.now()).map(job=>
+          <button key={job.id} className="button" disabled={busy||sample.native_busy}
+            onClick={()=>{setReviewId(job.id);setPin('');setRememberPin(false);setChecks({safe_space:false,pico_detached:false,keep_stopped:false})}}>Review logger timing update</button>)}
         <div className="toolbar-actions">
           <button className="button secondary" disabled={busy||sample.native_busy} onClick={()=>void send('review',{request_id:crypto.randomUUID(),mode:'diagnostic'})}>Review diagnostic install</button>
           <button className="button secondary" disabled={busy||sample.native_busy} onClick={()=>void send('review',{request_id:crypto.randomUUID(),mode:'restore'})}>Review baseline restore</button>
@@ -85,8 +88,12 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
             {mode==='diagnostic'?'Review diagnostic file delivery':'Review restore file delivery'}</button>)}</div>
         </details>}
         {review&&<fieldset disabled={busy} className="native-owner-pin firmware-reference">
-          <legend>{review.operation==='wifi_delivery'?'Signed file delivery review':review.mode==='diagnostic'?'Diagnostic install review':'Baseline restore review'}</legend>
-          {review.operation==='wifi_delivery'?<>
+          <legend>{review.operation==='logger'?'Logger timing update':review.operation==='wifi_delivery'?'Signed file delivery review':review.mode==='diagnostic'?'Diagnostic install review':'Baseline restore review'}</legend>
+          {review.operation==='logger'?<>
+            <p>Keep the mower stopped near this PC with phone Bluetooth off. The app checks the retained restore and its signature, transfers the signed timing update over Bluetooth, restarts once and verifies the running firmware. Sampling stays at 2.5 seconds.</p>
+            <label>Mower PIN for this installation<input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></label>
+            <p className="small-note">The PIN is used once and discarded. No movement is requested.</p>
+          </>:review.operation==='wifi_delivery'?<>
             <p>Keep the mower within Bluetooth range and on Wi-Fi. This uploads files only. It verifies the complete unchanged firmware and signed files; installation requires its own later review.</p>
             <p>PC {review.network?.bind}:{review.network?.port} · mower {review.network?.client_ip}</p>
             <label>Mower PIN for the Wi-Fi connection<input type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></label>
@@ -102,13 +109,15 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.safe_space} onChange={e=>setChecks({...checks,safe_space:e.target.checked})}/>The mower is in a safe space; wheel and blade motion is permitted.</label>
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.pico_detached} onChange={e=>setChecks({...checks,pico_detached:e.target.checked})}/>The Pico and its signal leads are completely disconnected.</label>
           <label className="native-pin-checkbox"><input type="checkbox" checked={checks.keep_stopped} onChange={e=>setChecks({...checks,keep_stopped:e.target.checked})}/>I will keep the mower stopped and preserve power during the test.</label>
+          {review.operation==='logger'?<button className="button" disabled={busy||!Object.values(checks).every(Boolean)||sample.native_busy||session==='pending'||pin.length!==4||!(Date.parse(review.review_expires_at??'')>Date.now())}
+            onClick={()=>void send('start-logger',{job_id:review.id,expected_revision:review.revision,...checks,pin})}>Install logger timing update</button>:
           <button className="button" disabled={busy||!Object.values(checks).every(Boolean)||sample.native_busy||(review.operation==='wifi_delivery'&&(session==='pending'||pin.length>0&&pin.length!==4))}
             onClick={()=>void send(review.operation==='wifi_delivery'?'start-wifi':'start',{job_id:review.id,expected_revision:review.revision,...checks,
-              ...(review.operation==='wifi_delivery'?{pin:pin||null,remember_pin:rememberPin}:{})})}>{review.operation==='wifi_delivery'?'Deliver and verify signed files':review.mode==='diagnostic'?'Install diagnostic text patch':'Restore exact baseline'}</button>
+              ...(review.operation==='wifi_delivery'?{pin:pin||null,remember_pin:rememberPin}:{})})}>{review.operation==='wifi_delivery'?'Deliver and verify signed files':review.mode==='diagnostic'?'Install diagnostic text patch':'Restore exact baseline'}</button>}
         </fieldset>}
       </>}
       {sample?.jobs.length?sample.jobs.map(job=><article key={job.id} className="firmware-reference">
-        <div className="panel-heading"><h4>{job.operation==='wifi_delivery'?
+        <div className="panel-heading"><h4>{job.operation==='logger'?'Logger timing update':job.operation==='wifi_delivery'?
           (job.mode==='diagnostic'?'Diagnostic file delivery':'Restore file delivery'):
           (job.mode==='diagnostic'?'Diagnostic text patch':'Exact baseline restore')}</h4>
           <span className={`badge ${job.status==='verified'?'ready':'planned'}`}>{job.operation==='wifi_delivery'&&job.status==='verified'?'Signed files verified':statusName[job.status]??'Unknown status'}</span>
@@ -116,7 +125,11 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
         <p className="small-note">Created {display.date(job.created_at)}</p>
         {job.operation==='wifi_delivery'&&<p>{job.delivery==='wifi_uploaded'?'Signed files uploaded over Wi-Fi and independently verified.':job.delivery==='already_cached'?
           'The exact files were already cached; verified over Bluetooth without a Wi-Fi transfer.':'File delivery only; no firmware installation is requested.'}</p>}
-        {pc&&sample.execution_available&&job.status==='review'&&job.id!==reviewId&&<button className="button secondary" disabled={busy||sample.native_busy}
+        {job.operation==='logger'&&job.status==='verified'&&<p>Firmware verified. Stationary timing and Wi-Fi delivery still require separate checks.</p>}
+        {job.operation==='logger'&&job.steps.sources?.checked!==undefined&&
+          <p>Update written {job.steps.sources.written?.toLocaleString()} / 266,496 bytes · Files read back {job.steps.sources.checked.toLocaleString()} / 532,992 bytes</p>}
+        {job.operation==='logger'&&job.status==='review'&&!(Date.parse(job.review_expires_at??'')>Date.now())&&<p>Review expired. A fresh mower check is required.</p>}
+        {pc&&sample.execution_available&&job.operation!=='logger'&&job.status==='review'&&job.id!==reviewId&&<button className="button secondary" disabled={busy||sample.native_busy}
           onClick={()=>{setReviewId(job.id);setPin('');setRememberPin(false);setChecks({safe_space:false,pico_detached:false,keep_stopped:false})}}>Open saved review</button>}
         {pc&&sample.execution_available&&(job.status==='review'||job.status==='reserved'&&!job.worker_pid&&!Object.keys(job.steps).length)&&
           <button className="button secondary" disabled={busy} onClick={()=>void send('cancel-unstarted',{job_id:job.id,expected_revision:job.revision})}>Cancel unstarted job</button>}
@@ -128,7 +141,7 @@ export default function FirmwareJobsPanel({workspace:w}:{workspace:Workspace}) {
           <button className="button secondary" disabled={busy} onClick={()=>void send('close-before-activation',{job_id:job.id,expected_revision:job.revision})}>Close job before activation</button>
           <p className="small-note">An active worker blocks closure. This local action checks that no activation was claimed and sends no mower command.</p>
         </div>}
-        {pc&&sample.inspection_available&&(job.status==='running'||job.status==='uncertain')&&<div className="toolbar-actions">
+        {pc&&sample.inspection_available&&job.operation!=='logger'&&(job.status==='running'||job.status==='uncertain')&&<div className="toolbar-actions">
           <button className="button secondary" disabled={busy} onClick={()=>void send('inspect',{request_id:crypto.randomUUID(),job_id:job.id,expected_revision:job.revision})}>
             {busy?'Reading firmware state…':'Read current firmware state'}</button>
           <p className="small-note">Keep the mower stopped nearby. An active installation blocks this read. No firmware action or PIN request is sent.</p>

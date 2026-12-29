@@ -168,6 +168,10 @@ class FirmwareWifiReview(FirmwareReview):
     network: FirmwareLan
 
 
+class FirmwareLoggerStart(FirmwareStart):
+    pin: SecretStr
+
+
 class FirmwareWifiStart(FirmwareStart):
     pin: SecretStr | None = None
     remember_pin: StrictBool = False
@@ -698,6 +702,12 @@ def create_app(service=None,phone=None,dist=None):
     @app.post('/api/firmware-jobs/review-wifi')
     def review_wifi_delivery(values:FirmwareWifiReview):
         return service.review_wifi_delivery(values.expected_mower_id,str(values.request_id),values.mode,values.network.model_dump())
+
+    @app.post('/api/firmware-jobs/start-logger',status_code=202)
+    def start_logger_update(values:FirmwareLoggerStart):
+        return service.start_firmware_job(values.expected_mower_id,str(values.job_id),values.expected_revision,
+            safe_space=values.safe_space,pico_detached=values.pico_detached,keep_stopped=values.keep_stopped,
+            operation='logger',pin=values.pin.get_secret_value())
 
     @app.post('/api/firmware-jobs/start-wifi',status_code=202)
     def start_wifi_delivery(values:FirmwareWifiStart):

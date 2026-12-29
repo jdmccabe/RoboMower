@@ -14,6 +14,7 @@ from .public_reports import require
 from .validation import fingerprint
 from .native_lease import NativeFileMutex
 from .transfer_diagnostics import public_transfer_diagnostics
+from . import logger_install
 
 PHASES=('preflight','sources','stage','restart','startup','image','retire','logout')
 PHASE_PROTOCOL='fixed-phases-before-work-v1'
@@ -28,11 +29,14 @@ PUBLIC_FIELDS={'id','mower_id','serial_number','mode','contract_sha256','expecte
 
 
 def phases(job):
+    if job.get('operation')=='logger':return logger_install.PHASES
     require(job.get('operation','install') in ('install','wifi_delivery'),'Unknown firmware operation.')
     return DELIVERY_PHASES if job.get('operation')=='wifi_delivery' else PHASES
 
 
-def phase_protocol(job):return DELIVERY_PROTOCOL if job.get('operation')=='wifi_delivery' else PHASE_PROTOCOL
+def phase_protocol(job):
+    if job.get('operation')=='logger':return 'survey-pull-owner-v1'
+    return DELIVERY_PROTOCOL if job.get('operation')=='wifi_delivery' else PHASE_PROTOCOL
 
 
 def lan_network(network):
@@ -63,6 +67,7 @@ def utc(now=None):return now or datetime.now(timezone.utc)
 
 
 def current_contract(job):
+    if job.get('operation')=='logger':return logger_install.check_job(job)
     require(job.get('mode') in ('diagnostic','restore'),'Unknown fixed package mode.')
     phases(job)
     declared=contract();spec=declared['packages'][job['mode']]
@@ -130,6 +135,7 @@ def validate_delivery(job,result):
 
 def validate_result(job,result):
     """Independent whole-image/source/activation check; worker success text is insufficient."""
+    if job.get('operation')=='logger':return logger_install.proof(job,result)
     if job.get('operation')=='wifi_delivery':return validate_delivery(job,result)
     declared,spec=current_contract(job)
     require(isinstance(result,dict) and result.get('job_id')==job['id'] and result.get('mode')==job['mode']
@@ -311,6 +317,18 @@ class FirmwareJobs:
             require(job['phase']==phase and step['status']=='claimed','The firmware phase changed.')
             step.update(status='completed',completed_at=utc().isoformat());self._save(db,job)
             return self._public(job)
+
+    def logger_progress(self,job_id,lease,written,checked):
+        with self.store.connect() as db:
+            db.execute('BEGIN IMMEDIATE');job=self._row(db,job_id);self._lease(job,lease)
+            logger_install.check_job(job)
+            step=job['steps'].get('sources',{})
+            require(job['status']=='running' and job['phase']=='sources' and step.get('status')=='claimed'
+                and type(written) is int and step.get('written',0)<=written<=266496
+                and type(checked) is int and step.get('checked',0)<=checked<=532992,
+                'Unexpected logger transfer progress.')
+            step.update(written=written,checked=checked)
+            self._save(db,job)
 
     def fail(self,job_id,lease,code,transfer_report=None):
         require(isinstance(code,str) and code in ERRORS,'Use a fixed firmware failure reason.')

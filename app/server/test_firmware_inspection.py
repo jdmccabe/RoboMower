@@ -99,7 +99,9 @@ class InspectionTests(unittest.TestCase):
             low=self.inspections.view(self.id)['latest_capture']['summary']
             self.assertEqual(low['image_relation'],'not_checked');self.assertEqual(low['blocks_checked'],0)
             next_claim=self.begin(guard);changed=capture(NOW+timedelta(seconds=12))
-            changed['after']['queries'][1]['values']['mowerState']['value']=5
+            # Paused (5) is an admitted state. Exercise a transition to
+            # actual operation (6), which must still fail the second check.
+            changed['after']['queries'][1]['values']['mowerState']['value']=6
             self.inspections.complete(next_claim['inspection']['id'],next_claim['token'],changed,guard,now=NOW+timedelta(seconds=19))
         summary=self.inspections.view(self.id)['latest_capture']['summary']
         self.assertEqual(summary['image_relation'],'before');self.assertFalse(summary['conditions_passed'])

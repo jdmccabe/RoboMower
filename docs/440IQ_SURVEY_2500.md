@@ -136,23 +136,41 @@ stationary comparison alone cannot qualify travel. If delays persist,
 separate native recording from transfer in a stationary control before
 any navigation work.
 
-## PC app installation follow-up
+## PC app installation for the timing correction
 
-The owner requested the existing Firmware screen as the standard interface for
-agent-run installations, including PIN entry and visible progress. The current
-`FirmwareJobsPanel` already has PIN input, phase reporting and Wi-Fi delivery
-controls, but its backend is bound to an older fixed package contract. Connect
-the current signed package and installer to that existing durable job model.
-Keep the owner PIN in memory for one authentication and allow the agent to
-prepare and monitor the job through the same API used by the screen.
+Use the PC app's **Firmware → Firmware installation jobs** for owner approval,
+PIN entry and progress. The diagnostic text patch and its Wi-Fi file delivery
+buttons are for an earlier image. Do not select either for the timing fix.
 
-Show transfer byte counts and separate before-image verification, package
-readback, signature staging, activation, startup, complete-image readback,
-installer retirement and restored log delivery. A queued or accepted command
-must remain in progress until its independent verification completes. A failure
-must identify the last completed phase and any uncertain operation, with no
-automatic replay. Preserve the exact restore reference alongside the update.
-Complete the active installation before replacing its user interface or host.
+The first standalone transfer stopped at the third path check after a
+successful owner login. It created no files and sent no stage or restart.
+Logout and link closure were confirmed. The previous survey update is now
+the exact restore. Its local payload and signature match byte for byte.
+The app worker verifies both retained files on the mower through EOF and
+close before creating either new file. It fails closed on a missing or
+changed restore, an existing update path, or an uncertain reply.
+
+1. Check the live mower state. Run a fresh public `pull_logger_host.py
+   --preflight` in a new private execution directory. Within 90 seconds
+   of its start, run `app_pull_worker.py --review <path-to-result.json>`
+   locally. The receipt must match the configured mower, both image
+   identities, all 128 installed blocks and the exact sealed release.
+   A receipt can create one review. A review expires after 15 minutes.
+2. On the PC select **Review logger timing update**. Confirm the physical
+   setup and use **Install logger timing update** once. Only this explicit
+   action sends the one-use PIN to the owner worker. The app stores the
+   job and progress in the existing journal. The signed files transfer
+   over Bluetooth. Wi-Fi carries the survey logs.
+3. Check the saved steps, byte counts and verified image. A worker
+   reservation, file transfer or restart alone cannot complete the job.
+   The worker must verify both images, stage and restart acknowledgements,
+   a stable minute, installer retirement and link closure. Do not replay
+   an uncertain attempt. Keep the signed restore available locally.
+4. Use the independent readback and PC plan activation above. Screen
+   behavior, Wi-Fi reception and stationary timing need separate checks.
+
+The app path is specific to this signed timing correction. The exact
+restore remains available through the separate qualified restore worker.
 
 ## Live result
 
