@@ -2,6 +2,55 @@
 
 November 24, 2026. Catalogue scope: the previously captured Android app and Main firmware `40.16_Main-App-P21NA_112.3`, owner-enabled image `0ec500`. The complete condition list below refers to that inspected app renderer and the native lookup table, not every physical event on every model. **The owner reported a natural recurrence on November24; retained native logs captured repeated Pending Start → Stopped transitions after a Lifted error cleared. A later local Start released the latches and reached In Operation/searching for satellites. Root cause and a lasting fix remain unverified. No recovery firmware patch is installed.**
 
+## Charging station signal during maintenance travel, December 28
+
+**REC-CS-161 · Conditional recovery in the [PC simulator](YARD_SIMULATOR.md#charging-station-signal-and-error-161). Physical cause unresolved.**
+
+The station light was solid green when checked after each incident. The
+owner confirmed the second stop about 30 ft short of the maintenance point.
+The Wi-Fi logs show two different conditions at the first fault sample.
+
+| Report | Position | Activity immediately before fault |
+|---|---|---|
+| Earlier, by the house | Untrusted, unreliable, 110.6 m reported uncertainty | Going out, already stationary for about 93 seconds |
+| Evening approach | Trusted, reliable, 79 mm reported uncertainty | Going out, 251 mm/s one sample earlier |
+
+The evening position was about 34 m from the parked charging fix. Accuracy
+later improved to 31 mm with 161 still present. A successful morning approach
+passed within 2.24 m of the failure position and travelled longer than the
+failed approach. These records do not establish a fixed range cutoff,
+satellite failure or a timer measured from departure. The station light
+cannot establish what the mower received at the instant it stopped.
+
+### How the message is selected
+
+Offline inspection of the accepted Main 112.3 reference used the image and
+model verified by `inspect_recovery_policy.inputs()`. The following is a
+static trace of normal error handling, not a recording of the running task.
+
+* The point-of-interest mode maps Leaving result 5 and Going Home result 2
+  to its own result 2. All three enums name these outcomes NO_LOOP.
+* The message selector reads the point-of-interest result. For result 2
+  the EPOS mode flag selects 161 (no charging station signal) instead of
+  2 (no loop signal). This selection does not check distance to the dock,
+  field strength or GNSS quality. A separate result reports position loss.
+* In the high-precision Leaving state machine, a line-follow completion
+  event in Undocking can yield result 5. There is also a path through the
+  retry limit and the stored line-follow result. The state machine has
+  separate move, guide, exception and position-confirmation states. A
+  reported Going Out activity does not identify the internal state.
+* The [440 iQ manual](https://www.husqvarna.com/hbd/tdrdownload/v2/pub000104398/doc000258616/OM/7XCxrMRUh66jBVklx73c05gOPes?httproute=True)
+  describes the signal for finding the station in the docking area. Nothing
+  in this trace proves a continuous beacon requirement during EPOS transit.
+
+The saved logger lacks the substate, last pattern results and loop quality.
+The next diagnostic needs a time-aligned activity transition, station link
+state and, where available from authorized diagnostic logs, Leaving state,
+FollowLine result, POI result and sensor quality at onset. Compare a normal
+pass through the same vicinity. An after-the-fact status or green light
+cannot distinguish a navigation fallback from a receiver fault. No vendor
+defect or recovery permission follows from the displayed message alone.
+
 ## Satellite search near a wall, December 28
 
 **REC-GNSS-01 · PC simulation available. Field recovery open.** Trigger on a
@@ -846,7 +895,7 @@ Classification below uses the override **off**. The choices for future automatic
 | 158 | Cellular setting e.g modem on/off added/deleted/changed | Default fallback; applicability unproven | Pending |
 | 159 | Mower installation position changed | Default fallback; applicability unproven | Pending |
 | 160 | Firmware has been updated | Default fallback; applicability unproven | Pending |
-| 161 | No charging station signal | Nonfatal; not directly confirmable | Pending |
+| 161 | No charging station signal | Nonfatal; not directly confirmable | REC-CS-161 simulation only |
 | 162 | Wet camera glass | Nonfatal; not directly confirmable | Pending |
 | 163 | Blemished camera glass | Nonfatal; not directly confirmable | Pending |
 | 20001 | Temperature outside operating range | Default fallback; applicability unproven | Pending |

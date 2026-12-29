@@ -12,6 +12,43 @@ cutting, purple shows transfers with the blade off, and orange shows the return.
 entire run, or select a row in the comparison table to switch trials. **Reload yard**
 reads newer saved data and starts a fresh comparison. Results stay in memory.
 
+## Charging station signal and error 161
+
+Open **Simulator → Charging station signal · Error 161**. The default
+example keeps the evening incident stopped because the signal fault was
+never isolated. The earlier stop lacks a reliable fix. Both examples use
+summarized observations. The remaining trials supply synthetic evidence.
+See [the fault investigation](440IQ_MANUAL_ACTION_AND_RECOVERY.md#charging-station-signal-during-maintenance-travel-december-28).
+
+Compare waiting with one blade-off attempt to finish a maintenance trip.
+Either the station recovers and the fault clears, or an independent
+diagnosis must establish a docking-only fault. Only the simulator supplies
+that diagnosis. A green LED, distance or good EPOS fix alone cannot do so.
+Require virtual boundaries, clear interlocks, reserve energy, a clear route
+and three consistent stationary fixes before travel and again at arrival.
+Reject Home, mowing, uncertain causes, a second attempt and an unverified
+arrival. No fault is confirmed on the real mower.
+
+**Yard example** compares a shortcut with a bend around an exclusion.
+The public fixture uses rounded dimensions and synthetic geometry. A
+separate offline run used the owner's registered map, the first evening
+fault fix and the previous parked fix as the destination estimate. The
+straight segment passed 256 mm from a keep-out. The 592 mm model envelope
+includes body radius, position uncertainty, rounding, reaction and braking.
+A waypoint 600 mm left of the direct line at 70% of its length gave
+763 mm minimum centreline clearance. The 9.394 m route took 49.293 s
+including turns and 52.293 s including stationary checks. The observed
+cause remained unknown and held on either route. The detour succeeded
+only with simulated additional evidence.
+
+The model uses a 6 m docking exclusion, up to 200 mm/s, 30°/s turns, a
+50 s transit limit, 250 ms motion observations and a 5 Wh reserve. These
+are experimental assumptions. Position checks model progress along the
+route. Real braking, lateral slip, obstacles, slope, turn traction and the
+ability to isolate this fault remain unverified. Run
+`node --test tests/stationRecovery.test.ts tests/recoveryPreview.test.ts`
+in `app` to check the policy and separation from real acknowledgement.
+
 ## Satellite loss and recovery
 
 Open **Satellite loss and recovery** to compare a single retreat with waiting

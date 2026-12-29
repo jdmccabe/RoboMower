@@ -11,6 +11,15 @@ const snapshot:Snapshot={source:'cloud',observed_at:new Date(now-1000).toISOStri
   capabilities:{canConfirmError:true},positions:[],calendar:[],work_areas:[],statistics:{},settings:{},planner:{},note:''}
 const scenario:RecoveryScenario={snapshot,selectedMowerId:'fixture',view:'current',nowMs:now,cause:'clear',interlocks:'clear',commands:[]}
 
+test('simulated station recovery never enables direct confirmation of 161',()=>{
+  for(const error_confirmable of [true,false]){
+    const status={...snapshot.status,error_code:161,error_confirmable}
+    const r=evaluateRecovery({...scenario,snapshot:{...snapshot,status}})
+    assert.equal(r.decision,'blocked')
+    assert.equal(r.checks.find(c=>c.id==='cause')?.status,'blocked')
+  }
+})
+
 test('an inspected cleared fault can pass the modeled acknowledgement checks',()=>{
   const result=evaluateRecovery(scenario)
   assert.equal(result.decision,'scenario_pass')
