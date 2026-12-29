@@ -1,6 +1,8 @@
 """Timing evidence for one continuous wheel/IMU capture. Never authorizes motion."""
 from collections import Counter
+from math import degrees
 from statistics import median
+from .wheel_study import MODEL_TRACK_MM
 
 ORDER = ('wheel_left_speed', 'imu_orientation', 'wheel_right_speed', 'odometry_pose')
 MAX_MS = 250  # PC recovery experiment, not a measured sensor guarantee
@@ -93,3 +95,47 @@ def summarize(frames):
                 median_interval_ms=median(r['duration_ms'] for r in rows) if rows else None,
                 longest_ms=max((sum(r['duration_ms'] for r in s) for s in segments), default=0),
                 segments=segments, wheel_acquisition_time_known=False, motion_qualified=False)
+
+
+def _wheel_distance(frames,side,start,end):
+    """Integrate linearly between receptions, clipped to the common IMU window."""
+    key=side+'_receipt_ms'
+    times=[f.get(key) for f in frames]
+    if (not all(integer(t,0,2**32-1) and abs(t-f['reference_ms'])<=MAX_MS
+                for t,f in zip(times,frames))
+            or not times[0]<=start<end<=times[-1]):
+        return None
+    distance=0
+    for i,(a,b) in enumerate(zip(times,times[1:])):
+        if not 0<b-a<=MAX_MS:return None
+        lo,hi=max(a,start),min(b,end)
+        if hi<=lo:continue
+        v=frames[i][side]
+        rate=(frames[i+1][side]-v)/(b-a)
+        distance+=(v+rate*((lo-a)+(hi-a))/2)*(hi-lo)/1000
+    return distance
+
+
+def compare_turns(frames):
+    """Research only. Compare signed turns without replacing sensor timestamps."""
+    windows=[]
+    offset=0
+    while offset<len(frames):
+        stop=offset+1
+        while stop<len(frames) and interval(frames[stop-1],frames[stop])[0] is None:
+            stop+=1
+        group=frames[offset:stop]
+        offset=stop
+        if len(group)<4:continue
+        # Leave a reading at either end for interpolation. The two wheels
+        # are read on different sides of the IMU query.
+        start,end=group[1]['reference_ms'],group[-2]['reference_ms']
+        left,right=(_wheel_distance(group,k,start,end) for k in ('left','right'))
+        if left is None or right is None:continue
+        turns=[((b['yaw_tenths']-a['yaw_tenths']+1800)%3600-1800)/10
+               for a,b in zip(group[1:-2],group[2:-1])]
+        windows.append(dict(first=group[1]['index'],last=group[-2]['index'],duration_ms=end-start,
+                            left_mm=left,right_mm=right,model_deg=degrees((right-left)/MODEL_TRACK_MM),
+                            imu_deg=sum(turns),imu_travel_deg=sum(map(abs,turns))))
+    return dict(windows=windows,assumed_track_mm=MODEL_TRACK_MM,source='bluetooth_receipts',
+                motion_qualified=False)

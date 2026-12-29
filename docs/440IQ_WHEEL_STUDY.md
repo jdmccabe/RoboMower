@@ -80,6 +80,55 @@ odometry, slip and autonomous docking results.
 Before another moving study, check the charge again when the observer
 is ready. Minimize time parked away from the dock between tests.
 
+## Maintenance approach and survey replay, December 28
+
+The evening maintenance request was accepted. The mower left the dock and
+stopped with fault 161 about 9.3 m from its earlier parked fix. The first
+fault sample showed zero speed, zero blade RPM and a trusted, reliable fix
+with reported accuracy 79 mm. Position quality later improved while the
+fault remained. Neither slippage nor satellite loss has been established.
+The app reported no remote confirmation option. No second movement request
+was sent. Bluetooth did not reach identity verification during travel.
+
+For another normal maintenance approach, the read-only capture tool supports
+`--execute --observe-approach REQUEST_ID`. It requires the latest accepted
+maintenance request and a newer travelling report. It waits for three
+matching advertisements at or above −78 dBm within five seconds, checks the
+trip again and verifies the device before collecting up to 60 seconds.
+This discovery threshold is provisional. No movement command is included.
+The wheel comparison integrates both speeds over the same IMU receipt
+window, trimming the first and last frames and splitting around reference
+reads. The 400 mm track is still an assumption. A moving comparison with
+the fast getters remains outstanding.
+
+From `app`, run `python -m server.survey_replay FROM UNTIL` with timezone-aware
+ISO timestamps delimiting Wi-Fi file receipts. The read-only replay uses
+native elapsed times, matching device, boot, epoch and origin, consecutive
+cycles 2.2–3.0 seconds apart, fault-free blade-off travel and good position
+references at every sample. Each prediction starts at one known fix. It
+integrates signed aggregate speed and changes in survey yaw in the local
+east/north frame. Intermediate positions and headings never correct the
+estimate. The endpoint is used for scoring only.
+
+| Travel evidence | Turns agreeing in sign | Median absolute turn error | Four-step windows | Median / worst endpoint error | Closer than keeping initial fix |
+|---|---:|---:|---:|---:|---:|
+| Earlier archive | 101/101 | 0.60° | 43 | 466 / 1300 mm | 38 |
+| Morning approach | 26/26 | 0.45° | 14 | 436 / 939 mm | 11 |
+| Evening approach before fault | 35/35 | 0.70° | 13 | 328 / 902 mm | 13 |
+
+Turns use 10–100° changes in position heading. Four-step windows are
+non-overlapping and typically span 10.15 seconds. Across the evening's
+60 single intervals, median error was 157 mm. One apparently straight
+2.97-second interval predicted 1.59 m of travel against 0.70 m measured.
+The older archive also had a 500 mm straight-interval error in 2.55 seconds.
+Similar endpoint speeds do not establish constant speed between fixes.
+
+These are consistency checks on related mower sensors during good reception.
+Survey orientation and the fast IMU getter are separate sources. Neither
+independent wheel scale nor drift during actual signal loss is calibrated.
+Keep the survey outside the driving loop. The next comparison needs
+individual wheel speeds and IMU yaw during ordinary motion on firm ground.
+
 ## Rock border by the house
 
 The owner found the mower roughly one foot beyond the lawn on rocks near

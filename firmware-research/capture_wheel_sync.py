@@ -4,12 +4,14 @@ import asyncio
 import json
 import sqlite3
 import time
+from datetime import datetime
 from http.client import HTTPConnection
 from uuid import uuid4
+from bleak import BleakScanner
 
 import capture_native_telemetry as native
 from server.map_locations import NativeLocationBridge
-from server.wheel_sync import ORDER, summarize
+from server.wheel_sync import ORDER, compare_turns, summarize
 
 PRIVATE = native.ROOT.parent/'app/private'
 CHECKS = ('blade_rpm','sensor_ok','imu_ready','imu_reliable','odometry_ready')
@@ -31,7 +33,21 @@ def local(name):
         conn.close()
 
 
-def target(observe_return=False):
+def approach_matches(workspace,request_id):
+    commands=workspace['commands']
+    if not request_id or not commands:return False
+    c=commands[0]
+    s=workspace['snapshot']
+    st=s['status']
+    started=datetime.fromisoformat(c['created_at'])
+    return (c['id']==request_id and c['kind']=='ParkAtMaintenancePoint' and c['status']=='accepted'
+            and started.tzinfo is not None and started.timestamp()*1000<s['source_timestamp']
+            and 0<=time.time()-started.timestamp()<=900 and st['mode']=='POI'
+            and st['state']=='IN_OPERATION' and st['activity'] in ('LEAVING','GOING_HOME')
+            and st.get('inactive_reason')=='NONE')
+
+
+def target(observe_return=False,approach_id=None):
     with sqlite3.connect((PRIVATE/'onboard/received.sqlite3').as_uri()+'?mode=ro',uri=True) as db:
         (mid,serial),=db.execute('SELECT mower_id,serial FROM collector_devices')
     w=local('refresh')
@@ -41,11 +57,12 @@ def target(observe_return=False):
     config=NativeLocationBridge().configuration(s)
     parked=(st['mode'],st['activity']) in (('HOME','PARKED_IN_CS'),('POI','STOPPED_IN_GARDEN'))
     returning=(st['mode']=='HOME' and st['activity']=='GOING_HOME' and st['state']=='IN_OPERATION')
+    activity_ok=approach_matches(w,approach_id) if approach_id else (returning if observe_return else parked)
     native.require(w['mode']=='live' and not w.get('status_refresh_failed') and s['connected'] is True
                    and s['source']=='cloud' and t['configured'] and not t['busy']
                    and t['mower_id']==mid==s['mower']['id'] and config and config[0]==serial
                    and -1<=time.time()-s['source_timestamp']/1000<=180
-                   and st['error_code']==0 and (returning if observe_return else parked)
+                   and st['error_code']==0 and activity_ok
                    and st['state'] in ('IN_OPERATION','RESTRICTED'),
                    'Fresh matching activity on the configured mower required')
     return config
@@ -68,11 +85,12 @@ async def collect(getter, record):
                        'Sensors not ready or blade active')
         return q['imu_reliable']['values']['isReliable']['value']
 
-    moving=record.get('observe_return') is True
+    approach=bool(record.get('approach_id'))
+    moving=record.get('observe_return') is True or approach
     flag=await checks('before')
     record['order']=list(ORDER)
-    deadline=time.monotonic()+30
-    for i in range(180 if moving else COUNT):
+    deadline=time.monotonic()+(60 if approach else 30)
+    for i in range(360 if approach else 180 if moving else COUNT):
         if time.monotonic()>=deadline:break
         # Periodic reference checks interrupt the fast stream. Never
         # integrate across a reference block even if the replies were fast.
@@ -101,10 +119,30 @@ async def collect(getter, record):
     native.require(len(record['frames'])>=2 and (moving or len(record['frames'])==COUNT),'Incomplete capture')
     native.require(await checks('after')==flag,'Sensor reliability changed')
     record['timing']=summarize(record['frames'])
+    if moving:record['comparison']=compare_turns(record['frames'])
+
+
+async def wait_nearby(address,record,*,clock=time.monotonic,timeout=135):
+    ready=asyncio.Event()
+    seen=[]
+    def heard(device,report):
+        if device.address.casefold()!=address.casefold():return
+        now=clock()
+        seen[:]=[t for t in seen if now-t<=5]
+        if -78<=report.rssi<0:seen.append(now)
+        if len(seen)>=3:
+            record['nearby_rssi']=report.rssi
+            ready.set()
+    async with BleakScanner(detection_callback=heard):
+        await asyncio.wait_for(ready.wait(),timeout)
 
 
 async def capture(serial,address,record):
     device=native.BLEDevice(address,'AM440 iQ',None)
+    if record.get('approach_id'):
+        await wait_nearby(address,record)
+        native.require(target(approach_id=record['approach_id'])==(serial,address),
+                       'Maintenance trip or target changed during discovery')
     async with native.BleakClient(device,timeout=12,pair=False,winrt={'use_cached_services':False,'address_type':'public'}) as client:
         session=native.TelemetrySession(client)
         await client.start_notify(native.READ,session.receive)
@@ -125,7 +163,9 @@ async def capture(serial,address,record):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--execute',action='store_true')
-    p.add_argument('--observe-return',action='store_true',help='Passively observe an existing, supervised trip home')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--observe-return',action='store_true',help='Passively observe an existing, supervised trip home')
+    mode.add_argument('--observe-approach',metavar='REQUEST_ID',help='Observe one existing trip to the maintenance point')
     args=p.parse_args()
     native.audit_metadata()
     specs={r['key'] for r in native.definitions()['sample']}
@@ -134,14 +174,14 @@ def main():
         print('Offline getter audit passed. No hardware contacted.')
         return 0
     record=dict(id=str(uuid4()),started=native.now(),queries=[],frames=[],identity_verified=False,
-                observe_return=args.observe_return)
+                observe_return=args.observe_return,approach_id=args.observe_approach)
     folder=PRIVATE/'telemetry'
     folder.mkdir(exist_ok=True)
     path=folder/('wheel-sync-'+record['id']+'.json')
     try:
-        serial,address=target(args.observe_return)
+        serial,address=target(args.observe_return,args.observe_approach)
         record['serial']=serial
-        asyncio.run(asyncio.wait_for(capture(serial,address,record),60))
+        asyncio.run(asyncio.wait_for(capture(serial,address,record),270 if args.observe_approach else 60))
         native.require(record['closed'],'Link close unconfirmed')
         record['status']='captured'
     except Exception as e:

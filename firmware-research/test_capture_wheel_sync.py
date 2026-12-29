@@ -1,11 +1,50 @@
 import asyncio
 import struct
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch, AsyncMock
 import capture_wheel_sync as sync
 import wheel_sync_profile as profile
 
 class StationaryStudy(unittest.TestCase):
+    def test_discovery_requires_three_recent_target_reports(self):
+        def scan(events, record):
+            def scanner(detection_callback):
+                context=AsyncMock()
+                async def start():
+                    for address,rssi in events:
+                        detection_callback(SimpleNamespace(address=address),SimpleNamespace(rssi=rssi))
+                context.__aenter__.side_effect=start
+                return context
+            with patch.object(sync,'BleakScanner',new=scanner):
+                asyncio.run(sync.wait_nearby('AA',record,clock=iter([1,8,9,10,11]).__next__,timeout=.05))
+        weak=[('aa',-62),('aa',-66),('ab',-55),('aa',-90),('aa',-62)]
+        record={}
+        with self.assertRaises(TimeoutError):scan(weak,record)
+        self.assertEqual(record,{})
+        scan(weak+[('aa',-76)],record)
+        self.assertEqual(record,{'nearby_rssi':-76})
+
+    def test_trip_must_still_match_after_discovery(self):
+        with patch.object(sync,'wait_nearby',new=AsyncMock()),patch.object(sync,'target',return_value=(1,'other')), \
+                patch.object(sync.native,'BleakClient') as connect:
+            with self.assertRaises(RuntimeError):
+                asyncio.run(sync.capture(1,'aa',dict(approach_id='trip')))
+            connect.assert_not_called()
+
+    def test_approach_requires_a_new_report_for_the_same_trip(self):
+        command=dict(id='trip',kind='ParkAtMaintenancePoint',created_at='1970-01-01T00:00:10+00:00',status='accepted')
+        st=dict(state='IN_OPERATION',mode='POI',activity='LEAVING',inactive_reason='NONE')
+        def match(status=st,source=11000,c=command):
+            return sync.approach_matches(dict(commands=[c],snapshot=dict(status=status,source_timestamp=source)),'trip')
+        with patch.object(sync.time,'time',return_value=13):
+            self.assertTrue(match())
+            self.assertFalse(match(source=9900))
+            self.assertFalse(match(c=dict(command,id='other')))
+            self.assertFalse(match(c=dict(command,status='uncertain')))
+            for change in [dict(mode='HOME'),dict(activity='STOPPED_IN_GARDEN'),dict(inactive_reason='SEARCHING_FOR_SATELLITES')]:
+                self.assertFalse(match(dict(st,**change)))
+
     def test_finite_profile_with_original_envelope(self):
         if not sync.native.MODEL.is_file() or not all(
                 (profile.envelope.profile.PRIVATE/name).is_file() for name,_ in profile.envelope.profile.SOURCES):
@@ -26,13 +65,16 @@ class StationaryStudy(unittest.TestCase):
             if 'time' in values:values['time']['value']=ticks[0]
             if 'speed' in values and spec['key']!='blade_rpm':values['speed']['value']=250
             return dict(result=0,values=values)
-        record=dict(id='return',queries=[],frames=[],observe_return=True)
-        with patch.object(sync.asyncio,'sleep',new=AsyncMock()),patch.object(sync.time,'monotonic_ns',side_effect=lambda:ticks[0]*1000000):
-            asyncio.run(sync.collect(read,record))
-        self.assertEqual(len(record['references']),6)
-        self.assertEqual(record['timing']['rejected'],{'discontinuity':5})
-        self.assertEqual([len(s) for s in record['timing']['segments']],[29]*6)
-        self.assertFalse(record['timing']['motion_qualified'])
+        for flags,n in [(dict(observe_return=True),6),(dict(approach_id='trip'),12)]:
+            ticks[0]=0
+            record=dict(id='travel',queries=[],frames=[],**flags)
+            with patch.object(sync.asyncio,'sleep',new=AsyncMock()),patch.object(sync.time,'monotonic_ns',side_effect=lambda:ticks[0]*1000000):
+                asyncio.run(sync.collect(read,record))
+            self.assertEqual(len(record['references']),n)
+            self.assertEqual(record['timing']['rejected'],{'discontinuity':n-1})
+            self.assertEqual([len(s) for s in record['timing']['segments']],[29]*n)
+            self.assertEqual(len(record['comparison']['windows']),n)
+            self.assertFalse(record['timing']['motion_qualified'])
 
     def test_sequence_and_abort(self):
         for fail in (None,'motion','blade','read','unready','changed'):

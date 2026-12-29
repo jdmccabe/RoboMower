@@ -7,7 +7,7 @@ from .collector_decode import decode
 from .collector_protocol import MAX_FILE
 from .onboard_protocol import ProtocolError
 from .test_collector_delivery import native_file
-from .wheel_sync import interval, summarize
+from .wheel_sync import compare_turns, interval, summarize
 from .wheel_sync_log import decode_study
 
 
@@ -32,6 +32,27 @@ def pack(doc):
 
 
 class WheelClockTests(unittest.TestCase):
+    def test_receipt_alignment_clips_both_wheels_and_splits_before_integrating(self):
+        frames=decode_study(pack(sample(10)))['frames']
+        self.assertEqual(compare_turns(frames)['windows'],[])
+        for i,f in enumerate(frames):
+            t=f['reference_ms']
+            f.update(left_receipt_ms=t-20,right_receipt_ms=t+10,
+                     left=100*i-20,right=100*i+10,session=i//5)
+        out=compare_turns(frames)
+        self.assertFalse(out['motion_qualified'])
+        a,b=out['windows']
+        self.assertEqual((a['first'],a['last'],b['first'],b['last']),(1,3,6,8))
+        self.assertAlmostEqual(a['left_mm'],40)
+        self.assertAlmostEqual(a['right_mm'],40)
+        self.assertAlmostEqual(a['model_deg'],0)
+        self.assertAlmostEqual(a['imu_deg'],.4)
+        for f in frames[:5]:f['right_receipt_ms']+=250
+        self.assertEqual(compare_turns(frames)['windows'],[b])
+        for f in frames[:5]:f['right_receipt_ms']-=250
+        frames[2]['left_receipt_ms']=frames[1]['left_receipt_ms']
+        self.assertEqual(compare_turns(frames)['windows'],[b])
+
     def test_rollover_and_signed_wheels(self):
         for seq in (True,False):
             raw=pack(sample(100,seq))
