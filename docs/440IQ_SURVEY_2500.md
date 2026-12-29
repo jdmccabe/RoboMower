@@ -172,7 +172,65 @@ changed restore, an existing update path, or an uncertain reply.
 The app path is specific to this signed timing correction. The exact
 restore remains available through the separate qualified restore worker.
 
-## Live result
+### Timing update installation, December 28 local time
+
+The app verified both retained restore files, wrote 266,496 new bytes
+and checked 532,992 bytes across all four files. Main acknowledged
+staging and restart once. The Bluetooth link timed out before the
+first post-restart identity response. The app kept the job uncertain.
+
+For this specific interruption, `app_pull_observation.py` accepts only
+the original job and the matching activation records. Its `inspect`
+operation records a new identity and full readback. The offline `check`
+validates that receipt. The `finish` operation observes startup again
+and claims installer retirement once under the app's native device lock.
+It preserves the interrupted receipt. None of these operations sends
+another PIN, upload, stage or restart. A partial readback, an uncertain
+activation or an existing retirement claim prevents continuation.
+
+Both independent reads matched all 128 target blocks. Twelve version
+checks passed over one minute. Main acknowledged retirement, Bluetooth
+closed and the app marked the job verified. The PC receiver then switched
+to the verified timing image and resumed Wi-Fi delivery. The owner was
+away, so there was no visual check of the display.
+
+### Stationary timing result, December 29 UTC
+
+After backlog delivery we selected cycles 276 through 635 of the running
+boot before the comparison finished. They arrived over Wi-Fi in 30 files
+across 30 sessions. Every cycle was present once. The mower reported zero
+travel speed, zero blade rotation and no active error throughout. We waited
+for the window to finish before downloading debug logs over Bluetooth.
+
+| Metric | Earlier survey | Timing update |
+|---|---:|---:|
+| Consecutive stationary samples | 360 | 360 |
+| Source span (ms) | 918,514 | 908,657 |
+| Median interval (ms) | 2,534 | 2,531 |
+| Maximum interval (ms) | 3,057 | 2,536 |
+| Intervals over 2,800 ms | 17 | 0 |
+| CAN overflow reports | 34 | 0 |
+| Late boundary checks | 17 | 0 |
+| Position timing warnings | 17 | 0 |
+| Charger proxy unready reports | 42 | 0 |
+
+For replay, use the timing checker above with receipt bounds
+`2026-12-29T05:52:20` inclusive and `2026-12-29T06:07:05` exclusive.
+Supply just one copy each of closed Main logs 107591 through 107593.
+These files bracket all 360 samples on the mower clock. The window had
+677 debug entries and no unexpected charger connection. Across these
+sessions the longest PC poll round trip was 307.6 ms, first fragment
+205.8 ms and later fragment 91.0 ms. No sample slot showed a late
+interval, including the new connection slot.
+
+The stationary test passed. The earlier sample set was collected during
+error 161 and the new one after the error cleared. This comparison cannot
+prove the cause of the fault or establish performance during travel.
+One subsequent Park command changed mode to Home. A fresh native read
+reported Stopped, PIN entry and software STOP as the only active wheel
+block. No return trip or docking was verified.
+
+## Earlier December 15 survey result
 
 The initial startup observer lost Bluetooth after four image blocks. A fresh
 independent read matched all 128 target blocks. A separate continuation then

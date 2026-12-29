@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import app_pull_worker as worker
+import app_pull_observation as observation
 from test_native_delivery_install import Radio, ready
 
 install = worker.install
@@ -125,6 +126,37 @@ class AppPullTests(unittest.IsolatedAsyncioTestCase):
         result=await worker.execute(self.jobs,job,lease,'1234')
         self.assertEqual(result['status'],'not_activated')
         self.assertEqual(self.peer.operations[(4664,4)],0)
+
+    async def test_acknowledged_restart_can_be_observed_without_replaying_it(self):
+        job,lease=await self.prepare()
+        with patch.object(install,'observe',side_effect=TimeoutError):
+            result=await worker.execute(self.jobs,job,lease,'1234')
+        self.assertEqual((result['status'],result['phase']),('uncertain','image'))
+        folder=self.root/'execution'/job
+        original=(folder/'result.json').read_bytes()
+        report=json.loads(original)
+        receipt=self.root/'reads'/job
+        receipt.mkdir(parents=True)
+        after=self.item['after']
+        data=dict(job_id=job,started_at=install.now(),status='OWNER_NETWORK_STATUS_READ_ONLY_CAPTURED',
+                  hardware_contacted=True,pin_requests=0,ack_requests=0,firmware_requests=0,
+                  settings_requests=0,motion_requests=0,link_close_verified=True,
+                  transport=report['transport'],network=dict(version=2,magic=0x31544852),before=ready(),
+                  blocks=[dict(offset=n,sha256=worker.sha256(after[n:n+16384]).hexdigest())
+                          for n in range(0,len(after),16384)])
+        worker.save(receipt/'result.json',dict(data,blocks=data['blocks'][:-1]))
+        with self.assertRaises(ValueError):
+            await observation.resolve(self.jobs,job,'finish')
+        self.assertFalse((folder/'observation').exists())
+        self.assertEqual(self.peer.operations[install.RETIRE],0)
+        worker.save(receipt/'result.json',data)
+        await observation.resolve(self.jobs,job,'finish')
+        self.assertEqual(self.jobs.get(job)['status'],'verified')
+        self.assertEqual((folder/'result.json').read_bytes(),original)
+        with self.assertRaises((ValueError,RuntimeError)):
+            await observation.resolve(self.jobs,job,'finish')
+        for op in ((4664,4),install.STAGE,install.owner.CYCLE,install.RETIRE):
+            self.assertEqual(self.peer.operations[op],1)
 
 
 if __name__=='__main__':

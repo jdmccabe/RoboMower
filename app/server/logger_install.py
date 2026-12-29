@@ -30,18 +30,16 @@ def identity(transport, serial):
             'Logger readback identity differs.')
 
 
-def proof(job, record):
+def activation_proof(job, record):
     check_job(job)
     require(record['job_id']==job['id'] and record['mode']==job['mode']
-            and record['status']=='OWNER_LOGGING_IMAGE_VERIFIED_SCREEN_AND_FIELD_CHECKS_PENDING'
             and record['before_sha256']==SPEC['before_sha256'] and record['after_sha256']==SPEC['after_sha256']
             and record['motion_requests']==record['settings_requests']==0,
             'Incomplete logger installation receipt.')
-    for name in ('transport','post_transport'):
-        identity(record[name], job['serial_number'])
-    for name in ('before_blocks','pre_stage_blocks','after_blocks'):
-        require(fingerprint(record[name])==(AFTER if name=='after_blocks' else BEFORE),
-                'The independent block list differs.')
+    identity(record['transport'],job['serial_number'])
+    require(all(record.get(k) is True for k in ('pin_submitted_once','stage_acknowledged','cycle_acknowledged'))
+            and fingerprint(record['before_blocks'])==fingerprint(record['pre_stage_blocks'])==BEFORE,
+            'Unconfirmed owner activation or source image.')
     transfer=record['transfer']
     rows=transfer['files']
     require(not transfer['failed'] and len(rows)==4 and set(transfer['retained_read_only'])==set(RETAINED)
@@ -50,8 +48,15 @@ def proof(job, record):
                     and r['bytes']==(256 if r['name'].endswith('.sig') else 266240)
                     and r['written_bytes']==(0 if r['name'] in RETAINED else r['bytes']) for r in rows),
             'Incomplete signed package proof.')
-    require(all(record.get(k) is True for k in ('pin_submitted_once','stage_acknowledged','cycle_acknowledged',
-            'exact_image_and_stable_minute_verified','retirement_acknowledged','post_link_close_verified'))
+
+
+def proof(job, record):
+    activation_proof(job, record)
+    identity(record['post_transport'],job['serial_number'])
+    require(record['status']=='OWNER_LOGGING_IMAGE_VERIFIED_SCREEN_AND_FIELD_CHECKS_PENDING'
+            and fingerprint(record['after_blocks'])==AFTER
+            and all(record.get(k) is True for k in ('exact_image_and_stable_minute_verified',
+            'retirement_acknowledged','post_link_close_verified'))
             and len(record['stable_versions'])==12 and record['after']['level']==0,
             'Unconfirmed owner session, startup or retirement.')
     return dict(result_sha256=fingerprint(record), verified_image_sha256=SPEC['after_sha256'])
