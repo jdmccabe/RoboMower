@@ -27,6 +27,12 @@ FRAMED_CLIENT_IMAGE_SHA='fb8c5c42d00f004bbd97ec8e5e5d14e2c43566d9b9b7a1c043ad4f5
 FRAMED_RECONNECT_IMAGE_SHA='5af846d015e2bca729782a0e2404753cace8241a2d1fec64b84f61e5406c2eea'
 FRAMED_IDLE_IMAGE_SHA='7ce267b0b471e5920c56162b127301aba34d421bc5bd6a5c901d44a7d168d122'
 FRAMED_SURVEY_IMAGE_SHA='7d34778d34cc34cbae7acfe0b8ece7b03e2efa161474bea93d6bedd43f22ac61'
+FRAMED_PULL_IMAGE_SHA='f91949a140baca9106719f80a1e3ac6a962cbf33f7f11366eae763848453172c'
+
+def framed_updates():
+    return (FRAMED_CLIENT_IMAGE_SHA, FRAMED_RECONNECT_IMAGE_SHA, FRAMED_IDLE_IMAGE_SHA,
+            FRAMED_SURVEY_IMAGE_SHA, FRAMED_PULL_IMAGE_SHA)
+
 FRAMED_HOLD='native-framed-paused'
 HOOKS=((0x0806F044,0x081EFD00,bytes.fromhex('38b50428')),
        (0x08070718,0x081EFD20,bytes.fromhex('2de9f041')),
@@ -97,6 +103,18 @@ class FramedObservedDataLink(ObservedDataLink):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         self.receive_trace=[];self.last_receive=None;self.ignored_events=0
+        self.read_latency={}
+    def get(self,offset=0,maximum=240):
+        # PC round trip including network and any busy response. This is not
+        # a clock on the mower or an isolated measurement of storage latency.
+        start=monotonic()
+        state,fragment=super().get(offset,maximum)
+        ms=round((monotonic()-start)*1000,1)
+        kind='fragment' if offset else 'first' if state[0]==3 else 'poll'
+        item=self.read_latency.setdefault(kind,dict(count=0,max_ms=0))
+        item['count']+=1
+        item['max_ms']=max(item['max_ms'],ms)
+        return state,fragment
     def receive(self,deadline):
         packet=super().receive(deadline)
         metadata=self.last_received_metadata
@@ -126,7 +144,7 @@ class FramedObservedDataLink(ObservedDataLink):
         raise ValueError('Native interleaved event budget exhausted.')
     def diagnostic(self):
         return dict(super().diagnostic(),last_receive=self.last_receive,receive_trace=list(self.receive_trace),
-                    ignored_events=self.ignored_events)
+                    ignored_events=self.ignored_events,read_round_trip=self.read_latency)
 
 def _deliver_retained_backlog(link,serial,image,store,profiles,after_batch=None):
     """Drain up to the configured64-file window under one unchanged link budget.
@@ -238,7 +256,7 @@ class CollectorHttpListener(StatusBase):
             profile,image,doc=load_plan(self.root,protect=self.protect);self.mower_id=profile.mower_id
             store=CollectorStore(self.root/DATABASE)
             collector_profiles={profile.device:CollectorProfile(profile.mower_id,profile.serial,profile.secret)}
-            framed=doc['image_sha256'] in (FRAMED_IMAGE_SHA,FRAMED_CLIENT_IMAGE_SHA,FRAMED_RECONNECT_IMAGE_SHA,FRAMED_IDLE_IMAGE_SHA,FRAMED_SURVEY_IMAGE_SHA) and not (self.root/FRAMED_HOLD).exists()
+            framed=doc['image_sha256'] in (FRAMED_IMAGE_SHA,*framed_updates()) and not (self.root/FRAMED_HOLD).exists()
             session=(lambda connection:self.receive_native(connection,profile,image,store,collector_profiles)) if framed else None
             self.listener=server(profile.bind,doc['port'],OnboardStore(self.root/DATABASE),
                 {profile.device:DeviceProfile(profile.mower_id,profile.secret)},

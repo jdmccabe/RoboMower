@@ -76,6 +76,13 @@ class ReconnectImageAdmissionTests(unittest.TestCase):
     setup_plan=CollectorPlanTests.setup_plan
     setUp=CollectorPlanTests.setUp
     activate=CollectorPlanTests.activate
+    def test_pull_image_requires_independent_readback(self):
+        with patch.object(http,'FRAMED_CLIENT_IMAGE_SHA','f'*64),patch.object(http,'FRAMED_PULL_IMAGE_SHA',self.next_sha):
+            incomplete=deepcopy(self.receipt)
+            incomplete['blocks'].pop()
+            with self.assertRaises(ValueError):self.activate(incomplete)
+            self.assertEqual((self.root/http.PLAN).read_bytes(),self.old_plan)
+            self.assertTrue(self.activate()['activated'])
     def test_reviewed_reconnect_digest_uses_the_same_complete_activation_gates(self):
         with patch.object(http,'FRAMED_CLIENT_IMAGE_SHA','f'*64),patch.object(http,'FRAMED_RECONNECT_IMAGE_SHA',self.next_sha):
             self.assertTrue(self.activate()['activated'])

@@ -57,6 +57,85 @@ installed. Its signed files are retained under the original private directory.
 Revision 02 removes that migration and reduces the firmware delta to 111 bytes
 inside the owned logger routine and application checksums.
 
+## Timing correction for error 161
+
+This update is separate from the installed December 15 survey image.
+The [December 28 trace](440IQ_MANUAL_ACTION_AND_RECOVERY.md#what-happened-on-the-evening-trip)
+captured an unexpected transition back to preparing to undock. Long
+position gaps and CAN overflows repeatedly coincided with the second
+sample of a file. In a stationary 360-sample subset, 17 intervals exceeded
+2.8 seconds. All followed sample two. The same window had 34 CAN overflow
+reports, 17 late boundary checks and 17 position timing warnings.
+
+### Cause under test
+
+The old maintenance callback could run 16 delivery polls before returning.
+A saved 782-byte file required selection and two reads in a single sample
+callback. Even an empty queue made the old code poll storage. The new
+callback reads a short in-memory status and does no file selection, read,
+close, retry or packet preparation. An initial session checks for retained
+data. Subsequent session offers are scheduled three samples after the
+flush slot, with a 25-second minimum and a 60-second fallback subject to
+the existing cooldown and ownership rules.
+
+The PC already verifies the full image and advances the file reader one
+poll per request. That path now does all file preparation. ACKs still
+follow durable PC commits. The PC reports maximum round-trip time for
+polls, first fragments and later fragments in the last session diagnostic.
+These times include transport and scheduling. They do not measure flash
+latency directly. The existing native recorder, 2.5-second survey setting,
+12-sample flush, safety logic and firmware protections are unchanged.
+
+### Offline evidence and limits
+
+The candidate digest is `f91949a140baca9106719f80a1e3ac6a962cbf33f7f11366eae763848453172c`.
+The restore is the exact installed survey image `7d34778d…`. The 2,830
+changed bytes are confined to the compiled logger and two checksums.
+Existing hook locations and the entire first 23 sectors are identical.
+
+* `test_pull_timing.py` injected 120 ms per selection and 180 ms per
+  read. On the same simulated cycle, the original ARM callback incurred
+  480 ms in source calls. The candidate made zero such calls. These
+  modeled costs establish the scheduling difference only. The hardware
+  capture cannot apportion time among storage, native scheduling and
+  connection setup.
+* A 30-minute recording fixture delivered 720 distinct cycles in 60 files
+  through the compiled client and PC importer. It modeled separate
+  five-minute PC and radio outages, then drained the retained files.
+  No PC read requested multiple source selections or reads at once.
+* `test_pull_loopback.py` passed two synthetic files through the compiled
+  client callbacks and a real PC loopback listener. The importer stored
+  24 samples and acknowledged both files. This used a simulated radio.
+* The exact worker and loader restored the original image in simulated
+  flash. The emulated native staging routine accepted both signed packages
+  and rejected an altered signature before storage. The fake owner peer
+  with error 161 stopped the installer before login or writes. These are
+  offline checks. Keep binaries, owner identity, source logs and raw
+  receipts under the private directory.
+
+### Stationary comparison required
+
+Clear any active fault normally. Keep the mower stopped and use the
+standard owner workflow only after a fresh preflight. Activate the new
+PC plan only after independent 128-block readback. Confirm startup,
+installer retirement and normal display behavior before measuring.
+
+Collect at least 360 complete stationary samples and closed Main logs
+covering the same period. Use `firmware-research/check_pull_timing.py`
+with the closed-log directories and `--since` / `--until` PC receipt
+timestamps in UTC. It uses the mower clock to select the corresponding
+debug interval. For the historical control, use 2026-12-29T03:36 to
+2026-12-29T03:51 UTC. Do not combine boots or include a log download
+in the measured window.
+
+Check all sample slots. Reject a shift of the delay to a connection or
+PC read. Require continuous delivered cycles, no intervals over 2.8 s,
+no CAN overflow, charger interruption, timing warnings or unexpected
+movement. Check PC read timings and actual session delivery. A clean
+stationary comparison alone cannot qualify travel. If delays persist,
+separate native recording from transfer in a stationary control before
+any navigation work.
+
 ## PC app installation follow-up
 
 The owner requested the existing Firmware screen as the standard interface for

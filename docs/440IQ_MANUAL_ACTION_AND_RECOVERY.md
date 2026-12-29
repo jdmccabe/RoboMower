@@ -77,12 +77,12 @@ We matched monotonic timestamps to the actual sample order within each
 The logger is a leading suspect. The retained survey image contains
 the verified reconnect build. In `onboard_logger/native_log_reconnect.c`,
 `rmlt_tick` can perform up to 16 synchronous delivery polls before asking
-to open a connection. Inspect file selection, reads and storage maintenance
-separately from the network request. First reproduce delays offline. Before
-further travel, compare stationary timing with logging and delivery work
-isolated, and check for CAN drops, charger state glitches and missed
-boundary deadlines. No change to motion, error handling or firmware was
-made during capture. Suppressing error 161 would leave this issue intact.
+to open a connection. The [pull logger candidate](440IQ_SURVEY_2500.md#timing-correction-for-error-161)
+removes file work from this callback. Before further travel, compare
+stationary timing and check for CAN drops, charger state glitches and
+missed boundary deadlines during delivery. No change to motion, error
+handling or firmware was made during capture. Suppressing error 161 would
+leave this issue intact.
 
 ### State after the stop
 
