@@ -387,6 +387,30 @@ broader removal of required manual actions. Implementation remains queued behind
 the single active onboard-logging/Wi-Fi-delivery target. This documentation
 update sends no mower command or firmware change.
 
+### December 29 follow-up after the timing update
+
+The owner reported pressing STOP and entering the PIN after error 161.
+Before installation, survey cycle 17053 was the first Stopped sample after
+the error. The installer also read Stopped with no fault before writing.
+
+* At boot, Main log 107587 recorded initial STOP activation (StopButton.c
+  line 364, value 1). Log 107588 recorded saved internal state 2 and selected
+  Stopped because STOP was active (MowerApp.c lines 861 and 885).
+* The single Park request changed mode to Home. The new boot's samples
+  694–697 reported Pending start. Sample 698 returned to Stopped, 10.122 s
+  after sample 694. Speed stayed zero. A separate nearby read identified
+  STOP as the only reported wheel block. Both two-action flags were clear.
+* The app subsequently reported the mower offline with a last battery
+  reading of 1%. Home mode did not establish a return to the charger.
+
+This case is consistent with a prior STOP surviving restart. It does not
+establish that startup generated a new STOP. The survey records application
+state but has no physical button history. The saved debug files skip
+107544–107584, which could contain the original transition. If retained,
+check those closed logs for a press or forced activation before requesting
+a new reproduction. Compare a normal Pause with no button press separately.
+Keep physical STOP, fault handling and restart interlocks intact.
+
 ### Captured scenario
 
 On November 19 local time (November 20, 02:34–02:37 UTC), the owner asked the PC
