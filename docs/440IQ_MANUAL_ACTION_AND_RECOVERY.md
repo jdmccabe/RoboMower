@@ -4,7 +4,7 @@ November 24, 2026. Catalogue scope: the previously captured Android app and Main
 
 ## Charging station signal during maintenance travel, December 28
 
-**REC-CS-161 · Conditional recovery in the [PC simulator](YARD_SIMULATOR.md#charging-station-signal-and-error-161). Physical cause unresolved.**
+**REC-CS-161 · Evening trigger captured. The source of the timing disruption is unresolved. [Conditional recovery](YARD_SIMULATOR.md#charging-station-signal-and-error-161) remains simulation only.**
 
 The station light was solid green when checked after each incident. The
 owner confirmed the second stop about 30 ft short of the maintenance point.
@@ -21,6 +21,86 @@ passed within 2.24 m of the failure position and travelled longer than the
 failed approach. These records do not establish a fixed range cutoff,
 satellite failure or a timer measured from departure. The station light
 cannot establish what the mower received at the instant it stopped.
+
+### What happened on the evening trip
+
+Main 112.3 reported an unexpected charger connection while travelling.
+The mower re-entered the state that checks for the loop before undocking.
+This explains why a check normally associated with leaving the station
+could fail out on the lawn. It does not establish a continuous station
+signal requirement along the route.
+
+The following times are relative to the first CAN overflow in the
+triggering burst. They come from the mower's own log clock. Record numbers
+refer to the closed Main debug logs. The PC receipt clock is separate.
+
+| Elapsed | Records | Observation |
+|---|---|---|
+| −40.888 s | 74739–40 | Loop reliability changed to false. Travel continued. |
+| 0–19 ms | 75000–13 | Port 1 reported 62 dropped CAN frames. The boundary supervisor ran after 406 ms against an expected 113 ms. The charger proxy became unavailable, wheel events were late, the charger interface reported lost and wheel permission dropped. |
+| 21 ms | 75014–15 | Leaving reported an unexpected charger connection in MOVE_TO (8) and entered PREPARE_UNDOCKING (2). The nearest telemetry sample showed 550 mm/s about 16 m from the dock. |
+| 34–63 ms | 75018–27 | Position fusion reported a 480 ms gap. Charger power changed from connected to disconnected. Another 92 CAN frames dropped. |
+| 167–257 ms | 75031–34 | No-loop counter started. The charger proxy became ready and wheel permission returned. The Leaving state did not return to MOVE_TO. |
+| 100.313–100.317 s | 75428–58 | After counts 1 through 100, the no-loop check failed at 101. Leaving ended with result 5, the point-of-interest task exited and Main entered error 161. |
+
+Path tracking continued during the wait. The stop occurred about 34 m
+from the station. Treating that distance as the trigger would locate the
+problem roughly 20 m from where the unexpected transition occurred.
+These records do not resolve the earlier incident by the house.
+
+### Timing evidence and next check
+
+Three read-only captures retrieved 24 consecutive closed debug files
+(107520–107543, 7,019 timestamped entries across 47 minutes). We decoded
+source module and line against the matching Main log dictionary.
+We matched monotonic timestamps to the actual sample order within each
+12-sample file in one boot. No alignment used the time a file reached the PC.
+
+* All 54 late boundary checks reported 305–523 ms against 113 ms expected.
+  Each fell 368–645 ms after sample two. The 107 CAN overflow records
+  (11,000 reported drops in total) all fell within 150 ms of one of these
+  warnings. Some preceded the maintenance command while still docked.
+* All 53 position fusion gaps over 300 ms lasted 382–646 ms. Each began
+  between 4 ms before and 42 ms after sample two. The final file ends
+  during the last overflow. Do not infer a 54th fusion gap.
+* The saved maintenance receipt marks a flush request and acceptance at
+  sample one. Socket 2 was disconnected before the triggering gap and
+  reported connecting 683 ms after the first overflow. No direct task
+  timing separates file maintenance, storage waits and connection setup.
+* Older telemetry also shows delayed samples. In complete 12-sample
+  files received December 13–14 UTC, 19 of 1,550 had an internal interval
+  above 5.3 s. On December 16–27, 1,377 of 3,859 exceeded 2.8 s. In both
+  windows every such interval was between samples two and three. The
+  windows differ in operating conditions. They cannot establish a rate
+  effect or confirm CAN loss on earlier trips.
+
+The logger is a leading suspect. The retained survey image contains
+the verified reconnect build. In `onboard_logger/native_log_reconnect.c`,
+`rmlt_tick` can perform up to 16 synchronous delivery polls before asking
+to open a connection. Inspect file selection, reads and storage maintenance
+separately from the network request. First reproduce delays offline. Before
+further travel, compare stationary timing with logging and delivery work
+isolated, and check for CAN drops, charger state glitches and missed
+boundary deadlines. No change to motion, error handling or firmware was
+made during capture. Suppressing error 161 would leave this issue intact.
+
+### State after the stop
+
+Two identity-checked Bluetooth snapshots used public getters only. The
+second confirmed 161 before and after each of four observations. The
+station connection flag stayed true, yet all five loop quality indices
+read zero. The first snapshot lacked an RTK fix. All four later readings
+had fixed RTK with 16–17 satellites and 31 mm reported position accuracy.
+The wheel safety snapshot had no active restriction, including no loop,
+outside boundary or STOP. The application still reported an error that
+could not be directly confirmed. These later readings cannot establish
+what was received at onset or authorize movement.
+
+The private captures and replay stay local. `capture_station_fault.py`
+checks the fixed public getter schema offline by default. Live collection
+requires a matching cloud fault, configured mower, exact native identity
+and native fault checks. `capture_mow_start.py` supplied the closed logs.
+No PIN, acknowledgement, forced log save, restart or movement was sent.
 
 ### How the message is selected
 
@@ -43,13 +123,9 @@ static trace of normal error handling, not a recording of the running task.
   describes the signal for finding the station in the docking area. Nothing
   in this trace proves a continuous beacon requirement during EPOS transit.
 
-The saved logger lacks the substate, last pattern results and loop quality.
-The next diagnostic needs a time-aligned activity transition, station link
-state and, where available from authorized diagnostic logs, Leaving state,
-FollowLine result, POI result and sensor quality at onset. Compare a normal
-pass through the same vicinity. An after-the-fact status or green light
-cannot distinguish a navigation fallback from a receiver fault. No vendor
-defect or recovery permission follows from the displayed message alone.
+The evening trace confirms the separate PREPARE_UNDOCKING timeout path.
+The numeric POI result was inferred from the static mapping. The closed
+logs directly recorded the Leaving result and the resulting Main error.
 
 ## Satellite search near a wall, December 28
 

@@ -33,7 +33,7 @@ test('a short bend avoids the exclusion while budgeting both turns',()=>{
 })
 
 test('both observed failures stay held for separate reasons',()=>{
-  assert.match(run('observed').reason,/not isolated/)
+  assert.match(run('observed').reason,/Charger interface interrupted.*not isolated/)
   assert.match(run('unreliable').reason,/fixes/)
   for(const scenario of ['observed','unreliable','near','wire','home','mowing','low','blade',
     'stop','blocked','stale','reflected'] as const){
@@ -62,7 +62,8 @@ test('unknown, inconsistent, or reused evidence cannot start the simulation',()=
     station:'dockOnly',priorAttempts:0,interlocksClear:true,bladeRpm:0,clearPath:true,remainingWh:8}
   assert.equal(stationHold(ok),null)
   for(const key of Object.keys(ok))assert.ok(stationHold({...ok,[key]:undefined}),key)
-  for(const change of [{station:'unknown'},{station:'restored'},{fault:0},{fault:2},{fault:15},
+  for(const change of [{station:'unknown'},{station:'restored'},{station:'chargerInterruption'},
+    {station:'chargerInterruption',fault:0},{fault:0},{fault:2},{fault:15},
     {boundary:'unknown'},{priorAttempts:1},{remainingWh:NaN},{remainingWh:Infinity}] as const){
     assert.ok(stationHold({...ok,...change}))
   }

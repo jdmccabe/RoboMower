@@ -6,7 +6,7 @@ import {agreesWithFix,SYNTHETIC_REPLAY_MODEL as model,type ReplayFix} from './de
 import type {MapFeature} from './SiteMapView'
 
 export const stationCases={
-  observed:'Evening stop · unknown cause',
+  observed:'Evening stop · charger interface interruption',
   unreliable:'Earlier stop · unreliable fix',
   isolated:'Verified docking-only loss',
   direct:'Yard example · straight shortcut',
@@ -33,7 +33,7 @@ export const stationCases={
 export type StationCase=keyof typeof stationCases
 type Evidence={
   objective:'Maintenance'|'Home'|'Mow'; boundary:'virtual'|'wire'|'unknown'
-  fault:number; station:'dockOnly'|'restored'|'unknown'; priorAttempts:number
+  fault:number; station:'dockOnly'|'restored'|'unknown'|'chargerInterruption'; priorAttempts:number
   interlocksClear:boolean; bladeRpm:number; clearPath:boolean; remainingWh:number
 }
 const speed=200, tick=250, maxTravelMs=50000, dockZone=6000
@@ -45,6 +45,7 @@ const radius=model.bodyRadiusMm+MAP_ROUNDING_MARGIN_MM+50+
 // "dockOnly" is a synthetic independent diagnosis, unavailable on the mower.
 export function stationHold(e:Evidence) {
   if(e.objective!=='Maintenance')return 'Only maintenance transit is eligible'
+  if(e.station==='chargerInterruption')return 'Charger interface interrupted · station fault not isolated'
   if(e.interlocksClear!==true)return 'STOP or interlock unresolved'
   if(e.bladeRpm!==0)return 'Blade stop unverified'
   if(e.priorAttempts!==0)return 'Attempt already used'
@@ -114,7 +115,8 @@ export function simulateStationRecovery(scenario:StationCase,policy:'conditional
   const evidence:Evidence={
     objective:scenario==='home'?'Home':scenario==='mowing'?'Mow':'Maintenance',
     boundary:scenario==='wire'?'wire':'virtual',fault:161,
-    station:scenario==='observed'||scenario==='unreliable'||scenario==='restored'?'unknown':'dockOnly',
+    station:scenario==='observed'?'chargerInterruption':
+      scenario==='unreliable'||scenario==='restored'?'unknown':'dockOnly',
     priorAttempts:0,interlocksClear:scenario!=='stop',bladeRpm:scenario==='blade'?2200:0,
     clearPath:true,remainingWh:scenario==='low'?5.1:20,
   }
@@ -148,8 +150,10 @@ export function simulateStationRecovery(scenario:StationCase,policy:'conditional
     }
     return confirmPosition(fix(at),obs,ms)
   }
-  if(scenario==='observed')note('Trusted fix at stop · 79 mm reported accuracy')
-  if(scenario==='observed')return finish(stationHold(evidence)??'Missing cause evidence')
+  if(scenario==='observed'){
+    note('Trusted fix at stop · 79 mm reported accuracy')
+    return finish(stationHold(evidence)??'Missing cause evidence')
+  }
   if(!verify(0))return finish('No fresh, consistent stopped fixes')
   note('Three consistent stationary fixes')
   if(scenario==='restored'){

@@ -7,7 +7,7 @@ export function StationRecoveryPanel(){
   const wait=simulateStationRecovery(scenario,'wait')
   return <details className="panel sim-results recovery-lab">
     <summary><strong>Charging station signal · Error 161</strong> · Simulation only</summary>
-    <p>The mower stopped about 34 m from its dock with 9.3 m remaining. A trusted position and a green station light did not identify the cause.</p>
+    <p>During the evening trip the charger interface briefly dropped out. The mower switched to preparing to undock while driving. About 100 seconds later it stopped 34 m from the dock with 9.3 m remaining.</p>
     <div className="recovery-comparison">
       <label className="sim-input">Station fault scenario
         <select style={{width:'100%'}} value={scenario} onChange={event=>setScenario(event.target.value as StationCase)}>

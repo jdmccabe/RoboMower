@@ -15,8 +15,9 @@ reads newer saved data and starts a fresh comparison. Results stay in memory.
 ## Charging station signal and error 161
 
 Open **Simulator → Charging station signal · Error 161**. The default
-example keeps the evening incident stopped because the signal fault was
-never isolated. The earlier stop lacks a reliable fix. Both examples use
+example holds after the recorded charger interface interruption and
+unexpected return to undocking preparation. A subsequent reliable fix
+does not explain the dropped messages. The earlier stop lacks a reliable fix. Both examples use
 summarized observations. The remaining trials supply synthetic evidence.
 See [the fault investigation](440IQ_MANUAL_ACTION_AND_RECOVERY.md#charging-station-signal-during-maintenance-travel-december-28).
 
@@ -38,7 +39,7 @@ includes body radius, position uncertainty, rounding, reaction and braking.
 A waypoint 600 mm left of the direct line at 70% of its length gave
 763 mm minimum centreline clearance. The 9.394 m route took 49.293 s
 including turns and 52.293 s including stationary checks. The observed
-cause remained unknown and held on either route. The detour succeeded
+interface interruption rules out assuming docking-only loss on either route. The detour succeeded
 only with simulated additional evidence.
 
 The model uses a 6 m docking exclusion, up to 200 mm/s, 30°/s turns, a
