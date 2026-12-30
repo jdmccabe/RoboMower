@@ -389,9 +389,21 @@ update sends no mower command or firmware change.
 
 ### December 29 follow-up after the timing update
 
-The owner reported pressing STOP and entering the PIN after error 161.
-Before installation, survey cycle 17053 was the first Stopped sample after
-the error. The installer also read Stopped with no fault before writing.
+The strongest explanation for the first lockout is the owner's reported
+STOP press while handling error 161. The identity-checked capture starting
+at 04:02:29 UTC showed error 161 with software STOP inactive, no wheel
+block and both two-action flags clear. Release blocking alone was true.
+The fault was still present at cycle 17052. Just 2.532 seconds later,
+cycle 17053 reported Stopped with error zero. Every sample through 17868
+remained Stopped, covering another 34 minutes 43.581 seconds before reboot.
+The installer also read Stopped before writing.
+
+In Main 112.3 the only direct internal transition from Error to Stopped
+is STOP activation. The survey samples application state and can miss
+intermediate states. They cannot distinguish a button press from software
+activation. A prior measured press in log 99978 included sensor displacement
+and threshold records alongside the status change. Look for that sequence
+or an explicit forced activation record when processing the missing interval.
 
 * At boot, Main log 107587 recorded initial STOP activation (StopButton.c
   line 364, value 1). Log 107588 recorded saved internal state 2 and selected
@@ -410,6 +422,22 @@ state but has no physical button history. The saved debug files skip
 check those closed logs for a press or forced activation before requesting
 a new reproduction. Compare a normal Pause with no button press separately.
 Keep physical STOP, fault handling and restart interlocks intact.
+
+### Subsequent maintenance-point request, December 29 evening local time
+
+Do not assume the original STOP persisted unchanged. An intervening boot
+recorded error 10 (Upside down) for samples 1–15. The first sample had
+81.1 degrees pitch. The next was near level. Sample 16 reported Wait for
+safety PIN with error zero and sample 19 reported Stopped. These readings
+do not identify what moved the mower or establish a faulty sensor.
+
+After another boot, one maintenance-point request changed Home to POI.
+The cloud reported Stopped and manual action. The Wi-Fi log captured
+Pending start at cycles 14227–14230 and Stopped at 14231, 10.159 seconds
+after the first pending sample. Neither wheel travel speed nor blade speed
+was reported above zero. This resembles the earlier Park timeout. Bluetooth
+timed out at the charger before identity, so there is no corresponding
+wheel-gate reading for this request.
 
 ### Captured scenario
 
