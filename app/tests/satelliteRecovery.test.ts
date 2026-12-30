@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {confirmPosition,defaultTrial,recoveryHold,scenarios,simulateRecovery} from '../src/satelliteRecovery.ts'
+import {confirmPosition,defaultTrial,groundEstimate,recoveryHold,scenarios,simulateRecovery} from '../src/satelliteRecovery.ts'
 import type {Observation,Scenario,Objective} from '../src/satelliteRecovery'
 
 const run=(scenario:Scenario,objective:Objective='Home',depthMm=400)=>simulateRecovery({scenario,objective,depthMm})
@@ -90,12 +90,66 @@ test('depth sweep rejects overlong retreats before starting and preserves all sa
     if(!r.completed)assert.equal(r.attempts,0)
   }
   for(const scenario of Object.keys(scenarios) as Scenario[]){
-    for(const d of [100,400,520,540,1000]){
+    for(let d=100;d<=1000;d+=20){
       const r=run(scenario,'Home',d)
       assert.ok(r.attempts<=1&&r.elapsedMs<=60000&&r.marginMm>0,scenario)
-      if(!['clear','known','brief','slip'].includes(scenario))assert.ok(!r.completed,scenario)
-      if(r.completed)assert.ok(r.charging&&r.positionVerified&&(r.fixes===3||scenario==='known'))
+      const expected=scenario==='known'||scenario==='brief'||(scenario==='clear'||scenario==='slip')&&d<=520
+      assert.equal(r.completed,expected,scenario+' '+d)
+      assert.equal(r.charging,expected,scenario+' '+d)
+      if(r.completed)assert.ok(r.remainingPercent>8&&r.positionVerified&&(r.fixes===3||scenario==='known'))
     }
   }
   assert.throws(()=>run('clear','Home',NaN))
+})
+
+test('a coherent 17 cm bias fits wheel uncertainty but conflicts with independent travel',()=>{
+  const r=run('bias')
+  const obs=[6500,7000,7500].map(timeMs=>({timeMs,stopped:true,trusted:true,fix:{
+    point:[70,0] as [number,number],headingDeg:90,positionErrorMm:30,headingErrorDeg:2,reliable:true,sameFrame:true}}))
+  assert.ok(confirmPosition(r.track.last,obs,7500))
+  const anchor={...obs[0].fix,point:[0,0] as [number,number]}
+  const steps=Array.from({length:75},(_,i)=>{
+    const v=i<20?200:i>=35&&i<60?-200:0
+    return {endMs:100*(i+1),leftMmS:v,rightMmS:v,driverMmS:v,imuTurnDeg:0}
+  })
+  const bound=groundEstimate(anchor,steps)
+  assert.ok(bound&&bound.minX<=-100&&bound.maxX>=-100)
+  assert.equal(confirmPosition(r.track.last,obs,7500,bound),false)
+  assert.equal(r.reason,'Fix conflicts with measured ground travel')
+  for(const bad of [{imuTurnDeg:1},{driverMmS:null},{driverMmS:Infinity},{endMs:600}]){
+    assert.equal(groundEstimate(anchor,[{...steps[0],...bad}]),null)
+  }
+})
+
+test('recheck STOP and lift while retreating and before any objective handoff',()=>{
+  for(const task of ['Home','Maintenance','Mow'] as const){
+    const stop=run('lateStop',task),lift=run('lateLift',task)
+    assert.equal(stop.reverseMm,60)
+    assert.equal(lift.reverseMm,500)
+    assert.match(stop.reason,/STOP active/)
+    assert.match(lift.reason,/Lift active/)
+    for(const r of [stop,lift,run('bias',task)])assert.ok(!r.positionVerified&&!r.charging&&!r.completed)
+  }
+})
+
+test('a second outage or contradiction consumes the travelled leg and authorizes no further travel',()=>{
+  assert.match(run('homePoor').reason,/insufficient fix accuracy/)
+  for(const scenario of ['homeLost','homeBias','homePoor'] as const){
+    const r=run(scenario)
+    assert.equal(r.actualX,-500)
+    assert.equal(r.elapsedMs,8500)
+    assert.equal(r.attempts,1)
+    assert.ok(!r.positionVerified&&!r.completed&&!r.charging)
+  }
+  for(const scenario of ['homeStop','homeObstacle','homeReserve'] as const){
+    const r=run(scenario)
+    assert.equal(r.actualX,-380)
+    assert.equal(r.elapsedMs,8200)
+    assert.ok(!r.completed&&!r.charging&&r.remainingPercent>5)
+  }
+  assert.match(run('homeReserve').reason,/reserve/)
+  const ready={continuousHistory:true,ageMs:100,interlocked:false,bladeRpm:0,groundReference:true,rearClear:true,remainingWh:6}
+  assert.equal(recoveryHold(ready,3000),null)
+  assert.ok(recoveryHold(ready,30000))
+  assert.ok(recoveryHold(ready,NaN))
 })

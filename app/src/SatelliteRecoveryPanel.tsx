@@ -59,18 +59,21 @@ export function SatelliteRecoveryPanel(){
         <span>{t.policy==='wait'?'Wait in place':'Recovery enabled'}</span>
         <strong>{explain(t.reason)}</strong>
         <p>{seconds(t.untrustedMs)} without trust · {seconds(t.elapsedMs)} total · {(t.spentWh*1000).toFixed(0)} mWh</p>
+        <p>Estimated battery remaining {t.remainingPercent.toFixed(1)}%</p>
       </div>)}
     </div>
     <div className="recovery-comparison">
       <ol>{r.timeline.map(({ms,phase},i)=><li key={i}><span>{seconds(ms)}</span>{explain(phase)}</li>)}</ol>
       {r.track.last.elapsedMs>0&&<div>
         <DriftChart result={r}/>
-        <p>Actual simulated retreat <b>{cm(r.reverseMm)}</b> · Minimum estimated clearance after stopping allowance <b>{cm(r.marginMm)}</b> · Final position uncertainty <b>±{cm(r.track.last.positionErrorMm)}</b></p>
+        <p>Actual simulated retreat <b>{cm(r.reverseMm)}</b> · Minimum clearance during signal loss <b>{cm(r.marginMm)}</b> · Position uncertainty at end of trace <b>±{cm(r.track.last.positionErrorMm)}</b></p>
         {r.errorMm!==null&&<p>Estimate and verified fix differ by {cm(r.errorMm)}.</p>}
       </div>}
     </div>
     {trial.scenario==='blindSpin'&&<p><b>Sensor fault.</b> The motion reference follows the spinning wheels. The estimate can leave its error band while the mower stays still.</p>}
+    {trial.scenario==='bias'&&<p>All three fixes shift 17 cm in the same direction. The simulator compares them with an independent estimate of travel along the lane.</p>}
+    {trial.scenario.startsWith('home')&&trial.objective!=='Home'&&<p>Select Home to test the interruption on the return trip.</p>}
     {trial.objective!=='Home'&&<p>Simulation ends at handoff. Mowing and maintenance travel remain untested.</p>}
-    <p>Assumptions include 100 ms wheel and inertial readings, independent ground motion, 8 W at rest and 30 W moving. Waiting ends at 60 s. These limits have no field qualification.</p>
+    <p>The model assumes 100 ms readings and independent ground speed accurate to ±6 mm/s. It budgets 8 W at rest and 30 W moving, plus two minutes to dock and an 8% reserve. Waiting ends at 60 s. These assumptions have no field qualification.</p>
   </details>
 }

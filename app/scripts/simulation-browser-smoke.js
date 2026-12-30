@@ -29,12 +29,21 @@ async(page)=>{
   });
   try{
     await lab.goto('http://127.0.0.1:8321/#/simulation');
-    const signal=lab.locator('.recovery-lab')
+    const signal=lab.locator('.recovery-lab').filter({has:lab.getByLabel('Signal or motion scenario')})
     await signal.locator('summary').click()
     await signal.getByText('Charging confirmed',{exact:true}).first().waitFor()
     await signal.getByText('Still searching',{exact:true}).waitFor()
     await signal.getByLabel('Signal or motion scenario').selectOption('blindSpin')
     await signal.getByText(/No verified fix/).first().waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('bias')
+    await signal.getByText('Fix conflicts with measured ground travel',{exact:true}).first().waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('homeLost')
+    const outcome=signal.locator('.recovery-comparison strong').first()
+    await outcome.filter({hasText:'EPOS lost again'}).waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('homePoor')
+    await outcome.filter({hasText:'insufficient fix accuracy'}).waitFor()
+    await signal.getByLabel('Signal or motion scenario').selectOption('homeReserve')
+    await outcome.filter({hasText:'Preserve docking reserve'}).waitFor()
     await signal.getByLabel('Signal or motion scenario').selectOption('clear')
     await signal.getByLabel('Interrupted task').selectOption('Mow')
     await signal.getByText('Ready to resume Mow',{exact:true}).first().waitFor()

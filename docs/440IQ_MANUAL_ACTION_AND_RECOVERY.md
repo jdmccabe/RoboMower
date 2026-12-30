@@ -468,6 +468,27 @@ warnings were tested with synthetic observations and historical replay.
 No live low-battery trial was requested. No automatic restart, fault
 acknowledgement, motor command or interlock change is part of these checks.
 
+### When to reopen the STOP investigation
+
+Main 112.3 can accept a task change while motion stays blocked. In the
+saved state machine, a start from Stopped enters `WAIT_FOR_STOP_RELEASE`.
+Software STOP must be inactive and the wheel two-action requirement clear
+to advance to startup checks. A timer or abort returns to Stopped. The
+November 24 logs show four waits of 9.977, 9.999, 9.983 and 9.961 seconds.
+The December waits fit this pattern but lack the internal transition trace.
+The first had a nearby STOP block. The second has no matching wheel reading.
+Neither proves an unresponsive communications task or a spurious STOP.
+
+Reopen on a saved trace from a normal authorized attempt if that wait
+times out despite independently confirmed physical release, inactive
+software STOP, cleared wheel acknowledgement and satisfied authentication
+and safety checks throughout the wait. Preserve the request, reply, sensor
+and gate changes, state transitions and timer in the same boot. Missing
+readings stay unknown. A separate reason to investigate communications
+is a reachable link and advancing independent heartbeat with missing
+status or diagnostic replies. A mode change without travel is insufficient.
+No change to the firmware or its restore image follows from this evidence.
+
 ### Captured scenario
 
 On November 19 local time (November 20, 02:34–02:37 UTC), the owner asked the PC

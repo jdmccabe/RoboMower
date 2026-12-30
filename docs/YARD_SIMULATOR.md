@@ -75,14 +75,32 @@ available. It does not learn a radio map or reconstruct the real excursion.
    track, uncertain rear path, insufficient reserve or active interlock.
 3. Require three fresh, mutually consistent fixes while stopped in the same
    coordinate frame. Each must agree with the estimated position and heading.
-   Mow and Maintenance end at handoff. Home checks the lane between fresh
-   fixes and requires a separate simulated charging indication.
+   Compare each with an independent range of travel along this straight
+   lane. Project signed ground speed with ±6 mm/s error, initial heading
+   uncertainty and 1 degree/s of inertial drift. In the 40 cm trial three
+   fixes shifted by 17 cm fit the wheel estimate but fail this extra check.
+   A smaller shared bias may still fit both estimates.
+4. Mow and Maintenance end at handoff. Home checks the swept lane for
+   each half-second leg and requires another consistent fix at its end.
+   Fix error limits are 50 mm and 3 degrees throughout. Recheck interlocks,
+   path clearance and energy every 100 ms during retreat and return.
+   Budget for the retreat, remaining distance at half nominal speed,
+   two minutes of docking at 30 W and an 8% reserve. Arrival requires
+   separate simulated charging confirmation.
 
 For a 40 cm loss, the clear trial reverses 50 cm, confirms position at
 7.5 seconds and confirms charging at 17 seconds. Waiting stays unresolved
 at 60 seconds. In the 10–100 cm sweep at 2 cm intervals, the clear trial
 succeeds through 52 cm and holds before retreat from 54 cm onward.
 These thresholds depend on the fixture. **Do not use them as field limits.**
+
+The 32 Home scenarios at 46 depths give 1,472 trials. Charging is expected
+in 136 cases (46 each for brief loss and known shadow, 22 each for clear
+and light slip). At 40 cm depth a second outage, conflicting fix or 120 mm
+reported uncertainty ends travel 40 cm into the return leg. STOP, a new
+obstacle or a drop to 9% battery ends it at 28 cm. The model retains
+distance already travelled and makes no second attempt. A reserve hold
+does not guarantee that the mower will reach its dock.
 
 Try **Undetected common wheel spin**. A faulty ground reference that follows
 both spinning wheels can let the estimate drift outside its own bound.
