@@ -230,6 +230,51 @@ One subsequent Park command changed mode to Home. A fresh native read
 reported Stopped, PIN entry and software STOP as the only active wheel
 block. No return trip or docking was verified.
 
+## December 30 stationary check with the installed logger
+
+Use the existing Main 112.3 timing image `f91949a1…` above. No install,
+restart, motion request or change to any safety gate was needed. The
+offline release check verified both signed packages, and the saved
+128-block readback matched the PC receiver plan. The existing restore
+returns to `7d34778d…` and would undo the timing fix. A future change
+needs its own verified pair restoring the current `f91949a1…` exactly.
+
+Allow about 15 minutes plus delivery time. The PC receiver automatically
+checks the selected mower and 128 image blocks, saves each 12-sample
+file before acknowledging it and records a mower clock reading. Check
+one boot for consecutive complete cycles, zero reported travel and blade
+speed, and a clock anchor for each file. Reject gaps or a build mismatch.
+Compare source times with native reads. File arrival can lag a state change.
+
+* December 30, 18:14–18:30 UTC receipt window, cycles 34920–35279.
+  All 360 samples were Stopped with error 0 and both speeds zero. All
+  30 files had clock anchors. Source span was 908,755 ms, median interval
+  2,531 ms and maximum 2,538 ms. The largest estimated upper bound on
+  delivery delay **for a file's last sample** was 56,772 ms. Earlier
+  samples can be older. At 18:32:40 UTC another verified Wi-Fi session
+  delivered 12 new samples while the cloud report was 606 seconds old.
+* December 29 before the timing update, 04:02:29–04:02:53 UTC.
+  All 103 saved Bluetooth reads succeeded. All eight error reads returned
+  161, software STOP was inactive and no wheel block was reported. Seven
+  Wi-Fi samples (15616–15622) recorded Error/161 and arrived at 04:03:37.
+* December 29 after the update, 06:09:23–06:09:31 UTC. All 26 reads
+  succeeded. Software STOP was active and the only reported wheel block.
+  Sample 713 recorded Stopped/0 and arrived at 06:10:34.
+
+For both comparisons the full estimated sample time range fell at least
+two seconds inside the Bluetooth capture, using each file's clock offset
+bounds and allowing for whole-second timestamps. This aligns windows,
+not individual sensor readings. Diagnostics responded in both cases.
+Neither the physical cause of STOP nor permission to move follows from
+these records. No fault was induced and no automatic recovery was tested.
+
+Reopen the communications investigation on a natural fault with this
+build. Preserve the fault, compare a fresh verified Wi-Fi exchange with
+the same interval's supported status and gate reads, and record any
+unanswered request. A stale cloud report alone cannot establish a
+firmware freeze. Physical STOP provenance still needs independent switch
+evidence. Keep all interlocks in force.
+
 ## Earlier December 15 survey result
 
 The initial startup observer lost Bluetooth after four image blocks. A fresh
