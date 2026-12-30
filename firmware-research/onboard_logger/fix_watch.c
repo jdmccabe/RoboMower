@@ -54,3 +54,30 @@ uint32_t rml_fix_issues(const rml_fix_sample s[3], uint32_t now_ms) {
     }
     return issues;
 }
+
+uint32_t rml_gate_observation(const uint8_t *f, uint32_t length) {
+    if (!f || length!=45u) return GATE_UNVERIFIED|GATE_INVALID;
+    for (unsigned i=0;i<length;i++)
+        if (f[i]>1u) return GATE_UNVERIFIED|GATE_INVALID;
+    const uint8_t *wheel=f+5, *blade=wheel+14, *wa=blade+18, *ba=wa+3;
+    /* Common prefix of wheel and blade detail reports. */
+    enum { STOP=1, ACK=5, OUTSIDE=7, TILT_FAILURE=8, INVERTED=9 };
+    uint32_t flags=GATE_UNVERIFIED;
+    if (f[0] || wheel[STOP] || blade[STOP]) flags|=GATE_STOP;
+    if (wheel[ACK] || blade[ACK] || wa[0] || ba[0]) flags|=GATE_ACK;
+    if (blade[11]) flags|=GATE_LIFT;
+    if (blade[12] || wheel[INVERTED] || blade[INVERTED]) flags|=GATE_TILT;
+    if (blade[13]) flags|=GATE_COLLISION;
+    if (wa[1] || wa[2] || ba[1] || ba[2] || ba[3] || ba[4]) flags|=GATE_RECORDED_HAZARD;
+    if (wheel[OUTSIDE] || blade[OUTSIDE]) flags|=GATE_OUTSIDE;
+    if (wheel[TILT_FAILURE] || blade[TILT_FAILURE] || wheel[11] || blade[16])
+        flags|=GATE_SENSOR_FAULT;
+    if (!f[1]) flags|=GATE_WHEEL_BLOCK;
+    if (!f[2]) flags|=GATE_BLADE_BLOCK;
+    for (unsigned i=0;i<14;i++) if (wheel[i]) flags|=GATE_WHEEL_BLOCK;
+    for (unsigned i=0;i<18;i++) if (blade[i]) flags|=GATE_BLADE_BLOCK;
+    if (f[0]!=wheel[STOP] || f[0]!=blade[STOP] || wheel[ACK]!=wa[0] || blade[ACK]!=ba[0] ||
+        (f[1] && (flags&GATE_WHEEL_BLOCK)) || (f[2] && (flags&GATE_BLADE_BLOCK)))
+        flags|=GATE_INCONSISTENT;
+    return flags;
+}

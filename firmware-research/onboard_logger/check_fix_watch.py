@@ -77,15 +77,16 @@ def sample(row):
 
 def archive(arm, path):
     with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)) as db:
+        (device,), = db.execute('SELECT device FROM collector_devices')
         for name, start, end, first, last in [
             ('border', '2026-12-28T09:00', '2026-12-28T09:04', 61, 101),
             ('lift', '2026-12-28T21:46', '2026-12-28T21:47', 6748, 6766),
             ('inverted', '2026-12-29T16:32', '2026-12-29T16:33', 1, 21),
             ('stationary', '2026-12-30T17:30', '2026-12-30T17:36', 33876, 34007)]:
             rows = db.execute('''SELECT device, boot, reset, epoch, cycle, payload
-                FROM collector_samples WHERE received_at>=? AND received_at<?
+                FROM collector_samples WHERE device=? AND received_at>=? AND received_at<?
                 AND cycle BETWEEN ? AND ? ORDER BY cycle LIMIT 133''',
-                              (start, end, first, last)).fetchall()
+                              (device, start, end, first, last)).fetchall()
             assert len({row[:4] for row in rows}) == 1
             assert [r[4] for r in rows] == list(range(first, last+1))
             samples = [sample(row[4:]) for row in rows]
@@ -126,7 +127,8 @@ if __name__ == '__main__':
     parser.add_argument('--toolchain', type=Path, required=True)
     parser.add_argument('--archive', type=Path, help='Optional local receipt database for dated replay')
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(dir=ROOT.parent/'private') as tmp:
+    private = ROOT.parent/'private'
+    with tempfile.TemporaryDirectory(dir=private if private.is_dir() else None) as tmp:
         arm = build(Path(tmp), args.toolchain.resolve(), source='fix_watch.c', entry='rml_fix_issues')
         synthetic(arm)
         print(dict(synthetic=arm.calls, code_bytes=len(arm.text), stack_bytes=STACK-arm.stack_low))

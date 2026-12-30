@@ -26,4 +26,17 @@ enum {
 /* Return all observed issues, including unknown safety evidence. Even
  * zero means only three consistent samples, never permission to move. */
 uint32_t rml_fix_issues(const rml_fix_sample samples[3], uint32_t now_ms);
+
+/* Separate snapshots of decoded Main 112.3 public gate reports. Even
+ * successful reads have no common source time, physical STOP switch
+ * measurement or rear clearance. Never convert to FIX_INTERLOCKS_CLEAR. */
+enum {
+    GATE_UNVERIFIED=1, GATE_INVALID=2, GATE_STOP=4, GATE_ACK=8,
+    GATE_LIFT=16, GATE_TILT=32, GATE_COLLISION=64, GATE_OUTSIDE=128,
+    GATE_WHEEL_BLOCK=256, GATE_BLADE_BLOCK=512, GATE_SENSOR_FAULT=1024,
+    GATE_INCONSISTENT=2048, GATE_RECORDED_HAZARD=4096
+};
+/* 1 software STOP, 4 summary, 14 wheel, 18 blade, 3 wheel and 5 blade
+ * acknowledgement booleans in schema order. Never pad missing replies. */
+uint32_t rml_gate_observation(const uint8_t *flags, uint32_t length);
 #endif

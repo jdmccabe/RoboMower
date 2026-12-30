@@ -90,3 +90,33 @@ class StopTrace(unittest.TestCase):
         self.assertFalse(warnings(dict(row,source_timestamp=sample(-300)['source_timestamp']),[park()]))
         self.assertFalse(warnings(sample(11,state='RESTRICTED',activity='PARKED_IN_CS'),[park()]))
         self.assertIn('reserve',warnings(dict(row,battery_percent=5),[]))
+
+    def test_reserve_notices_distinguish_a_return_from_docking_and_a_hold(self):
+        store = Store(self.root/'reserve.sqlite3')
+        for sec,activity,state,battery in [
+            (0,'MOWING','IN_OPERATION',21), (1,'MOWING','IN_OPERATION',20),
+            (2,'MOWING','IN_OPERATION',19), (3,'GOING_HOME','IN_OPERATION',18),
+            (4,'GOING_HOME','STOPPED',18), (5,'PARKED_IN_CS','RESTRICTED',18),
+            (6,'CHARGING','RESTRICTED',18)]:
+            ActivityLog(store).observe(dict(sample(sec,activity=activity,state=state),battery_percent=battery))
+        events = ActivityLog(store).list('cloud','fixture')['events']
+        titles = [e['title'] for e in reversed(events) if e['kind']=='return_reserve']
+        self.assertEqual(len(titles),4)
+        for title,phase in zip(titles,['Review return','Return in progress','Do not retry','Docked']):
+            self.assertIn(phase,title)
+        self.assertFalse(store.commands('fixture'))
+
+    def test_fault_and_reserve_never_imply_route_clearance(self):
+        for code in (9,10,13,14,15,20,21,78,131):
+            row = dict(sample(activity='GOING_HOME',error_code=code),battery_percent=10)
+            alerts = warnings(row,[])
+            self.assertIn('Keep stopped',alerts['hazard'][1])
+            self.assertEqual(alerts['reserve'][0],'10-hold')
+            self.assertIsNone(warnings(dict(row,connected=False),[]))
+            self.assertIsNone(warnings(dict(row,source_timestamp=sample(-181)['source_timestamp']),[]))
+        for change in [dict(state='PAUSED'),dict(error_code=161),dict(error_code=None),
+                       dict(inactive_reason='SEARCHING_FOR_SATELLITES')]:
+            row = dict(sample(activity='GOING_HOME',**change),battery_percent=5)
+            self.assertEqual(warnings(row,[])['reserve'][0],'5-hold')
+        for value in (None,True,-1,21,float('nan')):
+            self.assertNotIn('reserve',warnings(dict(sample(),battery_percent=value),[]))

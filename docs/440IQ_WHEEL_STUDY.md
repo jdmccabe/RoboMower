@@ -198,7 +198,8 @@ Run `check_fix_watch.py --toolchain <ARM GCC bin directory>` from the
 onboard logger directory. Add `--archive ../../app/private/onboard/received.sqlite3`
 only for this private archive. The synthetic suite runs independently.
 The emulator allowed stack writes only and checked the calling convention.
-The build used 412 bytes of code and up to 24 observed stack bytes.
+With the public gate observer below, the build used 722 bytes of code and
+up to 24 observed stack bytes.
 Discarding the temporary executable restores the offline test environment.
 
 **Integration limit.** Main 112.3 exposes `LocalPosition.GetCoordinate`
@@ -219,6 +220,66 @@ readback and an exact verified restore of that image. Abort on any timing,
 CAN, startup, telemetry or status regression. Verify restore by full
 readback and normal startup before concluding the trial. No installable
 package or restore has been created for this observer.
+
+### Main 112.3 public observations and build
+
+The separate `rml_gate_observation` function reads 45 decoded boolean
+fields from six existing public reports. It never starts a query. It
+always reports **unverified**, including if every visible gate is clear.
+Missing, malformed or conflicting replies cannot produce clearance.
+The existing wheel synchronizer and fix observer cannot exchange clock
+or clearance flags with this decoder. Never join captures from different
+times as one safety observation.
+
+| Source checked against the exact model | Evidence available | Remaining gap |
+|---|---|---|
+| WheelController.GetSpeed, each selector | Left and right signed speeds | Neither reply contains source time, sequence or a simultaneous pair. A zero aggregate can conceal a pivot. |
+| Imu.GetOrientation and WheelImuFuse.GetPose | 16-bit IMU time and 32-bit fusion time advanced over 264 consecutive pairs in 272 saved frames, including one IMU wrap | Separate clocks. The fused pose time is not an EPOS acquisition time. All 256 continuous three-frame windows were rejected by the ARM synchronizer for missing wheel source times. |
+| LocalPosition.GetCoordinate and LocalPosition.IsReliable | Coordinates, accuracy and a separate reliability report | No fix timestamp. GNSS time, wheel pose time and file receipt do not establish local fix age. No verified monotonic fix sequence in the approved survey. |
+| StopButton.IsActivated, SafetySupervisor.GetSafeGates, GetWheelGateStatus, GetBladeGateStatus and both Get…TwoSeparateActionsStatus reports | Software STOP, individual gate blocks, boundary denial, lift, tilt, collision, sensor failures and acknowledgement history | Separate sequential reports. No physical switch measurement or proof that the rear path and entire stopping envelope are clear. An inactive denial is insufficient. |
+
+The three November 24 captures reproduced STOP, acknowledgement, wheel
+and blade blocks before and after local PIN entry (mask 781). The later
+successful start retained a blade block without the wheel block (513).
+Every mask includes unverified. The public start schema and motion schema
+are checked by digest. Saved replay checks the registered identity,
+matching model metadata, method, selector and output layout. Wheel capture
+files contain a recorder identity check and serial but no embedded schema
+digest. Their provenance is weaker than the start reports.
+
+From repository root with the project Python environment, ARM GCC
+14.3.Rel1 and the existing emulator dependencies, run the following.
+Omit `--saved` and `--archive ...` for the public synthetic cases.
+
+~~~powershell
+$bin = 'firmware-research/private/native-delivery-20261121/dependencies/arm-gnu-14.3/bin'
+$python = 'app/server/.venv/Scripts/python.exe'
+& $python -B firmware-research/onboard_logger/check_public_sources.py --toolchain $bin --saved
+& $python -B firmware-research/onboard_logger/check_fix_watch.py --toolchain $bin --archive app/private/onboard/received.sqlite3
+~~~
+
+The isolated Cortex-M4 text digest was
+`3e97ad320dc9924524b20baf338bd5a07455213159a3800eabd13d3ace4eab86`.
+The harness requires balanced stack use, preserved registers and no writes
+outside the stack. It deletes the temporary executable. There is no flash
+operation to restore. The previous logger restore would remove the timing
+correction and must not be used as the baseline for a future trial.
+
+**Decision**. No further stationary Bluetooth poll or firmware installation
+is justified by these results. Reopen when a supported source provides
+per-wheel acquisition times and a fresh EPOS timestamp with verified clock
+relationships. Validate those first on stationary hardware. Reject dropped
+or repeated timestamps, unknown selectors, cross-boot samples, timing or
+CAN regressions, and any change to control behavior. Rear clearance and
+traction still require independent evidence before any movement trial.
+
+The PC's existing fresh cloud notices now distinguish lift/orientation
+from traction/obstruction reports. At 20%, 10% and 5% they distinguish
+a return needing review, travel home, a blocked or unknown state, and
+parking without charging confirmation. A phase change can trigger a new
+notice within one battery band. Only a charging report suppresses the
+low-reserve notice on a valid low reading. These are advisory thresholds,
+not a range prediction. No fault acknowledgement, retry or motion is sent.
 
 ## What runs now
 
