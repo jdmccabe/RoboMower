@@ -132,16 +132,62 @@ pressing STOP later while handling the fault. The [subsequent Stopped
 state](#december-29-follow-up-after-the-timing-update) is a separate
 event. No STOP release or GNSS-only retry follows from these findings.
 
-**Next firmware diagnostic.** Test a read-only first-event record in
-RAM on the unexpected charger decision. Preserve the previous Leaving
-state, proxy readiness, sampled power value and its last valid update
-time, then append the resulting state and eventual loop-enable result.
-Keep the switch input separate from software STOP. Mark inputs unknown
-without verified access and a common clock. Verify the observer against
-these three intervals in replay before considering a stationary trial.
-Reject any altered decision, blocking I/O in the callback, or claim of
-physical contact from a cached flag. This observer needs a verified
-decision-time source. The signed logger timing update does not add it.
+### Charger decision observer, offline only
+
+The Main 112.3 decision is event-driven. It compares a connection event
+and the Leaving state, logs line 1390 and requests state 2. The branch
+does not read the charger directly. The bridge can read the cached power
+flag to choose the event. A successful Charger.GetStatus reply supplies
+bit zero to that flag. A conditional path after proxy loss can also write
+**true to the very same flag**. The power getter, the flag update and
+the conditional default use the same storage. A true value therefore
+cannot establish fresh charger contact.
+
+The [offline check](../firmware-research/onboard_logger/check_charger_watch.py)
+compares the relevant code and constants in the accepted Main archive
+and both logger images. Short instruction fragments verify reply routing,
+the common flag destination, event selection and the state 8 decision.
+Each stops before external calls or state changes. The fragments do not
+recreate the scheduler. Whether the fallback actually ran, which source
+the bridge selected and the time spent in the event queue remain unknown.
+
+The [Cortex-M4 observer](../firmware-research/onboard_logger/charger_watch.c)
+freezes the first unexpected connection and pairs it with the next
+Leaving transition. It distinguishes the last reported power change,
+last successful status receipt, proxy availability and a fallback write.
+Read elapsed times only when the corresponding SEEN flags are present.
+Proxy loss, a new ready interval or a fallback invalidates prior status.
+A reply received during an outage cannot validate it. No timeout policy,
+contact inference, motion request or STOP reset is implemented.
+
+Replay kept the original relative millisecond timestamps and record order
+on ties. Both earlier outages ended without a capture. At record 75014
+the proxy had been unavailable for 9 ms. The last reported power change
+was to zero 30,789 ms earlier, **not** the age of the last status reply.
+Records 75014 and 75015 share the same logged millisecond. The next
+power fall at +18 ms did not change the saved result. Reply age, fallback
+execution and physical contact were unknown. Separate fixtures covered
+fresh and missing replies, invalidation, clock wrap, time reversal,
+conflicting transitions and a late reply.
+
+Run `python -B onboard_logger/check_charger_watch.py` from
+`firmware-research` with the private archive and existing ARM tools.
+The saved standalone ELF in `private/station-161/charger-watch-01`
+has 254 bytes of code, 48 bytes of state and 12 bytes of observed stack.
+Text SHA-256 is `364bc7e4d1f5bf92e1a3c3f3204abc22044a9aaca1bfcd1fdc63a45cefa20743`.
+The test restricts stores to the observer and stack. It supplies a
+serialized stream on one clock, a condition still unverified on hardware.
+
+**Keep this separate from the signed logger.** There is no verified
+read-only subscription for all these events, protected RAM allocation,
+cross-task ordering guarantee or path to export the snapshot. Public
+stationary getters cannot date a past status reply. Before integration,
+verify these interfaces and compare instrumented and original decisions
+and timing in replay. A later build needs its own exact restore and
+qualification. An authorized, supervised stationary check could compare
+ordinary stable docked and parked records and confirm no new CAN or
+timing errors. It cannot prove an in-transit race. Do not provoke a
+connection loss, release a gate or induce motion for this check.
 
 The private captures and replay stay local. `capture_station_fault.py`
 checks the fixed public getter schema offline by default. Live collection

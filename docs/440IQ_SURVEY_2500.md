@@ -478,9 +478,29 @@ login. Error 161, driver ownership, 24% battery, an ineligible state,
 non-idle FOTA, not ready, applying an update or wrong image prevented
 login and file access. Stationary review never grants movement permission.
 
-Before a live trial, separately review and bind the exact signed release
-in both app directions and allow the matching receiver plan. Confirm
-the restore path independently. Only after an owner-approved stationary
+#### Offline app and receiver binding
+
+Run `python -B test_late_offer_binding.py` from `firmware-research`
+with the sealed private artifacts. The review package is
+`private/station-161/late-offer-01/offline-app-binding-v1.json`,
+SHA-256 `1f2f7cd2f2fc95ab2d024436d48f194a496f1412fff5922fce3b99ba51608fc0`.
+It pins the signed file set, proof, two directional installer contracts,
+write limits and corresponding receiver images and ordered block hashes.
+It carries no authorization, PIN, key, hardware receipt or active plan.
+The running service does not load it.
+
+The isolated app test used the packaged contracts with a fake radio,
+temporary journal and receiver. It verified the full write and read-only
+retained restore, rejected swapped directions and truncation, preserved
+all three sample files, and stopped after a lost staging reply. A separate
+disconnect after the rollback restart required complete independent
+readback. The test leaves active admission unchanged. The separate
+[charger observer](440IQ_MANUAL_ACTION_AND_RECOVERY.md#charger-decision-observer-offline-only)
+is outside these image hashes.
+
+Before a live trial, review the two fixed bindings and the separate
+receiver admission change. Confirm the restore path independently.
+Only after an owner-approved stationary
 trial and fresh readback may the PC switch its active plan. Never reuse
 a mock job, receipt, PIN, companion or plan on the live PC.
 
