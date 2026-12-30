@@ -323,8 +323,8 @@ does not eliminate file buffering or fix error 161.
 | ARM logger client, 5,864 bytes | `54d1a51ac5da3bc0102e237c339d2fd2ce80a3e8eac09968ff5677feac058165` |
 | Main 112.3 candidate | `f2a48a026fcf20e8fdeeb22b8fbbcd789f673a417b7f9ce57113ed9a0eab4bb0` |
 | Exact current image and restore target | `f91949a140baca9106719f80a1e3ac6a962cbf33f7f11366eae763848453172c` |
-| Unsigned candidate package | `2957d89e924616d8077d4da5530d08f385a6d7a60384ad261cb5e9d89908dcb7` |
-| Unsigned restore package | `5f3e591b6daca8cc0c7738d27b0d30adc3753b7f32ff262971676b1e013ee846` |
+| Candidate payload, detached signature | `2957d89e924616d8077d4da5530d08f385a6d7a60384ad261cb5e9d89908dcb7` |
+| Restore payload, detached signature | `5f3e591b6daca8cc0c7738d27b0d30adc3753b7f32ff262971676b1e013ee846` |
 
 From `firmware-research`, with the private prerequisites and ARM GNU
 14.3.Rel1 available, run `prepare_late_offer.py` once in a fresh output
@@ -369,9 +369,8 @@ is needed for this check.
 
 **Installation remains unqualified.** First establish a field need for
 the extra slot through missed-offer evidence or a supervised timing trial.
-Qualify and seal the exact pair with the existing owner signing process,
-receiver image check, app admission and staging tests. The deployed app
-and receiver do not yet accept this pair. Require explicit approval,
+The offline signature and test records are separate from live admission.
+The deployed app and receiver do not yet accept this pair. Require explicit approval,
 supervision, a stationary fault-free mower, no driver, adequate charge
 for both directions, verified current image and retained exact restore.
 Verify all 128 blocks before and after restart, normal display and intact
@@ -408,16 +407,13 @@ signature companions. Error 161, active driver ownership and battery
 below 25% blocked login. A mismatched file read prevented staging.
 The clean fixture copied all four files, then a separate restore fixture
 verified the retained files with zero file writes. This tested transport
-only. Neither the signature check nor physical installation was run.
+only. See the separate signed check below.
 
 **Deployed release.** The app worker expects the previous restore
 `cxu-eb1373d4074c8136.bin`. This pair requires
 `cxu-5f3e591b6daca8cc.bin` and its own matching signature. Presence on
 the mower is unknown. Never substitute the old restore or claim the new
-one is retained without full verification. Before any field approval,
-bind the signed four-file contract to the exact image pair, qualify
-first transfer and retained restore in the app, and qualify the receiver
-plan switch in both directions. The deployed receiver still excludes
+one is retained without full verification. The deployed receiver still excludes
 the candidate. No live plan, admission rule or firmware was changed.
 
 #### PC workflow qualification with a mock radio
@@ -447,11 +443,44 @@ both directions. Three simulated files survived both switches exactly,
 including delivery of duplicates. A wrong block on the wire prevented
 any file request or acknowledgement.
 
-The actual pair remains unsigned. Before any live trial, complete the
-existing owner release and signed staging checks, bind the real release
-digest and signed file hashes for each direction, and repeat the PC
-checks with those artifacts. Confirm the candidate receiver binding and
-restore plan independently. Only after an owner-approved stationary
+#### Signed offline release
+
+In the firmware environment, `late_offer_release.py` sealed the initial
+47 checks and 59 source hashes, then used the existing local owner signer
+for the two fixed payloads. The manifest remains the original unsigned
+build record. The signatures are separate. The release verifier checks
+the current sources, the private build and pair manifests, both source
+and target images, the existing public identity and both receipts.
+
+| Private evidence | SHA-256 or fingerprint |
+|---|---|
+| Sealed release | `fafd2a63baf1e48464c9153369a7b430c0ce7fcedbcc5b9413397cecdb2a6311` |
+| Four file names and hashes, app fingerprint | `9242615c720fbe9e1f8900ba3c93aea16259b7ee062ca0c4174ec7e1727cc050` |
+| Signed qualification record | `c5e876514eb2a1743642cd5bd2c051f11a21397390d05b0b849301f0c912a30e` |
+
+The emulated native verifier staged both exact signed payloads and
+committed each header last. A damaged signature on the separate inert
+fixture failed before storage. Retirement reported both simulated success
+and failure correctly. The PC workflow above passed again with the exact
+four signed files, including interrupted staging and a disconnected
+restore. The mock peer, temporary receiver plan and simulated storage
+do not establish actual radio performance or recovery from power loss.
+
+To check the saved evidence without signing again, run
+`python -B -m unittest test_late_offer_release` in `firmware-research`.
+The test binds this specific local run, including the temporary Windows
+build input, both ordered block lists and the original proof files.
+Keep the private payloads, signatures, receipts and captures local.
+
+The signed preflight replay checked both directions with the PIN
+preference enabled. Stopped and Paused returned all 128 blocks without
+login. Error 161, driver ownership, 24% battery, an ineligible state,
+non-idle FOTA, not ready, applying an update or wrong image prevented
+login and file access. Stationary review never grants movement permission.
+
+Before a live trial, separately review and bind the exact signed release
+in both app directions and allow the matching receiver plan. Confirm
+the restore path independently. Only after an owner-approved stationary
 trial and fresh readback may the PC switch its active plan. Never reuse
 a mock job, receipt, PIN, companion or plan on the live PC.
 

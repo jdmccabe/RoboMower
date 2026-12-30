@@ -96,6 +96,53 @@ outside boundary or STOP. The application still reported an error that
 could not be directly confirmed. These later readings cannot establish
 what was received at onset or authorize movement.
 
+### Comparison within the same trip
+
+Run `python -B check_station_161.py` in `firmware-research` with the
+private December archives. This replay checks the two public captures
+separately from the Main clock. The closed files are consecutive but
+some record numbers are absent. Silence cannot establish switch release.
+
+| Charger proxy offline → ready | Duration | Main observations |
+|---|---|---|
+| 74550 → 74608 | 246 ms | Remained in MOVE_TO in the available records. Loop reliability briefly dropped and returned. |
+| 74780 → 74825 | 246 ms | Loop reliability was already lost. No logged Leaving transition. |
+| 75004 → 75032 | 245 ms | Loop still unreliable. Unexpected connection and MOVE_TO → PREPARE_UNDOCKING after 9 ms, 18 ms before the first logged power fall. |
+
+Each interval contains two PowerConnected 1 → 0 records. On each return
+to ready the safety supervisor logged charging false. Neither proxy loss
+duration nor lack of loop reliability distinguishes the second interval
+from the third. A plausible cause is when Leaving sampled charger state
+relative to proxy availability. There is no direct record of that input's
+age, validity or an independent physical contact at the decision.
+
+The station task entered synchronize loop period (8) then enable loop
+signal (7) on both departure and after the fault. Departure logged one
+enable request and returned to idle. After 161 the task logged four
+requests (75480, 75550, 75594, 75672). PositionFusion resumed using RTK
+at 75677. **9.741 seconds later** the station explicitly logged failure
+to enable loop signals (75690), 40.515 seconds after Main raised 161.
+Station communication was available in both later captures. This does
+not prove the loop was usable. The four fixed RTK rounds still showed
+zero quality on all five loop inputs and error 161 at both ends.
+
+Only the first fixed round measured software STOP and both two-action
+flags, all inactive. Physical STOP was unobserved. The owner reported
+pressing STOP later while handling the fault. The [subsequent Stopped
+state](#december-29-follow-up-after-the-timing-update) is a separate
+event. No STOP release or GNSS-only retry follows from these findings.
+
+**Next firmware diagnostic.** Test a read-only first-event record in
+RAM on the unexpected charger decision. Preserve the previous Leaving
+state, proxy readiness, sampled power value and its last valid update
+time, then append the resulting state and eventual loop-enable result.
+Keep the switch input separate from software STOP. Mark inputs unknown
+without verified access and a common clock. Verify the observer against
+these three intervals in replay before considering a stationary trial.
+Reject any altered decision, blocking I/O in the callback, or claim of
+physical contact from a cached flag. This observer needs a verified
+decision-time source. The signed logger timing update does not add it.
+
 The private captures and replay stay local. `capture_station_fault.py`
 checks the fixed public getter schema offline by default. Live collection
 requires a matching cloud fault, configured mower, exact native identity
