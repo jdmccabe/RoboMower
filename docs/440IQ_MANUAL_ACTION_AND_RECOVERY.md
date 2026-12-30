@@ -439,6 +439,35 @@ was reported above zero. This resembles the earlier Park timeout. Bluetooth
 timed out at the charger before identity, so there is no corresponding
 wheel-gate reading for this request.
 
+### December 30 · Remote stop diagnosis
+
+Open **Recovery → Onboard stop history** on the PC or a paired phone.
+It reads saved Wi-Fi files for the selected account mower and serial.
+The panel refreshes every 30 seconds and shows the latest upload separately
+from cloud status. The PC distinguishes the mower's report time from the
+last successful cloud poll. Neither reading grants permission to move.
+
+For up to three recent motion requests, compare uploads received between
+30 seconds before and three minutes after submission. A sample sequence
+must be complete and consecutive within one boot, with increasing mower
+ticks and at most five seconds between samples. Duration uses mower ticks
+between the first Pending start sample and the next Stopped sample.
+Receipt time can be delayed. The sequence cannot establish which command
+or interlock caused it, and a missing sequence does not rule out a timeout.
+
+Replaying the live inbox found both 10.122 s and 10.159 s sequences above.
+The stationary mower kept logging during a PC restart. Three files arrived
+on reconnection. Cycles 33516–33635 covered the interruption with no gap,
+speed zero and error zero. No mower command, restart or install was used.
+
+The PC adds an alert to History for a fresh Stopped or Paused report
+10 seconds to 15 minutes after a Park request with no reported arrival.
+It also warns at 20%, 10% and 5% if charging is unconfirmed. These are
+advisory thresholds. They do not establish a safe travel reserve. The
+warnings were tested with synthetic observations and historical replay.
+No live low-battery trial was requested. No automatic restart, fault
+acknowledgement, motor command or interlock change is part of these checks.
+
 ### Captured scenario
 
 On November 19 local time (November 20, 02:34–02:37 UTC), the owner asked the PC

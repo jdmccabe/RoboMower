@@ -43,6 +43,7 @@ class CollectorStore:
             db.execute('BEGIN IMMEDIATE')
             db.execute('CREATE TABLE IF NOT EXISTS collector_devices(device BLOB PRIMARY KEY,mower_id TEXT NOT NULL,serial INTEGER NOT NULL,profile BLOB NOT NULL)')
             db.execute('CREATE TABLE IF NOT EXISTS collector_files(device BLOB NOT NULL,digest BLOB NOT NULL,file_number TEXT NOT NULL,received_at TEXT NOT NULL,sample_count INTEGER NOT NULL,raw_ms_span INTEGER,raw BLOB NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(device,digest))')
+            db.execute('CREATE INDEX IF NOT EXISTS collector_receipts ON collector_files(device,received_at)')
             self._samples_schema(db)
             self._accounting(db)
             db.execute('CREATE TABLE IF NOT EXISTS collector_clock_anchors('

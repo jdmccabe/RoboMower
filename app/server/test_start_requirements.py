@@ -131,6 +131,9 @@ class StartRequirementsTests(unittest.TestCase):
             browser.post('/api/connect',json={'key':'fixture-key','secret':'fixture-secret'})
             service.vault.forget()
             self.assertEqual(browser.get('/api/start-requirements',params=query).json()['status'],'needs_read')
+            self.assertEqual(browser.get('/api/stop-history',params=query).json(),
+                             dict(mower_id=MID,received_at=None,attempts=[]))
+            self.assertEqual(browser.get('/api/stop-history',params=dict(expected_mower_id='other')).status_code,400)
             self.assertEqual(bridge.calls,0)
             endpoint='/api/start-requirements/read'
             self.assertEqual(browser.post(endpoint,json={'expected_mower_id':'other'}).status_code,400)

@@ -36,7 +36,7 @@ PUBLIC_FILES={'/icon.svg','/icon-192.png','/icon-512.png','/manifest.webmanifest
 PHONE_READS={
     '/api/health','/api/workspace','/api/features','/api/schedule-events','/api/automation-control','/api/weather-rule',
     '/api/growth-profile','/api/history','/api/telemetry-history','/api/recovery-reports','/api/preferences',
-    '/api/recovery-rule-drafts','/api/activity','/api/activity/export','/api/jobs','/api/recovery-reference','/api/start-requirements',
+    '/api/recovery-rule-drafts','/api/activity','/api/activity/export','/api/jobs','/api/recovery-reference','/api/start-requirements','/api/stop-history',
     '/api/site-map','/api/site-map/revisions','/api/ground-notes','/api/native-telemetry','/api/terrain',
     '/api/motion-replay-windows','/api/satellite-search-map','/api/fault-episode-map','/api/coverage',
     '/api/native-telemetry/collector','/api/fault-reports','/api/map-locations','/api/epos-status','/api/firmware-inventory','/api/native-health','/api/native-settings','/api/fault-catalogue','/api/maintenance',

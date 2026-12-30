@@ -59,6 +59,7 @@ from .fault_episode_map import fault_episode_map
 from .satellite_search_map import satellite_search_map
 from .collector_history import saved_logs
 from .collector_store import CollectorStore
+from . import stop_trace
 from .terrain import TerrainSurvey
 from .motion_replay import saved_replay_windows
 from .cutting_coverage import CuttingCoverage
@@ -215,6 +216,8 @@ class CompanionService:
         with self.lock:
             snapshot = self.snapshot
             exception = self.store.latest_schedule_exception(snapshot['mower']['id']) if self.client else None
+            orders = self.store.commands(snapshot['mower']['id']) if self.client else []
+            alerts = stop_trace.warnings(snapshot, orders) if self.client else None
             context=profile_context(self.store.latest_profile_activation(snapshot['mower']['id'])) if self.client else None
             return {'mode': 'live' if self.client else 'demo', 'snapshot': snapshot,
                     'status_refresh_failed': bool(self.client and self.status_failures),
@@ -225,7 +228,8 @@ class CompanionService:
                                   'count': self.store.count(snapshot['source'], snapshot['mower']['id'])},
                     'read_only': False, 'phone_access': 'not_configured',
                     'installation_revision':fingerprint(context) if context else None,
-                    'commands': [{k:v for k,v in c.items() if k not in ('before','profile_before')} for c in self.store.commands(snapshot['mower']['id'])] if self.client else [],
+                    'commands': [{k:v for k,v in c.items() if k not in ('before','profile_before')} for c in orders],
+                    'return_notices': [message for _,message in (alerts or {}).values()],
                     'schedule_exception':schedule_exception_view(exception,snapshot,stamp(utc_now())) if exception else None,
                     'connection': {**self.connection, 'active':bool(self.client),
                                    'saved_credentials':self.vault.available},
@@ -609,6 +613,15 @@ class CompanionService:
             if snapshot['mower']['id'] not in {m['id'] for m in self.mowers}:
                 raise ValueError('Select a mower from this account.')
             return self.locations.epos_status(snapshot)
+
+    def stop_history(self, expected_mower_id):
+        with self.lock:
+            mower = self.snapshot['mower']
+            if not self.client or mower['id'] != expected_mower_id or expected_mower_id not in {m['id'] for m in self.mowers}:
+                raise ValueError('Select the connected mower before reviewing stop history.')
+            serial = serial_number(mower.get('serial_number'))
+        return stop_trace.history(self.collector_uploads, expected_mower_id, serial,
+                                  self.store.commands(expected_mower_id))
 
     def native_start_requirements(self,expected_mower_id):
         with self.lock:

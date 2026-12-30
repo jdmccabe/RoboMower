@@ -36,6 +36,7 @@ const AutomationActivity=lazy(()=>import('./AutomationActivity'))
 const WeatherRulesPanel=lazy(()=>import('./WeatherRulesPanel'))
 const RecoveryReference=lazy(()=>import('./RecoveryReference'))
 const StartRequirementsPanel=lazy(()=>import('./StartRequirementsPanel'))
+const StopHistory=lazy(()=>import('./StopHistory'))
 const FirmwareInventoryPanel=lazy(()=>import('./FirmwareInventoryPanel'))
 const FirmwarePreflightPanel=lazy(()=>import('./FirmwarePreflightPanel'))
 const FirmwareJobsPanel=lazy(()=>import('./FirmwareJobsPanel'))
@@ -82,6 +83,7 @@ function RecoveryPage({workspace:w,act,busy}: {workspace:Workspace;act:Action;bu
   return <><div className="two-column"><section className="panel"><span className="section-icon"><ShieldCheck size={25}/></span><h2>Understand the stop first</h2><p>“Manual action required” can describe several states. These are the values in the current observation.</p><dl className="definition-list"><dt>State</dt><dd>{title(s.status.state)}</dd><dt>Activity</dt><dd>{title(s.status.activity)}</dd><dt>Error code</dt><dd>{field(s.status.error_code)}</dd><dt>Cloud confirmability</dt><dd>{field(s.status.error_confirmable)}</dd><dt>Inactive reason</dt><dd>{title(s.status.inactive_reason)}</dd><dt>Planner restriction</dt><dd>{field(s.planner.restrictedReason)}</dd></dl>
     <NavLink className="text-link" to="/automations">Open recovery dry run <ArrowRight size={14}/></NavLink></section><ConfirmError workspace={w} act={act} busy={busy}/></div>
     {w.mode==='live' && <Suspense fallback={<section className="panel">Loading saved comparison…</section>}>
+      <StopHistory key={s.mower.id} mowerId={s.mower.id}/>
       <StartRequirementsPanel key={`start-${s.mower.id}`} workspace={w}/>
       <RecoveryReference key={s.mower.id} mowerId={s.mower.id}/></Suspense>}
     {w.access_role!=='phone'&&<section className="panel"><h3>Preserve the current report</h3><p>Capture cloud status and messages before resetting or acknowledging a failure.</p><DiagnosticCapture workspace={w}/></section>}<FaultCatalogue/></>
@@ -117,9 +119,14 @@ function AppShell() {
   const [workspace,setWorkspace]=useState<Workspace|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[navOpen,setNavOpen]=useState(false),[search,setSearch]=useState('')
   const location=useLocation(), current=screens.find(s => location.pathname === `/${s.id}`) ?? screens[0]
   const [serviceError,setServiceError]=useState('')
+  const [checkedAt,setCheckedAt]=useState(Date.now)
   const workspaceGeneration=useRef(0)
   const load=useCallback(async () => {const generation=workspaceGeneration.current;try{const next=await api<Workspace>('workspace');if(generation===workspaceGeneration.current){setWorkspace(next);setServiceError('')}}catch{if(generation===workspaceGeneration.current)setServiceError('The PC service is unavailable. Any values still shown are from the last observation. No action was retried.')}},[])
-  useEffect(() => {const first=window.setTimeout(() => void load(),0);const id=window.setInterval(() => void load(),10000);return () => {window.clearTimeout(first);window.clearInterval(id)}},[load])
+  useEffect(() => {
+    const poll=()=>{setCheckedAt(Date.now());void load()}
+    const first=window.setTimeout(poll,0),id=window.setInterval(poll,10000)
+    return () => {window.clearTimeout(first);window.clearInterval(id)}
+  },[load])
   useEffect(()=>{if(workspace)ownerSession.sync(workspace)},[workspace])
   const act:Action=async (endpoint,body) => {
     workspaceGeneration.current++;setBusy(true);setError('')
@@ -138,7 +145,10 @@ function AppShell() {
   }
   const query=search.trim().toLowerCase(), matches=screens.map(s => ({...s,features:s.features.filter(f => `${s.title} ${f.title} ${f.description}`.toLowerCase().includes(query))})).filter(s => s.features.length)
   const live=workspace?.mode==='live'?workspace.snapshot:null
-  const stale=live && (workspace?.status_refresh_failed || Date.now()-Date.parse(live.observed_at)>120000)
+  const observed=live?Date.parse(live.observed_at):0
+  const stale=live && (serviceError || workspace?.status_refresh_failed || !Number.isFinite(observed) || checkedAt-observed>120000)
+  const sourceAge=live?.source_timestamp?Math.max(checkedAt,observed)-live.source_timestamp:Infinity
+  const sourceOld=sourceAge>180000 || sourceAge< -1000
   const alert=serviceError || error
   return <div className="app-shell">{navOpen && <button className="nav-backdrop" aria-label="Close navigation" onClick={() => setNavOpen(false)}/>}
     <aside className={`sidebar ${navOpen ? 'open' : ''}`}><NavLink to="/overview" className="brand" onClick={() => setNavOpen(false)}><span className="brand-symbol"><Leaf size={23}/></span><span>robo<span className="brand-light">mower</span></span></NavLink><span className="nav-label">WORKSPACE</span><nav aria-label="Main navigation">{screens.map(s => {const Icon=icons[s.id];return <NavLink key={s.id} to={`/${s.id}`} onClick={() => {setNavOpen(false);setSearch('')}}><Icon size={18}/><span>{s.title}</span>{s.id === 'recovery' && <i className="nav-dot"/>}</NavLink>})}{workspace?.access_role!=='phone'&&<NavLink to="/simulation" onClick={()=>{setNavOpen(false);setSearch('')}}><Workflow size={18}/><span>Simulator</span></NavLink>}</nav><div className="sidebar-footer"><Radio size={19}/><div><strong>PC companion</strong><small>PC service · cloud controls</small></div></div></aside>
@@ -147,6 +157,8 @@ function AppShell() {
       {current.id==='overview'&&!query?<h1 className="sr-only">Overview</h1>:<div className="page-heading"><h1>{query?'Find a feature':current.title}</h1></div>}
       {alert && <div className="notice error" role="alert"><TriangleAlert size={19}/><span>{alert}</span><button className="icon-button" onClick={() => setError('')} aria-label="Dismiss error"><X size={17}/></button></div>}{workspace?.recording.error && <div className="notice error" role="alert"><TriangleAlert size={19}/>{workspace.recording.error}</div>}
       {stale && <div className="notice error" role="alert">Mower status is stale. Showing the last cloud observation. Automatic updates will retry.</div>}
+      {live&&!stale&&sourceOld&&<div className="notice" role="status">{live.source_timestamp&&Number.isFinite(new Date(live.source_timestamp).getTime())?`Last mower report dated ${time(new Date(live.source_timestamp).toISOString())}.`:'Mower report time unavailable.'} Current state unconfirmed. <NavLink to="/recovery">Check Wi-Fi history</NavLink></div>}
+      {live&&!sourceOld&&!stale&&workspace?.return_notices?.map(note=><div className="notice error" key={note} role="alert"><TriangleAlert size={18}/>{note} <NavLink to="/recovery">Review recovery</NavLink></div>)}
       {!!live?.status.error_code && <div className="notice error" role="alert"><TriangleAlert size={19}/>{faultName(live.status.error_code)} (code {live.status.error_code}) · {live.work_areas.find(a=>a.workAreaId===live.status.work_area_id)?.name??'Area unknown'}</div>}
       {workspace && <div className={`source-banner ${workspace.mode}`}><span><Info size={17}/><strong>{workspace.mode === 'demo' ? 'EXAMPLE WORKSPACE' : 'CLOUD OBSERVATIONS'}</strong>{workspace.mode === 'demo' ? 'Synthetic data. No mower is connected.' : `Last received ${time(workspace.snapshot.observed_at)} · ${age(workspace.snapshot.observed_at)}`}</span>{workspace.mode === 'demo' ? <NavLink to="/connections">Connect your mower <ArrowRight size={15}/></NavLink> : <Badge tone={workspace.recording.active ? 'ready' : ''}>{workspace.recording.active ? 'Recording' : 'Automatic cloud updates (45s)'}</Badge>}</div>}
       {!workspace ? <div className="panel empty-state"><Radio size={30}/><h2>Connecting to the PC service</h2><p>{error ? 'Start the service with app/start.ps1, then refresh this page.' : 'Loading your workspace…'}</p><button className="button secondary" onClick={() => void load()}>Try loading again</button></div> : query ? <div>{matches.length ? matches.map(s => <FeaturePlan key={s.id} screen={s} expanded/>) : <div className="panel empty-state"><Search size={28}/><h3>No matching features</h3><p>Try PIN, path, satellite or schedule.</p></div>}</div> : <Routes><Route path="/lawn" element={<Navigate to="/overview?tools=map" replace/>}/><Route path="/terrain" element={<Navigate to="/overview?layer=terrain" replace/>}/><Route path="/coverage" element={<Navigate to="/overview?layer=coverage" replace/>}/>{screens.map(s => <Route key={s.id} path={`/${s.id}`} element={<ScreenPage screen={s} workspace={workspace} act={act} busy={busy}/>}/>)}<Route path="*" element={<Navigate to="/overview" replace/>}/></Routes>}

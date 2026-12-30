@@ -650,6 +650,10 @@ def create_app(service=None,phone=None,dist=None):
     def read_epos_status(target:NearbyLocationRead):
         return service.read_epos_status(target.expected_mower_id)
 
+    @app.get('/api/stop-history')
+    def stop_history(expected_mower_id:str=Query(min_length=1,max_length=128)):
+        return service.stop_history(expected_mower_id)
+
     @app.get('/api/start-requirements')
     def start_requirements(expected_mower_id:str=Query(min_length=1,max_length=128)):
         return service.native_start_requirements(expected_mower_id)

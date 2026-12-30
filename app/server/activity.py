@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import json
 import uuid
+from .stop_trace import warnings
 
 GAP_SECONDS=180
 SEARCH_SECONDS=600
@@ -187,6 +188,16 @@ class ActivityLog:
                     search['alerted'] = True
             saved={'previous':current,'satellite_search':search}
             if source == 'cloud':
+                orders = [json.loads(row[0]) for row in db.execute(
+                    'SELECT payload FROM commands WHERE mower_id=? ORDER BY rowid DESC LIMIT 20',(mid,))]
+                alerts = warnings(snapshot, orders)
+                seen = (cursor or {}).get('return_notices', {})
+                if alerts is not None:
+                    for key,(token,message) in alerts.items():
+                        if seen.get(key) != token:
+                            event('return_'+key,message,'fault',True,**recovery)
+                    seen = {key:item[0] for key,item in alerts.items()}
+                saved['return_notices'] = seen
                 saved['fault_report'],saved['fault_episode'] = observe_fault_episode(db,mid,current,now,cursor or {},event)
             db.execute('INSERT INTO activity_cursors(source,mower_id,payload) VALUES(?,?,?) '
                        'ON CONFLICT(source,mower_id) DO UPDATE SET payload=excluded.payload',(source,mid,json.dumps(saved)))
