@@ -189,6 +189,56 @@ ordinary stable docked and parked records and confirm no new CAN or
 timing errors. It cannot prove an in-transit race. Do not provoke a
 connection loss, release a gate or induce motion for this check.
 
+#### What the charger interface can establish
+
+The Main 112.3 model exposes only IsReady publicly in the Charger family.
+The periodic Status event carries a single 32-bit word. Its sender and
+the status getter both read the cached word written by the response
+handler. The conditional loss path sets the separate power flag without
+writing that word. A mismatch is a useful diagnostic but could also occur
+during an update. Matching values do not establish that a new response
+arrived. The Charger timestamp belongs to GetChargingResistance.
+The model has no ChargerProxy or high-precision Leaving event exposing
+the missing provenance. No verified joint read-only observation point
+was found. The firmware subscription methods were not invoked.
+
+Run `python -B onboard_logger/check_charger_review.py` from
+`firmware-research` to check the interface evidence and exercise the
+[separate ARM classifier](../firmware-research/onboard_logger/charger_review.c)
+with the original observer. Its only outputs are reasons for unknown
+data or a report of electrical power present or absent. Physical contact
+and permission to move remain independent and unknown.
+
+* The connected and disconnected controls use synthetic ground truth.
+  A time-qualified report needs a coherent snapshot, an independently
+  timed source after the most recent ready transition and fallback,
+  receipt at or after acquisition, and agreement among the observations.
+  The test uses a 25 ms illustrative age budget. No field limit is known.
+* The 30 cases included delayed pre-outage replies delivered after
+  reconnection, a fallback while connected, missing provenance, a
+  mismatched notification, and clock rollover. The existing archive
+  cannot supply the positive inputs. Neither a periodic callback nor
+  fresh PC receipt can supply the missing source time.
+* The standalone code is 208 bytes with a 20-byte input beside the
+  existing 48-byte observer. The compiled branch graph is acyclic and
+  bounded by 75 instructions per review, with 28 bytes of observed
+  stack. This excludes acquisition and dispatch. Task timing is untested.
+  Text SHA-256 is `6a90cc44ea4a8467df389eff78b5172eb3631bcbbe6bf6e57248828f214688fb`.
+  The private ELF and report are in `private/station-161/charger-review-01`.
+
+Reopen onboard integration only with a supported source identifying
+successful replies and fallback execution, a common clock and sequence
+through dispatch, and a verified passive tap for the decision. Keep
+the signed logger independent. No field action can substitute for
+these interface requirements.
+
+**Independent EPOS check.** Compare the existing stationary capture's
+correction receipt, use and stability flags with reference availability,
+RTK solution and successive GNSS epochs. The model does define
+CorrectionDataAge in milliseconds, but both the getter and event
+subscription require Advanced access. Keep age unknown in the public
+capture. A missing or contradictory observation cannot clear a fault.
+
 The private captures and replay stay local. `capture_station_fault.py`
 checks the fixed public getter schema offline by default. Live collection
 requires a matching cloud fault, configured mower, exact native identity
