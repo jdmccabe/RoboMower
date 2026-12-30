@@ -40,6 +40,10 @@ async (page, baseUrl) => {
     const panel=check.getByRole('region',{name:'EPOS connection and corrections'})
     await panel.waitFor().catch(()=>{throw new Error(errors[0]??'Connections has no EPOS status panel')})
     await panel.getByText('Last saved read',{exact:true}).waitFor()
+    await panel.getByText('Historical evidence only',{exact:true}).waitFor()
+    await panel.getByText(/Mower reported a GPS fix/).waitFor()
+    await panel.getByText(/station link does not report/).waitFor()
+    await panel.getByText(/Cloud provider connection failed/).waitFor()
     await panel.getByText('RTK float',{exact:true}).waitFor()
     await panel.getByText('No connection to data provider',{exact:true}).waitFor()
     await panel.getByText('75%',{exact:true}).waitFor()
@@ -62,7 +66,15 @@ async (page, baseUrl) => {
     if(await button.count()||await check.evaluate(()=>document.documentElement.scrollWidth>innerWidth)){
       throw new Error('Phone view offered a nearby read or overflowed')
     }
-    await panel.screenshot({path:'private/test-workspaces/epos-status-20261110-phone.png',animations:'disabled'})
+    await panel.screenshot({path:'test-results/epos-status-phone.png',animations:'disabled'})
+    for(const [code,detail] of [[94,/Reference station communication disturbed/],
+      [145,/No correction data available/],[161,/Charging station signal missing/]]){
+      workspace.snapshot.status.error_code=code
+      cached={...cached,observation:{...sample,gnss_fix:'no_fix',gps_satellites:0}}
+      await check.reload({waitUntil:'domcontentloaded'})
+      await panel.getByText(detail).waitFor()
+      await panel.getByText(/No GPS fix and zero satellites used/).waitFor()
+    }
     cached={...cached,fresh_for_ms:2000}
     await check.reload({waitUntil:'domcontentloaded'})
     await panel.getByText('Recent read',{exact:true}).waitFor()

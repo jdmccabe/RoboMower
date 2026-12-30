@@ -176,8 +176,8 @@ Do not infer a completion percentage from its implementation-stage counts.
 | Preserve mowing progress after edits/charging and mow oldest grass first | **Partial: PC previews** | Retained PC history and priority previews exist. The mower does not yet execute that priority or prove correct resumption across edits, charge and restart. |
 | Mow narrow grass corridors / paths | **Partial: drafts and route models** | No modified path-mowing behavior is installed. Create and verify a real grass corridor, cutting permissions, turns and charge access, then qualify onboard execution. |
 | Dead reckoning during satellite loss, with boundary/terrain limits | **Research · PC replay and simulated wheel/inertial estimates** | Qualify synchronized motion data, slip, terrain, uncertainty and braking before onboard use. |
-| [Autonomous recovery from satellite search or a known reception shadow](440IQ_MANUAL_ACTION_AND_RECOVERY.md#satellite-search-near-a-wall-december-28) | **Research · PC simulation** | A synthetic lane tests avoidance, one retreat, position verification and return to charge. Learned routing, actual task resumption and field recovery remain open. |
-| [Recover at a rock border near a wall](440IQ_WHEEL_STUDY.md#rock-border-by-the-house) | **Simulation only** | Prevent departure on an unreliable fix. Evaluate one blade-off retreat along a verified clear inbound track, then stop and reacquire. Verify whole-body clearance, traction, heading and location before resuming the return to charge. No physical recovery is enabled. |
+| [Autonomous recovery from satellite search or a known reception shadow](440IQ_MANUAL_ACTION_AND_RECOVERY.md#satellite-search-near-a-wall-december-28) | **Live motion blocked** | Reopen with independently verified wheel acquisition times, EPOS fix age and clearance, then qualify localization, braking and traction. |
+| [Recover at a rock border near a wall](440IQ_WHEEL_STUDY.md#rock-border-by-the-house) | **Live motion blocked** | The recorded case holds. Reconsider only with a trusted position inside the existing permitted area and a verified clear route including the stopping envelope. An actual outside position remains blocked. |
 | Concentric contour mowing pattern | **Partial: PC preview/comparison** | No mower executes the preview. Qualify full-area coverage, turns, transitions and return to charge, then measure turn/stuck counts against stripes. |
 | Send to the maintenance point from our app over Wi-Fi | **Implemented; live maintenance parking reported** | Existing account cloud request, serial-bound backend identity, normal mower checks and distinct status display. One normal request produced POI mode, Leaving, then Stopped in garden with no error. Physical destination remains a separate confirmation. See [maintenance parking](440IQ_MAINTENANCE_POINT.md). |
 | Share a reproducible toolkit; initial custom install without soldering | **Partial** | Protocols/source and local commits exist. No public release/general installer is established. Initial bootstrap used physical SWD; no stock software-only bootstrap or solderless fixture is qualified. |
@@ -425,6 +425,52 @@ the resulting behavior; this reported case is open and its cause is unverified.
 The intermittent unrecoverable Start bug stays open. At its next natural
 occurrence, capture the failed state before reset/acknowledgement where possible;
 do not block this whole roadmap on reproducing it deliberately.
+
+### December 30 · Slip, lift and early return review
+
+The standalone [ARM review function](../firmware-research/onboard_logger/return_review.c)
+evaluates a proposed return in the emulator. It has no driver, network,
+firmware installation or acknowledgement interface. It cannot start the mower.
+The PC alerts remain advisory. A recent cloud or Wi-Fi report never grants
+motion permission.
+
+* Five consecutive local samples must span at least two seconds in one
+  uninterrupted stream. Require 400–750 ms between observations and at
+  most 250 ms since the last. Every observation needs positive independent
+  support and traction evidence, a released physical STOP, clear native
+  interlocks, lift, tilt and collision checks, stopped blades, validated
+  position, permitted swept route, available dock, bounded energy and local
+  authority. A fault, missing measurement, active block or unknown trip
+  state holds. A zero error code or level angle alone never clears a hold.
+* Synthetic HOME review is due at 20% or the upper bound for travel and
+  docking plus 10 percentage points, whichever is earlier. The assumed
+  budget leaves 2 points for decision delay and 8 for reserve. Below the
+  cost plus 8 points, the model calls for assistance. One simulated request
+  may be accepted per trip. The caller must retain that decision, monitor
+  it and treat any uncertainty as a hold. Charging requires fresh evidence.
+* All 1,158 successive error 78 samples on December 14 reported zero speed,
+  trusted position and reliable positioning. The next six were error-free.
+  None established regained traction. In the [lift case](440IQ_WHEEL_STUDY.md#stationary-epos-evidence-december-30)
+  error zero briefly coincided with 72.2° pitch. All 1,175 five-row survey
+  windows held. The archive lacks the required positive evidence, so the
+  individual vetoes were tested separately in 596 synthetic ARM calls.
+* Run `check_return_review.py` with the same toolchain and optional archive
+  arguments as [check_fix_watch.py](440IQ_WHEEL_STUDY.md#main-1123-public-observations-and-build).
+  The 196-byte text digest with GCC 14.3.Rel1 was
+  `63f85467609e323a8c270466f5157ca1bb1830a867417ac5a946cb84303b0e6d`.
+  The temporary emulator image is discarded. There is no live install or
+  firmware rollback package. Reopen for hardware only with verified sensor
+  sources, a measured conservative trip and battery model, a durable trip
+  record, a verified exact restore and an authorized supervised trial.
+
+**Connections → EPOS connection and corrections** separates the dated cloud
+report from the last nearby read. Error 94 reports station communications,
+145 missing corrections and 161 the charging station signal. A station's
+radio strength does not indicate how many satellites it can see. Its own
+satellite reception is unknown. On December 1, three nearby captures showed
+24–25 satellites and a mower 3D GPS fix while the local reference and EPOS
+were unavailable and RTK had no fix. This does not identify the cause or
+establish the active correction source.
 
 ### 3. Incident maps and route avoidance
 

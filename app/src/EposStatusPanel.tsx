@@ -31,6 +31,26 @@ function percent(value:number|null) {
   return value===null ? missing : `${value}%`
 }
 
+function ReceiverEvidence({data}:{data:Observation}){
+  const {gnss_ready:ready,gnss_fix:fix,gps_satellites:count,cloud,reference}=data
+  const hasFix=fix==='2d_fix'||fix==='3d_fix'
+  const receiver=ready!==true?'Unknown. Receiver readiness unconfirmed.':
+    hasFix&&count!==null&&count>0?'Mower reported a GPS fix. This does not verify EPOS accuracy.':
+    fix==='no_fix'&&count===0?'No GPS fix and zero satellites used. Check the mower’s view of the sky.':
+    fix==='no_fix'?'No GPS fix. The cause is unknown.':'Unknown or conflicting receiver evidence.'
+  const service=cloud.enabled===false?'Cloud corrections disabled.':
+    cloud.enabled!==true?'Cloud status unknown.':
+    cloud.service_status==='no_connection_to_data_provider'?'Cloud provider connection failed.':
+    cloud.service_status==='reference_station_not_connected'?'Cloud reports a reference link failure.':
+    ['not_connected','no_communication_channel'].includes(cloud.connection??'')?'Cloud correction link disconnected.':
+    'Delivery of fresh corrections is unverified.'
+  return <dl className="definition-list">
+    <dt>Mower reception</dt><dd>{receiver}</dd>
+    <dt>Station satellites</dt><dd>Unknown. The station link does not report its satellite count.</dd>
+    <dt>Correction evidence</dt><dd>{service} {reference.available===false?'Local station unavailable.':''}</dd>
+  </dl>
+}
+
 function Report({data}:{data:Observation}) {
   const display=useDisplay()
   const accuracy=(mm:number|null)=>mm===null?missing:display.values.units==='imperial'?display.distance(mm/1000):reportedAccuracy(mm)
@@ -140,20 +160,29 @@ export default function EposStatusPanel({workspace:w}:{workspace:Workspace}) {
     }
   }
 
-  const sample=status?.status==='ready'?status:null
+  const sample=status?.status==='ready'&&status.mower_id===mowerId?status:null
   const sourceTime=w.snapshot.source_timestamp
   const cloudReportedAt=sourceTime&&sourceTime>0&&sourceTime<=8.64e15?new Date(sourceTime).toISOString():null
   const searching=w.snapshot.status.inactive_reason==='SEARCHING_FOR_SATELLITES'
+  const code=w.snapshot.status.error_code
+  const diagnostic=code===145?'No correction data available. The failing source is unknown.':
+    code===94?'Reference station communication disturbed. This does not identify satellite loss.':
+    code===161?'Charging station signal missing. This is separate from satellite reception.':
+    code===132?'EPOS accessory missing. Check accessory status before diagnosing reception.':
+    code===93||code===111?'Precise position unavailable. Receiver and correction status are unresolved.':null
   return <section className="panel epos-status" aria-label="EPOS connection and corrections">
     <div className="panel-heading"><div><h3><Radio size={17}/>EPOS connection and corrections</h3>
       {sample&&<p>Bluetooth read {display.date(sample.observation.read_at)}
         {sample.freshness!=='clock_mismatch'&&` · ${locationAge(sample.observation.read_at)}`}</p>}</div>
       {sample&&<span className={`badge ${sample.freshness==='recent'?'ready':'planned'}`}>{freshness[sample.freshness]}</span>}
     </div>
-    {searching&&<p className="notice">Husqvarna reported a satellite search{cloudReportedAt?` on ${display.date(cloudReportedAt)}`:'. Source time unavailable.'}</p>}
+    {(diagnostic||searching)&&<p className="notice">{diagnostic?`Husqvarna reported error ${code}`:'Husqvarna reported a satellite search'}{cloudReportedAt?` on ${display.date(cloudReportedAt)}.`:'. Source time unavailable.'} {diagnostic??'The search alone does not identify which signal was lost.'}</p>}
     {loadError&&<p className="notice error" role="alert">{loadError}</p>}
     {readError&&<p className="notice error" role="alert">{readError}</p>}
-    {sample?<><Report data={sample.observation}/>
+    {sample?<><h4>{sample.freshness==='recent'?'Evidence from the nearby read':'Historical evidence only'}</h4>
+      <ReceiverEvidence data={sample.observation}/>
+      <p className="small-note">Bluetooth and cloud reports have separate timestamps. Neither establishes a safe route.</p>
+      <Report data={sample.observation}/>
       {sample.observation.legacy&&<p className="small-note">Read nearby for the full correction-link report.</p>}</>:
       <p>{status?'No nearby EPOS status saved for this mower.':loadError?'Saved status is unavailable.':'Loading saved EPOS status…'}</p>}
     {phone?<p className="small-note">Read a new sample from the PC.</p>:
