@@ -141,17 +141,24 @@ station signal does not diagnose a satellite reflection or a boundary
 crossing. The original reason for movement, exact track and heading are
 unknown. Preserve the owner's account separately from the sensor evidence.
 
-The PC simulator tests a straight retreat with blades off. The default
-assumes an overrun of 30.5 cm, a clear inbound track, a perpendicular
-heading, firm ground, a 2° slope and a 5 cm position bound. The model
-adds 10% of distance travelled to the bound and asks for 5 cm of additional
-inside clearance. It stops after 45 cm in that case. This is an assumed
-geometry, not a reconstructed track. The model holds if the bound or rear
-path is unknown. It never turns, credits cutting, assumes a recovered fix
-or commands the mower. Real use would require independent evidence of
-rear clearance, a trace that remains valid across any restart, measured
-motion and fresh reliable positioning before continuing. Do not reproduce
-the excursion by driving onto rocks.
+**Simulation → Rock border by the house** defaults to the recorded case.
+In the December 28 UTC receipt window, cycles 62–64 reported 325, 104 and
+300 mm/s. XY accuracy fields were 100000, 100031 and 105060 mm. These are
+unusable reported uncertainties, not measured displacements. Error 161
+first appeared at cycle 101, 95.202 seconds after cycle 64 by mower time.
+The heading, rear clearance and permitted route are unknown. The simulator
+holds here and also holds for an actual outside-boundary position.
+
+Only the **interior grass edge** comparison assumes a known position inside
+the original allowed region. A grass edge is not a permission boundary.
+The model requires a clear track and enough room around the whole footprint
+for four seconds at 150 mm/s, 60 mm for braking, 10% drift and initial
+uncertainty. With a 50 mm initial bound this requires more than 776 mm
+of clearance. The interior example assumes 800 mm. Its perpendicular
+30.5 cm grass overrun on firm ground at 2° slope ends after 45 cm of
+straight reverse with 5 cm of margin. No trial changes the boundary,
+starts blades, credits cutting or issues commands. Do not recreate the
+incident by driving onto rocks.
 
 The owner's subsequent trip home yielded a separate moving study with
 42 wheel pairs, 41 usable for position and timing. The detector compares
@@ -162,6 +169,56 @@ reported angles may share underlying sensors. One turn showed about 58°
 of heading change, 63° of orientation change and 140° from the wheel model.
 This merits review, not a slip label. No paired wheel data was recorded
 during the original excursion.
+
+## Stationary EPOS evidence, December 30
+
+`firmware-research/onboard_logger/fix_watch.c` is a standalone Cortex-M4
+diagnostic candidate. It returns a set of observed problems across three
+samples. It has no persistent state, control output, firmware hook or
+authority to clear a fault. Zero only means the samples agree. A common
+17 cm bias can still pass this comparison. The position limits match the
+PC lab (50 mm and 3°, 400–750 ms intervals and 250 ms maximum final age).
+Pitch or roll outside the wheel experiment's ±30° range is reported
+separately from faults. None of these are field safety thresholds.
+
+The live PC receiver supplied the stationary rows without a new request.
+The emulator replay used fixed receipt ranges, each from one device, boot,
+reset and epoch, with consecutive cycles. Survey ticks never count as fix
+acquisition times. Every recorded window lacked verified source timing,
+individual stationary wheels, original boundary and complete interlock evidence.
+
+| UTC receipt and cycles | Three-sample windows | Evidence |
+|---|---:|---|
+| Dec 28, 61–101 | 39 | Unreliable position throughout. Four windows include movement. The last includes fault 161. |
+| Dec 28, 6748–6766 | 17 | Fault 15 cleared for cycle 6753 at 72.2° pitch and returned at 6754. Error zero alone cannot establish recovery. |
+| Dec 29, 1–21 | 19 | Pitch changed from 81.1° to −1.2° while error 10 remained through cycle 15. A level reading alone cannot establish recovery either. |
+| Dec 30, 33876–34007 | 130 | Speed and blade RPM zero, no error. All reported 61 mm and 9° at 2529–2537 ms intervals. |
+
+Run `check_fix_watch.py --toolchain <ARM GCC bin directory>` from the
+onboard logger directory. Add `--archive ../../app/private/onboard/received.sqlite3`
+only for this private archive. The synthetic suite runs independently.
+The emulator allowed stack writes only and checked the calling convention.
+The build used 412 bytes of code and up to 24 observed stack bytes.
+Discarding the temporary executable restores the offline test environment.
+
+**Integration limit.** Main 112.3 exposes `LocalPosition.GetCoordinate`
+without a source time. `PositionFusion.GetState` includes a time but the
+clock and correspondence to a fresh EPOS measurement are unverified.
+`VirtualBoundary.IsOutsideAny` and `WorkingAreaSensor.IsOutsideAnyHardBoundary`
+require a selection. Neither alone proves a clear swept route. The present
+survey lacks those selectors and separate wheel readings. Driver speed
+has no validated independence from wheel spin. A stationary study can
+compare clocks and quality reports but cannot prove ground travel, braking
+or rear clearance.
+
+Before any live integration, verify the time basis, map selection and
+source quality on passive evidence. Start with a finite stationary shadow
+comparison on a supported data path, separate from control and safety tasks.
+Require explicit approval, stopped and supervised setup, matching image
+readback and an exact verified restore of that image. Abort on any timing,
+CAN, startup, telemetry or status regression. Verify restore by full
+readback and normal startup before concluding the trial. No installable
+package or restore has been created for this observer.
 
 ## What runs now
 

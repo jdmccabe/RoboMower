@@ -13,13 +13,13 @@ FRAME=struct.Struct('<6I3hH')
 RESULT=struct.Struct('<3I3hH')
 
 
-def build(folder,tools):
+def build(folder,tools,*,source='wheel_sync.c',entry='rml_align_motion'):
     def tool(n):
         return tools/('arm-none-eabi-'+n+('.exe' if (tools/'arm-none-eabi-gcc.exe').exists() else ''))
     elf=folder/'sync.elf'
     run([tool('gcc'),'-std=c11','-Os','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft',
          '-Wall','-Wextra','-Wconversion','-Wshadow','-Werror','-ffreestanding','-nostdlib',
-         f'-Wl,-Ttext={FLASH:#x},-e,rml_align_motion','wheel_sync.c','-o',elf])
+         f'-Wl,-Ttext={FLASH:#x},-e,{entry}',source,'-o',elf])
     run([tool('objcopy'),'-O','binary','--only-section=.text',elf,folder/'core-flash.bin'])
     symbols={name:int(addr,16) for row in run([tool('nm'),'--defined-only',elf]).splitlines()
              if len(row.split())==3 for addr,kind,name in [row.split()] if kind=='T'}

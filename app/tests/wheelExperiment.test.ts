@@ -1,10 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {borderRetreat,compareEscape,tactics,type Scene} from '../src/wheelExperiment.ts'
+import {borderRetreat,compareEscape,rockIncident,tactics,type Scene} from '../src/wheelExperiment.ts'
 
 const base:Scene={slope:11.4,margin:.25,patch:'firm',left:0,right:0}
-const border={...base,slope:2,angle:0,overrun:.305,uncertainty:.05,clearTrack:true}
-test('the rock border example stops inside with margin, without a pivot',()=>{
+const border={...base,slope:2,angle:0,overrun:.305,uncertainty:.05,clearTrack:true,permittedMargin:.8,safetyClear:true}
+test('the recorded excursion and an actual outside position never initiate a retreat',()=>{
+  const recorded=borderRetreat({...border,...rockIncident})
+  assert.equal(recorded.travel,0)
+  assert.match(recorded.outcome,/position unbounded/)
+  for(const permittedMargin of [null,NaN,Infinity,-.305,0,.55,.72,.775]){
+    const r=borderRetreat({...border,permittedMargin})
+    assert.match(r.outcome,/permitted route/)
+    assert.equal(r.path.length,1)
+  }
+  assert.equal(borderRetreat({...border,safetyClear:false}).travel,0)
+})
+test('a verified interior grass edge allows a straight retreat inside the permitted area',()=>{
   const result=borderRetreat(border)
   assert.equal(result.outcome,'Inside · stop and verify position')
   assert.ok(Math.abs(result.travel-.45)<.001)

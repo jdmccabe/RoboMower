@@ -84,7 +84,16 @@ function runDrive(scene:Scene,tactic:Tactic|'Straight retreat',observe?:(row:Sim
 export type BorderCase={
   overrun:number;angle:number;uncertainty:number|null;clearTrack:boolean
   patch:Patch;slope:number;left:number;right:number
+  // Distance from the nominal footprint to the nearest original operating
+  // limit or exclusion, in any direction. Never infer it from the grass edge.
+  permittedMargin:number|null;safetyClear:boolean
 }
+// Sanitized observations only. The distance is the owner's estimate, not
+// a fix. No heading or clearance can be reconstructed from these samples.
+export const rockIncident={
+  overrun:.305, speeds:[325,104,300], accuracyMm:[100000,100031,105060],
+  errorDelayMs:95202, uncertainty:null,clearTrack:false,permittedMargin:null,safetyClear:false
+} as const
 export function borderRetreat(input:BorderCase){
   const {overrun,angle,uncertainty,clearTrack,patch,slope,left,right}=input
   if(!Number.isFinite(overrun)||overrun<0||overrun>.6||!Number.isFinite(angle)||Math.abs(angle)>180||
@@ -93,9 +102,17 @@ export function borderRetreat(input:BorderCase){
   const path=[[overrun,0]]
   const hold=(outcome:string)=>({path,outcome,travel:0,seconds:0})
   if(uncertainty===null)return hold('Hold · position unbounded')
+  if(input.safetyClear!==true)return hold('Hold · safety state unverified or blocked')
   if(clearTrack!==true)return hold('Hold · rear path unverified')
   if(uncertainty>=.2)return hold('Hold · outside verified track')
   if(Math.abs(angle)>=90)return hold('Hold · reverse points away from grass')
+  // Require the entire possible retreat plus braking to fit in the existing
+  // permitted space before modelling a wheel step. 150 mm/s, 250 ms reaction
+  // and 500 mm/s² braking add 60 mm. Use the full 4 s travel budget even
+  // if uneven traction prevents the longitudinal limit from being reached.
+  const sweep=.15*4+.06
+  if(input.permittedMargin==null||!Number.isFinite(input.permittedMargin)||
+      input.permittedMargin<=sweep*1.1+uncertainty)return hold('Hold · permitted route unverified or outside boundary')
   const normal=Math.cos(angle*rad),along=Math.sin(angle*rad)
   let previous=overrun,travel=0
   const result=runDrive({patch,slope,left,right,margin:.25},'Straight retreat',undefined,(x,y)=>{

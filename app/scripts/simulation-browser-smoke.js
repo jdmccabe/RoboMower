@@ -29,6 +29,15 @@ async(page)=>{
   });
   try{
     await lab.goto('http://127.0.0.1:8321/#/simulation');
+    const border=lab.locator('.border-trial')
+    await border.locator('summary').click()
+    const decision=border.getByRole('status')
+    await decision.filter({hasText:/position unbounded.*0 cm simulated/}).waitFor()
+    await border.getByLabel('Evidence').selectOption('outside')
+    await decision.filter({hasText:/outside boundary.*0 cm simulated/}).waitFor()
+    await border.getByLabel('Evidence').selectOption('clear')
+    await decision.filter({hasText:/Inside.*45 cm simulated/}).waitFor()
+    await border.locator('summary').click()
     const signal=lab.locator('.recovery-lab').filter({has:lab.getByLabel('Signal or motion scenario')})
     await signal.locator('summary').click()
     await signal.getByText('Charging confirmed',{exact:true}).first().waitFor()
