@@ -288,6 +288,36 @@ the positive path. That needs synchronized source times, fresh FX state,
 and an uninterrupted stream identity across all four frames. No signed
 logger change is required for the public check.
 
+#### Which timestamps can actually be joined
+
+I checked the pinned Main 112.3 dictionary from `inspect_bindings.load()`
+against the saved survey schema in `app/server/collector_decode.py`. The
+following numbers are method family and command IDs.
+
+| Evidence | Available observation | Limit on interpretation |
+| --- | --- | --- |
+| Collector clock | Each record has `ms_raw`, local seconds `st_raw` and sometimes `sc_raw`. The receiver tracks boot, reset, epoch and cycle. Public uptime is 4470/0. | A record tick orders samples within a continuous stream. No field dates the acquisition of each getter or binds it to an uptime read. |
+| Local position | 5242/5 has coordinates, heading and accuracy. 5242/8 and /9 report ready and reliable. | Neither the record nor PositionUpdate or FilteredCoordinateUpdated carries a fix time. GetCoordinateAt takes a point on the chassis, not a time. |
+| GNSS and fusion | Public 4950/16 supplies GNSS `unixTime` in seconds and `iTow` in ms. Advanced 5336/1 and /5 expose pairs of 32-bit and 16-bit times. Advanced 5564/0 and 5844/6–9 have a 32-bit `time`. | No verified epoch, unit and conversion joins the filter or channel times to the logged local fix. A GNSS solution time alone cannot date a fused estimate. |
+| Corrections | Public 6358/11, /17 and /25 report receipt, use and stability. Advanced 6358/18 and CorrectionDataAgeUpdated expose age in ms. | No age in survey files. Age alone lacks the acquisition tick and fix ID needed to identify which correction the filter used. |
+| Boundary supervisor | The survey has 5844/1 trust only. Advanced 5844/2 includes `stateFX`. Advanced 5844/0 reports `inside` separately. | The archived 1321 and 1861 log lines report changes. They do not establish continuous confirmation. A confirmed fix also cannot establish clearance or a safe route. |
+
+The receiver brackets the 6746/5 seconds reading after upload. For a
+recent file tail (0–300 s), `CollectorStore.record_clock` bounds the UTC
+offset in ms between `request_start - 1000*local_seconds - 999` and
+`request_end - 1000*local_seconds`. In the December 30 archive from
+17:30 to 17:36 UTC, 11 anchors in one stream spanned cycles 33887–34007.
+Collector ticks advanced 303,759 ms and local time advanced 304 s.
+Each offset interval was 1,006–1,074 ms wide. Neither a narrower clock
+estimate nor faster polling could supply the missing per-fix association.
+
+No verified read-only hook provides all three inputs. Reopen when an
+authorized trace can associate a boot and acquisition sequence with the
+local fix, the correction age at use and the independent FX decision,
+including reset and clock-wrap behavior. Check against the native
+transition log while stationary before considering instrumentation.
+No EPOS patch was staged. The signed logger remains separate.
+
 The private captures and replay stay local. `capture_station_fault.py`
 checks the fixed public getter schema offline by default. Live collection
 requires a matching cloud fault, configured mower, exact native identity
@@ -659,6 +689,48 @@ advisory thresholds. They do not establish a safe travel reserve. The
 warnings were tested with synthetic observations and historical replay.
 No live low-battery trial was requested. No automatic restart, fault
 acknowledgement, motor command or interlock change is part of these checks.
+
+### Early docking warning while return is blocked
+
+The offline return policy must hold when any required safety evidence
+is absent. That hold alone says nothing about battery urgency. The
+standalone ARM candidate `onboard_logger/dock_watch.c` reads the policy
+result and reports an independent warning. It has no motion output.
+In simulation it flags a due return or 20% remaining, asks for help on
+insufficient reserve or a blocked or searching return at 20% or less,
+and escalates at 10% and 5%. These are advisory thresholds. They cannot
+guarantee a return with 5% left. No route cost was inferred from percent.
+
+The peak persists in RAM. A higher percentage, an accepted Home command
+or a cloud Parked activity cannot clear it. A provisional or historical
+warning carries the unknown flag. Clearing the warning requires three
+consecutive fresh samples in one stream showing station presence and
+agreement from both charging getters. Simulation assumes 400–750 ms
+spacing, at most 250 ms age, no search and a return review of Hold or
+Charging. Even a confirmed charge leaves STOP and the return decision
+unchanged. Resetting RAM loses the history.
+
+The Main model exposes Battery.GetBatteryLevel (4106/20), IsCharging
+(4106/21), IsChargingRaw (4106/24) and ChargingStation.GetMowerInCS
+(4692/27) publicly. None is in the saved survey profile. Verify common
+acquisition timing and what the indications mean during normal docking
+before integration. Two battery flags may share a source. No physical
+charge was inferred from their names.
+
+Run `python -B onboard_logger/check_dock_watch.py` in the private
+firmware research environment. The December 28 replay used 20 cloud
+activity changes in two windows. The first showed Going home at 17%,
+Stopped at 7% and Planning at 5%. The second ended Parked at 2%.
+All remained unverified. The replay never interpolates between events.
+Only simulated inputs established sustained charging. Each missing
+return prerequisite kept the original Hold while the warning remained
+visible. A prior build disagreed under emulator write tracing. After
+simplifying the peak update, all 154 return values and watch states
+matched with tracing on and off. The traced run allowed stores only to
+the 20-byte watch state and stack. The separate ELF in
+`private/station-161/dock-watch-01` used 324 bytes of code and 28 bytes
+of observed stack. Text SHA-256 is
+`b3557e426fcbe7c34d91f194b48640f554c2d00fd7b400690c36d546db983d31`.
 
 ### When to reopen the STOP investigation
 
