@@ -1,6 +1,7 @@
-"""One fixed public snapshot of fault 161. No login, acknowledgement or control."""
+"""Public fault 161 or stationary snapshots. No login, acknowledgement or control."""
 import argparse
 import asyncio
+from datetime import datetime, timezone
 import json
 import sqlite3
 from uuid import uuid4
@@ -66,7 +67,20 @@ OPS = [(4586,6),(4692,18),(5596,3),(4462,29),(6170,2),(6170,8),(6170,11),(4692,2
 PUBLIC = 'IAUTHENTICAITON_LEVEL_NONE'
 
 
-def schema():
+CORRECTIONS = ('CorrectionDataManager.IsReceivingData','CorrectionDataManager.IsDataUsed',
+               'CorrectionDataManager.IsDataStreamStable')
+PVT = 'Gnss.GetPvtData'
+STOP = 'StopButton.IsActivated'
+STILL = ('MowerApp.GetState','MowerApp.GetError','Driver.GetSpeed','blade_rpm')
+STATIONARY = (*STILL, STOP, 'SafetySupervisor.GetSafeGates','SafetySupervisor.GetWheelGateStatus',
+              'SafetySupervisor.GetBladeGateStatus','SafetySupervisor.GetWheelTwoSeparateActionsStatus',
+              'SafetySupervisor.GetBladeTwoSeparateActionsStatus','LocalPosition.IsReady',
+              'LocalPosition.IsReliable','Epos.GetAvailable','GnssRtk.GetRtkSolution',
+              'ReferenceStation.GetAvailable','ReferenceStation.GetCorrectionDataChannel',
+              'EposService.GetConnectionStatus',*CORRECTIONS,PVT)
+
+
+def schema(stationary=False):
     native.audit_metadata()
     body=json.loads(native.MODEL.read_bytes())['body']
     types={r['name']:r for r in body['types']}
@@ -87,7 +101,10 @@ def schema():
         return [p['name'],name,size,units,enums]
 
     rows=[]
-    for name,op in zip(GETTERS,OPS,strict=True):
+    fixed=list(zip(GETTERS,OPS,strict=True))
+    if stationary:
+        fixed.extend(zip((*CORRECTIONS,PVT),((6358,11),(6358,17),(6358,25),(4950,16)),strict=True))
+    for name,op in fixed:
         m,=[m for m in body['methods'] if m['family']+'.'+m['command']==name]
         msg={p['key']:p['value'] for p in m['protocol']}
         require((int(msg['msgType']),int(msg['subCmd']))==op and PUBLIC in m['loginLevels'],
@@ -102,10 +119,13 @@ def schema():
                              arguments_hex=arg,inputs=ins,outputs=[spec(p) for p in m['outParams']]))
     rows.extend(row for row in native.definitions()['sample'] if row['key'] in
                 ('sensor_ok','wheel_left_speed','wheel_right_speed','blade_rpm'))
+    if stationary:
+        by_key={r['key']:r for r in rows}
+        return [by_key[k] for k in STATIONARY]
     return rows
 
 
-def target():
+def target(stationary=False):
     with sqlite3.connect((PRIVATE/'onboard/received.sqlite3').as_uri()+'?mode=ro',uri=True) as db:
         (mid,serial),=db.execute('SELECT mower_id,serial FROM collector_devices')
     w=local('refresh')
@@ -113,12 +133,85 @@ def target():
     t=local('native-telemetry')
     cfg=NativeLocationBridge().configuration(s)
     st=s['status']
+    if stationary:
+        from server.collector_store import CollectorStore
+        from server.stop_trace import fresh_tail
+        tail=fresh_tail(CollectorStore(PRIVATE/'onboard/received.sqlite3',readonly=True),
+                        mid,serial,datetime.now(timezone.utc))
+        # Only the anchored logger and immediate native reads provide timing.
+        # An older cloud observation can veto a conflict but never prove rest.
+        require(tail and (tail['state'],tail['error'],tail['activity']) in ((2,0,0),(8,161,0))
+                and (st['state'],st['error_code'])==({2:'STOPPED',8:'ERROR'}[tail['state']],tail['error']),
+                'Fresh stationary logger and non-conflicting cloud report required')
+    else:
+        require(st['state']=='ERROR' and st['error_code']==161 and st['activity']=='NOT_APPLICABLE',
+                'Fault state changed')
     require(w['mode']=='live' and not w.get('status_refresh_failed') and s['connected'] is True
             and s['source']=='cloud' and t['configured'] and not t['busy']
-            and t['mower_id']==mid==s['mower']['id'] and cfg and cfg[0]==serial
-            and st['state']=='ERROR' and st['error_code']==161 and st['activity']=='NOT_APPLICABLE',
+            and t['mower_id']==mid==s['mower']['id'] and cfg and cfg[0]==serial,
             'Selected mower, fault state or availability changed')
-    return cfg
+    return (*cfg,tail['state'],tail['error']) if stationary else cfg
+
+
+def summarize_stationary(queries):
+    """Arrival clocks are separate from GNSS epochs and from local EPOS time."""
+    pairs=[]
+    for index in (0,1):
+        rows={r['name']:r for r in queries if r['round']==index and r['result']==0}
+        def value(name,field):
+            return rows.get(name,{}).get('values',{}).get(field,{}).get('value')
+        pvt=rows.get(PVT)
+        epoch=value(PVT,'unixTime')
+        tow=value(PVT,'iTow')
+        age=None
+        if pvt and type(epoch) is int and epoch>0 and type(tow) is int and 0<=tow<604800000:
+            at=datetime.fromisoformat(pvt['observed_at'])
+            if at.tzinfo is not None:
+                age=round(at.timestamp()*1000)-epoch*1000
+        def active(name):
+            row=rows.get('SafetySupervisor.Get'+name+'GateStatus')
+            return [k for k,v in row['values'].items() if v['value'] is True] if row else None
+        pairs.append(dict(gnss_unix_s=epoch,gnss_itow_ms=tow,gnss_age_upper_ms=age,
+            gps_fix=value(PVT,'gpsFix'),software_stop=value(STOP,'isActivated'),
+            wheel_blocks=active('Wheel'),blade_blocks=active('Blade'),
+            rtk_solution=value('GnssRtk.GetRtkSolution','solution'),
+            reference_available=value('ReferenceStation.GetAvailable','available'),
+            corrections={f:value(k,f) for k,f in zip(CORRECTIONS,
+                         ('isReceivingData','isDataUsed','isDataStreamStable'),strict=True)}))
+    a,b=pairs
+    recent=all(p['gps_fix']==3 and p['gnss_age_upper_ms'] is not None and
+               0<=p['gnss_age_upper_ms']<=3000 for p in pairs)
+    advances=False
+    if recent:
+        elapsed=(b['gnss_unix_s']-a['gnss_unix_s'])*1000
+        delta=b['gnss_itow_ms']-a['gnss_itow_ms']
+        received=elapsed+b['gnss_age_upper_ms']-a['gnss_age_upper_ms']
+        advances=0<elapsed<=10000 and 0<delta<=10000 and abs(delta-elapsed)<1000 and 0<received<=10000
+    return dict(observations=pairs,recent_advancing_gnss=advances,local_fix_time=None,
+                physical_stop=None,correction_age=None,clearance_verified=False)
+
+
+async def stationary_reads(getter,rows,record,save):
+    require(tuple(r['key'] for r in rows)==STATIONARY,'Unexpected diagnostic order')
+    state,error=record['expected']
+    require((state,error) in ((2,0),(8,161)),'Unsupported diagnostic state')
+    expected={'MowerApp.GetState':('mowerState',state),'MowerApp.GetError':('errorCode',error),
+              'Driver.GetSpeed':('speed',0),'blade_rpm':('speed',0)}
+    for index in (0,1):
+        if index:
+            await asyncio.sleep(2)
+        for row in rows+rows[:len(STILL)]:
+            q=await getter(row)
+            if row['key']==PVT and q['result']==0:
+                q=dict(q,values={k:q['values'][k] for k in ('unixTime','iTow','gpsFix','numSatUsed')})
+            record['queries'].append(dict(q,round=index))
+            save()
+            if row['key'] in STILL:
+                field,value=expected[row['key']]
+                require(q['result']==0 and q['values'][field]['value']==value,'Stationary evidence lost')
+            require(q['result']==0,'Diagnostic unavailable')
+    record['summary']=summarize_stationary(record['queries'])
+    record['complete']=True
 
 
 async def collect(getter,rows,record,save):
@@ -141,8 +234,10 @@ async def collect(getter,rows,record,save):
     record['complete']=True
 
 
-async def read(rows,record,path):
-    serial,address=target()
+async def read(rows,record,path,stationary=False):
+    serial,address,*expected=target(stationary)
+    if stationary:
+        record['expected']=expected
     device=native.BLEDevice(address,'AM440 iQ',None)
     async with native.BleakClient(device,timeout=15,pair=False,winrt={'use_cached_services':False,'address_type':'public'}) as client:
         session=native.TelemetrySession(client)
@@ -156,7 +251,8 @@ async def read(rows,record,path):
             require(len(ident)==2 and all(q['result']==0 for q in ident)
                     and ident[0]['text']==native.VERSION and ident[1]['value']==serial,'Wrong mower or firmware')
             record.update(identity_verified=True,version=native.VERSION)
-            await collect(session.getter,rows,record,lambda:path.write_text(json.dumps(record)))
+            capture=stationary_reads if stationary else collect
+            await capture(session.getter,rows,record,lambda:path.write_text(json.dumps(record)))
         finally:
             await session.close_link()
             record['closed']='close_link_response' in session.report
@@ -166,16 +262,17 @@ async def read(rows,record,path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute',action='store_true')
+    parser.add_argument('--stationary',action='store_true',help='Two read-only stopped-state gate and correction snapshots')
     args=parser.parse_args()
-    rows=schema()
-    print(len(rows),'fixed public getters with four fault-bracketed observations')
+    rows=schema(args.stationary)
+    print(len(rows),'fixed public getters', 'stationary' if args.stationary else 'error 161')
     if not args.execute:return
-    folder=PRIVATE/'diagnostics/station-161'
+    folder=PRIVATE/'diagnostics'/('stationary-link' if args.stationary else 'station-161')
     folder.mkdir(parents=True,exist_ok=True)
     path=folder/('native-'+str(uuid4())+'.json')
     rec=dict(started=native.now(),queries=[],identity_verified=False,complete=False)
     try:
-        asyncio.run(asyncio.wait_for(read(rows,rec,path),80))
+        asyncio.run(asyncio.wait_for(read(rows,rec,path,args.stationary),40 if args.stationary else 80))
     except Exception as exc:
         rec['failure']=type(exc).__name__
         rec['detail']=str(exc)

@@ -1,5 +1,6 @@
 """Offline checks for the fixed public station diagnostic."""
 import asyncio
+from datetime import datetime,timezone
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
@@ -78,6 +79,72 @@ class StationSnapshot(unittest.TestCase):
                              ['00', '01', '02', '03', '04'])
         self.collect(AsyncMock(return_value=answer()))
         self.assertEqual(self.save.call_count, 103)
+
+    def stationary(self, expected=(2,0), fail=None):
+        rows=[dict(key=k,name=k) for k in station.STATIONARY]
+        record=dict(queries=[],expected=expected,complete=False)
+        def reply(row):
+            key=row['key']
+            sec=2*int(len(record['queries'])>=25)
+            inputs={'MowerApp.GetState':{'mowerState':expected[0]},
+                    'MowerApp.GetError':{'errorCode':expected[1]},
+                    'Driver.GetSpeed':{'speed':0},'blade_rpm':{'speed':0},
+                    station.STOP:{'isActivated':True},
+                    'SafetySupervisor.GetWheelGateStatus':{'stopButtonActive':True},
+                    station.CORRECTIONS[0]:{'isReceivingData':True},
+                    station.CORRECTIONS[1]:{'isDataUsed':False},
+                    station.CORRECTIONS[2]:{'isDataStreamStable':False},
+                    station.PVT:{'unixTime':1700000000+sec,'iTow':12000+1000*sec,'gpsFix':3,
+                                 'numSatUsed':15,'longitude':1,'latitude':2}}
+            if key==fail and sec==2:
+                return dict(name=key,result=1,values=None)
+            return dict(name=key,result=0,values={k:dict(value=v) for k,v in inputs.get(key,{}).items()},
+                        observed_at=datetime.fromtimestamp(1700000000.5+sec,timezone.utc).isoformat())
+        self.record=record
+        with patch.object(station.asyncio,'sleep',new=AsyncMock()):
+            asyncio.run(station.stationary_reads(AsyncMock(side_effect=reply),rows,record,self.save))
+        return record
+
+    def test_stationary_separate_inputs_never_grant_clearance(self):
+        for state in ((2,0),(8,161)):
+            record=self.stationary(state)
+            self.assertEqual(len(record['queries']),50)
+            self.assertNotIn('latitude',str(record))
+            summary=record['summary']
+            self.assertTrue(summary['recent_advancing_gnss'])
+            self.assertIsNone(summary['physical_stop'])
+            self.assertIsNone(summary['local_fix_time'])
+            self.assertIsNone(summary['correction_age'])
+            self.assertFalse(summary['clearance_verified'])
+            for r in summary['observations']:
+                self.assertTrue(r['software_stop'])
+                self.assertEqual(r['wheel_blocks'],['stopButtonActive'])
+                self.assertEqual(r['corrections'],dict(isReceivingData=True,isDataUsed=False,isDataStreamStable=False))
+
+    def test_timeouts_stale_epochs_and_partial_replies_fail_closed(self):
+        for key in ('Driver.GetSpeed','blade_rpm',station.STOP,station.CORRECTIONS[1]):
+            with self.assertRaises(RuntimeError):
+                self.stationary(fail=key)
+            self.assertFalse(self.record['complete'])
+            self.assertNotIn('summary',self.record)
+        for field,bad in (('unixTime',1699999900),('unixTime',1700000003),('iTow',12000),
+                          ('iTow',21000),('gpsFix',0)):
+            rows=self.stationary()['queries']
+            second=next(q for q in rows if q['round']==1 and q['name']==station.PVT)
+            second['values'][field]['value']=bad
+            self.assertFalse(station.summarize_stationary(rows)['recent_advancing_gnss'])
+        empty=station.summarize_stationary([])
+        self.assertIsNone(empty['observations'][0]['software_stop'])
+        self.assertIsNone(empty['observations'][0]['wheel_blocks'])
+        self.assertFalse(empty['recent_advancing_gnss'])
+
+    @unittest.skipUnless(station.native.MODEL.is_file(), 'Private model unavailable')
+    def test_stationary_schema_matches_public_metadata(self):
+        rows=station.schema(True)
+        self.assertEqual([r['key'] for r in rows],list(station.STATIONARY))
+        self.assertEqual(len(rows),21)
+        self.assertEqual([r['operation'] for r in rows[-4:]],[[6358,11],[6358,17],[6358,25],[4950,16]])
+        self.assertTrue(all(not r['arguments_hex'] for r in rows if r['key']!='blade_rpm'))
 
 
 if __name__ == '__main__':

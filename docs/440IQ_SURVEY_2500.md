@@ -303,6 +303,86 @@ Offline replay of 16 saved files from the two December 29 windows with
 expired cloud data produced one error 161 notice and one subsequent
 state change. No replayed command, gate release or recovery was needed.
 
+### December 30 firmware candidate and next hardware check
+
+The installed logger offers a transfer at slot 4 of each 12-sample
+rotation. In the ARM emulator, holding the source lock for just that
+sample delayed the next offer by 30 seconds. This was an injected lock
+conflict. The historical error 161 log has no lock trace that proves
+this happened on the mower.
+
+The offline candidate allows slot 5 too. The 25-second minimum, 60-second
+fallback, backoff, pending-operation checks, native client priority,
+separate file writer and one-rotation file hold remain intact. The normal
+cadence stays unchanged. With the same one-slot conflict, the next offer
+came 2.5 seconds later. Both slots busy still cost a full rotation. This
+does not eliminate file buffering or fix error 161.
+
+| Private artifact | SHA-256 |
+|---|---|
+| ARM logger client, 5,864 bytes | `54d1a51ac5da3bc0102e237c339d2fd2ce80a3e8eac09968ff5677feac058165` |
+| Main 112.3 candidate | `f2a48a026fcf20e8fdeeb22b8fbbcd789f673a417b7f9ce57113ed9a0eab4bb0` |
+| Exact current image and restore target | `f91949a140baca9106719f80a1e3ac6a962cbf33f7f11366eae763848453172c` |
+| Unsigned candidate package | `2957d89e924616d8077d4da5530d08f385a6d7a60384ad261cb5e9d89908dcb7` |
+| Unsigned restore package | `5f3e591b6daca8cc0c7738d27b0d30adc3753b7f32ff262971676b1e013ee846` |
+
+From `firmware-research`, with the private prerequisites and ARM GNU
+14.3.Rel1 available, run `prepare_late_offer.py` once in a fresh output
+directory. It preserves the prior release and refuses an existing output.
+The private pair manifest lists every changed offset. Only 47 bytes in
+the owned maintenance tick and two checksum bytes changed. No entry point,
+controller, interlock, settings, recorder schema or trust policy changed.
+
+Set `RML_NATIVE_BUILD` to the absolute path of
+`private/station-161/late-offer-01/build`. Run `python -B -m unittest
+test_late_offer test_capture_station_fault test_native_log_reconnect` in
+the existing BLE environment. The emulator rewrote only sector 23 in
+each direction and compared all 2,097,152 bytes. The saved 508-byte
+error 161 and 521-byte STOP files transferred intact through the emulated
+client with a fixture peer. Gate masks were 513 and 773 respectively.
+The November service record independently showed a released switch with
+software STOP and both acknowledgement locks active (781). These are
+different observations. No old switch reading applies to the current
+mower. The ARM review held on explicit STOP, missing release, missing
+clearance, stale samples and error 161.
+
+**First useful live check** takes about 15–40 seconds. Use the existing
+image with the mower stopped, no maintenance or controls in progress,
+a fresh stationary Wi-Fi tail and a non-conflicting cloud report. First
+confirm the registered mower advertises nearby. The fixed public
+`capture_station_fault.py --stationary` mode only checks the schema unless
+explicitly executed. One authorized capture reads two sets bracketed by
+state, error, travel speed and blade speed. Reject mismatched identity,
+state changes, motion or missing replies. Retain individual reply times.
+Compare software STOP, the wheel and blade blocks, RTK, reference link
+and the separate correction receipt, use and stability booleans. Check for
+advancing GNSS epochs against the PC clock. The three-second freshness
+limit is a diagnostic screen only. GNSS time cannot date a local EPOS fix.
+Correction age, independent wheel times and physical STOP remain unknown
+on this public interface. No change to the Wi-Fi receiver protocol.
+
+The first attempt timed out before Bluetooth identity with zero replies.
+No matching advertisement appeared during a subsequent 12-second passive
+check. Wi-Fi cycles 40008–40043 stayed consecutive and stopped. Resume
+when visibility changes. No PIN, movement, firmware or fault induction
+is needed for this check.
+
+**Installation remains unqualified.** First establish a field need for
+the extra slot through missed-offer evidence or a supervised timing trial.
+Qualify and seal the exact pair with the existing owner signing process,
+receiver image check, app admission and staging tests. The deployed app
+and receiver do not yet accept this pair. Require explicit approval,
+supervision, a stationary fault-free mower, no driver, adequate charge
+for both directions, verified current image and retained exact restore.
+Verify all 128 blocks before and after restart, normal display and intact
+gate behavior. Compare 360 stationary samples and closed debug logs with
+the baseline above. Reject gaps, intervals over 2.8 seconds, CAN or timing
+regressions, unexpected control changes or loss of the native connection.
+On regression stop the trial. Restore only from a known matching candidate
+through the authorized workflow and verify the entire current image.
+If identity, power or installation state is uncertain, preserve evidence
+and resolve it before any write. No movement trial follows from this test.
+
 ## Earlier December 15 survey result
 
 The initial startup observer lost Bluetooth after four image blocks. A fresh
