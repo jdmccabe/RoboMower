@@ -383,6 +383,43 @@ through the authorized workflow and verify the entire current image.
 If identity, power or installation state is uncertain, preserve evidence
 and resolve it before any write. No movement trial follows from this test.
 
+#### Offline acceptance of the unsigned pair
+
+Run `python -B -m unittest test_late_offer_acceptance` from the same
+environment. The test pins both 266,240-byte payloads independently of
+the pair manifest. The only differing 16 KiB blocks are 123 and 127
+(zero-based). The receiver's ordered block list fingerprints are
+`2464f0885a5d02f63c05d09db093e523a720709eb70d7c3b2900a23f123eab29`
+for the installed image and
+`7aeb04adabf4d0c9a59219a3c73b3198bbe3cc4110368a8a9d049a60fac2efca`
+for the candidate. Both full lists passed the receiver readback validator
+in memory. A missing block, the opposite list, or either changed block
+alone from the opposite image failed in both directions.
+
+The archived loader accepted each exact payload and rejected each
+corrupted copy in emulation. Modeled identity and protection failures
+stopped before erase. Unlock, erase, program, silent write loss and busy
+timeout faults never marked flash ready. These checks do not establish
+cold power-loss recovery. The simulated PC and radio outages recovered
+all 720 samples in order from 60 files on the candidate.
+
+The in-memory owner transport used the actual payloads with dummy
+signature companions. Error 161, active driver ownership and battery
+below 25% blocked login. A mismatched file read prevented staging.
+The clean fixture copied all four files, then a separate restore fixture
+verified the retained files with zero file writes. This tested transport
+only. Neither the signature check nor physical installation was run.
+
+**Deployment gap.** The app worker expects the previous restore
+`cxu-eb1373d4074c8136.bin`. This pair requires
+`cxu-5f3e591b6daca8cc.bin` and its own matching signature. Presence on
+the mower is unknown. Never substitute the old restore or claim the new
+one is retained without full verification. Before any field approval,
+bind the signed four-file contract to the exact image pair, qualify
+first transfer and retained restore in the app, and qualify the receiver
+plan switch in both directions. The deployed receiver still excludes
+the candidate. No live plan, admission rule or firmware was changed.
+
 ## Earlier December 15 survey result
 
 The initial startup observer lost Bluetooth after four image blocks. A fresh
