@@ -134,9 +134,26 @@ class StationSnapshot(unittest.TestCase):
             second['values'][field]['value']=bad
             self.assertFalse(station.summarize_stationary(rows)['recent_advancing_gnss'])
         empty=station.summarize_stationary([])
+        self.assertIsNone(empty['gnss_epochs_advancing'])
         self.assertIsNone(empty['observations'][0]['software_stop'])
         self.assertIsNone(empty['observations'][0]['wheel_blocks'])
         self.assertFalse(empty['recent_advancing_gnss'])
+
+    def test_advancing_epochs_do_not_resolve_pc_clock_disagreement(self):
+        # Redacted historical pair. A forward-moving receiver can still
+        # fail the freshness screen. Neither observation dates a local fix.
+        rows=[]
+        for index,(at,epoch,tow) in enumerate((
+            ('2026-11-03T15:11:41.812322+00:00',1793718703,227521000),
+            ('2026-11-03T15:11:49.222793+00:00',1793718710,227528000))):
+            rows.append(dict(name=station.PVT,round=index,observed_at=at,result=0,
+                values=dict(unixTime=dict(value=epoch),iTow=dict(value=tow),gpsFix=dict(value=3))))
+        summary=station.summarize_stationary(rows)
+        self.assertEqual([p['pc_minus_gnss_ms'] for p in summary['observations']],[-1188,-777])
+        self.assertTrue(summary['gnss_epochs_advancing'])
+        self.assertFalse(summary['recent_advancing_gnss'])
+        self.assertIsNone(summary['local_fix_time'])
+        self.assertFalse(summary['clearance_verified'])
 
     @unittest.skipUnless(station.native.MODEL.is_file(), 'Private model unavailable')
     def test_stationary_schema_matches_public_metadata(self):

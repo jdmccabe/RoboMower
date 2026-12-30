@@ -171,7 +171,7 @@ def summarize_stationary(queries):
         def active(name):
             row=rows.get('SafetySupervisor.Get'+name+'GateStatus')
             return [k for k,v in row['values'].items() if v['value'] is True] if row else None
-        pairs.append(dict(gnss_unix_s=epoch,gnss_itow_ms=tow,gnss_age_upper_ms=age,
+        pairs.append(dict(gnss_unix_s=epoch,gnss_itow_ms=tow,pc_minus_gnss_ms=age,
             gps_fix=value(PVT,'gpsFix'),software_stop=value(STOP,'isActivated'),
             wheel_blocks=active('Wheel'),blade_blocks=active('Blade'),
             rtk_solution=value('GnssRtk.GetRtkSolution','solution'),
@@ -179,15 +179,16 @@ def summarize_stationary(queries):
             corrections={f:value(k,f) for k,f in zip(CORRECTIONS,
                          ('isReceivingData','isDataUsed','isDataStreamStable'),strict=True)}))
     a,b=pairs
-    recent=all(p['gps_fix']==3 and p['gnss_age_upper_ms'] is not None and
-               0<=p['gnss_age_upper_ms']<=3000 for p in pairs)
-    advances=False
-    if recent:
+    # A GNSS epoch can advance even if the PC clock is behind. Do not
+    # extrapolate a clock offset, or interpret either clock as EPOS time.
+    advances=None
+    if all(p['pc_minus_gnss_ms'] is not None for p in pairs):
         elapsed=(b['gnss_unix_s']-a['gnss_unix_s'])*1000
         delta=b['gnss_itow_ms']-a['gnss_itow_ms']
-        received=elapsed+b['gnss_age_upper_ms']-a['gnss_age_upper_ms']
+        received=elapsed+b['pc_minus_gnss_ms']-a['pc_minus_gnss_ms']
         advances=0<elapsed<=10000 and 0<delta<=10000 and abs(delta-elapsed)<1000 and 0<received<=10000
-    return dict(observations=pairs,recent_advancing_gnss=advances,local_fix_time=None,
+    recent=advances is True and all(p['gps_fix']==3 and 0<=p['pc_minus_gnss_ms']<=3000 for p in pairs)
+    return dict(observations=pairs,gnss_epochs_advancing=advances,recent_advancing_gnss=recent,local_fix_time=None,
                 physical_stop=None,correction_age=None,clearance_verified=False)
 
 

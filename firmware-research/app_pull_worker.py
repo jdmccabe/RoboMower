@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 import pull_logger_host as host
 import owner_retained_pair_transfer as retained
+import owner_package_transfer as fresh
 from record_json import save
 from app.server import logger_install as spec
 from app.server.collector_http import load_plan
@@ -26,20 +27,41 @@ install = host.install
 require = host.package.require
 
 
+class BoundFiles(fresh.FixedPackageFiles):
+    def report(self):
+        return dict(super().report(), retained_read_only=sorted(self.files) if self.verify_only else [])
+
+
 def package_files(files, *, verify_only=False):
-    require(fingerprint({k:sha256(v).hexdigest() for k,v in files.items()})==spec.FILES,
+    require(fingerprint({k:sha256(v).hexdigest() for k,v in files.items()})==spec.SPEC['files'],
             'The exact four signed logger files are required.')
+    if 'mode' in spec.SPEC:
+        return BoundFiles(files,verify_only=spec.mode()=='restore' or verify_only)
     return retained.RetainedPairFiles(files,spec.RETAINED,verify_only=verify_only)
 
 
 def checked_pair():
     install.audit()
-    item=host.release.bundle('diagnostic')
+    item=host.release.bundle(spec.mode())
+    reverse=host.release.bundle('restore' if spec.mode()=='diagnostic' else 'diagnostic')
     profile,image,_=load_plan(PRIVATE/'onboard')
     require(profile.serial==install.owner.SERIAL and item['before']==image
             and item['before_sha256']==spec.SPEC['before_sha256']
             and item['after_sha256']==spec.SPEC['after_sha256']
-            and host.release.bundle('restore')['after']==image, 'Logger or receiver identity differs.')
+            and reverse['after']==image and reverse['before']==item['after']
+            and reverse['files']==item['files'] and reverse['release_sha256']==item['release_sha256']
+            and sha256(image).hexdigest()==item['before_sha256']
+            and sha256(item['after']).hexdigest()==item['after_sha256'],
+            'Logger or receiver identity differs.')
+    if 'mode' in spec.SPEC:
+        import late_offer_pair as pair
+        expected=pair.assets()
+        require(spec.SPEC==pair.contract(spec.mode(),item['release_sha256'],spec.SPEC['files'],spec.PHASES)
+                and item['payload']==expected[spec.mode()]['payload']
+                and reverse['payload']==expected['restore' if spec.mode()=='diagnostic' else 'diagnostic']['payload']
+                and item['name']==spec.SPEC['payload'] and item['payload']==item['files'][item['name']]
+                and reverse['name']==spec.SPEC['reverse'] and reverse['payload']==item['files'][reverse['name']],
+                'Logger manifest or payload direction differs.')
     package_files(item['files'])
     return item,profile
 
@@ -52,17 +74,17 @@ def review(jobs,path):
     spec.identity(record['transport'],profile.serial)
     now=datetime.now(timezone.utc)
     require(record['status']=='OWNER_LOGGING_PUBLIC_PREFLIGHT_VERIFIED_NOT_SENT'
-            and record['mode']=='diagnostic' and record['link_close_verified']
+            and record['mode']==spec.mode() and record['link_close_verified']
             and not record['pin_submitted_once'] and not record['stage_may_have_been_sent']
             and not record['cycle_may_have_been_sent'] and not record['transfer']['requests']
             and record['release_sha256']==item['release_sha256']
             and record['before_sha256']==item['before_sha256'] and record['after_sha256']==item['after_sha256']
-            and fingerprint(record['before_blocks'])==spec.BEFORE
+            and fingerprint(record['before_blocks'])==spec.SPEC['before_blocks']
             and now-timedelta(seconds=90)<=datetime.fromisoformat(record['started_at'])
             <=datetime.fromisoformat(record['finished_at'])<=now,'Fresh matching public preflight required.')
     for state in ('before','fresh_before_login'):
         host.admit(record[state],0)
-    job=dict(id=str(uuid4()),operation='logger',mode='diagnostic',mower_id=profile.mower_id,
+    job=dict(id=str(uuid4()),operation='logger',mode=spec.mode(),mower_id=profile.mower_id,
              serial_number=profile.serial,contract_sha256=fingerprint(spec.SPEC),
              expected_before_sha256=item['before_sha256'],expected_after_sha256=item['after_sha256'],
              preflight_sha256=fingerprint(record),created_at=now.isoformat(),
@@ -125,13 +147,14 @@ async def execute(jobs,job_id,lease,pin):
             run=host.package.PRIVATE/'execution'/job_id
             run.mkdir(exist_ok=False)
             record=dict(job_id=job_id,status='OWNER_LOGGING_INSTALL_PENDING',phase='native_lease',
-                        mode='diagnostic',started_at=install.now(),before_sha256=item['before_sha256'],
+                        mode=spec.mode(),started_at=install.now(),before_sha256=item['before_sha256'],
                         after_sha256=item['after_sha256'],release_sha256=item['release_sha256'],
                         motion_requests=0,settings_requests=0,stage_may_have_been_sent=False,
                         cycle_may_have_been_sent=False,retirement_may_have_been_sent=False)
             # Local isolated module in this one-shot worker. Preserve every
             # native before-send claim, acknowledgement and cleanup check.
-            install.FixedPackageFiles,install.transfer,install.save=package_files,retained.transfer,progress.persist
+            install.FixedPackageFiles,install.save=package_files,progress.persist
+            install.transfer=fresh.transfer if 'mode' in spec.SPEC else retained.transfer
             try:
                 await asyncio.wait_for(install.capture(run,record,item,install.owner.parse_pin(pin)),1500)
                 pin=None

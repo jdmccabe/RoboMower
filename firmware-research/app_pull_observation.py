@@ -77,7 +77,7 @@ def transition(jobs,job,guard,record,*,finish=False):
             w.spec.identity(record['post_transport'],job['serial_number'])
             w.install.owner.admit(record['after'],0)
             w.require(record['exact_image_and_stable_minute_verified'] and len(record['stable_versions'])==12
-                      and w.fingerprint(record['after_blocks'])==w.spec.AFTER,'Incomplete image observation.')
+                      and w.fingerprint(record['after_blocks'])==w.spec.SPEC['after_blocks'],'Incomplete image observation.')
             current['steps']['retire']=dict(status='claimed',claimed_at=now,attempts=1)
             current.update(phase='retire',observation_sha256=record['inspection_sha256'])
         step.update(status='completed',completed_at=now)

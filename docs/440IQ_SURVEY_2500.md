@@ -410,7 +410,7 @@ The clean fixture copied all four files, then a separate restore fixture
 verified the retained files with zero file writes. This tested transport
 only. Neither the signature check nor physical installation was run.
 
-**Deployment gap.** The app worker expects the previous restore
+**Deployed release.** The app worker expects the previous restore
 `cxu-eb1373d4074c8136.bin`. This pair requires
 `cxu-5f3e591b6daca8cc.bin` and its own matching signature. Presence on
 the mower is unknown. Never substitute the old restore or claim the new
@@ -419,6 +419,75 @@ bind the signed four-file contract to the exact image pair, qualify
 first transfer and retained restore in the app, and qualify the receiver
 plan switch in both directions. The deployed receiver still excludes
 the candidate. No live plan, admission rule or firmware was changed.
+
+#### PC workflow qualification with a mock radio
+
+Run `python -B -m unittest test_late_offer_app` in the existing firmware
+environment with the local app dependencies and matching receiver profile.
+The test reads the profile locally and uses a temporary journal, image
+directory and inbox. The package manifest digest is
+`2e1e290aa3eb4e55a5ae53b218f50c37fbe03cbfc8db2c684ec3d7babdba9ee3`.
+The test binds each direction separately. Only the test process supplies
+the mock release, signature companions, launcher handoff, simulated time,
+receiver admission and device replies. No socket or radio is needed.
+
+The app endpoint reserved one job on duplicate submission. The worker
+copied and checked 532,992 bytes for the update. Rollback checked all
+532,992 bytes without rewriting any package file. The earlier signed
+release keeps its original 266,496-byte write limit. A lost staging
+reply left the job uncertain with no restart or automatic retry.
+After an acknowledged rollback restart, a simulated disconnect left the
+job unresolved. A partial independent read was rejected. Only a full
+readback and the remaining observation and retirement checks completed
+the job. No second restart was issued and the original receipt stayed
+byte-identical.
+The receiver rejected incomplete, mixed and opposite image proofs.
+An interruption before atomic replacement preserved the old plan in
+both directions. Three simulated files survived both switches exactly,
+including delivery of duplicates. A wrong block on the wire prevented
+any file request or acknowledgement.
+
+The actual pair remains unsigned. Before any live trial, complete the
+existing owner release and signed staging checks, bind the real release
+digest and signed file hashes for each direction, and repeat the PC
+checks with those artifacts. Confirm the candidate receiver binding and
+restore plan independently. Only after an owner-approved stationary
+trial and fresh readback may the PC switch its active plan. Never reuse
+a mock job, receipt, PIN, companion or plan on the live PC.
+
+The next hardware check is still the short read on the installed image
+above, once Bluetooth visibility is established. It requires no installation.
+For a later authorized field trial, read the exact image before review,
+require a fresh preflight, confirm the Pico is detached and the mower
+is supervised and stopped in a safe space. Require at least 25% charge
+with margin for rollback, idle FOTA, no driver or error, no conflicting
+work, and sufficient free space with all four reserved names absent.
+An existing or partial file stops the fresh transfer. Use the PC app
+for one owner approval per direction. After any uncertain stage or
+restart, preserve the journal and establish actual state first.
+
+#### What the stored position and STOP reports establish
+
+On December 29 at 04:00:25 UTC, the identity-checked capture reported
+29 GNSS satellites, zero RTK satellites and no RTK fix while local
+position still reported reliable. At 04:02:40 UTC it reported 28 GNSS
+satellites and a fixed RTK solution. All four RTK readings in that later
+capture were fixed, with 16–17 satellites. Both captures were bracketed
+by error 161. Only the later capture included software STOP (inactive).
+These sequential observations cannot establish the fault's cause,
+continuous reception, physical STOP state or independent correction age.
+
+Five of nine decoded historical position reports with GNSS time had
+receiver epochs ahead of PC receipt. Two November 3 reports advanced
+by seven seconds on both GNSS clocks but were 1,188 and 777 ms ahead
+of the PC. Stationary diagnostics distinguish advancing epochs from
+passing the freshness screen. Do not adjust the PC clock or infer local
+EPOS acquisition time from these samples.
+
+The verified November 2 comparison has physical STOP released in both
+windows. Software STOP and both two-action latches changed from active
+to inactive. Deactivation blocking remained true in both. That field
+alone cannot identify a button press or authorize a restart.
 
 ## Earlier December 15 survey result
 

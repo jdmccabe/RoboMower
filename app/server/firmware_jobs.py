@@ -324,7 +324,7 @@ class FirmwareJobs:
             logger_install.check_job(job)
             step=job['steps'].get('sources',{})
             require(job['status']=='running' and job['phase']=='sources' and step.get('status')=='claimed'
-                and type(written) is int and step.get('written',0)<=written<=266496
+                and type(written) is int and step.get('written',0)<=written<=logger_install.write_limit()
                 and type(checked) is int and step.get('checked',0)<=checked<=532992,
                 'Unexpected logger transfer progress.')
             step.update(written=written,checked=checked)
