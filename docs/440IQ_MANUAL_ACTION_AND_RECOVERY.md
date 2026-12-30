@@ -232,12 +232,61 @@ through dispatch, and a verified passive tap for the decision. Keep
 the signed logger independent. No field action can substitute for
 these interface requirements.
 
-**Independent EPOS check.** Compare the existing stationary capture's
-correction receipt, use and stability flags with reference availability,
-RTK solution and successive GNSS epochs. The model does define
-CorrectionDataAge in milliseconds, but both the getter and event
-subscription require Advanced access. Keep age unknown in the public
-capture. A missing or contradictory observation cannot clear a fault.
+### EPOS signal recovery and boundary fix confirmation
+
+The earlier fix observer checks geometric consistency and gates. The
+[standalone EPOS review](../firmware-research/onboard_logger/epos_review.c)
+adds a different check. Can we distinguish a return of correction data
+and a confirmed position from a merely available RTK solution?
+
+In the December 28 Main archive, 125 changes at BoundarySupervisorHirep.c
+line 1321 reported position trust and fix confirmation together. In 48
+the trusted flag was true while confirmation was false. These are event
+counts, not elapsed time or a rate. At record 75630 this happened during
+error 161. Records 75656, 75662, 75668 and 75674 then showed the boundary
+supervisor going through wait for reset, no fix, float and confirmed.
+Confirmation came 6,849 ms after the wait state. The corresponding fix
+was close to the predicted position (75673). The separate station loop
+attempt still failed. No universal ten-second reset timer was inferred.
+
+| Evidence | Diagnostic meaning |
+|---|---|
+| Receiving explicitly false | Feed absent at the observation. It does not identify a failed station or satellite link. |
+| Receiving true but unused or unstable | Correction reception alone is insufficient. |
+| Old or repeated acquisition time, clock reversal or sequence break | Evidence is stale or discontinuous. A new PC receipt does not reset age. |
+| Local readiness, reliability or trust lost | Local positioning degraded, recorded separately from feed status. |
+| RTK fixed with an unconfirmed boundary fix | Continue holding the signal diagnosis open. |
+| Missing or conflicting data | Inconclusive. Do not fill missing fields with false or reuse prior confirmations. |
+
+The isolated ARM classifier requires a prior observed problem followed by
+three coherent, fresh and confirmed observations in one stream for its
+signal-recovered result. Four consistently good frames are classified
+separately. Recorded field observations are never joined across polls to
+create a positive result. Simulation uses 400–750 ms spacing, 250 ms local
+and GNSS freshness and a 1,000 ms example correction age limit. These
+are test assumptions. No field thresholds were calibrated. No output
+authorizes movement, releases a gate, validates a route or clears 161.
+
+Run `python -B onboard_logger/check_epos_review.py` from
+`firmware-research`. It checks the Main dictionary and replays both
+private captures and closed logs. All five public observations lacked
+correction reception, use and stability readings. The first lacked
+RTK fix and the next four showed fixed RTK. The classifier reported
+unknown correction evidence for all five. Synthetic tests included a
+positive recovery, cached data, reset, clock wrap, inconsistent status
+and missing inputs. The separate ELF in `private/station-161/epos-review-01`
+has 600 bytes of code and used 52 bytes of stack in emulation. Text
+SHA-256 is `71edbc35ab984f1f46e45d7bafa0d8775f8d38a53b40159bdde671c42707bfaa`.
+
+**Next stationary check.** Once authorized and reachable, compare the
+existing public diagnostic's correction receipt, use and stability flags
+with reference availability, RTK solution and successive GNSS epochs.
+The model defines CorrectionDataAge in milliseconds and provides FX state
+in GetTrustedPositionStatus. Both getters and the correction event
+subscription require Advanced access. Public reads alone cannot qualify
+the positive path. That needs synchronized source times, fresh FX state,
+and an uninterrupted stream identity across all four frames. No signed
+logger change is required for the public check.
 
 The private captures and replay stay local. `capture_station_fault.py`
 checks the fixed public getter schema offline by default. Live collection
