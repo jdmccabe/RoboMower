@@ -18,7 +18,7 @@ def stamp(value):
 
 
 def state(snapshot):
-    return {key:snapshot.get(key) for key in ('observed_at','source_timestamp','connected','status','work_areas')}
+    return {key:snapshot.get(key) for key in ('observed_at','source_timestamp','connected','status','work_areas','battery_percent')}
 
 
 def recovery_context(snapshot):
@@ -111,6 +111,42 @@ def observe_fault_episode(db, mid, current, now, cursor, event):
 class ActivityLog:
     def __init__(self,store):self.store=store
 
+    def observe_wifi(self, snapshot, tail, now):
+        """Keep the Wi-Fi cursor separate. Never advance the cloud report or infer a STOP input."""
+        if not tail or snapshot['source'] != 'cloud':
+            return
+        mid = snapshot['mower']['id']
+        with self.store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute("SELECT payload FROM activity_cursors WHERE source='wifi' AND mower_id=?",(mid,)).fetchone()
+            prior = json.loads(row[0]) if row else None
+            if prior and tail['earliest_ms'] <= prior['latest_ms']:
+                return
+            report = fault_report(snapshot,now)
+            # A delayed file predating a different cloud report is history only.
+            # Don't let it suppress a subsequent, genuinely new Wi-Fi fault.
+            if report and report['last_report_timestamp']>tail['latest_ms'] and report['code']!=tail['error']:
+                return
+            def block(value):
+                return value['error'] if value and value['state']==8 and value['error']>0 else None
+            code = block(tail)
+            if code == block(prior):
+                tail = dict(tail,notified=bool(prior and prior.get('notified')))
+            else:
+                notice = bool(code and not (report and report['code']==code))
+                tail = dict(tail,notified=notice)
+                title = (f'Wi-Fi recorded error {code} · Physical STOP unknown' if code else
+                         'Wi-Fi fault report changed · Clearance unverified')
+                cloud = {k:v for k,v in state(snapshot).items() if k!='work_areas'}
+                payload = dict(id=str(uuid.uuid4()),source='cloud',mower_id=mid,observed_at=now.isoformat(),
+                               source_timestamp=None,kind='wifi_fault',category='fault',notice=notice,
+                               title=title,read_at=None,data=dict(previous=prior,wifi=tail,
+                               last_cloud=cloud,cloud_fresh=report is not None))
+                db.execute('INSERT INTO activity_events(id,source,mower_id,observed_at,notice,payload) VALUES(?,?,?,?,?,?)',
+                           (payload['id'],'cloud',mid,payload['observed_at'],int(notice),json.dumps(payload)))
+            db.execute("INSERT OR REPLACE INTO activity_cursors(source,mower_id,payload) VALUES('wifi',?,?)",
+                       (mid,json.dumps(tail)))
+
     def observe(self,snapshot):
         source,mid=snapshot['source'],snapshot['mower']['id']
         if source not in ('demo','cloud'):raise ValueError('Unknown activity source.')
@@ -139,11 +175,6 @@ class ActivityLog:
                              **{'from':previous['observed_at'],'seconds':(now-stamp(previous['observed_at'])).total_seconds()})
                 if any(status.get(k)!=old.get(k) for k in ('state','activity','inactive_reason','work_area_id')):
                     event('activity','Reported state or activity changed',previous=old,across_gap=bool(gap),**recovery)
-                code=status.get('error_code')
-                if type(code) is int and code>0 and code!=old.get('error_code'):
-                    event('fault',f'Mower reports error {code}','fault',True,error_code=code,across_gap=bool(gap),**recovery)
-                elif type(code) is int and code==0 and type(old.get('error_code')) is int and old['error_code']>0:
-                    event('fault_cleared','Reported error cleared',previous_error=old['error_code'],across_gap=bool(gap),**recovery)
                 if type(current['connected']) is bool and type(previous['connected']) is bool and current['connected']!=previous['connected']:
                     event('connection','Cloud reports mower online' if current['connected'] else 'Cloud reports mower offline',
                           'connection',True,online=current['connected'],across_gap=bool(gap))
@@ -188,9 +219,26 @@ class ActivityLog:
                     search['alerted'] = True
             saved={'previous':current,'satellite_search':search}
             if source == 'cloud':
+                prior = (cursor or {}).get('fault_report')
+                report = fault_report(current,now)
+                newer = report and (not prior or report['last_report_timestamp'] > prior['last_report_timestamp'])
+                if newer and report['code'] != (prior or {}).get('code',0):
+                    before = {k:v for k,v in (previous or {}).items() if k!='work_areas'}
+                    context = dict(before=before,across_gap=bool(gap or (prior or {}).get('interrupted')),**recovery)
+                    code = report['code']
+                    if code:
+                        wifi = db.execute("SELECT payload FROM activity_cursors WHERE source='wifi' AND mower_id=?",(mid,)).fetchone()
+                        tail = json.loads(wifi[0]) if wifi else {}
+                        seen_wifi = (tail.get('notified') and tail.get('error')==code and
+                                     0 <= now.timestamp()*1000-tail['earliest_ms'] <= GAP_SECONDS*1000)
+                        event('fault',f'Mower reports error {code}','fault',not seen_wifi,error_code=code,**context)
+                    else:
+                        event('fault_cleared','Reported error cleared',previous_error=prior['code'],**context)
                 orders = [json.loads(row[0]) for row in db.execute(
                     'SELECT payload FROM commands WHERE mower_id=? ORDER BY rowid DESC LIMIT 20',(mid,))]
-                alerts = warnings(snapshot, orders)
+                ordered = not prior or (type(current['source_timestamp']) is int and
+                                        current['source_timestamp'] > prior['last_report_timestamp'])
+                alerts = warnings(snapshot, orders) if ordered else None
                 seen = (cursor or {}).get('return_notices', {})
                 if alerts is not None:
                     for key,(token,message) in alerts.items():

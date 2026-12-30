@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import os
 import json
+import logging
 from pathlib import Path
 import sqlite3
 import sys
@@ -1618,8 +1619,25 @@ class CompanionService:
         finally:
             self.io_lock.release()
 
+    def observe_wifi_fault(self):
+        with self.lock:
+            if not self.client:
+                return
+            snapshot = self.snapshot
+            mower = snapshot['mower']
+        now = datetime.now(timezone.utc)
+        tail = stop_trace.fresh_tail(self.collector_uploads, mower['id'], serial_number(mower.get('serial_number')), now)
+        self.activity_log.observe_wifi(snapshot, tail, now)
+
     def _loop(self):
+        next_inbox = 0
         while not self.stop_event.wait(1):
+            if time.monotonic() >= next_inbox:
+                next_inbox = time.monotonic() + 15
+                try:
+                    self.observe_wifi_fault()
+                except (sqlite3.Error, OSError, ValueError, KeyError, IndexError, TypeError):
+                    logging.getLogger(__name__).warning('Wi-Fi fault observation unavailable. Check the local inbox.')
             error=None
             try:
                 self.run_due_schedule_event()

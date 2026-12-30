@@ -41,6 +41,12 @@ export function NotificationBell({workspace:w}:{workspace:Workspace}){
 
 function eventDetail(event:Event){
  const d=event.data,current=d.current as Record<string,unknown>|undefined
+ if(event.kind==='wifi_fault'){
+  const wifi=d.wifi as {cycle:number;earliest_ms:number;latest_ms:number}
+  const cloud=d.last_cloud as {battery_percent?:number;status?:{activity?:string}}
+  const context=d.cloud_fresh?`Cloud report · ${cloud.battery_percent==null?'battery unknown':cloud.battery_percent+'%'} · ${title(cloud.status?.activity)}`:'Cloud status unconfirmed'
+  return `Sample ${wifi.cycle} · ${new Date(wifi.earliest_ms).toLocaleTimeString()}–${new Date(wifi.latest_ms).toLocaleTimeString()} · ${context}`
+ }
  if(event.kind==='activity'||event.kind==='baseline')return `${title(current?.state)} · ${title(current?.activity)}${d.across_gap?' · change occurred across an observation gap':''}`
  if(event.kind==='observation_gap')return `${Math.round(Number(d.seconds)/60)} minutes without an observation. Events inside the gap are unknown.`
  if(event.kind==='area_completed')return `${String(d.area_name??'Area')} · ${String(d.note??'')}`
@@ -60,7 +66,7 @@ function eventDetail(event:Event){
 }
 export function ActivityPanel({workspace:w,compact=false}:{workspace:Workspace;compact?:boolean}){
  const {data,error,refresh,mark}=useActivity(w),display=useDisplay(),[filter,setFilter]=useState(compact?'alerts':'all'),[query,setQuery]=useState('')
- const events=(data?.events??[]).filter(e=>(filter==='all'||filter==='alerts'&&e.notice||e.kind===filter)&&`${e.title} ${eventDetail(e)}`.toLowerCase().includes(query.toLowerCase()))
+ const events=(data?.events??[]).filter(e=>(filter==='all'||filter==='alerts'&&e.notice||e.kind===filter||filter==='fault'&&e.kind==='wifi_fault')&&`${e.title} ${eventDetail(e)}`.toLowerCase().includes(query.toLowerCase()))
  const commands=filter==='all'||filter==='commands'?data?.commands??[]:[]
  const rows=[...events.map(e=>({id:e.id,at:e.observed_at,title:e.title,detail:eventDetail(e),unread:e.notice&&!e.read_at,kind:e.kind})),
   ...commands.filter(c=>`${c.kind} ${c.message}`.toLowerCase().includes(query.toLowerCase())).map(c=>({id:c.id,at:c.created_at,title:`${c.kind} · ${c.status}`,detail:c.message,unread:false,kind:'command'}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))

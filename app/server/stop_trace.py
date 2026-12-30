@@ -66,6 +66,44 @@ def warnings(snapshot, commands):
     return result
 
 
+def fresh_tail(store, mid, serial, now):
+    """Use only the latest authenticated file and its own clock exchange."""
+    if serial is None or not store.path.is_file():
+        return None
+    with store.connect() as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='collector_clock_anchors'").fetchone():
+            return None
+        devices = db.execute('SELECT device FROM collector_devices WHERE mower_id=? AND serial=?',
+                             (mid,serial)).fetchall()
+        if len(devices) != 1:
+            return None
+        device = devices[0][0]
+        row = db.execute('SELECT digest,received_at,payload FROM collector_files WHERE device=? '
+                         'ORDER BY received_at DESC,rowid DESC LIMIT 1',(device,)).fetchone()
+        if not row or not 0 <= (now-datetime.fromisoformat(row[1])).total_seconds() <= 180:
+            return None
+        sample = json.loads(row[2])['samples'][-1]
+        if not sample.get('complete') or not sample.get('boot_identity'):
+            return None
+        anchor = db.execute(
+            'SELECT a.offset_lower_ms,a.offset_upper_ms,a.observed_at,a.epoch FROM collector_samples s '
+            'JOIN collector_clock_anchors a USING(device,boot,reset,epoch,cycle) '
+            'WHERE s.device=? AND s.boot=? AND s.reset=? AND s.file_digest=? AND s.cycle=? '
+            'AND a.ms_raw=? AND a.st_raw=?',
+            (device,*sample['boot_identity'],row[0],sample['cycle'],sample['ms_raw'],sample['st_raw'])).fetchone()
+    if not anchor or not 0 <= (now-datetime.fromisoformat(anchor[2])).total_seconds() <= 180:
+        return None
+    lower = sample['st_raw']*1000 + anchor[0]
+    upper = sample['st_raw']*1000 + anchor[1] + 999
+    ms = int(now.timestamp()*1000)
+    if not ms-180000 <= lower <= upper <= ms+1000:
+        return None
+    values = sample['readings']
+    return dict(received_at=row[1],clock_at=anchor[2],earliest_ms=lower,latest_ms=upper,
+                boot=sample['boot_identity'],epoch=anchor[3],cycle=sample['cycle'],
+                **{key:values[key]['value'] for key in ('state','activity','error','ready','trusted','reliable','sensor_ok')})
+
+
 def pending_windows(files):
     """Require consecutive samples from one boot, across file boundaries."""
     runs = []

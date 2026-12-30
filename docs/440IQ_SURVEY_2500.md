@@ -275,6 +275,34 @@ unanswered request. A stale cloud report alone cannot establish a
 firmware freeze. Physical STOP provenance still needs independent switch
 evidence. Keep all interlocks in force.
 
+### Passive alert coverage
+
+With the updated PC service running and the live mower selected, the
+recorder checks its local Wi-Fi inbox every 15 seconds independently of
+cloud refresh. Events & alerts keeps a notice for a fresh native Error
+state (8) with a positive code, even if cloud data has expired. It checks
+the selected identity, complete final sample, same-file clock exchange
+and full estimated source interval against the three-minute freshness
+window. Repeated files and superseded reports do not page again. A
+later change records an observation only. Stopped/0 cannot establish
+physical STOP or clearance. Desktop notifications require the open PC
+app, browser permission and enabled notification preferences.
+
+Use the event's boot, segment and cycle to locate the surrounding
+authenticated samples. The inbox retains earlier and later recordings
+even for short faults missed between file tails. The clock reply and
+receipt establish a working transfer at that time. They cannot explain
+a later disconnect. Position quality flags do not identify correction
+age or which receiver lost satellites. Separate nearby diagnostic reads
+are still required for independent STOP and detailed EPOS evidence.
+Battery and charging are cloud observations with their own timestamps.
+The existing 20%, 10% and 5% notices require a fresh report without
+confirmed charging. A stale cloud reading cannot establish low reserve.
+
+Offline replay of 16 saved files from the two December 29 windows with
+expired cloud data produced one error 161 notice and one subsequent
+state change. No replayed command, gate release or recovery was needed.
+
 ## Earlier December 15 survey result
 
 The initial startup observer lost Bluetooth after four image blocks. A fresh
